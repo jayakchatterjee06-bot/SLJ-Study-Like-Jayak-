@@ -2,11 +2,23 @@
 
 from dataclasses import dataclass
 
-from app.features.curriculum.models import AssessmentItem
+from app.features.curriculum.models import AssessmentItem, MemoryBridge
 from app.features.mastery.engine import LessonMastery, observations
 from app.features.practice.attempt import Attempt
+from app.features.session_memory.scheduling import gap_for, place, recall_level, recall_results
 
 FLAWED_GAP = 2  # sessions on a lesson between two flawed questions
+
+
+@dataclass(frozen=True)
+class BridgePlacement:
+    """A value to remember: stored by `store_item`, needed again by `reuse_item`."""
+
+    id: str
+    store_item: str
+    reuse_item: str
+    label: str
+    gap: int  # questions between the two
 
 
 @dataclass(frozen=True)
@@ -14,6 +26,7 @@ class PracticePlan:
     item_ids: list[str]
     reason: str
     strategy: str  # first_steps | rebuild | stretch
+    bridges: tuple[BridgePlacement, ...] = ()
 
 
 def _order(pool: list[AssessmentItem], last_seen: dict[str, str]) -> list[AssessmentItem]:
@@ -22,7 +35,11 @@ def _order(pool: list[AssessmentItem], last_seen: dict[str, str]) -> list[Assess
 
 
 def plan_practice(
-    items: list[AssessmentItem], mastery: LessonMastery, attempts: list[Attempt], lesson_id: str
+    items: list[AssessmentItem],
+    mastery: LessonMastery,
+    attempts: list[Attempt],
+    lesson_id: str,
+    bridges: list[MemoryBridge] | None = None,
 ) -> PracticePlan:
     practice = [i for i in items if i.role == "practice" and i.group == lesson_id]
     last_seen = {o.item_id: o.ts for o in observations(attempts, lesson_id)}
@@ -91,7 +108,17 @@ def plan_practice(
     if flawed_item:
         # Never first and never last: somewhere in the middle of the set.
         ids.insert(max(1, len(ids) // 2), flawed_item.id)
-    return PracticePlan(ids, reason, strategy)
+    placements: list[BridgePlacement] = []
+    mine = [b for b in bridges or [] if b.group == lesson_id]
+    if mine and mastery.state not in ("new", "exploring"):
+        bridge = mine[0]
+        gap = gap_for(recall_level(recall_results(attempts, bridges or [])))
+        ids, used = place(ids, bridge.store_item, bridge.reuse_item, gap)
+        placements.append(
+            BridgePlacement(bridge.id, bridge.store_item, bridge.reuse_item, bridge.label, used)
+        )
+        reason += " One value is stored early and comes back a few questions later."
+    return PracticePlan(ids, reason, strategy, tuple(placements))
 
 
 def _sessions(attempts: list[Attempt], lesson_id: str) -> list[tuple[str, list[Attempt]]]:

@@ -41,6 +41,7 @@ class TutorContext:
     history: tuple[Turn, ...] = ()
     notes: tuple[Note, ...] = ()  # authored notes matched to the question: the source of truth
     lesson_id: str = ""  # the lesson on screen, if any
+    hidden_values: tuple[str, ...] = ()  # remembered values the tutor must not state
     chapter: str = ""  # the wider chapter; closely related questions from it are in scope
     learner_state: str = (
         ""  # mastery of this lesson: new, exploring, developing, proficient, retained

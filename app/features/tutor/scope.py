@@ -97,7 +97,8 @@ CORE_TOPIC = _any(
 # Short, context-dependent messages that are about the question on screen.
 CONTEXTUAL = _any(
     [
-        r"\bhints?\b", r"\bclues?\b", r"\bstuck\b", r"\b(?:go|went|going|gone) wrong\b",
+        r"\bhints?\b", r"\bclues?\b", r"\bremind(?:er)?\b", r"\bremember\w*\b", r"\bearlier\b",
+        r"\bstored?\b", r"\bvalues?\b", r"\bstuck\b", r"\b(?:go|went|going|gone) wrong\b",
         r"\bwhat (?:did|am) i (?:do|doing|miss\w*)\b", r"\bshow me\b", r"\bexamples?\b",
         r"\b(?:simpler|easier|another) (?:way|one)\b", r"\bwrong\b", r"\bconfus\w*", r"\bthanks?\b", r"\bthank you\b",
         r"don'?t (?:get|understand|know)", r"do not (?:get|understand|know)", r"no idea",

@@ -925,3 +925,63 @@ def test_a_trap_names_the_wrong_step_and_explains_the_trap_afterwards(
     page.get_by_role("button", name="Check my answer").click()
     expect(page.get_by_text("Correct.")).to_be_visible()
     expect(page.get_by_text("The trap was the corner tile")).to_be_visible()
+
+
+# ---- Phase 5: remembered values and insights --------------------------------------------------
+def _answer_and_next(page: Page) -> None:
+    prompt = page.locator(".item-prompt").inner_text().strip()
+    answer = answer_for(prompt)
+    if answer.startswith("choice:"):
+        page.locator(f'input[value="{answer[7:]}"]').check()
+    else:
+        page.get_by_label("Your answer").fill(answer)
+    page.get_by_role("button", name="Check my answer").click()
+    if is_flawed(prompt):
+        expect(page.get_by_text("This was actually a flawed question")).to_be_visible()
+    else:
+        expect(page.get_by_text("Correct.")).to_be_visible()
+    page.get_by_role("button", name=re.compile("Finish|Next question")).click()
+
+
+def test_a_value_is_stored_then_comes_back_and_a_reminder_is_a_small_hint(
+    page: Page, base_url: str
+) -> None:
+    _seed_a_strong_squares_history(page, base_url)
+    page.goto(f"{base_url}/practice?set=squares")
+    skip_to_question(page, "What is 12²?")
+    page.get_by_label("Your answer").fill("144")
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Correct.")).to_be_visible()
+    expect(page.get_by_text("Remember this answer")).to_be_visible()
+    expect(page.locator(".remember-card__value")).to_have_text("12² = 144")
+    page.get_by_role("button", name=re.compile("Finish|Next question")).click()
+    # Questions go by and the value is not on screen any more.
+    assert "144" not in page.locator("main").inner_text()
+    skip_to_question(page, "Earlier you worked out 12²")
+    assert "144" not in page.locator("main").inner_text()  # hidden: the learner must recall it
+    page.get_by_role("button", name=re.compile("Remind me")).click()
+    expect(page.get_by_text("Earlier you found that 12² = 144.")).to_be_visible()
+    expect(page.get_by_text("Reminder used")).to_be_visible()
+    page.get_by_label("Your answer").fill("169")
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Correct.")).to_be_visible()
+    expect(page.get_by_text("A reminder or a second try is completely fine")).to_be_visible()
+    attempts = page.evaluate("JSON.parse(localStorage.getItem('slj.progress.v1')).attempts")
+    reuse = [a for a in attempts if a["item_id"] == "sq-r1"]
+    assert reuse and reuse[-1]["hints_used"] == 1  # the reminder is a hint used
+
+
+def test_remembering_without_help_is_recorded_and_shown_in_the_report(
+    page: Page, base_url: str
+) -> None:
+    _seed_a_strong_squares_history(page, base_url)
+    page.goto(f"{base_url}/practice?set=squares")
+    skip_to_question(page, "What is 12²?")
+    _answer_and_next(page)
+    skip_to_question(page, "Earlier you worked out 12²")
+    page.get_by_label("Your answer").fill("169")
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("You remembered it without any help.")).to_be_visible()
+    page.goto(f"{base_url}/progress")
+    expect(page.get_by_text("Recall and reasoning")).to_be_visible()
+    expect(page.get_by_text("A stored value now comes back after about")).to_be_visible()

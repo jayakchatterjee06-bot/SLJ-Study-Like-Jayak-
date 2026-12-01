@@ -395,3 +395,10 @@ span.pair-tile { cursor: default; }
 .explain-card--catch .illus { margin: var(--space-3) 0; max-width: 24rem; }
 .explain-card--trap { border-left-color: var(--info); }
 .item-flag:empty, .item-reveal:empty { display: none; }
+
+/* Phase 5: remembered values */
+.remember-card { background: var(--primary-soft); border-left: 4px solid var(--primary); border-radius: var(--radius-control); padding: var(--space-4); }
+.remember-card p { margin: 0 0 var(--space-2); }
+.remember-card p:last-child { margin-bottom: 0; }
+.remember-card__value { font-family: var(--font-serif); font-size: var(--font-size-h3, 1.25rem); }
+.item-memory:empty, .item-remind:empty { display: none; }

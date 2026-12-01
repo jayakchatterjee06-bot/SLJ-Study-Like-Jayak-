@@ -34,6 +34,15 @@ VALIDITY_TEXT = (
     "number it gives you and ask whether it can really be so. If something looks wrong, press "
     '"Something\'s wrong with this question".'
 )
+RECALL_ASK = re.compile(
+    r"\b(?:remind|remember|recall|earlier|before|previous|stored|forgot|forget|what (?:was|were)|"
+    r"what did i)\b",
+    re.IGNORECASE,
+)
+RECALL_TEXT = (
+    "Try to bring it back first: think about the question where you found it. If it will not "
+    'come, press "Remind me". That adds a small hint mark and is completely fine.'
+)
 UNAVAILABLE_TEXT = "The tutor isn't available right now. You can still use the hints and carry on."
 
 
@@ -96,6 +105,9 @@ def answer_question(
         # Every question gets the same answer to "is this question wrong?", so the tutor never
         # gives a flawed question away. The learner can use the flag button to find out.
         return TutorOutcome(VALIDITY_TEXT, adapter.mode, "in_scope", None, False, {"pre": "ok"})
+    if ctx.hidden_values and not ctx.answer_allowed and RECALL_ASK.search(message):
+        # The remembered value is for the learner to recall, or to ask for with the reminder.
+        return TutorOutcome(RECALL_TEXT, adapter.mode, "in_scope", None, False, {"pre": "ok"})
     try:
         draft = adapter.reply(message, intent, ctx)
     except TutorUnavailable as error:
@@ -105,6 +117,8 @@ def answer_question(
         return _refusal(Verdict.OFF_TOPIC, ctx, adapter, {**checks, "post": "model_out_of_scope"})
     text = draft.text.strip()
     protected = ctx.item.protected_values() if ctx.item and not ctx.answer_allowed else set()
+    if not ctx.answer_allowed:
+        protected = protected | set(ctx.hidden_values)
     if not text or len(text) > MAX_REPLY_CHARS:
         checks["post"] = "bad_length"
     elif facts.wrong_claims(text):

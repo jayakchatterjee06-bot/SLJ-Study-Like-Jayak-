@@ -88,7 +88,7 @@ async function load() {
   root.append(h("div", { class: "state panel", role: "status" }, h("h2", {}, "Loading"), h("p", { class: "muted" }, "Drawing your curve…")));
   try {
     const attempts = repo.data.attempts.filter((a) => ["practice", "flawed", "spot"].includes(a.source)).map(({ response, ...rest }) => rest);
-    const { points, report, catches } = await api("/api/report", { attempts });
+    const { points, report, catches, insights } = await api("/api/report", { attempts });
     clear(root);
     root.append(h("div", { class: "stack" },
       repo.persistent ? null : banner("info", "Progress will not be kept.", "This browser is blocking storage, so progress is only kept until you close the page."),
@@ -102,6 +102,12 @@ async function load() {
       h("section", { class: "card stack", "aria-labelledby": "report-title" },
         h("h2", { id: "report-title" }, report.headline),
         list("What improved", report.improved), list("Flat or dropping", report.flat_or_dropping), list("Next steps", report.next_steps)),
+      insights && (insights.recall.lines.length || insights.reasoning.lines.length)
+        ? h("section", { class: "card stack", "aria-labelledby": "insights-title" },
+            h("h2", { id: "insights-title" }, "Recall and reasoning"),
+            insights.recall.lines.length ? list("Remembering values", insights.recall.lines) : null,
+            insights.reasoning.lines.length ? list("Thinking before answering", insights.reasoning.lines) : null)
+        : null,
       catches && catches.met
         ? h("section", { class: "card stack", "aria-labelledby": "catches-title" },
             h("h2", { id: "catches-title" }, "Hidden catches"),

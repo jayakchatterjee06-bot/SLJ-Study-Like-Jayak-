@@ -10,14 +10,16 @@ import { drawIllustration } from "./illustrations.js";
 const VERDICT_LABEL = { sound: "A good plan.", partial: "Part of the way there.", wrong: "Take another look at that plan.", unclear: "Thanks for sharing." };
 const VERDICT_KIND = { sound: "correct", partial: "info", wrong: "retry", unclear: "info" };
 
-export function mountItem(container, item, { source, getSessionId, onAttempt, onResolved, explainOn = "resolved" } = {}) {
+export function mountItem(container, item, { source, getSessionId, onAttempt, onResolved, explainOn = "resolved", memory = null } = {}) {
   const key = `${getSessionId?.() ?? "lesson"}:${item.id}`;
   const saved = repo.itemState(key) ?? {};
   const state = {
     attempts: saved.attempts ?? 0, wrong: saved.wrong ?? 0, hintsUsed: saved.hintsUsed ?? 0,
-    resolved: saved.resolved ?? null, approach: saved.approach ?? "", startedAt: Date.now(),
+    resolved: saved.resolved ?? null, approach: saved.approach ?? "", reminded: saved.reminded ?? false, startedAt: Date.now(),
   };
-  const persist = () => repo.saveItemState(key, { attempts: state.attempts, wrong: state.wrong, hintsUsed: state.hintsUsed, resolved: state.resolved, approach: state.approach });
+  const persist = () => repo.saveItemState(key, { attempts: state.attempts, wrong: state.wrong, hintsUsed: state.hintsUsed, resolved: state.resolved, approach: state.approach, reminded: state.reminded });
+  // A reminder counts as one hint, so recalling a value without help is what counts as recall.
+  const helpUsed = () => state.hintsUsed + (state.reminded ? 1 : 0);
 
   const feedback = h("div", { class: "item-feedback", "aria-live": "polite" });
   const explanation = h("div", { class: "item-explanation" });
@@ -31,6 +33,9 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
   const flagButton = h("button", { type: "button", class: "btn btn--quiet flag-button" }, "Something's wrong with this question");
   const flagNote = h("div", { class: "item-flag", "aria-live": "polite" });
   const reveal = h("div", { class: "item-reveal", "aria-live": "polite" });
+  const memoryHolder = h("div", { class: "item-memory", "aria-live": "polite" });
+  const remindButton = h("button", { type: "button", class: "btn btn--quiet remind-button", hidden: memory?.role !== "reuse" }, "Remind me (a small hint mark)");
+  const remindPanel = h("div", { class: "item-remind" });
 
   let readResponse;
   let fieldset;
@@ -63,8 +68,8 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
 
   const form = h("form", { class: "item-card", novalidate: true },
     h("div", {}, fieldset), thinkingHolder, error,
-    h("div", { class: "row" }, submit, hintButton, solutionButton, flagButton),
-    flagNote, feedback, reveal, explanation, hints);
+    h("div", { class: "row" }, submit, hintButton, solutionButton, remindButton, flagButton),
+    remindPanel, flagNote, feedback, reveal, memoryHolder, explanation, hints);
   container.append(form);
 
   function setError(message) {
@@ -76,11 +81,13 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
     form.querySelectorAll("input, button[type=submit], textarea").forEach((el) => { el.disabled = true; });
     hintButton.disabled = true;
     flagButton.hidden = true;
+    remindButton.hidden = true;
   }
 
   function updateButtons() {
     const allHints = state.hintsUsed >= item.hint_count;
     hintButton.disabled = allHints || state.resolved !== null;
+    remindButton.disabled = state.reminded || state.resolved !== null;
     hintButton.textContent = allHints ? "No more hints" : `Give me a hint (${state.hintsUsed + 1} of ${item.hint_count})`;
     solutionButton.hidden = state.resolved !== null || !(state.wrong >= 2 || (allHints && state.wrong >= 1));
   }
@@ -106,6 +113,49 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
       // The feedback above still stands; the explanation can be requested again on the next try.
     }
   }
+
+  // ---- memory-linked questions (F09) ----------------------------------------------------------
+  async function showRemember() {
+    if (memory?.role !== "store") return;
+    try {
+      const body = await api("/api/practice/remember", { item_id: item.id });
+      clear(memoryHolder);
+      memoryHolder.append(h("section", { class: "remember-card fade-in", "aria-label": "Remember this answer" },
+        h("p", { class: "eyebrow" }, "Remember this answer"),
+        h("p", { class: "remember-card__value" }, `${body.label} = ${body.value}`),
+        h("p", { class: "small" }, body.text)));
+    } catch { /* the question itself is done; the card is a bonus */ }
+  }
+
+  function showReuseNote() {
+    if (memory?.role !== "reuse" || !memoryHolder) return;
+    clear(memoryHolder);
+    const easy = state.reminded || state.resolved !== "first_try";
+    memoryHolder.append(h("p", { class: "small muted" }, easy
+      ? "A reminder or a second try is completely fine. That is what they are for, and it helps the value stick."
+      : "You remembered it without any help."));
+  }
+
+  async function showReminder() {
+    try {
+      const body = await api("/api/practice/remind", { item_id: item.id });
+      clear(remindPanel);
+      remindPanel.append(h("div", { class: "hint-panel fade-in" },
+        h("p", {}, h("strong", {}, "Reminder. "), body.text),
+        h("p", { class: "hint-panel__mark" }, "Reminder used")));
+      remindButton.disabled = true;
+    } catch (failure) {
+      clear(feedback);
+      feedback.append(banner("info", "Could not get the reminder.", networkMessage(failure)));
+    }
+  }
+  remindButton.addEventListener("click", async () => {
+    if (state.resolved) return;
+    state.reminded = true;
+    persist();
+    await showReminder();
+    updateButtons();
+  });
 
   // ---- flawed questions: the positive reveal of the hidden catch ----------------------------
   function showReveal(info, how, matchesNaive = false) {
@@ -225,11 +275,11 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
       state.attempts += 1;
       const correct = result.status === "correct";
       if (!correct) state.wrong += 1;
-      if (correct) state.resolved = state.attempts === 1 && state.hintsUsed === 0 ? "first_try" : "after_help";
+      if (correct) state.resolved = state.attempts === 1 && helpUsed() === 0 ? "first_try" : "after_help";
       persist();
       onAttempt?.({
         session_id: getSessionId?.() ?? "lesson", item_id: item.id, correct, attempt_no: state.attempts,
-        hints_used: state.hintsUsed, misconception_tags: result.misconception_tags, response,
+        hints_used: helpUsed(), misconception_tags: result.misconception_tags, response,
         approach: state.approach, group: item.group ?? "", ts: new Date().toISOString(),
         time_ms: Date.now() - state.startedAt, source,
       });
@@ -238,6 +288,8 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
         feedback.append(banner("correct", "Correct.", result.explanation));
         lock();
         await showExplanation("intuition");
+        await showRemember();
+        showReuseNote();
         onResolved?.({ resolution: state.resolved, attempts: state.attempts, hintsUsed: state.hintsUsed });
       } else {
         const extra = result.visual === "square_vs_double" ? [h("div", { class: "feedback-visual" }, drawSquareVsDouble(item.focus_n))] : [];
@@ -282,6 +334,7 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
       lock();
       updateButtons();
       await showExplanation("intuition");
+      await showRemember();
       onResolved?.({ resolution: "revealed", attempts: state.attempts, hintsUsed: state.hintsUsed });
     } catch (failure) {
       clear(feedback);
@@ -309,8 +362,11 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
       lock();
       feedback.append(banner(state.resolved === "revealed" ? "info" : "correct", state.resolved === "revealed" ? "You looked at the worked explanation." : "Correct.", ""));
       await showExplanation("intuition");
+      await showRemember();
+      showReuseNote();
       onResolved?.({ resolution: state.resolved, attempts: state.attempts, hintsUsed: state.hintsUsed, resumed: true });
     } else {
+      if (state.reminded) await showReminder();
       if (state.attempts > 0 && explainOn !== "first-attempt") await showExplanation("idea");
       if (explainOn === "first-attempt" && state.attempts > 0) await showExplanation("intuition");
       mountThinking();

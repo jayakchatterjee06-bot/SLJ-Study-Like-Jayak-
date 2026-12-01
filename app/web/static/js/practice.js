@@ -47,8 +47,12 @@ function renderQuestion() {
     renderQuestion();
   });
   stage.append(holder);
+  const bridges = state.bridges ?? [];
+  const asStore = bridges.find((b) => b.store_item === item.id);
+  const asReuse = bridges.find((b) => b.reuse_item === item.id);
   current = mountItem(holder, item, {
     source: "practice",
+    memory: asStore ? { role: "store" } : asReuse ? { role: "reuse" } : null,
     getSessionId: () => state.sessionId,
     onAttempt: (attempt) => repo.addAttempt(attempt),
     onResolved: () => { next.hidden = false; if (!holder.contains(next)) holder.append(next); refreshLearner(); },
@@ -77,7 +81,7 @@ async function startNew() {
   loading("Choosing your questions…");
   const plan = await choosePlan(setInfo.id);
   items = plan.items;
-  repo.data.practice.sets[setInfo.id] = { sessionId: newId(), index: 0, done: false, itemIds: items.map((i) => i.id), reason: plan.reason, strategy: plan.strategy };
+  repo.data.practice.sets[setInfo.id] = { sessionId: newId(), index: 0, done: false, itemIds: items.map((i) => i.id), reason: plan.reason, strategy: plan.strategy, bridges: plan.bridges ?? [] };
   repo.save();
   renderQuestion();
 }
@@ -123,7 +127,7 @@ async function openSet(id) {
     } else {
       const plan = await choosePlan(id);
       items = plan.items;
-      repo.data.practice.sets[id] = { sessionId: newId(), index: 0, done: false, itemIds: items.map((i) => i.id), reason: plan.reason, strategy: plan.strategy };
+      repo.data.practice.sets[id] = { sessionId: newId(), index: 0, done: false, itemIds: items.map((i) => i.id), reason: plan.reason, strategy: plan.strategy, bridges: plan.bridges ?? [] };
       repo.save();
       state = repo.practiceSet(id);
     }

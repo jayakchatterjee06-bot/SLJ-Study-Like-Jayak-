@@ -143,7 +143,8 @@ class AssessmentItem(_Strict):
     # core: the main questions. near: an easier variant of the same idea (for a learner who is
     # struggling). transfer: the idea in a new setting (for a learner who is doing well).
     # trap: built around one tempting mix-up. flawed: an invalid question with a hidden catch.
-    variant: Literal["core", "near", "transfer", "trap", "flawed"] = "core"
+    # reuse: needs a value the learner stored earlier in the session (see MemoryBridge).
+    variant: Literal["core", "near", "transfer", "trap", "flawed", "reuse"] = "core"
     # Misconceptions a near or trap item is built around.
     targets: list[str] = Field(default_factory=list)
     trap_note: str = ""  # trap items: what the trap was, shown once the question is resolved
@@ -303,6 +304,17 @@ class PlannedLesson(_Strict):
     summary: str
 
 
+class MemoryBridge(_Strict):
+    """A value to remember from one question and reuse a few questions later (F09)."""
+
+    id: str
+    group: str  # the lesson
+    store_item: str  # an ordinary practice question whose answer is remembered
+    reuse_item: str  # a "reuse" question that needs that value
+    label: str  # what the value is, for the reminder: "12²"
+    reminder: str  # shown (at a small cost) if the learner cannot recall it
+
+
 class Concept(_Strict):
     id: str
     title: str
@@ -319,6 +331,7 @@ class Concept(_Strict):
     lessons: list[Lesson] = Field(min_length=1)
     planned_lessons: list[PlannedLesson] = Field(default_factory=list)
     notes: list[Note] = Field(default_factory=list)
+    bridges: list[MemoryBridge] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _check_concept(self) -> Self:
@@ -369,6 +382,7 @@ class Concept(_Strict):
         for note in self.notes:
             if set(note.lessons) - set(lesson_ids):
                 raise ValueError(f"note {note.id!r} names an unknown lesson")
+        self._check_bridges(by_id)
         declared = {m.id for m in self.misconceptions}
         for item in self.items:
             if set(item.targets) - declared:
@@ -383,6 +397,44 @@ class Concept(_Strict):
             if unknown:
                 raise ValueError(f"item {item.id!r} uses undeclared misconceptions {unknown}")
         return self
+
+    def _check_bridges(self, by_id: dict[str, AssessmentItem]) -> None:
+        ids = [b.id for b in self.bridges]
+        if len(set(ids)) != len(ids):
+            raise ValueError("bridge ids must be unique")
+        reuse_used = [b.reuse_item for b in self.bridges]
+        if len(set(reuse_used)) != len(reuse_used):
+            raise ValueError("each reuse question belongs to one bridge")
+        for b in self.bridges:
+            store, reuse = by_id.get(b.store_item), by_id.get(b.reuse_item)
+            if store is None or reuse is None:
+                raise ValueError(f"bridge {b.id!r}: unknown question")
+            if store.variant not in ("core", "near", "transfer") or store.type != "numeric":
+                raise ValueError(f"bridge {b.id!r}: the stored question must be an ordinary "
+                                 "numeric question")  # fmt: skip
+            if reuse.variant != "reuse" or reuse.type != "numeric":
+                raise ValueError(
+                    f"bridge {b.id!r}: the reuse question must be a numeric reuse item"
+                )
+            if store.group != b.group or reuse.group != b.group:
+                raise ValueError(
+                    f"bridge {b.id!r}: both questions must belong to lesson {b.group!r}"
+                )
+            stored = store.protected_values()
+            if not stored or stored & _numbers_in(b.reminder) != stored:
+                raise ValueError(f"bridge {b.id!r}: the reminder must state the stored value")
+            # The value must really have to be recalled: nothing the learner sees before the
+            # reminder may state it.
+            seen = [reuse.prompt, *reuse.hints, reuse.idea]
+            if any(stored & _numbers_in(text) for text in seen):
+                raise ValueError(f"bridge {b.id!r}: the reuse question gives the stored value away")
+            if reuse.answer == store.answer:
+                raise ValueError(
+                    f"bridge {b.id!r}: the reuse answer must differ from the stored one"
+                )
+        reuse_items = {i.id for i in self.items if i.variant == "reuse"}
+        if reuse_items != set(reuse_used):
+            raise ValueError("every reuse question must belong to a bridge")
 
     def item(self, item_id: str) -> AssessmentItem | None:
         return next((i for i in self.items if i.id == item_id), None)

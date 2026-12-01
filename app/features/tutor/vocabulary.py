@@ -32,6 +32,8 @@ HELPER_WORDS = frozenset(
     quick quickly slow slowly fast faster tell explain explained explanation
     here's there's can anyone someone give gave hello hey small big simpler
     working workings differently clue clues example examples miss missing missed wrong
+    remind reminder remember remembered earlier store stored value values found before
+    previous forgot
     line lines top bottom stage screen button box boxes click tap
     """.split()
 )

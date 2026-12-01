@@ -168,3 +168,24 @@ def approach_choice(item: AssessmentItem, approach_id: str) -> dict[str, Any] | 
         body["spotted"] = True
         body["reveal"] = reveal(item)
     return body
+
+
+def remember(concept: Concept, item_id: str) -> dict[str, Any] | None:
+    """The "remember this answer" card shown once a question that comes back later is resolved."""
+    bridge = next((b for b in concept.bridges if b.store_item == item_id), None)
+    store = concept.item(item_id)
+    if bridge is None or store is None or store.answer is None:
+        return None
+    return {
+        "label": bridge.label,
+        "value": str(store.answer.normalize()),
+        "text": "You will need it again a few questions from now.",
+    }
+
+
+def remind(concept: Concept, item_id: str) -> dict[str, Any] | None:
+    """The reminder for a reuse question. Using it adds a "hint used" mark and nothing else."""
+    bridge = next((b for b in concept.bridges if b.reuse_item == item_id), None)
+    if bridge is None:
+        return None
+    return {"label": bridge.label, "text": bridge.reminder}

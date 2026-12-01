@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 
 from app.config import Settings, get_settings
 from app.features.curriculum.loader import get_square_numbers
-from app.features.curriculum.models import AssessmentItem, Lesson
+from app.features.curriculum.models import AssessmentItem, Concept, Lesson
 from app.features.interactive_models import long_division as ld
 from app.features.lesson_runtime import machine
 from app.features.mastery.engine import LessonMastery, lesson_mastery
@@ -17,6 +17,7 @@ from app.features.mastery.selection import plan_practice
 from app.features.practice import service as practice
 from app.features.practice.attempt import Attempt
 from app.features.reports.curve import build_curve, build_report, catches_summary
+from app.features.reports.insights import build_insights
 from app.features.tutor.port import AttemptSummary, Turn, TutorContext, TutorPort
 from app.features.tutor.service import (
     answer_question,
@@ -187,6 +188,24 @@ def practice_reveal(request: FlagRequest) -> dict[str, Any]:
     return found
 
 
+@router.post("/practice/remember")
+def practice_remember(request: FlagRequest) -> dict[str, Any]:
+    """The "remember this answer" card for a question whose answer comes back later."""
+    body = practice.remember(get_square_numbers().concept, request.item_id)
+    if body is None:
+        raise HTTPException(404, "nothing to remember here")
+    return body
+
+
+@router.post("/practice/remind")
+def practice_remind(request: FlagRequest) -> dict[str, Any]:
+    """A reminder of a remembered value, at the small cost of a "hint used" mark."""
+    body = practice.remind(get_square_numbers().concept, request.item_id)
+    if body is None:
+        raise HTTPException(404, "no remembered value for this question")
+    return body
+
+
 class HintRequest(BaseModel):
     item_id: str
     level: Annotated[int, Field(ge=1, le=10)]
@@ -267,6 +286,17 @@ def _learner_note(learner: LearnerIn | None) -> str:
     return ", ".join(parts)
 
 
+def _remembered_values(concept: Concept, item: AssessmentItem | None) -> tuple[str, ...]:
+    """What a reuse question needs the learner to recall: the tutor must not state it."""
+    if item is None or item.variant != "reuse":
+        return ()
+    for bridge in concept.bridges:
+        if bridge.reuse_item == item.id:
+            store = concept.item(bridge.store_item)
+            return tuple(store.protected_values()) if store else ()
+    return ()
+
+
 def _tutor_context(request: TutorRequest) -> TutorContext:
     concept = get_square_numbers().concept
     item = concept.item(request.item_id) if request.item_id else None
@@ -274,6 +304,7 @@ def _tutor_context(request: TutorRequest) -> TutorContext:
     return TutorContext(
         topic=lesson.title if lesson else concept.title,
         lesson_id=lesson.id if lesson else "",
+        hidden_values=_remembered_values(concept, item),
         chapter=concept.title,
         objective=lesson.objectives[0] if lesson else concept.objectives[0],
         mental_model=concept.mental_model,
@@ -406,6 +437,7 @@ def report(request: ReportRequest) -> dict[str, Any]:
         "points": points,
         "report": build_report(attempts, points, labels, order),
         "catches": catches_summary(attempts),
+        "insights": build_insights(attempts, concept),
     }
 
 
@@ -491,7 +523,11 @@ def practice_plan(request: PlanRequest) -> dict[str, Any]:
         raise HTTPException(404, "unknown set")
     states = _all_mastery(request)
     plan = plan_practice(
-        concept.items, states[request.group], _attempts(request.attempts), request.group
+        concept.items,
+        states[request.group],
+        _attempts(request.attempts),
+        request.group,
+        concept.bridges,
     )
     by_id = {i.id: i for i in concept.items}
     return {
@@ -499,4 +535,14 @@ def practice_plan(request: PlanRequest) -> dict[str, Any]:
         "reason": plan.reason,
         "strategy": plan.strategy,
         "state": states[request.group].state,
+        "bridges": [
+            {
+                "id": b.id,
+                "store_item": b.store_item,
+                "reuse_item": b.reuse_item,
+                "label": b.label,
+                "gap": b.gap,
+            }
+            for b in plan.bridges
+        ],
     }

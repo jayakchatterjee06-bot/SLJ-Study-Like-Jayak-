@@ -6112,6 +6112,288 @@
             "3*3+4*4==5*5"
           ]
         }
+      },
+      {
+        "id": "sq-r1",
+        "role": "practice",
+        "group": "squares",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Earlier you worked out 12². Use that value to find 5² + 12². (This is the square on the longest side of a 5-12-13 right triangle.)",
+        "answer": 169,
+        "misconceptions": [],
+        "hints": [
+          "Think back: what was 12² when you worked it out earlier?",
+          "5² is 25. Add 25 to the value you remembered."
+        ],
+        "idea": "Recall the value of 12², work out 5², and add the two squares.",
+        "intuition": "5² = 25 and the remembered 12² = 144, so 5² + 12² = 25 + 144 = 169, which is 13². That is why a 5-12-13 triangle has a right angle.",
+        "correct_explanation": "25 + 144 = 169.",
+        "solution": "5² + 12² = 25 + 144 = 169.",
+        "check": [
+          "5*5+12*12==169",
+          "12*12==144",
+          "13*13==169"
+        ],
+        "variant": "reuse",
+        "targets": []
+      },
+      {
+        "id": "sr-r1",
+        "role": "practice",
+        "group": "square-roots",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Earlier you found the side of a square whose area is 121 cm². A new square has sides twice as long as that one. What is the area of the new square, in cm²?",
+        "answer": 484,
+        "misconceptions": [],
+        "hints": [
+          "Recall the side length you found earlier, then double it.",
+          "Area of a square = side × side."
+        ],
+        "idea": "Recall the side, double it, and square the new side.",
+        "intuition": "The first side was 11 cm. Twice as long is 22 cm, and 22 × 22 = 484 cm². Doubling the side makes the area four times as big: 4 × 121 = 484.",
+        "correct_explanation": "Side 22 cm, area 22 × 22 = 484 cm².",
+        "solution": "Side 11 cm, new side 22 cm, area 484 cm².",
+        "check": [
+          "11*11==121",
+          "2*11==22",
+          "22*22==484",
+          "4*121==484"
+        ],
+        "variant": "reuse",
+        "targets": []
+      },
+      {
+        "id": "pf-r1",
+        "role": "practice",
+        "group": "prime-factors",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Earlier you found the largest prime factor of 429. Divide 429 by that prime factor. What do you get?",
+        "answer": 33,
+        "misconceptions": [],
+        "hints": [
+          "Recall the prime factor, then do the division.",
+          "If you cannot recall it, you can factorise 429 again, or take a reminder."
+        ],
+        "idea": "Recall the largest prime factor and divide 429 by it to get the cofactor.",
+        "intuition": "The largest prime factor of 429 is 13, and 429 ÷ 13 = 33. Check: 13 × 33 = 429, and 33 = 3 × 11, so 429 = 3 × 11 × 13.",
+        "correct_explanation": "429 ÷ 13 = 33.",
+        "solution": "13 × 33 = 429, so 429 ÷ 13 = 33.",
+        "check": [
+          "13*33==429",
+          "3*11*13==429"
+        ],
+        "variant": "reuse",
+        "targets": []
+      },
+      {
+        "id": "rp-r1",
+        "role": "practice",
+        "group": "pairing-roots",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Earlier you found √7744, the side of a square. A fence goes once around that square. How long is the fence?",
+        "answer": 352,
+        "misconceptions": [],
+        "hints": [
+          "Recall the side length, then think about how many sides the fence covers.",
+          "A square has four equal sides."
+        ],
+        "idea": "Recall the side length. The fence is the distance all the way round, which is four sides.",
+        "intuition": "√7744 = 88, so each side is 88 and the fence is 4 × 88 = 352. A square has four equal sides, so the fence is four times the side.",
+        "correct_explanation": "4 × 88 = 352.",
+        "solution": "88 × 88 = 7744, and 4 × 88 = 352.",
+        "check": [
+          "88*88==7744",
+          "4*88==352"
+        ],
+        "variant": "reuse",
+        "targets": []
+      },
+      {
+        "id": "ps-r1",
+        "role": "practice",
+        "group": "perfect-square-fix",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Earlier you found the smallest number to multiply 252 by to get a perfect square. Multiply 252 by that number. What is the square root of the result?",
+        "answer": 42,
+        "misconceptions": [],
+        "hints": [
+          "Recall the number you found, multiply, then take the root.",
+          "The result is a perfect square, so its root is a whole number."
+        ],
+        "idea": "Recall the multiplier, multiply 252 by it, then find the square root.",
+        "intuition": "252 × 7 = 1764, and 1764 = 42 × 42, so the root is 42. Multiplying by the missing partner turns 252 into a perfect square.",
+        "correct_explanation": "252 × 7 = 1764 and √1764 = 42.",
+        "solution": "252 × 7 = 1764 = 42².",
+        "check": [
+          "252*7==1764",
+          "42*42==1764"
+        ],
+        "variant": "reuse",
+        "targets": []
+      },
+      {
+        "id": "er-r1",
+        "role": "practice",
+        "group": "estimating-roots",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Earlier you found the greatest 3-digit perfect square. What is the next perfect square after it?",
+        "answer": 1024,
+        "misconceptions": [],
+        "hints": [
+          "Recall which number it is the square of.",
+          "The next perfect square is the square of the next whole number."
+        ],
+        "idea": "Recall the number whose square it was, add 1 to that number, and square it.",
+        "intuition": "The greatest 3-digit perfect square is 961 = 31². The next whole number is 32, and 32² = 1024.",
+        "correct_explanation": "32² = 1024.",
+        "solution": "961 = 31², so the next is 32² = 1024.",
+        "check": [
+          "31*31==961",
+          "32*32==1024"
+        ],
+        "variant": "reuse",
+        "targets": []
+      },
+      {
+        "id": "ld-r1",
+        "role": "practice",
+        "group": "long-division",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Earlier you found √6889 using long division. Add 17 to that root. What do you get?",
+        "answer": 100,
+        "misconceptions": [],
+        "hints": [
+          "Recall the root you found, then add 17.",
+          "If you need it again, the long division method works, and so does a reminder."
+        ],
+        "idea": "Recall the root you found with long division and add 17 to it.",
+        "intuition": "√6889 = 83, and 83 + 17 = 100. Check the root: 83 × 83 = 6889, so it really is the square root of 6889.",
+        "correct_explanation": "83 + 17 = 100.",
+        "solution": "83 × 83 = 6889, and 83 + 17 = 100.",
+        "check": [
+          "83*83==6889",
+          "83+17==100"
+        ],
+        "variant": "reuse",
+        "targets": []
+      },
+      {
+        "id": "ss-r1",
+        "role": "practice",
+        "group": "story-sums",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Earlier you found how many more students are needed to make a complete square from 1000 students. With that many added, how many students stand in each row?",
+        "answer": 32,
+        "misconceptions": [],
+        "hints": [
+          "Recall the number you found and add it to 1000.",
+          "The new total is a perfect square: its root is the number in each row."
+        ],
+        "idea": "Recall how many more are needed, add them, and take the square root of the new total.",
+        "intuition": "24 more students are needed: 1000 + 24 = 1024 = 32 × 32, so 32 students stand in each row.",
+        "correct_explanation": "1000 + 24 = 1024, and 32 × 32 = 1024.",
+        "solution": "1000 + 24 = 1024 = 32².",
+        "check": [
+          "1000+24==1024",
+          "32*32==1024"
+        ],
+        "variant": "reuse",
+        "targets": []
+      },
+      {
+        "id": "pp-r1",
+        "role": "practice",
+        "group": "patterns-shortcuts",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Earlier you found the sum of the first 15 odd numbers. The 16th odd number is 31. Add it to that sum. What do you get?",
+        "answer": 256,
+        "misconceptions": [],
+        "hints": [
+          "Recall the sum from earlier and add 31 to it.",
+          "The result is the sum of the first 16 odd numbers."
+        ],
+        "idea": "Recall the sum, then add the next odd number to it.",
+        "intuition": "The sum of the first 15 odd numbers is 15² = 225. Adding the 16th odd number, 31, gives 256 = 16². Each new odd number adds the next square.",
+        "correct_explanation": "225 + 31 = 256.",
+        "solution": "15² = 225 and 225 + 31 = 256 = 16².",
+        "check": [
+          "15*15==225",
+          "225+31==256",
+          "16*16==256",
+          "2*16-1==31"
+        ],
+        "variant": "reuse",
+        "targets": []
+      },
+      {
+        "id": "cb-r1",
+        "role": "practice",
+        "group": "cubes",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Earlier you found ∛13824. A cube has edges that long, in cm. What is the total surface area of the cube, in cm²?",
+        "answer": 3456,
+        "misconceptions": [],
+        "hints": [
+          "Recall the edge length. A cube has 6 faces, each a square.",
+          "Area of one face = edge × edge."
+        ],
+        "idea": "Recall the edge, find the area of one square face, and multiply by the number of faces.",
+        "intuition": "∛13824 = 24, so the edge is 24 cm. One face is 24 × 24 = 576 cm², and the cube has 6 faces: 6 × 576 = 3456 cm².",
+        "correct_explanation": "6 × 576 = 3456.",
+        "solution": "24 × 24 = 576 and 6 × 576 = 3456.",
+        "check": [
+          "24*24*24==13824",
+          "24*24==576",
+          "6*576==3456"
+        ],
+        "variant": "reuse",
+        "targets": []
+      },
+      {
+        "id": "ex-r1",
+        "role": "practice",
+        "group": "exponents",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Earlier you evaluated (1/2)⁻⁴. Divide that value by 2⁵. What do you get? (A fraction or a decimal is fine.)",
+        "answer": 0.5,
+        "misconceptions": [],
+        "hints": [
+          "Recall the value, then work out 2⁵.",
+          "Divide the value you recalled by the value of 2⁵."
+        ],
+        "idea": "Recall the value of the power, work out 2⁵, and then divide the first by the second.",
+        "intuition": "(1/2)⁻⁴ = 2⁴ = 16, and 2⁵ = 32, so 16 ÷ 32 = 1/2 = 0.5. Dividing powers of 2 just subtracts the exponents: 2⁴ ÷ 2⁵ = 2⁻¹.",
+        "correct_explanation": "16 ÷ 32 = 0.5.",
+        "solution": "(1/2)⁻⁴ = 16 and 16 ÷ 32 = 0.5.",
+        "check": [
+          "2*2*2*2==16",
+          "2*2*2*2*2==32",
+          "16/32==0.5"
+        ],
+        "variant": "reuse",
+        "targets": []
       }
     ],
     "notes": [
@@ -8654,6 +8936,96 @@
         ]
       }
     ],
-    "planned_lessons": []
+    "planned_lessons": [],
+    "bridges": [
+      {
+        "id": "br-squares",
+        "group": "squares",
+        "store_item": "sq-p3",
+        "reuse_item": "sq-r1",
+        "label": "12²",
+        "reminder": "Earlier you found that 12² = 144."
+      },
+      {
+        "id": "br-square-roots",
+        "group": "square-roots",
+        "store_item": "sq-p8",
+        "reuse_item": "sr-r1",
+        "label": "the side of the square",
+        "reminder": "Earlier you found that the side of the square with area 121 cm² is 11 cm."
+      },
+      {
+        "id": "br-prime-factors",
+        "group": "prime-factors",
+        "store_item": "pf-q2",
+        "reuse_item": "pf-r1",
+        "label": "the largest prime factor of 429",
+        "reminder": "Earlier you found that the largest prime factor of 429 is 13."
+      },
+      {
+        "id": "br-pairing-roots",
+        "group": "pairing-roots",
+        "store_item": "rp-q2",
+        "reuse_item": "rp-r1",
+        "label": "√7744",
+        "reminder": "Earlier you found that √7744 = 88."
+      },
+      {
+        "id": "br-perfect-square-fix",
+        "group": "perfect-square-fix",
+        "store_item": "sq-q9",
+        "reuse_item": "ps-r1",
+        "label": "the number to multiply 252 by",
+        "reminder": "Earlier you found that you multiply 252 by 7."
+      },
+      {
+        "id": "br-estimating-roots",
+        "group": "estimating-roots",
+        "store_item": "er-q1",
+        "reuse_item": "er-r1",
+        "label": "the greatest 3-digit perfect square",
+        "reminder": "Earlier you found that the greatest 3-digit perfect square is 961."
+      },
+      {
+        "id": "br-long-division",
+        "group": "long-division",
+        "store_item": "ld-q1",
+        "reuse_item": "ld-r1",
+        "label": "√6889",
+        "reminder": "Earlier you found that √6889 = 83."
+      },
+      {
+        "id": "br-story-sums",
+        "group": "story-sums",
+        "store_item": "ss-q2",
+        "reuse_item": "ss-r1",
+        "label": "how many more students",
+        "reminder": "Earlier you found that 24 more students are needed."
+      },
+      {
+        "id": "br-patterns-shortcuts",
+        "group": "patterns-shortcuts",
+        "store_item": "pp-q1",
+        "reuse_item": "pp-r1",
+        "label": "the sum of the first 15 odd numbers",
+        "reminder": "Earlier you found that the sum of the first 15 odd numbers is 225."
+      },
+      {
+        "id": "br-cubes",
+        "group": "cubes",
+        "store_item": "cb-q5",
+        "reuse_item": "cb-r1",
+        "label": "∛13824",
+        "reminder": "Earlier you found that ∛13824 = 24."
+      },
+      {
+        "id": "br-exponents",
+        "group": "exponents",
+        "store_item": "ex-q2",
+        "reuse_item": "ex-r1",
+        "label": "(1/2)⁻⁴",
+        "reminder": "Earlier you found that (1/2)⁻⁴ = 16."
+      }
+    ]
   }
 }
