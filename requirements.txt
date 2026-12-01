@@ -1,0 +1,7 @@
+# SLJ runtime dependencies (MVP1). Install with: pip install -r requirements.txt
+fastapi            # web framework: serves pages and the JSON API (grading, tutor proxy)
+uvicorn[standard]  # development/production server
+jinja2             # server-rendered HTML templates
+pydantic-settings  # typed settings read from .env
+python-dotenv      # loads .env during development
+google-genai       # Google Gemini client, used only inside the tutor's Gemini adapter
