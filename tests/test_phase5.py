@@ -128,8 +128,26 @@ def test_the_gap_in_the_plan_grows_after_remembering() -> None:
         *history,
         attempt(SQUARES.reuse_item, "s1", 1),
         attempt(SQUARES.reuse_item, "s2", 2),
+        *good_session("s3", 3),  # the last session had no stored value, so one is due again
     ]
     assert plan_for(remembered).bridges[0].gap > plan_for(history).bridges[0].gap
+
+
+def test_a_stored_value_does_not_come_back_in_two_sessions_in_a_row() -> None:
+    last = [*good_session("s1", 1), attempt(SQUARES.reuse_item, "s2", 2)]
+    assert plan_for(last).bridges == ()
+
+
+def test_the_two_pairs_in_a_lesson_take_turns() -> None:
+    mine = [b for b in BRIDGES if b.group == "squares"]
+    assert len(mine) == 2
+    first = plan_for(good_session("s1", 1)).bridges[0].id
+    second_history = [
+        *good_session("s1", 1),
+        attempt(next(b.reuse_item for b in mine if b.id == first), "s2", 2),
+        *good_session("s3", 3),
+    ]
+    assert plan_for(second_history).bridges[0].id != first
 
 
 def test_the_plan_questions_come_back_in_the_same_order_when_reloaded() -> None:

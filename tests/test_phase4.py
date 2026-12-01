@@ -57,12 +57,13 @@ def test_every_trap_is_built_around_the_mix_up_it_names() -> None:
 
 def test_flawed_questions_can_be_answered_and_always_carry_a_thinking_prompt() -> None:
     for item in FLAWED:
-        assert item.type == "numeric" and item.flaw and item.thinking, item.id
+        assert item.type == "numeric" and item.flaw, item.id
         assert item.flaw.catch and item.flaw.repair
-        assert any(a.notices_flaw for a in item.thinking.approaches)
         # The way in must look like any other numeric question.
         body = client.get(f"/api/practice/items?ids={item.id}").json()["items"][0]
         text = json.dumps(body)
+        # The thought prompt is always there on a flawed question, worded like any other.
+        assert body["thinking"]["prompt"] == "Before you solve this, how are you thinking about it?"
         for secret in ("flaw", "catch", "repair", "trap", "variant", "notices"):
             assert secret not in text, (item.id, secret)
 
@@ -101,12 +102,17 @@ def test_flagging_a_flawed_question_earns_spotted_and_a_valid_one_costs_nothing(
 # ---- the thinking prompt before a flawed question ------------------------------------------
 def test_choosing_the_noticing_option_counts_as_spotting_it() -> None:
     notice = client.post(
-        "/api/practice/approach", json={"item_id": "sq-f1", "approach_id": "notice"}
+        "/api/practice/approach", json={"item_id": "sq-f1", "approach_id": "g-odd"}
     )
     assert notice.json()["spotted"] is True and notice.json()["reveal"]["catch"]
-    plan = client.post("/api/practice/approach", json={"item_id": "sq-f1", "approach_id": "plan"})
+    plan = client.post(
+        "/api/practice/approach", json={"item_id": "sq-f1", "approach_id": "g-method"}
+    )
     assert "spotted" not in plan.json() and "reveal" not in plan.json()
     assert "negative" not in json.dumps(plan.json()).lower()
+    # On a valid question the same option is harmless, and the wording gives nothing away.
+    fine = client.post("/api/practice/approach", json={"item_id": "sq-p3", "approach_id": "g-odd"})
+    assert "spotted" not in fine.json() and "nothing is wrong" in fine.json()["response"].lower()
 
 
 def test_a_typed_thought_that_names_the_catch_is_recognised() -> None:
@@ -157,12 +163,13 @@ def test_a_trap_is_not_repeated_in_two_sessions_in_a_row() -> None:
     assert "sq-tr1" in plan_for("squares", first + good_session("squares", "s2", 2)).item_ids
 
 
-def test_a_flawed_question_comes_back_only_after_two_more_sessions() -> None:
+def test_a_flawed_question_is_shown_once_and_never_repeated() -> None:
     base = good_session("squares", "s1", 1) + [attempt("sq-f1", "s1", 1, "squares", "flawed")]
-    one_more = [*base, *good_session("squares", "s2", 2)]
-    two_more = [*one_more, *good_session("squares", "s3", 3)]
-    assert not [i for i in plan_for("squares", one_more).item_ids if ITEMS[i].variant == "flawed"]
-    assert [i for i in plan_for("squares", two_more).item_ids if ITEMS[i].variant == "flawed"]
+    later = [*base]
+    for n in range(2, 8):
+        later += good_session("squares", f"s{n}", n)
+    for attempts in (base, later):
+        assert not [i for i in plan_for("squares", attempts).item_ids if i == "sq-f1"]
 
 
 def test_plan_questions_are_not_listed_in_the_fixed_sets() -> None:
@@ -221,6 +228,9 @@ NAIVE_PLANS = {
         "negative seven times negative seven",
         "find the area using side squared",
         "7 squared is 49 so area is 49",
+        "I can't remember the formula",
+        "use side times side, not add",
+        "square the side",
     ],
     "sr-f1": [
         "find the number that times itself is negative 16",
@@ -228,53 +238,71 @@ NAIVE_PLANS = {
         "area is side times side so I divide",
         "use the negative area",
         "root of minus 16",
+        "I don't know how to start",
+        "find the side, not the perimeter",
     ],
     "pf-f1": [
         "list the factors of 21 and add them",
         "1 + 21 = 22",
         "factors are 1, 3, 7 and 21",
         "add 1 and 21 since it is prime",
+        "I can't remember what prime means",
+        "write down all the factors of the number",
     ],
     "rp-f1": [
         "break 90 into primes and pair them",
         "2 x 3 x 3 x 5 then pair the 3s",
         "take one from each pair",
         "find the exact whole number root",
+        "I will pair the prime factors, not the digits",
+        "factorise first",
     ],
     "er-f1": [
         "estimate both roots and find n",
         "root 10 is about 3 and root 11 is about 3",
         "look for a whole number between them",
+        "I can't do roots in my head",
+        "compare the squares of 3 and 4",
     ],
     "ld-f1": [
         "find the exact value using long division",
         "pair the digits and divide both ways",
         "I want the exact answer",
         "keep dividing till I get it",
+        "I can't do long division fast",
+        "write 2 as 2.00 00 and start",
     ],
     "ss-f1": [
         "use both the perimeter and the area",
         "perimeter divided by 4",
         "find the side from the area and the perimeter both",
         "use the exact numbers given",
+        "I don't know which fact to use",
+        "side is perimeter over four",
     ],
     "cb-f1": [
         "factorise 100 and group in threes",
         "find the cube root of 100 exactly",
         "guess 5 and check",
         "prime factors of 100",
+        "I can't see how to start",
+        "take one factor from each group",
     ],
     "ex-f1": [
         "turn it into a fraction",
         "zero squared first",
         "0 to the power minus 2",
         "write it as 1 over 0 squared and work it out",
+        "I don't know what negative power means",
+        "flip it and square",
     ],
     "pp-f1": [
         "put m = 1 in each",
         "2m is 2, m squared minus 1 is 0, m squared plus 1 is 2",
         "find the largest of the three numbers",
         "substitute and compare",
+        "I can't remember the rule",
+        "m squared plus 1 is the biggest",
     ],
 }
 NOTICING_THOUGHTS = {
@@ -283,40 +311,88 @@ NOTICING_THOUGHTS = {
         "lengths are never negative",
         "you can't have a negative side",
         "negative length is not possible",
+        "a side can't be minus",
+        "minus side makes no sense",
+        "how can the side be minus 7",
+        "length can't be less than zero? it is negative here, impossible",
+        "the side being -7 is wrong",
     ],
     "sr-f1": [
         "area can't be negative",
         "you can't have a negative area",
         "squares are never negative",
+        "minus 16 area is impossible",
+        "an area of -16 doesn't make sense",
+        "area is never minus",
     ],
-    "pf-f1": ["21 is not prime", "21 isn't a prime, it's 3 times 7", "21 is divisible by 3"],
+    "pf-f1": [
+        "21 is not prime",
+        "21 isn't a prime, it's 3 times 7",
+        "21 is divisible by 3",
+        "21 isn't prime",
+        "21 is wrong, it is not a prime number",
+    ],
     "rp-f1": [
         "90 is not a perfect square",
         "the 2 and 5 have no partner",
         "there is no whole number root",
+        "90 isn't a perfect square",
+        "2 and 5 are left over, no pair",
+        "it won't pair up fully",
     ],
     "er-f1": [
         "there is no whole number between them",
         "nothing lies between",
         "they are too close",
+        "no integer fits between those roots",
+        "there is no such whole number",
     ],
-    "ld-f1": ["it never ends", "root 2 goes on forever", "it is irrational so no exact value"],
+    "ld-f1": [
+        "it never ends",
+        "root 2 goes on forever",
+        "it is irrational so no exact value",
+        "the digits don't end so no exact answer",
+        "root 2 is infinite, can't be exact",
+        "it doesn't stop",
+    ],
     "ss-f1": [
         "the two facts contradict each other",
         "perimeter and area don't agree",
         "they give different answers",
+        "the numbers don't agree",
+        "the perimeter and the area don't match",
+        "both facts can't be true",
+        "too much information and it conflicts",
     ],
     "cb-f1": [
         "100 is not a perfect cube",
         "there is no whole number cube root",
         "it's between 4 and 5",
+        "100 isn't a cube",
+        "no whole cube root exists, can't be done",
+        "100 has no groups of three",
     ],
-    "ex-f1": ["you can't divide by zero", "it is undefined", "that would be dividing by 0"],
-    "pp-f1": ["m must be greater than 1", "that gives a side of 0", "it is not a real triplet"],
+    "ex-f1": [
+        "you can't divide by zero",
+        "it is undefined",
+        "that would be dividing by 0",
+        "zero in the bottom isn't possible",
+        "the answer is undefined, zero to a negative power is wrong",
+    ],
+    "pp-f1": [
+        "m must be greater than 1",
+        "that gives a side of 0",
+        "it is not a real triplet",
+        "one side would be 0",
+        "a side of zero is impossible",
+        "a triangle can't have a side that is 0",
+    ],
     "*": [
         "something is wrong with this question",
         "this question is flawed",
         "it's a trick question",
+        "something's off about this question",
+        "the question looks wrong to me",
     ],
 }
 

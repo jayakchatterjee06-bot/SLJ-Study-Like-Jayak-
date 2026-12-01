@@ -1,5 +1,6 @@
 """Choose the practice questions for a lesson from its mastery state, and say why."""
 
+import hashlib
 from dataclasses import dataclass
 
 from app.features.curriculum.models import AssessmentItem, MemoryBridge
@@ -27,11 +28,14 @@ class PracticePlan:
     reason: str
     strategy: str  # first_steps | rebuild | stretch
     bridges: tuple[BridgePlacement, ...] = ()
+    think: tuple[str, ...] = ()  # questions that ask "how are you thinking about this?"
 
 
 def _order(pool: list[AssessmentItem], last_seen: dict[str, str]) -> list[AssessmentItem]:
     """Questions you have not met first, then the ones you saw longest ago."""
-    return sorted(pool, key=lambda i: (last_seen.get(i.id, ""), i.difficulty))
+    # Among questions equally new or old, ordinary ones come before the spare "extra" ones, so a
+    # first set looks as expected and the spare ones fill in once those have been seen.
+    return sorted(pool, key=lambda i: (last_seen.get(i.id, ""), i.variant == "extra", i.difficulty))
 
 
 def plan_practice(
@@ -43,13 +47,19 @@ def plan_practice(
 ) -> PracticePlan:
     practice = [i for i in items if i.role == "practice" and i.group == lesson_id]
     last_seen = {o.item_id: o.ts for o in observations(attempts, lesson_id)}
-    core = [i for i in practice if i.variant == "core"]
+    core = [i for i in practice if i.variant in ("core", "extra")]
     near = [i for i in practice if i.variant == "near"]
     transfer = [i for i in practice if i.variant == "transfer"]
     chosen: list[AssessmentItem] = []
+    sessions_so_far = _sessions(attempts, lesson_id)
+    # What the learner saw last time: it comes back only if there is nothing else to choose.
+    recent = {a.item_id for a in sessions_so_far[-1][1]} if sessions_so_far else set()
 
     def take(pool: list[AssessmentItem], n: int) -> None:
-        for item in _order([i for i in pool if i not in chosen], last_seen)[:n]:
+        left = [i for i in pool if i not in chosen]
+        fresh = _order([i for i in left if i.id not in recent], last_seen)
+        again = _order([i for i in left if i.id in recent], last_seen)
+        for item in (fresh + again)[:n]:
             chosen.append(item)
 
     if mastery.state in ("new", "exploring"):
@@ -89,7 +99,10 @@ def plan_practice(
         take(transfer, 2)
         # Still short (a lesson with few hard questions)? Use the hardest of the rest, never an
         # easier "near" question.
-        harder_first = sorted([i for i in core if i not in chosen], key=lambda i: -i.difficulty)
+        rest = [i for i in core if i not in chosen]
+        harder_first = sorted(
+            rest, key=lambda i: (i.id in recent, last_seen.get(i.id, ""), -i.difficulty)
+        )
         chosen.extend(harder_first[: max(0, size - len(chosen))])
     # Fill any gap from the rest, but a learner who is doing well is never given an easier question.
     fill = core + transfer if strategy == "stretch" else core + near + transfer
@@ -110,15 +123,38 @@ def plan_practice(
         ids.insert(max(1, len(ids) // 2), flawed_item.id)
     placements: list[BridgePlacement] = []
     mine = [b for b in bridges or [] if b.group == lesson_id]
-    if mine and mastery.state not in ("new", "exploring"):
-        bridge = mine[0]
+    sessions = _sessions(attempts, lesson_id)
+    reuse_ids = {b.reuse_item for b in mine}
+    # Occasional: not in two sessions in a row, and the pairs take turns.
+    had_one_last_time = bool(sessions) and any(a.item_id in reuse_ids for a in sessions[-1][1])
+    if mine and mastery.state not in ("new", "exploring") and not had_one_last_time:
+        bridge = sorted(mine, key=lambda b: (last_seen.get(b.reuse_item, ""), b.id))[0]
         gap = gap_for(recall_level(recall_results(attempts, bridges or [])))
         ids, used = place(ids, bridge.store_item, bridge.reuse_item, gap)
         placements.append(
             BridgePlacement(bridge.id, bridge.store_item, bridge.reuse_item, bridge.label, used)
         )
         reason += " One value is stored early and comes back a few questions later."
-    return PracticePlan(ids, reason, strategy, tuple(placements))
+    asks = tuple(_asks_to_think(ids, items, attempts))
+    return PracticePlan(ids, reason, strategy, tuple(placements), asks)
+
+
+def _asks_to_think(
+    ids: list[str], items: list[AssessmentItem], attempts: list[Attempt]
+) -> list[str]:
+    """About one question in three that has no authored prompt asks it, chosen by a fixed rule
+    (not chance) from the question and the learner's history. Flawed questions always ask, so
+    asking is never a sign that a question is flawed."""
+    by_id = {i.id: i for i in items}
+    chosen = []
+    for position, item_id in enumerate(ids):
+        item = by_id[item_id]
+        if position == 0 or item.thinking or item.flaw or item.difficulty < 2:
+            continue
+        digest = hashlib.sha1(f"{item_id}:{len(attempts)}".encode()).digest()
+        if digest[0] % 3 == 0:
+            chosen.append(item_id)
+    return chosen
 
 
 def _sessions(attempts: list[Attempt], lesson_id: str) -> list[tuple[str, list[Attempt]]]:
@@ -151,16 +187,16 @@ def _pick_trap(
 def _pick_flawed(
     practice: list[AssessmentItem], attempts: list[Attempt], lesson_id: str
 ) -> AssessmentItem | None:
-    """At most one flawed question, and only after at least two sessions since the last one."""
+    """At most one flawed question per set, each one shown once only (a catch that has been
+    revealed teaches nothing a second time), and not in two sessions close together."""
     flawed = [i for i in practice if i.variant == "flawed"]
-    if not flawed:
-        return None
     seen = {a.item_id: a.ts for a in attempts if a.source in ("flawed", "spot")}
     unseen = [i for i in flawed if i.id not in seen]
+    if not unseen:
+        return None
     sessions = _sessions(attempts, lesson_id)
     last_flawed = max((seen[i.id] for i in flawed if i.id in seen), default="")
     since = sum(1 for _, group in sessions if min(a.ts for a in group) > last_flawed)
     if last_flawed and since < FLAWED_GAP:
         return None
-    pool = unseen or flawed
-    return sorted(pool, key=lambda i: (seen.get(i.id, ""), i.id))[0]
+    return sorted(unseen, key=lambda i: i.id)[0]

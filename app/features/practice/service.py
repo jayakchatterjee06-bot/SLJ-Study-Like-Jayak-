@@ -29,14 +29,34 @@ def set_list(concept: Concept) -> list[dict[str, Any]]:
     return sets
 
 
-def public_item(item: AssessmentItem) -> dict[str, Any]:
+THINKING_PROMPT = "Before you solve this, how are you thinking about it?"
+# The same few options on every question that asks, so a question that asks never looks different
+# from another one. "Odd" works like the flag button.
+GENERIC_CHOICES = [
+    {"id": "g-method", "text": "Use the method from the lesson"},
+    {"id": "g-picture", "text": "Draw or imagine a picture first"},
+    {"id": "g-estimate", "text": "Estimate first, then work it out"},
+]
+UNIVERSAL_CHOICES = [
+    {"id": "g-unsure", "text": "I'm not sure where to start"},
+    {"id": "g-odd", "text": "Something about the question looks odd to me"},
+]
+
+
+def public_item(item: AssessmentItem, think: bool = False) -> dict[str, Any]:
+    """What the learner's screen gets. `think` asks the 'how are you thinking' prompt on a
+    question that has no authored one. Flawed questions always ask, so asking never gives one
+    away."""
     thinking = None
     if item.thinking:
         thinking = {
             "prompt": item.thinking.prompt,
             # Verdicts and replies stay on the server until the learner chooses.
-            "approaches": [{"id": a.id, "text": a.text} for a in item.thinking.approaches],
+            "approaches": [{"id": a.id, "text": a.text} for a in item.thinking.approaches]
+            + UNIVERSAL_CHOICES,
         }
+    elif think or item.flaw is not None:
+        thinking = {"prompt": THINKING_PROMPT, "approaches": GENERIC_CHOICES + UNIVERSAL_CHOICES}
     return {
         "id": item.id,
         "role": item.role,
@@ -95,13 +115,48 @@ def flag(item: AssessmentItem) -> dict[str, Any]:
     }
 
 
+_SELF_DOUBT = re.compile(
+    r"\bi (?:can'?t|cannot|can not|couldn'?t|don'?t|do not|won'?t|am not|'m not|dont|cant)\b"
+    r"[^.,;!?]*",
+    re.IGNORECASE,
+)
+# Plain objections: the question itself cannot be so. Words like "not" or "negative" alone are
+# deliberately absent, so restating or planning the sum never counts.
+_OBJECTION = re.compile(
+    r"\b(?:can'?t|cant|cannot|can not|couldn'?t|impossible|not possible|isn'?t possible|never|"
+    r"no such|doesn'?t exist|does not exist|no sense|(?:doesn'?t|does not) make sense|"
+    r"(?:don'?t|do not|doesn'?t|does not) (?:agree|match|add up|fit)|disagree|contradict\w*|"
+    r"conflict\w*|inconsistent|not allowed|shouldn'?t|should not|must be positive|"
+    r"has to be positive|only positive|always positive|odd|weird|strange|fishy|wrong|invalid|"
+    r"flawed|mistake|error|undefined|not defined|infinite|forever|irrational|"
+    r"(?:doesn'?t|does not|won'?t|will not) (?:end|stop)|no end|too close)\b",
+    re.IGNORECASE,
+)
+_WINDOW = 45  # characters between an objection and what it is about
+
+
+def _near(text: str, first: re.Pattern[str], second: re.Pattern[str]) -> bool:
+    spans = [m.span() for m in first.finditer(text)]
+    return any(
+        max(0, max(a, c) - min(b, d)) <= _WINDOW
+        for c, d in (m.span() for m in second.finditer(text))
+        for a, b in spans
+    )
+
+
 def notices_flaw(item: AssessmentItem, text: str) -> bool:
     """Does a typed thought name the catch of a flawed question? Deterministic, from authored
-    patterns, so the check never depends on an AI model."""
+    patterns, so the check never depends on an AI model. It needs an objection (not just a
+    restatement of the question) next to what the catch is about."""
     if item.flaw is None:
         return False
-    patterns = [*_NOTICING, *item.flaw.noticing]
-    return any(re.search(p, text, re.IGNORECASE) for p in patterns)
+    plain = _SELF_DOUBT.sub(" ", text.replace("\u2212", "-"))
+    if any(re.search(p, plain, re.IGNORECASE) for p in [*_NOTICING, *item.flaw.noticing]):
+        return True
+    if not item.flaw.topic:
+        return False
+    topic = re.compile("|".join(f"(?:{p})" for p in item.flaw.topic), re.IGNORECASE)
+    return _near(plain, _OBJECTION, topic)
 
 
 def check(item: AssessmentItem, response: str) -> dict[str, Any]:
@@ -153,7 +208,38 @@ def explain(item: AssessmentItem, kind: str) -> dict[str, str]:
     return body
 
 
+NEUTRAL_PLAN = "A fair plan. Go ahead and try it, and look at the explanation afterwards."
+NEUTRAL_UNSURE = "That is fine. Have a go, and we will look at it together afterwards."
+NEUTRAL_TYPED = (
+    "Thanks for telling me. Go ahead and try it. Only the AI tutor can review typed plans, so "
+    "pick one of the options to see a comparison."
+)
+
+
+def _generic_choice(item: AssessmentItem, approach_id: str) -> dict[str, Any] | None:
+    """The shared options. They answer the same way on every question, flawed or not."""
+    if approach_id == "g-odd":
+        found = reveal(item)
+        if found is not None:
+            return {
+                "verdict": "sound", "best_method": "", "spotted": True, "reveal": found,
+                "response": "Sharp eye. You noticed something worth checking. Let's look at it.",
+            }  # fmt: skip
+        return {
+            "verdict": "unclear", "best_method": "",
+            "response": "Good to check. Nothing is wrong with this question, so you lose "
+            "nothing by trying it.",
+        }  # fmt: skip
+    if approach_id == "g-unsure":
+        return {"verdict": "unclear", "response": NEUTRAL_UNSURE, "best_method": ""}
+    if approach_id in {c["id"] for c in GENERIC_CHOICES}:
+        return {"verdict": "sound", "response": NEUTRAL_PLAN, "best_method": ""}
+    return None
+
+
 def approach_choice(item: AssessmentItem, approach_id: str) -> dict[str, Any] | None:
+    if approach_id in {c["id"] for c in UNIVERSAL_CHOICES + GENERIC_CHOICES}:
+        return _generic_choice(item, approach_id)
     if item.thinking is None:
         return None
     chosen = next((a for a in item.thinking.approaches if a.id == approach_id), None)
@@ -164,9 +250,6 @@ def approach_choice(item: AssessmentItem, approach_id: str) -> dict[str, Any] | 
         "response": chosen.response,
         "best_method": item.thinking.best_method,
     }
-    if chosen.notices_flaw:
-        body["spotted"] = True
-        body["reveal"] = reveal(item)
     return body
 
 

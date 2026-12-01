@@ -86,6 +86,9 @@ P0 = MVP1, the prototype. P1a = adaptive learning and thinking-path coaching. P1
 - The gap between storing and reusing starts short and lengthens as the learner's recall improves.
 - Memory performance appears in the progress report once F10 ships.
 
+- Decided 2 Dec 2026: a reuse question never names the earlier question's numbers or operation, so the learner cannot simply work the earlier sum out again; it only says "the answer you were asked to remember" and what to do with it. Each lesson has two stored pairs that take turns, and a pair does not come back in two sessions in a row.
+- Decided 2 Dec 2026 (Anish): each lesson also holds 10 hidden spare questions. A set prefers questions the learner has not seen, then the ones seen longest ago, and leaves out what was in the last session unless nothing else is left, so retaking a set does not repeat itself. A flawed question is shown once only, because a revealed catch teaches nothing a second time.
+
 ## Student/parent dashboard (F04, MVP)
 - Shows only the learner's learning curve: accuracy over time in MVP1 (mastery state replaces accuracy once F05 ships), per subject, with the topics covered marked on the timeline.
 - Below the curve, a short progress report generated from that curve: what improved, what is flat or dropping, and one or two suggested next steps. Plain language, no opaque AI labels or intelligence scores.

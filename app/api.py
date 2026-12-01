@@ -134,12 +134,13 @@ def practice_sets() -> dict[str, Any]:
 
 
 @router.get("/practice/items")
-def practice_items(group: str = "squares", ids: str = "") -> dict[str, Any]:
+def practice_items(group: str = "squares", ids: str = "", think: str = "") -> dict[str, Any]:
     if ids:  # a plan saved on the device: the same questions, in the same order
         found = [get_square_numbers().concept.item(i) for i in ids.split(",")[:20] if i]
         if not found or any(x is None or x.role != "practice" for x in found):
             raise HTTPException(404, "unknown questions")
-        return {"items": [practice.public_item(x) for x in found if x is not None]}
+        asks = set(think.split(","))
+        return {"items": [practice.public_item(x, x.id in asks) for x in found if x is not None]}
     items = [
         i for i in get_square_numbers().concept.items if practice.is_regular(i) and i.group == group
     ]
@@ -380,9 +381,8 @@ def practice_approach(
                 "spotted": True, "reveal": practice.reveal(item),
             }  # fmt: skip
         return {
-            "verdict": "unclear", "source": "authored", "degraded": False, "best_method": "",
-            "response": "Thanks for sharing. Go ahead and try it, and we will talk it through "
-            "afterwards.",
+            "verdict": "unclear", "source": "none", "degraded": False, "best_method": "",
+            "response": practice.NEUTRAL_TYPED,
         }  # fmt: skip
     context = _tutor_context(TutorRequest(message=request.text, screen="practice", item_id=item.id))
     outcome = evaluate_typed_approach(request.text, context, adapter)
@@ -531,7 +531,8 @@ def practice_plan(request: PlanRequest) -> dict[str, Any]:
     )
     by_id = {i.id: i for i in concept.items}
     return {
-        "items": [practice.public_item(by_id[i]) for i in plan.item_ids],
+        "items": [practice.public_item(by_id[i], i in plan.think) for i in plan.item_ids],
+        "think": list(plan.think),
         "reason": plan.reason,
         "strategy": plan.strategy,
         "state": states[request.group].state,

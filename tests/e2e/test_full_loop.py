@@ -873,8 +873,10 @@ def test_a_flawed_question_is_revealed_positively_after_the_learner_answers(
     page.goto(f"{base_url}/practice?set=squares")
     skip_to_question(page, "The side of a square is −7 cm")
     # The learner is asked what they think before answering.
-    expect(page.get_by_text("Before you answer: how are you thinking about this?")).to_be_visible()
-    page.get_by_role("button", name="Multiply the side by itself").click()
+    expect(
+        page.get_by_text("Before you solve this, how are you thinking about it?")
+    ).to_be_visible()
+    page.get_by_role("button", name="Use the method from the lesson").click()
     expect(page.get_by_text("Go ahead and try it")).to_be_visible()
     page.get_by_label("Your answer").fill("49")
     page.get_by_role("button", name="Check my answer").click()
@@ -957,7 +959,7 @@ def test_a_value_is_stored_then_comes_back_and_a_reminder_is_a_small_hint(
     page.get_by_role("button", name=re.compile("Finish|Next question")).click()
     # Questions go by and the value is not on screen any more.
     assert "144" not in page.locator("main").inner_text()
-    skip_to_question(page, "Earlier you worked out 12²")
+    skip_to_question(page, "Use the answer you were asked to remember. Add 25")
     assert "144" not in page.locator("main").inner_text()  # hidden: the learner must recall it
     page.get_by_role("button", name=re.compile("Remind me")).click()
     expect(page.get_by_text("Earlier you found that 12² = 144.")).to_be_visible()
@@ -978,10 +980,48 @@ def test_remembering_without_help_is_recorded_and_shown_in_the_report(
     page.goto(f"{base_url}/practice?set=squares")
     skip_to_question(page, "What is 12²?")
     _answer_and_next(page)
-    skip_to_question(page, "Earlier you worked out 12²")
+    skip_to_question(page, "Use the answer you were asked to remember. Add 25")
     page.get_by_label("Your answer").fill("169")
     page.get_by_role("button", name="Check my answer").click()
     expect(page.get_by_text("You remembered it without any help.")).to_be_visible()
     page.goto(f"{base_url}/progress")
     expect(page.get_by_text("Recall and reasoning")).to_be_visible()
     expect(page.get_by_text("A stored value now comes back after about")).to_be_visible()
+
+
+def test_the_odd_option_works_on_a_valid_question_and_gives_nothing_away(
+    page: Page, base_url: str
+) -> None:
+    page.goto(f"{base_url}/practice?set=pairing-roots")
+    skip_to_question(page, "Find √3136")
+    page.get_by_role("button", name="Something about the question looks odd to me").click()
+    expect(page.get_by_text("Nothing is wrong with this question")).to_be_visible()
+    page.get_by_label("Your answer").fill("56")  # the question is still there to answer
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Correct.")).to_be_visible()
+
+
+def test_the_odd_option_on_a_flawed_question_spots_the_catch(page: Page, base_url: str) -> None:
+    _seed_a_strong_squares_history(page, base_url)
+    page.goto(f"{base_url}/practice?set=squares")
+    skip_to_question(page, "The side of a square is −7 cm")
+    expect(
+        page.get_by_text("Before you solve this, how are you thinking about it?")
+    ).to_be_visible()
+    page.get_by_role("button", name="Something about the question looks odd to me").click()
+    expect(page.get_by_text("You spotted the catch!")).to_be_visible()
+
+
+def test_a_typed_thought_that_only_restates_the_question_is_not_credited(
+    page: Page, base_url: str
+) -> None:
+    _seed_a_strong_squares_history(page, base_url)
+    page.goto(f"{base_url}/practice?set=squares")
+    skip_to_question(page, "The side of a square is −7 cm")
+    page.locator('input[id^="plan-"]').fill("multiply minus 7 by minus 7")
+    page.get_by_role("button", name="Send").first.click()
+    expect(page.get_by_text("Go ahead and try it")).to_be_visible()
+    expect(page.get_by_text("You spotted the catch!")).to_have_count(0)
+    page.get_by_label("Your answer").fill("49")
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Nice try! This was actually a flawed question.")).to_be_visible()

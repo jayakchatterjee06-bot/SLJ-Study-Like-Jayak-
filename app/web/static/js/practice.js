@@ -81,7 +81,7 @@ async function startNew() {
   loading("Choosing your questions…");
   const plan = await choosePlan(setInfo.id);
   items = plan.items;
-  repo.data.practice.sets[setInfo.id] = { sessionId: newId(), index: 0, done: false, itemIds: items.map((i) => i.id), reason: plan.reason, strategy: plan.strategy, bridges: plan.bridges ?? [] };
+  repo.data.practice.sets[setInfo.id] = { sessionId: newId(), index: 0, done: false, itemIds: items.map((i) => i.id), reason: plan.reason, strategy: plan.strategy, bridges: plan.bridges ?? [], think: plan.think ?? [] };
   repo.save();
   renderQuestion();
 }
@@ -123,11 +123,11 @@ async function openSet(id) {
     if (!setInfo) return showSets();
     if (state && !state.done && state.itemIds?.length) {
       // Resume: the same questions, in the same order.
-      items = (await api(`/api/practice/items?ids=${state.itemIds.join(",")}`)).items;
+      items = (await api(`/api/practice/items?ids=${state.itemIds.join(",")}&think=${(state.think ?? []).join(",")}`)).items;
     } else {
       const plan = await choosePlan(id);
       items = plan.items;
-      repo.data.practice.sets[id] = { sessionId: newId(), index: 0, done: false, itemIds: items.map((i) => i.id), reason: plan.reason, strategy: plan.strategy, bridges: plan.bridges ?? [] };
+      repo.data.practice.sets[id] = { sessionId: newId(), index: 0, done: false, itemIds: items.map((i) => i.id), reason: plan.reason, strategy: plan.strategy, bridges: plan.bridges ?? [], think: plan.think ?? [] };
       repo.save();
       state = repo.practiceSet(id);
     }

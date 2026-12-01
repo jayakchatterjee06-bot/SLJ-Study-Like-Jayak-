@@ -67,8 +67,6 @@ class Approach(_Strict):
     text: str
     verdict: Literal["sound", "partial", "wrong", "unclear"]
     response: str
-    # Only on flawed questions: choosing this means the learner has noticed the catch.
-    notices_flaw: bool = False
 
 
 class Thinking(_Strict):
@@ -124,11 +122,14 @@ class Flaw(_Strict):
     illustration: Illustration | None = None
     # Regular expressions: a typed thought that matches one of these has named the catch.
     noticing: list[str] = Field(default_factory=list)
+    # Regular expressions for what the catch is about. A typed thought counts as spotting it
+    # when one of these sits right next to a plain objection ("can't", "don't agree", ...).
+    topic: list[str] = Field(default_factory=list)
     check: list[str] = Field(default_factory=list)  # arithmetic facts, verified in tests
 
     @model_validator(mode="after")
     def _patterns_compile(self) -> Self:
-        for pattern in self.noticing:
+        for pattern in [*self.noticing, *self.topic]:
             try:
                 re.compile(pattern)
             except re.error as error:
@@ -144,7 +145,8 @@ class AssessmentItem(_Strict):
     # struggling). transfer: the idea in a new setting (for a learner who is doing well).
     # trap: built around one tempting mix-up. flawed: an invalid question with a hidden catch.
     # reuse: needs a value the learner stored earlier in the session (see MemoryBridge).
-    variant: Literal["core", "near", "transfer", "trap", "flawed", "reuse"] = "core"
+    # extra: a spare question like a core one, held back until the others have been seen.
+    variant: Literal["core", "near", "transfer", "trap", "flawed", "reuse", "extra"] = "core"
     # Misconceptions a near or trap item is built around.
     targets: list[str] = Field(default_factory=list)
     trap_note: str = ""  # trap items: what the trap was, shown once the question is resolved
@@ -205,13 +207,6 @@ class AssessmentItem(_Strict):
             raise ValueError(f"item {self.id!r}: a flawed item needs its flaw")
         if self.type != "numeric" or self.misconceptions or self.targets:
             raise ValueError(f"item {self.id!r}: a flawed item is numeric with no mix-up rules")
-        if self.thinking is None or not any(a.notices_flaw for a in self.thinking.approaches):
-            raise ValueError(f"item {self.id!r}: a flawed item needs a thinking prompt with a "
-                             "choice that notices the catch")  # fmt: skip
-        if len(self.thinking.approaches) < 3 or all(
-            a.notices_flaw for a in self.thinking.approaches
-        ):
-            raise ValueError(f"item {self.id!r}: a flawed item needs ordinary choices as well")
 
     def protected_values(self) -> set[str]:
         """Numbers the tutor and hints must not state before the answer is allowed."""
@@ -405,11 +400,17 @@ class Concept(_Strict):
         reuse_used = [b.reuse_item for b in self.bridges]
         if len(set(reuse_used)) != len(reuse_used):
             raise ValueError("each reuse question belongs to one bridge")
+        stores = [b.store_item for b in self.bridges]
+        if len(set(stores)) != len(stores):
+            raise ValueError("each stored question belongs to one bridge")
         for b in self.bridges:
             store, reuse = by_id.get(b.store_item), by_id.get(b.reuse_item)
             if store is None or reuse is None:
                 raise ValueError(f"bridge {b.id!r}: unknown question")
-            if store.variant not in ("core", "near", "transfer") or store.type != "numeric":
+            if (
+                store.variant not in ("core", "near", "transfer", "extra")
+                or store.type != "numeric"
+            ):
                 raise ValueError(f"bridge {b.id!r}: the stored question must be an ordinary "
                                  "numeric question")  # fmt: skip
             if reuse.variant != "reuse" or reuse.type != "numeric":
@@ -428,6 +429,13 @@ class Concept(_Strict):
             seen = [reuse.prompt, *reuse.hints, reuse.idea]
             if any(stored & _numbers_in(text) for text in seen):
                 raise ValueError(f"bridge {b.id!r}: the reuse question gives the stored value away")
+            # The reuse question must not name the store question's numbers either, or the
+            # learner could simply work the earlier question out again.
+            redo = _numbers_in(store.prompt)
+            if any(redo & _numbers_in(text) for text in seen):
+                raise ValueError(
+                    f"bridge {b.id!r}: the reuse question lets the earlier sum be redone"
+                )
             if reuse.answer == store.answer:
                 raise ValueError(
                     f"bridge {b.id!r}: the reuse answer must differ from the stored one"
