@@ -21,3 +21,6 @@ dist/
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
+
+# Textbooks and other large source documents stay out of the repository
+*.pdf

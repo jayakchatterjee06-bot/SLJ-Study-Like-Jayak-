@@ -13,7 +13,7 @@
   "chapter": "Squares and square numbers",
   "concept": {
     "id": "square-numbers",
-    "title": "Squares and square roots",
+    "title": "Squares, cubes and exponents",
     "objectives": [
       "Explain a square number as the tiles of a square, and a square root as its opposite.",
       "Find square roots using prime factorisation, estimation and long division.",
@@ -4115,14 +4115,16 @@
         "id": "neg-times-neg",
         "title": "Why a negative times a negative is positive",
         "keywords": [
-          "negative",
-          "minus",
-          "-1",
-          "−1",
-          "(-1)",
           "negative times negative",
+          "negative times a negative",
           "minus times minus",
-          "imagine"
+          "minus into minus",
+          "two negatives",
+          "negative multiplied by negative",
+          "product of two negatives",
+          "multiply two negative numbers",
+          "multiplying negative numbers",
+          "negative numbers"
         ],
         "text": "Think of multiplying by −1 as flipping a number to the other side of zero on the number line. 3 × (−1) = −3 flips 3 to −3. Flipping twice brings you back where you started, so (−1) × (−1) = 1. A pattern shows the same thing: (−1) × 3 = −3, (−1) × 2 = −2, (−1) × 1 = −1, (−1) × 0 = 0. Each time the second number goes down by 1, the answer goes up by 1, so the next one has to be (−1) × (−1) = 1.",
         "check": [
@@ -4132,75 +4134,114 @@
           "(-1)*0==0",
           "(-1)*(-1)==1",
           "3*(-1)==-3"
+        ],
+        "patterns": [
+          "-\\s*\\d+\\s*\\)?\\s*(?:x|\\*|times)\\s*\\(?\\s*-\\s*\\d",
+          "negative\\s+\\w+\\s+(?:times|x)\\s+(?:a\\s+)?negative"
+        ],
+        "lessons": [
+          "squares",
+          "square-roots"
         ]
       },
       {
         "id": "square-of-negative",
         "title": "Squares of negative numbers",
         "keywords": [
-          "negative",
-          "minus",
-          "square of",
-          "squared",
-          "(-5)",
-          "-5",
-          "negative number",
-          "squaring"
+          "square of a negative",
+          "squaring a negative",
+          "square a negative",
+          "negative number squared",
+          "negative squared",
+          "square of negative",
+          "squares of negative numbers",
+          "square never negative",
+          "square be negative",
+          "can a square be negative"
         ],
         "text": "Squaring a negative number multiplies it by itself, and a negative times a negative is positive. So (−5)² = (−5) × (−5) = 25, which is the same as 5² = 25. Careful with brackets: (−5)² = 25 but −5² means −(5²) = −25, because the square only applies to the 5. A square is never negative: positive × positive, negative × negative and 0 × 0 all give 0 or more.",
         "check": [
           "(-5)*(-5)==25",
           "5*5==25",
           "-(5*5)==-25"
+        ],
+        "patterns": [
+          "\\(\\s*-\\s*\\d+\\s*\\)\\s*(?:²|\\^\\s*2|squared)",
+          "-\\s*\\d+\\s*(?:²|\\^\\s*2|squared)"
+        ],
+        "lessons": [
+          "squares",
+          "square-roots"
         ]
       },
       {
         "id": "two-roots",
         "title": "Two square roots, and what the √ sign means",
         "keywords": [
-          "root",
-          "square root",
-          "plus or minus",
-          "±",
           "two roots",
-          "√",
+          "two square roots",
+          "both roots",
+          "plus or minus",
           "positive root",
+          "negative root",
           "which root",
-          "negative root"
+          "root be negative",
+          "square root be negative",
+          "negative square root",
+          "what does the root sign mean",
+          "root sign"
         ],
         "text": "A positive number like 81 has two square roots, 9 and −9, because 9 × 9 = 81 and (−9) × (−9) = 81. The symbol √ means only the positive one, so √81 = 9. If you are told a² = 81, then a = 9 or a = −9, unless the question says a is positive.",
         "check": [
           "9*9==81",
           "(-9)*(-9)==81"
+        ],
+        "patterns": [
+          "±",
+          "\\+\\s*/?\\s*-\\s*\\d"
+        ],
+        "lessons": [
+          "square-roots"
         ]
       },
       {
         "id": "root-of-negative",
         "title": "Can you take the square root of a negative number?",
         "keywords": [
+          "root of a negative",
           "root of negative",
-          "square root of -",
+          "square root of a negative",
           "square root of negative",
-          "√-",
-          "root of -",
-          "negative root of"
+          "square root of minus",
+          "root of a negative number"
         ],
         "text": "At this level, no. A square root of −4 would be a number that multiplies by itself to give −4. But positive × positive is positive and negative × negative is positive, so no ordinary number squares to a negative. (Mathematicians invent a new kind of number for this, which you will meet in later years.)",
         "check": [
           "2*2==4",
           "(-2)*(-2)==4"
+        ],
+        "patterns": [
+          "(?:√|root of)\\s*\\(?\\s*-\\s*\\d"
+        ],
+        "lessons": [
+          "square-roots"
         ]
       },
       {
         "id": "last-digit",
         "title": "Units digits of squares",
         "keywords": [
+          "units digit of a square",
+          "last digit of a square",
           "units digit",
           "last digit",
-          "ends in",
           "one's digit",
           "ones digit",
-          "unit digit"
+          "unit digit",
+          "square end in",
+          "squares end in",
+          "end in 2",
+          "ends in 7"
         ],
         "text": "The last digit of a square only depends on the last digit of the number you square. Squaring 0 to 9 gives units digits 0, 1, 4, 9, 6, 5, 6, 9, 4, 1. So a perfect square ends in 0, 1, 4, 5, 6 or 9, and never in 2, 3, 7 or 8. Ending in an allowed digit does not guarantee a square, though: 14 ends in 4 and is not a square.",
         "check": [
@@ -4214,22 +4255,33 @@
           "7*7==49",
           "8*8==64",
           "9*9==81"
+        ],
+        "patterns": [],
+        "lessons": [
+          "patterns-shortcuts",
+          "square-roots"
         ]
       },
       {
         "id": "prime-pairs",
         "title": "Why prime factors of a square come in pairs",
         "keywords": [
-          "prime factor",
-          "pairs",
-          "pair",
-          "factorisation",
-          "factorization",
-          "prime"
+          "prime factors come in pairs",
+          "factors come in pairs",
+          "why pairs",
+          "why do we pair",
+          "why pair",
+          "in pairs",
+          "pair prime factors",
+          "pair the prime factors"
         ],
         "text": "If n = 2 × 3, then n² = 2 × 2 × 3 × 3. Squaring doubles how many times each prime appears, so a perfect square has every prime factor an even number of times. To find a square root, split the factors into equal pairs and take one from each pair. If one factor has no partner, the number is not a perfect square, and multiplying (or dividing) by that factor fixes it.",
         "check": [
           "6*6==2*2*3*3"
+        ],
+        "patterns": [],
+        "lessons": [
+          "pairing-roots"
         ]
       },
       {
@@ -4238,75 +4290,106 @@
         "keywords": [
           "(a+b)",
           "a+b",
+          "(a + b)",
           "expand",
           "middle term",
-          "split",
-          "40 + 7",
-          "formula"
+          "split the number",
+          "square a two digit number",
+          "square without multiplying",
+          "square of a sum"
         ],
         "text": "A square of side a + b can be cut into a square of side a, a square of side b and two a by b rectangles. So (a + b)² = a² + 2ab + b². For example (40 + 7)² = 1600 + 560 + 49 = 2209. A common slip is to skip the two rectangles in the middle and write a² + b².",
         "check": [
           "(40+7)**2==40*40+2*40*7+7*7"
+        ],
+        "patterns": [
+          "\\(\\s*\\d+\\s*\\+\\s*\\d+\\s*\\)\\s*(?:²|\\^\\s*2)"
+        ],
+        "lessons": [
+          "patterns-shortcuts"
         ]
       },
       {
         "id": "gap-between-squares",
         "title": "Gaps between consecutive squares",
         "keywords": [
-          "between",
-          "consecutive squares",
-          "2n",
+          "between two squares",
+          "between consecutive squares",
+          "numbers between",
+          "numbers lie between",
+          "how many numbers between",
+          "gap between squares",
           "next square",
-          "difference of squares"
+          "non square numbers"
         ],
         "text": "(n + 1)² − n² = 2n + 1: that is a new row of n, a new column of n and one corner tile. So there are 2n numbers strictly between n² and (n + 1)². For n = 5: 6² − 5² = 11 and the 10 numbers 26 to 35 lie between 25 and 36.",
         "check": [
           "6*6-5*5==11",
           "35-26+1==10"
+        ],
+        "patterns": [
+          "between\\s+\\d+\\s*(?:²|\\^\\s*2|squared)\\s+and"
+        ],
+        "lessons": [
+          "patterns-shortcuts",
+          "squares"
         ]
       },
       {
         "id": "decimal-roots",
         "title": "Square roots of decimals",
         "keywords": [
-          "decimal",
-          "decimals",
-          "root of 0.",
-          "root of 12.96",
-          "decimal point"
+          "root of a decimal",
+          "square root of a decimal",
+          "roots of decimals",
+          "decimal square root",
+          "decimal point in the root",
+          "where does the decimal point go"
         ],
         "text": "A decimal with two decimal places is a whole number divided by 100, so its square root is the root of the whole number divided by 10. For example 12.96 = 1296 ÷ 100 and √1296 = 36, so √12.96 = 3.6. Place the decimal point so that the root has half as many decimal places.",
         "check": [
           "36*36==1296",
           "3.6*3.6==12.96"
+        ],
+        "patterns": [
+          "(?:√|root of)\\s*\\d+\\.\\d+"
+        ],
+        "lessons": [
+          "long-division"
         ]
       },
       {
         "id": "estimating-roots",
         "title": "Estimating a square root",
         "keywords": [
-          "estimate",
-          "estimating",
-          "approximately",
-          "nearest",
-          "between two whole numbers"
+          "estimate a square root",
+          "estimate the root",
+          "estimating roots",
+          "estimate the square root",
+          "approximate square root",
+          "roughly what is the root"
         ],
         "text": "To estimate √n, find the two perfect squares around n. If 14² = 196 and 15² = 225, then √200 is between 14 and 15, and because 200 is only 4 above 196 it is close to 14. You can also use the units digit to narrow the choices when n is a perfect square.",
         "check": [
           "14*14==196",
           "15*15==225"
+        ],
+        "patterns": [],
+        "lessons": [
+          "estimating-roots"
         ]
       },
       {
         "id": "trap-between-squares",
         "title": "Estimating a square root between two squares",
         "keywords": [
-          "estimate",
-          "between two",
+          "between two whole numbers",
+          "between which two",
+          "lies between",
           "trap",
           "nearest square",
-          "lies between",
-          "approximately"
+          "nearest perfect square",
+          "not a perfect square root"
         ],
         "text": "If a² < N < (a + 1)², then a < √N < a + 1. For 50: 7² = 49 and 8² = 64, so √50 is between 7 and 8, very close to 7. For a closer guess, slide along the gap: √N ≈ a + (N − a²) ÷ (2a + 1), so √50 ≈ 7 + 1 ÷ 15 ≈ 7.07. Note it is not 7.5: 7.5 × 7.5 = 56.25 is more than 50.",
         "check": [
@@ -4314,6 +4397,12 @@
           "8*8==64",
           "7.5*7.5==56.25",
           "2*7+1==15"
+        ],
+        "patterns": [
+          "(?:√|root of)\\s*\\d+\\s+(?:lie|lies|is)\\s+between"
+        ],
+        "lessons": [
+          "estimating-roots"
         ]
       },
       {
@@ -4325,9 +4414,17 @@
           "least number",
           "must be added",
           "must be subtracted",
-          "make it a perfect square",
+          "add or subtract",
           "left over",
-          "left out"
+          "left out",
+          "more are needed",
+          "how many more",
+          "be added",
+          "be subtracted",
+          "added to",
+          "subtracted from",
+          "what to add",
+          "what to subtract"
         ],
         "text": "Find the perfect squares on either side of the number N: a² ≤ N < (a + 1)². To SUBTRACT down to a perfect square, subtract N − a². To ADD up to a perfect square, add (a + 1)² − N. For 3000: 54² = 2916 and 55² = 3025, so subtract 84 or add 25. Read the question: 'added' goes up, 'subtracted', 'left over' or 'left out' goes down.",
         "check": [
@@ -4335,6 +4432,11 @@
           "55*55==3025",
           "3000-2916==84",
           "3025-3000==25"
+        ],
+        "patterns": [],
+        "lessons": [
+          "estimating-roots",
+          "story-sums"
         ]
       },
       {
@@ -4347,43 +4449,58 @@
           "pairs of digits",
           "bring down",
           "double the quotient",
-          "long divison"
+          "double the root",
+          "long divison",
+          "how many digits in the root"
         ],
         "text": "Put a bar over every pair of digits from the right (from the decimal point outwards for decimals). Take the biggest square not more than the first group: that is the first digit. Subtract, bring down the next pair, double the root so far, and find the largest digit d so that (double followed by d) × d is not more than what you have. Repeat. A remainder of 0 with no pairs left means a perfect square. For 529: 2, then 43 × 3 = 129, so √529 = 23.",
         "check": [
           "43*3==129",
           "23*23==529"
+        ],
+        "patterns": [],
+        "lessons": [
+          "long-division"
         ]
       },
       {
         "id": "story-plan",
         "title": "A plan for story sums",
         "keywords": [
-          "story",
-          "word problem",
           "story sum",
+          "story sums",
+          "word problem",
+          "word problems",
           "word sum",
-          "how to solve",
-          "which method"
+          "which method should i use",
+          "which tool",
+          "how do i start a story",
+          "understand the question"
         ],
         "text": "Underline what is given and what is asked. Draw a picture. Say in words what the numbers mean. Choose the tool: 'as many as there are' or 'area is given' means a square root; 'side is given' means square it; 'more needed' means go up to the next square; 'left over' means go down to the nearest square; 'round the edge' means 4 × side. Solve, check by squaring, and make sure you answered what was asked.",
-        "check": []
+        "check": [],
+        "patterns": [],
+        "lessons": [
+          "story-sums"
+        ]
       },
       {
         "id": "negative-exponents",
         "title": "Zero and negative exponents",
         "keywords": [
           "negative exponent",
+          "negative exponents",
           "negative power",
+          "negative powers",
           "power zero",
+          "power 0",
           "to the power 0",
           "to the power of 0",
-          "a^0",
-          "2^-3",
-          "2⁻³",
-          "10^-2",
           "zero exponent",
-          "exponent zero"
+          "exponent zero",
+          "exponent is negative",
+          "power is negative",
+          "negative index"
         ],
         "text": "Look at the ladder 2³ = 8, 2² = 4, 2¹ = 2: each step down divides by 2. So 2⁰ = 2 ÷ 2 = 1, then 2⁻¹ = 1/2, 2⁻² = 1/4 and 2⁻³ = 1/8. In general a⁰ = 1 and a⁻ᵐ = 1/aᵐ. A negative exponent does not make the answer negative: it makes the value a fraction.",
         "check": [
@@ -4394,6 +4511,15 @@
           "2**-1==1/2",
           "2**-2==1/4",
           "2**-3==1/8"
+        ],
+        "patterns": [
+          "\\^\\s*\\(?\\s*-\\s*\\d",
+          "[⁻]",
+          "\\^\\s*0\\b",
+          "to the (?:power )?(?:of )?(?:minus|negative)"
+        ],
+        "lessons": [
+          "exponents"
         ]
       },
       {
@@ -4401,34 +4527,53 @@
         "title": "The laws of exponents",
         "keywords": [
           "laws of exponents",
+          "law of exponents",
+          "rules of exponents",
           "multiply powers",
+          "divide powers",
           "add the exponents",
           "subtract the exponents",
           "power of a power",
           "same base",
-          "a^m"
+          "exponent rules",
+          "multiplying powers"
         ],
         "text": "With the same base, multiplying powers adds the exponents (aᵐ × aⁿ = a^(m + n)), dividing subtracts them (aᵐ ÷ aⁿ = a^(m − n)), and a power of a power multiplies them ((aᵐ)ⁿ = a^(mn)). For example 2⁵ × 2⁻⁷ = 2⁻² and (2³)⁴ = 2¹². These laws only work when the bases are the same, so make the bases match first.",
         "check": [
           "2**5*2**-7==2**-2",
           "(2**3)**4==2**12"
+        ],
+        "patterns": [
+          "\\(\\s*\\w+\\s*\\^\\s*\\w+\\s*\\)\\s*\\^"
+        ],
+        "lessons": [
+          "exponents"
         ]
       },
       {
         "id": "same-base-equations",
         "title": "Solving 2^a = 4³ by matching the base",
         "keywords": [
-          "2^a",
           "find a",
-          "same base",
+          "find m",
+          "find the exponent",
           "match the base",
           "equation with powers",
-          "2^a = 4"
+          "solve for the exponent",
+          "make the bases the same",
+          "different bases"
         ],
         "text": "To solve an equation like 2^a = 4³, write both sides as powers of the same base. 4 = 2², so 4³ = (2²)³ = 2⁶. Then 2^a = 2⁶ and the exponents must match, so a = 6. If the bases are different, you cannot compare the exponents until you have rewritten one of them.",
         "check": [
           "4**3==2**6",
           "(2**2)**3==2**6"
+        ],
+        "patterns": [
+          "\\d+\\s*\\^\\s*[a-z]\\s*=",
+          "\\d+\\s*\\^\\s*[a-z]\\b"
+        ],
+        "lessons": [
+          "exponents"
         ]
       },
       {
@@ -4437,34 +4582,54 @@
         "keywords": [
           "standard form",
           "scientific notation",
-          "0.000",
-          "× 10",
-          "x 10",
           "very small number",
-          "very large number"
+          "very large number",
+          "small numbers",
+          "large numbers",
+          "powers of ten",
+          "powers of 10"
         ],
         "text": "Standard form is a number between 1 and 10 times a power of 10. Large numbers use positive powers (5,970,000 = 5.97 × 10⁶) and small numbers negative ones (0.00045 = 4.5 × 10⁻⁴, because the decimal point moves 4 places to the right).",
         "check": [
           "5.97*10**6==5970000",
           "4.5*10**-4==0.00045"
+        ],
+        "patterns": [
+          "\\b0\\.0+\\d",
+          "(?:x|\\*)\\s*10\\s*\\^"
+        ],
+        "lessons": [
+          "exponents"
         ]
       },
       {
         "id": "cube-numbers",
         "title": "Cube numbers and cube roots",
         "keywords": [
-          "cube",
-          "cubes",
+          "cube number",
+          "cube numbers",
           "cube root",
+          "cube roots",
           "perfect cube",
+          "perfect cubes",
           "cubed",
-          "∛"
+          "what is a cube",
+          "groups of three",
+          "triples"
         ],
         "text": "A cube number is a whole number multiplied by itself three times: 3³ = 3 × 3 × 3 = 27, like a 3 by 3 by 3 block of unit cubes. A number is a perfect cube when its prime factors come in groups of three, and its cube root takes one prime from each group: 3375 = 3³ × 5³, so ∛3375 = 3 × 5 = 15.",
         "check": [
           "3*3*3==27",
           "3*3*3*5*5*5==3375",
           "15**3==3375"
+        ],
+        "patterns": [
+          "∛",
+          "\\^\\s*3\\b",
+          "³"
+        ],
+        "lessons": [
+          "cubes"
         ]
       },
       {
@@ -4474,14 +4639,18 @@
           "pythagorean",
           "triplet",
           "triplets",
-          "2m",
-          "m² − 1",
-          "m^2"
+          "pythagoras"
         ],
         "text": "A Pythagorean triplet is three whole numbers a, b, c with a² + b² = c², like 3, 4, 5 (9 + 16 = 25). For any m greater than 1, the numbers 2m, m² − 1 and m² + 1 form one: m = 4 gives 8, 15, 17, and 64 + 225 = 289 = 17². Not every triplet is of this form, but many are.",
         "check": [
           "3*3+4*4==5*5",
           "8*8+15*15==17*17"
+        ],
+        "patterns": [
+          "\\b2m\\b"
+        ],
+        "lessons": [
+          "patterns-shortcuts"
         ]
       },
       {
@@ -4489,14 +4658,25 @@
         "title": "What a prime number is",
         "keywords": [
           "prime number",
+          "prime numbers",
           "what is prime",
+          "what is a prime",
           "is 1 prime",
-          "primes",
-          "is 2 prime"
+          "is 1 a prime",
+          "is 2 prime",
+          "composite number",
+          "is it prime",
+          "check if prime"
         ],
         "text": "A prime number has exactly two factors: 1 and itself, like 2, 3, 5, 7, 11 and 13. The number 1 is not prime because it has only one factor. 2 is the only even prime, because every other even number can be divided by 2. A number with more than two factors, like 12, is composite.",
         "check": [
           "2*6==12"
+        ],
+        "patterns": [
+          "is\\s+\\d+\\s+(?:a\\s+)?prime"
+        ],
+        "lessons": [
+          "prime-factors"
         ]
       },
       {
@@ -4509,12 +4689,19 @@
           "multiple of 3",
           "multiple of 9",
           "divide by 3",
-          "divide by 9"
+          "divide by 9",
+          "divisibility test",
+          "divisibility rule",
+          "sum of the digits"
         ],
         "text": "A number divides by 2 if its last digit is even, by 5 if it ends in 0 or 5, and by 10 if it ends in 0. It divides by 3 if its digits add up to a multiple of 3, and by 9 if its digits add up to a multiple of 9. For example 2457 has digit sum 18, so it divides by 9.",
         "check": [
           "2+4+5+7==18",
           "9*273==2457"
+        ],
+        "patterns": [],
+        "lessons": [
+          "prime-factors"
         ]
       },
       {
@@ -4524,9 +4711,12 @@
           "factor tree",
           "prime factorisation",
           "prime factorization",
+          "prime factors of",
           "factorise",
           "factorize",
-          "factors of"
+          "product of primes",
+          "find the prime factors",
+          "break into primes"
         ],
         "text": "Split the number into any two factors, then split every factor that is not prime, and keep going until every branch ends in a prime. The primes at the ends multiply back to the number. For 84: 84 = 2 × 42, 42 = 2 × 21, 21 = 3 × 7, so 84 = 2 × 2 × 3 × 7. Whatever way you split, you end with the same primes.",
         "check": [
@@ -4534,23 +4724,35 @@
           "2*21==42",
           "3*7==21",
           "2*2*3*7==84"
+        ],
+        "patterns": [],
+        "lessons": [
+          "prime-factors"
         ]
       },
       {
         "id": "root-by-pairing",
         "title": "Square root by pairing prime factors",
         "keywords": [
-          "pair",
-          "pairing",
-          "root by prime",
-          "square root of 324",
+          "root by pairing",
+          "root by prime factorisation",
+          "root by prime factorization",
+          "root using prime factors",
+          "pairing method",
+          "one from each pair",
+          "is it a perfect square",
           "perfect square test",
-          "is it a perfect square"
+          "check if a number is a perfect square",
+          "know if a number is a perfect square"
         ],
         "text": "Write the number as a product of primes and group equal primes into pairs. If every prime has a partner the number is a perfect square, and its root is the product of one prime from each pair. For 324 = 2 × 2 × 3 × 3 × 3 × 3 the root is 2 × 3 × 3 = 18. If any prime is alone, the number is not a perfect square.",
         "check": [
           "2*2*3*3*3*3==324",
           "2*3*3==18"
+        ],
+        "patterns": [],
+        "lessons": [
+          "pairing-roots"
         ]
       },
       {
@@ -4559,30 +4761,77 @@
         "keywords": [
           "multiply to get a perfect square",
           "divide to get a perfect square",
+          "multiplied to get a perfect square",
+          "divided to get a perfect square",
           "smallest number to multiply",
           "smallest number to divide",
-          "lonely",
+          "lonely prime",
           "no partner",
-          "make a perfect square"
+          "make a perfect square",
+          "make it a perfect square",
+          "smallest multiplier",
+          "make a number a perfect square",
+          "into a perfect square",
+          "turn into a perfect square"
         ],
         "text": "Factorise the number and look for primes with no partner. Multiplying by those primes gives them partners, and dividing by them removes them. The smallest multiplier or divisor uses each lonely prime once. For 48 = 2 × 2 × 2 × 2 × 3 the 3 is alone, so multiply by 3 to get 144, or divide by 3 to get 16.",
         "check": [
           "48*3==144",
           "48//3==16"
+        ],
+        "patterns": [],
+        "lessons": [
+          "perfect-square-fix"
         ]
       },
       {
         "id": "repeated-subtraction",
         "title": "Square root by subtracting odd numbers",
         "keywords": [
-          "subtract odd",
+          "subtract odd numbers",
           "repeated subtraction",
-          "odd numbers",
-          "sum of odd"
+          "subtracting odd numbers",
+          "taking away odd numbers"
         ],
         "text": "The first n odd numbers add up to n². So if you subtract 1, 3, 5, 7, ... from a number and reach exactly 0, the number of steps is its square root. For 81 you need 9 steps, so √81 = 9. If you pass 0 without hitting it, the number is not a perfect square.",
         "check": [
           "81-1-3-5-7-9-11-13-15-17==0"
+        ],
+        "patterns": [],
+        "lessons": [
+          "square-roots"
+        ]
+      },
+      {
+        "id": "cube-last-digits",
+        "title": "Units digits of cubes",
+        "keywords": [
+          "units digit of a cube",
+          "last digit of a cube",
+          "units digit of the cube",
+          "last digit of the cube",
+          "cube end in",
+          "cubes end in",
+          "cube ends in",
+          "digit of a cube",
+          "units digit",
+          "last digit",
+          "unit digit"
+        ],
+        "patterns": [],
+        "lessons": [
+          "cubes"
+        ],
+        "text": "The last digit of a cube depends only on the last digit of the number you cube: 0→0, 1→1, 2→8, 3→7, 4→4, 5→5, 6→6, 7→3, 8→2, 9→9. So a number ending in 7 has a cube ending in 3, because 7 × 7 × 7 = 343. Every digit appears exactly once, so the last digit of a perfect cube tells you the last digit of its cube root.",
+        "check": [
+          "2*2*2==8",
+          "3*3*3==27",
+          "4*4*4==64",
+          "5*5*5==125",
+          "6*6*6==216",
+          "7*7*7==343",
+          "8*8*8==512",
+          "9*9*9==729"
         ]
       }
     ],

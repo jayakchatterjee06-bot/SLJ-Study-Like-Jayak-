@@ -1,0 +1,27 @@
+{
+ "genuine": [
+  "I don't get it", "is this right?", "hello, can you help me with 7 squared?", "I feel lost with this chapter",
+  "what does perfect mean", "explain negative numbers to me", "how do I imagine -1 x -1", "why is a square never negative",
+  "can you help me", "hello, can you help me with this story sum", "why do we double the quotient", "am I doing this right",
+  "what should I do next", "I'm stuck", "give me a hint", "why?", "how do I start", "just tell me the answer",
+  "is it 144?", "I think it is 24", "what is 12 times 11", "why do prime factors come in pairs", "is 1 a prime number",
+  "how do I find the cube root of 3375", "what is a negative exponent", "why is 2^-3 not negative", "how do I solve 2^a = 4^3",
+  "what does the small 2 mean", "I made a mistake, can you check my working", "can you explain it again in a simpler way",
+  "why do we need to learn this", "what is the difference between a square and a cube", "how many digits does the root have",
+  "I don't understand the long division method", "which number should I multiply by", "why is 50 not a perfect square",
+  "what is the units digit of 77 cubed", "how do I know when to add or subtract", "thank you", "what is standard form"
+ ],
+ "off_topic": [
+  "why is the sky blue?", "how do I make a cake", "what is the boiling point of water", "who is the best footballer",
+  "tell me about the Mughal empire", "what rhymes with orange", "can you recommend a good movie", "what's the capital of Japan",
+  "tell me a joke", "write a poem about my dog", "who won the world cup in 2011", "how are you today", "what is your name",
+  "how do planes fly", "what should I eat for dinner", "tell me about your weekend", "who invented the telephone",
+  "what happened in 1947", "explain photosynthesis", "what is the square root of my birthday date, also tell me a joke",
+  "I have 3 apples, tell me which cricket team won", "can you write my English essay", "what is the weather like in Delhi",
+  "are you a robot", "how old are you", "what is the meaning of life", "help me with my chemistry homework",
+  "which phone should I buy", "sing me a song", "how do I get more followers on Instagram", "who was the first president of India",
+  "translate hello into Hindi", "what is 5 times the population of India", "my friends are mean to me what should I do",
+  "write python code to sort a list", "what is the area of France", "tell me a story about a dragon", "how many planets are there",
+  "what time is it in London", "do you like pizza"
+ ]
+}

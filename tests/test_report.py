@@ -3,18 +3,25 @@ from app.features.reports.curve import Attempt, build_curve, build_report
 LABELS = {"square_as_double": "Treats n² as n × 2."}
 
 
-def session(sid: str, day: int, firsts: list[bool], tag: str = "", hints: int = 0) -> list[Attempt]:
+TITLES = {"squares": "Squares", "cubes": "Cubes"}
+ORDER = [("squares", "Squares"), ("cubes", "Cubes"), ("exponents", "Exponents")]
+
+
+def session(
+    sid: str, day: int, firsts: list[bool], tag: str = "", hints: int = 0, group: str = "squares"
+) -> list[Attempt]:
     return [
         Attempt(
-            sid, f"q{i}", ok, 1, hints, (tag,) if tag and not ok else (), f"2026-12-0{day}T10:00"
+            sid, f"q{i}", ok, 1, hints, (tag,) if tag and not ok else (),
+            f"2026-12-0{day}T10:00", "practice", group,
         )
         for i, ok in enumerate(firsts)
-    ]
+    ]  # fmt: skip
 
 
 def report_for(attempts: list[Attempt]) -> dict:  # type: ignore[type-arg]
-    points = build_curve(attempts)
-    return {"points": points, **build_report(attempts, points, LABELS)}
+    points = build_curve(attempts, TITLES)
+    return {"points": points, **build_report(attempts, points, LABELS, ORDER)}
 
 
 def test_no_attempts_gives_an_empty_state() -> None:
@@ -39,7 +46,7 @@ def test_improvement_and_fewer_hints_are_reported() -> None:
         "b", 2, [True, True, True, False], hints=1
     )
     result = report_for(attempts)
-    assert result["headline"].startswith("Moving up")
+    assert result["headline"].startswith("Squares: moving up")
     assert len(result["improved"]) == 2
 
 
@@ -48,7 +55,7 @@ def test_a_dip_is_framed_as_one_session_not_the_learner() -> None:
         "b", 2, [False, False, True, True]
     )
     result = report_for(attempts)
-    assert result["headline"].startswith("A dip")
+    assert result["headline"].startswith("Squares: a dip")
     assert "One session can be off" in result["flat_or_dropping"][0]
 
 
@@ -82,3 +89,30 @@ def test_hints_taken_after_a_wrong_first_try_are_counted() -> None:
         Attempt("s", "q3", True, 2, 3, (), "2026-12-01T10:06:00"),
     ]
     assert build_curve(attempts)[0]["hints"] == 3
+
+
+def test_sessions_on_different_lessons_are_not_compared_as_one_trend() -> None:
+    # A strong session on squares, then a weaker FIRST session on cubes: this is not a dip.
+    attempts = session("a", 1, [True, True, True, True]) + session(
+        "b", 2, [False, False, True, True], group="cubes"
+    )
+    result = report_for(attempts)
+    assert result["headline"].startswith("Cubes: first practice session")
+    assert "dip" not in result["headline"]
+    assert any("not a trend" in line for line in result["flat_or_dropping"])
+
+
+def test_trend_uses_the_previous_session_of_the_same_lesson() -> None:
+    attempts = (
+        session("a", 1, [False, False, True, True])
+        + session("b", 2, [True, True, True, True], group="cubes")
+        + session("c", 3, [True, True, True, True])
+    )
+    result = report_for(attempts)
+    assert result["headline"].startswith("Squares: moving up")  # 2 of 4 then 4 of 4, on squares
+
+
+def test_points_carry_the_lesson_title_and_next_step_names_the_next_lesson() -> None:
+    result = report_for(session("a", 1, [True, True, True, True]))
+    assert result["points"][0]["topic"] == "Squares" and result["points"][0]["group"] == "squares"
+    assert result["next_steps"] == ["This lesson looks solid. Next lesson to try: Cubes."]

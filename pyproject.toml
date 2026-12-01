@@ -14,6 +14,8 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.ruff.lint.per-file-ignores]
 "app/features/tutor/gemini.py" = ["E501"]  # prompt text
 "app/features/tutor/scope.py" = ["E501"]  # keyword tables
+"app/features/tutor/facts.py" = ["E501"]  # regular expressions
+"tests/e2e/*" = ["E501"]  # embedded browser scripts
 
 [tool.mypy]
 python_version = "3.11"

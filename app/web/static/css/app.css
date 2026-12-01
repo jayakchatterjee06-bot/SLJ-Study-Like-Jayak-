@@ -369,3 +369,9 @@ span.pair-tile { cursor: default; }
 .pattern-body .illus-svg { max-width: 14rem; }
 .pattern-body .pair-board { width: 100%; }
 .pattern-body .ladder, .pattern-body .illus-svg--wide { max-width: 100%; width: 100%; }
+
+/* Progress chart labels and the Predict veil */
+.chart-label--tick { font-size: 13px; }
+.chart-label--run { font-size: 13px; fill: var(--text); }
+.chart-run { stroke: var(--border-control); }
+.model-veil { text-align: center; padding: var(--space-6) var(--space-4); }

@@ -220,7 +220,8 @@ def _tutor_context(request: TutorRequest) -> TutorContext:
     item = concept.item(request.item_id) if request.item_id else None
     lesson = concept.lesson(request.lesson_id or (item.group if item else ""))
     return TutorContext(
-        topic=concept.title,
+        topic=lesson.title if lesson else concept.title,
+        chapter=concept.title,
         objective=lesson.objectives[0] if lesson else concept.objectives[0],
         mental_model=concept.mental_model,
         screen=request.screen,
@@ -241,8 +242,11 @@ def _tutor_context(request: TutorRequest) -> TutorContext:
 def tutor(
     request: TutorRequest, adapter: Annotated[TutorPort, Depends(get_adapter)]
 ) -> dict[str, Any]:
+    concept = get_square_numbers().concept
+    item = concept.item(request.item_id) if request.item_id else None
+    lesson_id = request.lesson_id or (item.group if item else None)
     outcome = answer_question(
-        request.message, _tutor_context(request), adapter, get_square_numbers().concept.notes
+        request.message, _tutor_context(request), adapter, concept.notes, lesson_id
     )
     return {
         "reply": outcome.reply,
@@ -251,6 +255,14 @@ def tutor(
         "refusal_kind": outcome.refusal_kind,
         "degraded": outcome.degraded,
     }
+
+
+@router.get("/tutor/topic")
+def tutor_topic(lesson_id: str | None = None) -> dict[str, str]:
+    """What the tutor helps with on this screen, so the panel header can say so."""
+    concept = get_square_numbers().concept
+    lesson = concept.lesson(lesson_id or "")
+    return {"topic": lesson.title if lesson else concept.title, "chapter": concept.title}
 
 
 class ApproachRequest(BaseModel):
@@ -312,6 +324,8 @@ def report(request: ReportRequest) -> dict[str, Any]:
         )
         for a in request.attempts
     ]  # fmt: skip
-    points = build_curve(attempts)
-    labels = {m.id: m.summary for m in get_square_numbers().concept.misconceptions}
-    return {"points": points, "report": build_report(attempts, points, labels)}
+    concept = get_square_numbers().concept
+    order = [(lesson.id, lesson.title) for lesson in concept.lessons]
+    points = build_curve(attempts, dict(order))
+    labels = {m.id: m.summary for m in concept.misconceptions}
+    return {"points": points, "report": build_report(attempts, points, labels, order)}

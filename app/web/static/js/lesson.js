@@ -13,6 +13,17 @@ const lessonId = document.getElementById("lesson-root").dataset.lesson;
 const stepper = document.getElementById("stepper");
 const panel = document.getElementById("stage-panel");
 const saved = repo.lessonData(lessonId);
+const modelRoot = document.getElementById("model");
+// While the learner is predicting, the picture is covered so it cannot give the answer away.
+const veil = h("div", { class: "state panel model-veil", hidden: true },
+  h("h2", {}, "Make your prediction first"),
+  h("p", { class: "muted" }, "The picture comes back as soon as you answer."));
+modelRoot.before(veil);
+
+function setVeil(on) {
+  veil.hidden = !on;
+  modelRoot.hidden = on;
+}
 let lesson;
 let body; // { state, can_advance, gate_hint }
 let activeItem = null;
@@ -95,13 +106,15 @@ function renderAll() {
   renderStepper();
   clear(panel);
   activeItem = null;
+  setVeil(!body.state.completed && body.state.stage === "predict" && !body.state.evidence.includes("prediction_submitted"));
   if (body.state.completed) return renderComplete();
   const info = stageInfo();
   const index = lesson.stages.indexOf(info) + 1;
   panel.append(
     h("p", { class: "eyebrow" }, `${String(index).padStart(2, "0")} / ${info.title.toUpperCase()}`),
-    h("h2", {}, info.instruction),
-    info.detail ? h("p", { class: "muted" }, info.detail) : null);
+    h("h2", {}, info.instruction));
+  // Not every step has a sub-heading. (A bare null passed to append() would print "null".)
+  if (info.detail) panel.append(h("p", { class: "muted" }, info.detail));
   const slot = h("div", { class: "interact-slot stack" });
   interactive.enterStage(info.id, slot);
   ({ explore: noop, predict, interact: () => panel.append(slot), explain: () => explain(info), apply, reflect }[info.id])();
@@ -118,9 +131,9 @@ function predict() {
   panel.append(holder);
   activeItem = mountItem(holder, lesson.predict_item, {
     source: "lesson", explainOn: "first-attempt", getSessionId: () => `lesson-${lessonId}`,
-    onAttempt: (attempt) => { attemptRecorder(attempt); interactive.afterPredict(); sendEvidence("prediction_submitted"); },
+    onAttempt: (attempt) => { attemptRecorder(attempt); setVeil(false); interactive.afterPredict(); sendEvidence("prediction_submitted"); },
   });
-  holder.append(h("p", { class: "small muted" }, "After you answer, the picture shows what happens and an explanation appears below."));
+  holder.append(h("p", { class: "small muted" }, "After you answer, the picture comes back and an explanation appears below."));
 }
 
 function explain(info) {
@@ -180,7 +193,7 @@ async function init() {
 }
 
 mountTutor(document.getElementById("tutor-root"), {
-  topic: "Squares and square roots",
+  topic: () => api(`/api/tutor/topic?lesson_id=${encodeURIComponent(lessonId)}`).then((r) => r.topic),
   getContext: () => ({
     screen: "lesson",
     lesson_id: lessonId,

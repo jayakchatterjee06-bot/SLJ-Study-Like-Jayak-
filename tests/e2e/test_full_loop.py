@@ -158,14 +158,12 @@ def test_lesson_then_practice_then_progress(page: Page, base_url: str) -> None:
     # Progress: two points on the curve and a plain-language report.
     page.goto(f"{base_url}/progress")
     expect(page.locator(".chart-point")).to_have_count(2)
-    expect(
-        page.get_by_role(
-            "heading", name=f"Moving up: {SET_SIZE} of {SET_SIZE} right on the first try."
-        )
-    ).to_be_visible()
+    expect(page.locator("#report-title")).to_have_text(
+        f"Squares: numbers as tiles: moving up, {SET_SIZE} of {SET_SIZE} right on the first try."
+    )
     page.get_by_text("View as a table").click()
     expect(page.locator(".data-table tbody tr")).to_have_count(2)
-    expect(page.locator(".data-table tbody tr").first).to_contain_text("Squares")
+    expect(page.locator(".data-table tbody tr").first).to_contain_text("Squares: numbers as tiles")
 
 
 def test_tutor_stays_on_topic_and_is_labelled_demo(page: Page, base_url: str) -> None:
@@ -343,21 +341,29 @@ def _walk(
     expect(nxt).to_be_disabled()
     explore(page)
     expect(nxt).to_be_enabled()
+    expect(page.locator("#stage-panel")).not_to_contain_text("null")
     nxt.click()
+    # While predicting, the picture is covered so it cannot give the answer away.
+    expect(page.get_by_text("Make your prediction first")).to_be_visible()
+    expect(page.locator("#model")).to_be_hidden()
+    expect(page.locator("#stage-panel")).not_to_contain_text("null")
     page.locator(f'input[value="{predict}"]').check()
     page.get_by_role("button", name="Check my answer").click()
     expect(page.get_by_text("Why it works")).to_be_visible()
+    expect(page.locator("#model")).to_be_visible()
     nxt.click()
     expect(nxt).to_be_disabled()
     interact(page)
     expect(nxt).to_be_enabled()
     nxt.click()
+    expect(page.locator("#stage-panel")).not_to_contain_text("null")
     # The Explain step teaches: several blocks, with at least one worked example and a shortcut.
     expect(page.locator(".theory-block").first).to_be_visible()
     assert page.locator(".theory-block").count() >= 4
     assert page.locator(".illus svg").count() >= 1
     expect(page.get_by_text("Shortcut").first).to_be_visible()
     nxt.click()
+    expect(page.locator("#stage-panel")).not_to_contain_text("null")
     page.get_by_label("Your answer").fill(apply)
     page.get_by_role("button", name="Check my answer").click()
     expect(page.get_by_text("Correct.")).to_be_visible()
@@ -597,3 +603,114 @@ def test_a_fraction_is_accepted_as_an_answer(page: Page, base_url: str) -> None:
     page.get_by_label("Your answer").fill("1/25")
     page.get_by_role("button", name="Check my answer").click()
     expect(page.get_by_text("Correct.")).to_be_visible()
+
+
+def _open_stage(page: Page, base_url: str, lesson: str, stage: str) -> None:
+    """Jump straight to a stage by saving lesson progress on the device, as a returning learner."""
+    page.goto(f"{base_url}/lesson/{lesson}")
+    state = {
+        "stage": stage,
+        "evidence": ["model_touched", "prediction_submitted", "interact_done"],
+        "completed": False,
+    }
+    page.evaluate(
+        "([lesson, state]) => localStorage.setItem('slj.progress.v1', JSON.stringify("
+        "{version: 3, attempts: [], lessons: {[lesson]: {state, explanation: '', reflection: null}}, "
+        "practice: {sets: {}}, items: {}}))",
+        [lesson, state],
+    )
+    page.reload()
+
+
+@pytest.mark.parametrize("lesson", ["estimating-roots", "long-division", "story-sums"])
+def test_number_line_labels_fit_inside_their_picture(
+    page: Page, base_url: str, lesson: str
+) -> None:
+    _open_stage(page, base_url, lesson, "explain")
+    expect(page.locator(".numline").first).to_be_visible()
+    boxes = page.evaluate(
+        """() => [...document.querySelectorAll('svg.numline')].flatMap((svg) => {
+            const vb = svg.viewBox.baseVal;
+            return [...svg.querySelectorAll('text')].map((t) => {
+                const b = t.getBBox();
+                return {text: t.textContent, left: b.x - vb.x, right: vb.x + vb.width - (b.x + b.width)};
+            });
+        })"""
+    )
+    assert boxes, "no labels found"
+    cut_off = [b for b in boxes if b["left"] < 0 or b["right"] < 0]
+    assert cut_off == []
+
+
+def test_number_line_labels_fit_for_the_widest_numbers(page: Page, base_url: str) -> None:
+    page.goto(f"{base_url}/lesson/estimating-roots")
+    page.get_by_role("group", name="Number to trap").get_by_role("button", name="3000").click()
+    for _ in range(3):
+        page.get_by_role("button", name="Make the lower number one bigger").click()
+    boxes = page.evaluate(
+        """() => { const svg = document.querySelector('svg.numline'); const vb = svg.viewBox.baseVal;
+        return [...svg.querySelectorAll('text')].map((t) => { const b = t.getBBox();
+        return Math.min(b.x - vb.x, vb.x + vb.width - (b.x + b.width)); }); }"""
+    )
+    assert min(boxes) >= 0
+
+
+def test_progress_page_names_every_lesson_and_trends_stay_within_a_lesson(
+    page: Page, base_url: str
+) -> None:
+    def session(sid: str, day: int, group: str, correct: list[bool]) -> list[dict[str, object]]:
+        return [
+            {"session_id": sid, "item_id": f"{group}-{i}", "correct": ok, "attempt_no": 1, "hints_used": 0,
+             "misconception_tags": [], "ts": f"2026-11-{day:02d}T10:00:00Z", "source": "practice", "group": group}
+            for i, ok in enumerate(correct)
+        ]  # fmt: skip
+
+    attempts = (
+        session("a", 20, "squares", [True, True, True, True])
+        + session("b", 21, "cubes", [False, False, True, True])
+        + session("c", 22, "exponents", [True, False, True, True])
+        + session("d", 23, "long-division", [True, True, False, True])
+        + session("e", 24, "story-sums", [True, True, True, False])
+        + session("f", 25, "prime-factors", [True, True, True, True])
+    )
+    page.goto(f"{base_url}/progress")
+    page.evaluate(
+        "(attempts) => localStorage.setItem('slj.progress.v1', JSON.stringify({version: 3, attempts, "
+        "lessons: {}, practice: {sets: {}}, items: {}}))",
+        attempts,
+    )
+    page.reload()
+    expect(page.locator(".chart-point")).to_have_count(6)
+    page.get_by_text("View as a table").click()
+    cells = page.locator(".data-table tbody tr td:nth-child(3)").all_inner_texts()
+    assert all(c.strip() for c in cells) and len(set(cells)) == 6  # a name for every lesson
+    assert "Cubes and cube roots" in cells and "Exponents and powers" in cells
+    # Different lessons are never drawn as one trend: no lines at all, because each has one session.
+    expect(page.locator(".chart-line")).to_have_count(0)
+    headline = page.locator("#report-title").inner_text()
+    assert headline.startswith("Prime numbers and prime factorisation: first practice session")
+    assert "dip" not in headline and "moving up" not in headline
+    labels = page.evaluate(
+        """() => [...document.querySelectorAll('.chart-label--run')].map((t) => { const b = t.getBBox(); return [b.x, b.x + b.width]; })"""
+    )
+    labels.sort()
+    assert all(labels[i][1] <= labels[i + 1][0] + 1 for i in range(len(labels) - 1)), (
+        "chart labels overlap"
+    )
+
+
+def test_tutor_header_names_the_lesson(page: Page, base_url: str) -> None:
+    page.goto(f"{base_url}/lesson/cubes")
+    expect(page.get_by_text("Tutor · helps with: Cubes and cube roots")).to_be_visible()
+    page.goto(f"{base_url}/lesson/exponents")
+    expect(page.get_by_text("Tutor · helps with: Exponents and powers")).to_be_visible()
+    page.goto(f"{base_url}/practice?set=prime-factors")
+    expect(page.get_by_text("helps with: Prime numbers and prime factorisation")).to_be_visible()
+
+
+def test_tutor_explains_negative_exponents_with_the_right_note(page: Page, base_url: str) -> None:
+    page.goto(f"{base_url}/lesson/exponents")
+    page.get_by_label("Ask your tutor").fill("what is a negative exponent")
+    page.get_by_role("button", name="Send").click()
+    expect(page.get_by_text("each step down divides by 2").first).to_be_visible()
+    expect(page.locator(".tutor-log")).not_to_contain_text("flipping")

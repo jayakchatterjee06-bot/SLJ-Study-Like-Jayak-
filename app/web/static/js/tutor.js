@@ -20,6 +20,11 @@ export async function mountTutor(root, { topic, getContext, onBack }) {
   });
   const send = h("button", { type: "submit", class: "btn btn--primary" }, "Send");
   const history = [];
+  // The header always says what the tutor can help with on this screen.
+  const topicLine = h("p", { class: "tutor-panel__topic" }, "Tutor");
+  Promise.resolve(typeof topic === "function" ? topic() : topic)
+    .then((name) => { topicLine.textContent = `Tutor · helps with: ${name}`; })
+    .catch(() => { topicLine.textContent = "Tutor · helps with this lesson"; });
 
   function setMode(next) {
     mode = next;
@@ -73,7 +78,7 @@ export async function mountTutor(root, { topic, getContext, onBack }) {
     h("label", { for: "tutor-input", class: "visually-hidden" }, "Ask your tutor"), input, send);
 
   root.append(
-    h("p", { class: "tutor-panel__topic" }, `Tutor · helps with: ${topic}`),
+    topicLine,
     badge, note, log,
     h("div", { class: "chips" },
       h("button", { type: "button", class: "chip", onclick: () => ask("Can I have a hint?") }, "Ask for a hint"),

@@ -5,6 +5,7 @@ import { mountTutor, wireTutorToggle } from "./tutor.js";
 import { repo } from "./repository.js";
 import { banner, clear, h, newId } from "./ui.js";
 
+const wanted = new URLSearchParams(location.search).get("set");
 const stage = document.getElementById("practice-stage");
 const barHolder = document.getElementById("practice-bar");
 let items = [];
@@ -123,7 +124,7 @@ async function openSet(id) {
 }
 
 mountTutor(document.getElementById("tutor-root"), {
-  topic: "Squares and square roots",
+  topic: () => api(`/api/tutor/topic?lesson_id=${encodeURIComponent(wanted ?? "")}`).then((r) => r.topic),
   getContext: () => ({
     screen: "practice",
     current_n: null,
@@ -133,5 +134,4 @@ mountTutor(document.getElementById("tutor-root"), {
   onBack: () => current?.focus(),
 });
 wireTutorToggle();
-const wanted = new URLSearchParams(location.search).get("set");
 if (wanted) openSet(wanted); else showSets();

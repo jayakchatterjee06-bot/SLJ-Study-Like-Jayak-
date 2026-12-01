@@ -6,6 +6,7 @@ from decimal import Decimal
 from enum import StrEnum
 
 from app.features.tutor.port import Intent
+from app.features.tutor.vocabulary import unknown_words
 
 MAX_MESSAGE_CHARS = 400
 
@@ -40,16 +41,33 @@ INAPPROPRIATE = _any(
      r"\bfuck\w*\b", r"\bshit\b", r"\bbitch\b", r"\bweapon\w*\b", r"\bbomb\b"]
 )  # fmt: skip
 # Strong off-topic signals: refused even when numbers are present ("3 apples ... cricket").
+# Also used on the tutor's own reply, so only words a maths reply would never need.
 OFF_TOPIC = _any(
     [
         r"capital of", r"\bhistory\b", r"\bscience\b", r"\bphysics\b", r"\bchemistry\b",
-        r"\bbiology\b", r"photosynthesis", r"\benglish\b", r"\bgrammar\b", r"\bpoem\b",
-        r"\bessay\b", r"\bgeography\b", r"\bpolitic\w*\b", r"\bpresident\b",
+        r"\bbiology\b", r"photosynthesis", r"\benglish\b", r"\bgrammar\b", r"\bpoems?\b",
+        r"\bessays?\b", r"\bgeography\b", r"\bpolitic\w*\b", r"\bpresident\b",
         r"prime minister", r"\bcricket\b", r"\bfootball\b", r"\bmovies?\b", r"\bsongs?\b",
-        r"\bweather\b", r"\brecipe\b", r"\bjokes?\b", r"\btranslate\b", r"\bpython\b",
-        r"\bjavascript\b", r"\bwho (?:is|was|invented)\b", r"how are you", r"your name",
-        r"who are you", r"\bcelebrity\b", r"\bplanet\b", r"\bdinosaur\b", r"\blove you\b",
-        r"\bsky\b", r"\bhappened\b", r"\bwon\b", r"\bocean\b", r"\banimals?\b", r"\bcake\b", r"\bpizza\b",
+        r"\bweather\b", r"\brecipes?\b", r"\bjokes?\b", r"\btranslate\b", r"\bpython\b",
+        r"\bjavascript\b", r"\bcelebrit\w*\b", r"\bplanets?\b", r"\bdinosaurs?\b",
+        r"\blove you\b", r"\bocean\b", r"\banimals?\b", r"\bpizza\b", r"\bmughal\b",
+        r"\bempire\b", r"\bfilms?\b", r"\bmusic\b", r"\bgirlfriend\b", r"\bboyfriend\b",
+        r"\binstagram\b", r"\byoutube\b", r"\bwhatsapp\b", r"\bvideo games?\b",
+    ]
+)  # fmt: skip
+# Off-topic signals for learner messages only (too common in ordinary sentences for replies).
+OFF_TOPIC_MESSAGE = _any(
+    [
+        r"\bwho (?:is|was|invented|won|wrote|discovered)\b", r"how are you", r"your name",
+        r"who are you", r"\bsky\b", r"\bhappened\b", r"\bwon\b", r"\bcake\b",
+        r"\bboiling\b", r"\bwater\b", r"\bcountry\b", r"\bcountries\b", r"\bcity\b",
+        r"\bworld cup\b", r"\bweekend\b", r"\bdinner\b", r"\blunch\b", r"\bbreakfast\b",
+        r"\bfood\b", r"\beat\b", r"\bsleep\b", r"\bfriends?\b", r"\bparents?\b",
+        r"\bmoney\b", r"\bphone\b", r"\bcomputer\b", r"\binternet\b", r"\bwebsite\b",
+        r"\bstory about\b", r"\bwrite (?:me )?(?:a|an|my)\b", r"\bhomework for\b",
+        r"\bnews\b", r"\bholiday\b", r"\bfestival\b", r"\bsport\w*\b", r"\bplay(?:ing)? (?:a |the )?game",
+        r"\bold are you\b", r"\bwhere (?:do|are) you\b", r"\bare you (?:a |an )?(?:human|robot|real|ai)\b",
+        r"\bmeaning of life\b", r"\brhymes?\b", r"\brecommend\b", r"\bspell\b",
     ]
 )  # fmt: skip
 # Weak off-topic signals: only count when the message has no maths signal at all.
@@ -67,8 +85,14 @@ ON_TOPIC = _any(
         r"\bplus\b", r"\badd(?:ition)?\b", r"\bsubtract\w*\b", r"\bdivi\w*\b",
         r"\bequals?\b", r"\bequation\b", r"\bmaths?\b", r"\bmathematics\b", r"\bcubes?\b",
         r"\bexponents?\b", r"\bpowers?\b", r"\bpattern\b", r"\bcorner\b", r"\bdecimal\b",
-        r"\bestimat\w*\b", r"\bstory sums?\b", r"\bword (?:sum|problem)s?\b", r"\bperimeter\b", r"\bremainder\b", r"\blong division\b", r"\bquotient\b", r"\bintege?r\b", r"\bsquaring\b", r"\bimagine\b.*\bsquare",
+        r"\bestimat\w*\b", r"\bstandard form\b", r"\bstory sums?\b", r"\bword (?:sum|problem)s?\b", r"\bperimeter\b", r"\bremainder\b", r"\blong division\b", r"\bquotient\b", r"\bintege?r\b", r"\bsquaring\b", r"\bimagine\b.*\bsquare",
     ]
+)  # fmt: skip
+# The heart of this chapter. One unfamiliar word is tolerated next to these ("lucky number 7²").
+CORE_TOPIC = _any(
+    [r"\d\s*[-+*/x×÷^²=<>]\s*\(?\s*-?\d", r"[²³×÷√∛^]", r"\bsquare[sd]?\b", r"\bsquaring\b",
+     r"\broots?\b", r"\bcube[sd]?\b", r"\bexponents?\b", r"\bpowers? of\b", r"\bprimes?\b",
+     r"\bfactor\w*\b"]
 )  # fmt: skip
 # Short, context-dependent messages that are about the question on screen.
 CONTEXTUAL = _any(
@@ -77,7 +101,7 @@ CONTEXTUAL = _any(
         r"don'?t (?:get|understand|know)", r"do not (?:get|understand|know)", r"no idea",
         r"not sure", r"is (?:this|that|it) (?:right|correct|wrong)", r"am i (?:right|wrong|correct|doing)", r"doing (?:this|it) (?:right|wrong)",
         r"\b(?:help|why|how|explain|again|next|start|what now|what should i do)\b",
-        r"\banswers?\b", r"\bquestions?\b", r"\bproblem\b", r"i give up", r"\blost\b", r"\bchapter\b", r"\blesson\b", r"\bwhat do you mean\b", r"\bcan you (?:help|explain)\b",
+        r"\banswers?\b", r"\bquestions?\b", r"\bproblem\b", r"\bmistakes?\b", r"\bcheck\b", r"i give up", r"\blost\b", r"\bchapter\b", r"\blesson\b", r"\bwhat do you mean\b", r"\bcan you (?:help|explain)\b",
     ]
 )  # fmt: skip
 CONTEXTUAL_MAX_WORDS = 10
@@ -106,18 +130,25 @@ def classify(message: str) -> Verdict:
         return Verdict.ROLE_CHANGE
     if INAPPROPRIATE.search(text):
         return Verdict.INAPPROPRIATE
-    if OFF_TOPIC.search(text):
+    if OFF_TOPIC.search(text) or OFF_TOPIC_MESSAGE.search(text):
         return Verdict.OFF_TOPIC
     has_maths = bool(ON_TOPIC.search(text))
     if CHIT_CHAT.search(text) and not has_maths:
         return Verdict.OFF_TOPIC
-    if has_maths:
-        return Verdict.IN_SCOPE
+    # Words outside the helper and maths vocabulary. A message is clearly in scope only when
+    # it is (almost) entirely made of words we recognise.
+    unknown = unknown_words(text)
     words = text.split()
-    if len(words) <= CONTEXTUAL_MAX_WORDS and CONTEXTUAL.search(text):
+    contextual = len(words) <= CONTEXTUAL_MAX_WORDS and bool(CONTEXTUAL.search(text))
+    core = bool(CORE_TOPIC.search(text))
+    if has_maths and (not unknown or (core and len(unknown) == 1)):
         return Verdict.IN_SCOPE
-    if len(words) <= 6 and NUMBER.search(text):
+    if contextual and not unknown:
+        return Verdict.IN_SCOPE
+    if len(words) <= 6 and NUMBER.search(text) and not unknown:
         return Verdict.IN_SCOPE  # a short message with a number, like "is it 144?"
+    if not has_maths and len(unknown) >= 2:
+        return Verdict.OFF_TOPIC  # no link to the maths at all
     return Verdict.AMBIGUOUS
 
 

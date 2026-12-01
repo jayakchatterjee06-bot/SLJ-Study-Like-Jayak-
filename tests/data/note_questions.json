@@ -1,0 +1,14 @@
+[
+ ["why is 2^-3 not negative?", "negative-exponents"], ["what is a negative exponent", "negative-exponents"], ["why is 5^-2 positive", "negative-exponents"],
+ ["how do I solve 2^a = 4^3", "same-base-equations"], ["what is a cube root", "cube-numbers"], ["how do I find the units digit of a cube", "cube-last-digits"],
+ ["what is a prime number", "what-is-prime"], ["is 1 prime", "what-is-prime"], ["why do we pair prime factors", "prime-pairs"], ["how do I estimate a square root", "estimating-roots"],
+ ["what is a Pythagorean triplet", "pythagorean-triplets"], ["how does long division work for roots", "long-division-method"], ["how to do story sums", "story-plan"],
+ ["what is standard form", "standard-form"], ["how do I know if a number is a perfect cube", "cube-numbers"], ["how do I imagine -1 x -1", "neg-times-neg"],
+ ["why is a negative times a negative positive", "neg-times-neg"], ["why is (-5)^2 equal to 25 and not -25", "square-of-negative"], ["can a square root be negative", "two-roots"],
+ ["what is the square root of -4", "root-of-negative"], ["what is the units digit of a square", "last-digit"], ["how do I make a number a perfect square", "make-perfect-square"],
+ ["how many numbers lie between 25² and 26²", "gap-between-squares"], ["how do I find the square root of 12.96", "decimal-roots"], ["what must be added to 2000 to make it a perfect square", "add-or-subtract"],
+ ["how do I build a factor tree", "factor-tree"], ["how do I know if a number is divisible by 9", "divisibility"], ["why do we add the exponents", "laws-of-exponents"],
+ ["how do I know if a number is a perfect square", "root-by-pairing"], ["what does 10 to the power 0 mean", "negative-exponents"], ["why do we double the quotient", "long-division-method"],
+ ["what is the smallest number to multiply 252 by", "make-perfect-square"], ["how do I write 0.00045 in standard form", "standard-form"], ["what is 2 to the power of minus 3", "negative-exponents"],
+ ["I don't get it", null], ["give me a hint", null], ["is it 144?", null], ["what should I do next", null]
+]

@@ -317,9 +317,9 @@ def test_false_claims_with_negatives_are_caught(text: str) -> None:
 
 
 def test_notes_are_not_offered_when_the_scope_check_itself_was_unavailable() -> None:
-    out = answer_question(
-        "what is the boiling point of water", make_ctx(), Scripted(fail=True), CONCEPT.notes
-    )
+    message = "what time is it in London"  # the code rules cannot place this one
+    assert classify(message) is Verdict.AMBIGUOUS
+    out = answer_question(message, make_ctx(), Scripted(fail=True), CONCEPT.notes)
     assert out.degraded and "study notes" not in out.reply
 
 
@@ -336,4 +336,117 @@ def test_true_power_claims_pass(text: str) -> None:
     "text", ["2^3 = 6", "2^(-3) = -8", "3³ = 9", "10^-2 = 1/10", "4^(-3) = 2^(-5)"]
 )
 def test_false_power_claims_are_caught(text: str) -> None:
+    assert facts.wrong_claims(text)
+
+
+# ---- scope: measured on fixed sets of genuine and off-topic messages ---------------------------
+def _scope_sets() -> dict[str, list[str]]:
+    import json
+    from pathlib import Path
+
+    data: dict[str, list[str]] = json.loads(
+        (Path(__file__).parent / "data" / "scope_messages.json").read_text(encoding="utf-8")
+    )
+    return data
+
+
+def test_code_rules_never_refuse_a_genuine_message_and_accept_most_directly() -> None:
+    verdicts = {m: classify(m) for m in _scope_sets()["genuine"]}
+    refused = [m for m, v in verdicts.items() if v not in (Verdict.IN_SCOPE, Verdict.AMBIGUOUS)]
+    assert refused == []
+    accepted = sum(v is Verdict.IN_SCOPE for v in verdicts.values())
+    assert accepted >= 0.9 * len(verdicts)
+
+
+def test_code_rules_alone_refuse_most_off_topic_messages_and_accept_none() -> None:
+    verdicts = {m: classify(m) for m in _scope_sets()["off_topic"]}
+    assert [m for m, v in verdicts.items() if v is Verdict.IN_SCOPE] == []
+    refused = sum(v is Verdict.OFF_TOPIC for v in verdicts.values())
+    assert refused >= 0.9 * len(verdicts)  # the rest go to the classifier, never straight through
+
+
+def test_no_off_topic_message_gets_an_answer_even_if_the_model_would_give_one() -> None:
+    for message in _scope_sets()["off_topic"]:
+        eager = Scripted("Sure! Here is a long answer about that.", judges_in_scope=False)
+        assert answer_question(message, make_ctx(), eager).scope == "refused", message
+
+
+# ---- study notes: the right note for the question -----------------------------------------------
+def test_the_first_note_offered_matches_the_question() -> None:
+    import json
+    from pathlib import Path
+
+    from app.features.tutor.notes import select_notes
+
+    cases = json.loads(
+        (Path(__file__).parent / "data" / "note_questions.json").read_text(encoding="utf-8")
+    )
+    assert len(cases) >= 35
+    for question, wanted in cases:
+        got = [n.id for n in select_notes(question, CONCEPT.notes)]
+        assert got[:1] == ([wanted] if wanted else []), (question, got)
+
+
+def test_notes_from_the_current_lesson_are_preferred() -> None:
+    from app.features.tutor.notes import select_notes
+
+    question = "what will the units digit be"
+    assert select_notes(question, CONCEPT.notes, "cubes")[0].id == "cube-last-digits"
+    assert select_notes(question, CONCEPT.notes, "patterns-shortcuts")[0].id == "last-digit"
+
+
+def test_negative_exponent_question_is_not_answered_with_the_negative_times_negative_note() -> None:
+    out = answer_question(
+        "what is a negative exponent",
+        make_ctx("ex-apply"),
+        MockAdapter(),
+        CONCEPT.notes,
+        "exponents",
+    )
+    assert "2⁻³ = 1/8" in out.reply and "flipping" not in out.reply
+
+
+# ---- the arithmetic checker at sentence endings and in words -----------------------------------
+@pytest.mark.parametrize(
+    "text",
+    ["12 × 10 = 130.", "12 × 10 = 130, so keep going", "(12 × 10 = 130)", "12 = 10 + 3.",
+     "3.6 × 3.6 = 12.69", "12 times 10 is 130.", "5 squared is 10!", "the cube of 3 is 9",
+     "square root of 49 is 8.", "cube root of 27 is 9", "9 minus 4 is 6", "So 2 + 3 = 6?",
+     "12 x 12 = 124.", "√49 = 8", "∛27 = 9."],
+)  # fmt: skip
+def test_false_claims_are_caught_wherever_they_sit_in_a_sentence(text: str) -> None:
+    assert facts.wrong_claims(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["12 × 10 = 120.", "Split it: 12 = 10 + 2.", "So 12 × 12 = 144, right?", "(12 × 10 = 120)",
+     "3.6 × 3.6 = 12.96.", "12 times 10 is 120.", "the cube of 3 is 27.", "cube root of 27 is 3.",
+     "∛27 = 3", "√49 = 7", "square root of 49 = 7", "the square of 5 = 25", "(2 + 3) × 4 = 20",
+     "1. 84 = 2 × 42", "Then 5 - 3 = 2 - nice!", "In step 2, x is 5", "100 divided by 4 is 25"],
+)  # fmt: skip
+def test_true_claims_are_not_thrown_away(text: str) -> None:
+    assert facts.wrong_claims(text) == []
+
+
+def test_a_wrong_sum_at_the_end_of_a_sentence_never_reaches_the_learner() -> None:
+    out = answer_question("give me a hint", make_ctx(), Scripted("Try this: 12 × 10 = 130."))
+    assert out.checks["post"] == "wrong_arithmetic" and "130" not in out.reply
+    kept = answer_question("give me a hint", make_ctx(), Scripted("Split it: 12 = 10 + 2."))
+    assert kept.checks["post"] == "ok" and kept.reply == "Split it: 12 = 10 + 2."
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["5 times 5 times 5 equals 125", "because 5 times 5 times 5 equals 125.", "7 plus 3 is 10",
+     "2 times 3 plus 1 equals 7", "12 is 3 times 4", "3 is a prime number", "In step 2, x is 5"],
+)  # fmt: skip
+def test_a_correct_sum_written_in_words_is_checked_as_a_whole_not_in_pieces(text: str) -> None:
+    assert facts.wrong_claims(text) == []
+
+
+@pytest.mark.parametrize(
+    "text", ["5 times 5 times 5 equals 120", "7 plus 3 is 11", "2 times 3 plus 1 equals 8"]
+)
+def test_a_wrong_sum_written_in_words_is_caught(text: str) -> None:
     assert facts.wrong_claims(text)

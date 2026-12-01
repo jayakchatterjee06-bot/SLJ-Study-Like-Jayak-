@@ -82,9 +82,20 @@ class Note(_Strict):
 
     id: str
     title: str
-    keywords: list[str] = Field(min_length=1)
+    keywords: list[str] = Field(min_length=1)  # phrases; longer phrases count for more
+    patterns: list[str] = Field(default_factory=list)  # regular expressions, for symbols
+    lessons: list[str] = Field(default_factory=list)  # lessons this note belongs to
     text: str
     check: list[str] = Field(default_factory=list)  # arithmetic facts, verified in tests
+
+    @model_validator(mode="after")
+    def _patterns_compile(self) -> Self:
+        for pattern in self.patterns:
+            try:
+                re.compile(pattern)
+            except re.error as error:
+                raise ValueError(f"note {self.id!r}: bad pattern {pattern!r}") from error
+        return self
 
 
 class AssessmentItem(_Strict):
@@ -293,6 +304,9 @@ class Concept(_Strict):
         if sum(1 for i in self.items if i.role == "practice") < 4:
             raise ValueError("need at least 4 practice items")
         del practice_per_lesson
+        for note in self.notes:
+            if set(note.lessons) - set(lesson_ids):
+                raise ValueError(f"note {note.id!r} names an unknown lesson")
         declared = {m.id for m in self.misconceptions}
         for item in self.items:
             tags = [r.tag for r in item.misconceptions] + [

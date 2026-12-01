@@ -4,41 +4,62 @@ import { repo } from "./repository.js";
 import { banner, clear, h, s } from "./ui.js";
 
 const root = document.getElementById("progress-root");
-const SET_NAMES = { squares: "Squares", "square-roots": "Square roots", "prime-factors": "Prime factors", "pairing-roots": "Roots by pairing", "perfect-square-fix": "Making a perfect square", warmup: "Warm-up", patterns: "Patterns", roots: "Roots" };
 const fmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short" });
 
+// One chart for the subject. Each lesson's sessions are joined by their own line, so sessions
+// on different lessons are never drawn as one trend. Lesson names sit under the sessions they
+// cover and are shortened to fit, so labels cannot overlap.
 function chart(points) {
   const W = 900;
-  const H = 320;
+  const H = 340;
   const L = 64;
-  const R = 90;
+  const R = 40;
   const T = 24;
-  const B = 64;
-  const x = (i) => (points.length === 1 ? (L + W - R) / 2 : L + (i * (W - L - R)) / (points.length - 1));
+  const B = 84;
+  const n = points.length;
+  const step = n > 1 ? (W - L - R) / (n - 1) : W - L - R;
+  const x = (i) => (n === 1 ? (L + W - R) / 2 : L + i * step);
   const y = (value) => T + (1 - value) * (H - T - B);
   const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-labelledby": "curve-title curve-desc" },
-    s("title", { id: "curve-title" }, "Learning curve for square numbers"),
-    s("desc", { id: "curve-desc" }, points.map((p, i) => `Session ${i + 1}: ${Math.round(p.accuracy * 100)} percent right on the first try.`).join(" ")));
+    s("title", { id: "curve-title" }, "Learning curve: answers right on the first try, by practice session"),
+    s("desc", { id: "curve-desc" }, points.map((p, i) => `Session ${i + 1}, ${p.topic}: ${Math.round(p.accuracy * 100)} percent right on the first try.`).join(" ")));
   [0, 0.5, 1].forEach((tick) => {
     svg.append(s("line", { class: "chart-axis", x1: L, x2: W - R, y1: y(tick), y2: y(tick) }),
       s("text", { class: "chart-label", x: L - 8, y: y(tick) + 4, "text-anchor": "end" }, `${tick * 100}%`));
   });
-  if (points.length > 1) {
-    svg.append(s("polyline", { class: "chart-line", points: points.map((p, i) => `${x(i)},${y(p.accuracy)}`).join(" ") }));
+  const byLesson = new Map();
+  points.forEach((p, i) => { if (!byLesson.has(p.group)) byLesson.set(p.group, []); byLesson.get(p.group).push(i); });
+  for (const indexes of byLesson.values()) {
+    if (indexes.length > 1) svg.append(s("polyline", { class: "chart-line", points: indexes.map((i) => `${x(i)},${y(points[i].accuracy)}`).join(" ") }));
   }
+  const every = Math.max(1, Math.ceil(28 / Math.max(step, 1)));
   points.forEach((p, i) => {
-    svg.append(s("circle", { class: "chart-point", cx: x(i), cy: y(p.accuracy), r: 7 }),
-      s("text", { class: "chart-label", x: x(i), y: H - 36, "text-anchor": "middle" }, fmt.format(new Date(p.date))),
-      s("text", { class: "chart-label", x: x(i), y: H - 14, "text-anchor": "middle" }, p.topic));
+    const dot = s("circle", { class: "chart-point", cx: x(i), cy: y(p.accuracy), r: 7 }, s("title", {}, `Session ${i + 1}: ${p.topic}, ${p.first_try_correct} of ${p.items}`));
+    svg.append(dot);
+    if (i % every === 0) svg.append(s("text", { class: "chart-label chart-label--tick", x: x(i), y: H - B + 22, "text-anchor": "middle" }, String(i + 1)));
   });
+  // Lesson names under each run of consecutive sessions on the same lesson.
+  let start = 0;
+  for (let i = 1; i <= n; i += 1) {
+    if (i < n && points[i].group === points[start].group) continue;
+    const from = n === 1 ? L : Math.max(L - 20, x(start) - step / 2);
+    const to = n === 1 ? W - R : Math.min(W - R + 20, x(i - 1) + step / 2);
+    const room = Math.floor((to - from - 12) / 7.5);
+    const name = points[start].topic;
+    const label = name.length <= room ? name : room >= 5 ? `${name.slice(0, room - 1).trimEnd()}…` : "";
+    svg.append(s("line", { class: "chart-axis chart-run", x1: from + 6, x2: to - 6, y1: H - B + 34, y2: H - B + 34 }));
+    if (label) svg.append(s("text", { class: "chart-label chart-label--run", x: (from + to) / 2, y: H - B + 52, "text-anchor": "middle" }, label, s("title", {}, name)));
+    start = i;
+  }
+  svg.append(s("text", { class: "chart-label", x: (L + W - R) / 2, y: H - 8, "text-anchor": "middle" }, "Practice sessions, oldest to newest"));
   return svg;
 }
 
 function table(points) {
   return h("table", { class: "data-table" },
-    h("thead", {}, h("tr", {}, ["Session", "Date", "Set", "Right first try", "Hints used"].map((t) => h("th", { scope: "col" }, t)))),
+    h("thead", {}, h("tr", {}, ["Session", "Date", "Lesson", "Right first try", "Hints used"].map((t) => h("th", { scope: "col" }, t)))),
     h("tbody", {}, points.map((p, i) => h("tr", {},
-      h("td", {}, String(i + 1)), h("td", {}, fmt.format(new Date(p.date))), h("td", {}, SET_NAMES[p.group] ?? ""),
+      h("td", {}, String(i + 1)), h("td", {}, fmt.format(new Date(p.date))), h("td", {}, p.topic),
       h("td", {}, `${p.first_try_correct} of ${p.items} (${Math.round(p.accuracy * 100)}%)`), h("td", {}, String(p.hints))))));
 }
 
@@ -71,7 +92,7 @@ async function load() {
       repo.persistent ? null : banner("info", "Progress will not be kept.", "This browser is blocking storage, so progress is only kept until you close the page."),
       points.length
         ? h("figure", { class: "chart-frame" }, chart(points),
-            h("figcaption", {}, "Answers right on the first try in each practice set."),
+            h("figcaption", {}, "Answers right on the first try in each practice session. Lines join sessions on the same lesson."),
             h("details", {}, h("summary", {}, "View as a table"), table(points)))
         : h("div", { class: "state panel" }, h("h2", {}, "Your curve will appear after practice"),
             h("p", { class: "muted" }, "Finish a practice set of at least four questions and your first point appears here."),

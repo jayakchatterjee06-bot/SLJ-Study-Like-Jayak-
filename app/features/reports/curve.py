@@ -26,7 +26,11 @@ class Attempt:
     group: str = ""
 
 
-def build_curve(attempts: list[Attempt]) -> list[dict[str, Any]]:
+def build_curve(
+    attempts: list[Attempt], titles: dict[str, str] | None = None
+) -> list[dict[str, Any]]:
+    """One point per practice session. `titles` maps a lesson id to its title."""
+    titles = titles or {}
     by_session: dict[str, list[Attempt]] = defaultdict(list)
     for attempt in attempts:
         if attempt.source == "practice":
@@ -50,8 +54,8 @@ def build_curve(attempts: list[Attempt]) -> list[dict[str, Any]]:
                 "accuracy": round(sum(1 for a in first if a.correct) / len(first), 3),
                 # Hints used on each question, counting hints taken after a wrong first try.
                 "hints": sum(max(a.hints_used for a in v) for v in per_item.values()),
-                "topic": "Squares and roots",
                 "group": first[0].group,
+                "topic": titles.get(first[0].group, first[0].group or "Practice"),
             }
         )
     return sorted(points, key=lambda p: str(p["date"]))
@@ -69,8 +73,13 @@ def _top_misconception(attempts: list[Attempt], session_ids: list[str]) -> str |
 
 
 def build_report(
-    attempts: list[Attempt], points: list[dict[str, Any]], misconceptions: dict[str, str]
+    attempts: list[Attempt],
+    points: list[dict[str, Any]],
+    misconceptions: dict[str, str],
+    lesson_order: list[tuple[str, str]] | None = None,
 ) -> dict[str, Any]:
+    """A short report on the most recent session, compared only with earlier sessions of the
+    SAME lesson. Sessions on different lessons are different work, not one trend."""
     if not points:
         return {
             "headline": "No practice yet.",
@@ -79,42 +88,54 @@ def build_report(
             "next_steps": ["Try a practice session. Your curve starts after your first one."],
         }
     last = points[-1]
+    topic = str(last["topic"])
+    same = [p for p in points if p["group"] == last["group"]]
     tally = f"{last['first_try_correct']} of {last['items']} right on the first try"
-    recent = [str(p["session_id"]) for p in points[-2:]]
-    tag = _top_misconception(attempts, recent)
+    tag = _top_misconception(attempts, [str(p["session_id"]) for p in same[-2:]])
     next_steps: list[str] = []
     if tag:
         meaning = misconceptions.get(tag, tag).rstrip(".").lower()
         next_steps.append(
-            f"One mix-up came up more than once: {meaning}. "
-            "The Interact step of the lesson shows the difference."
+            f'One mix-up came up more than once: {meaning}. The lesson "{topic}" explains it.'
         )
     improved: list[str] = []
     flat: list[str] = []
-    if len(points) == 1:
-        headline = f"First practice session: {tally}."
-        flat.append("One session is a starting point, not a trend. Practise again to see a curve.")
+    if len(same) == 1:
+        headline = f"{topic}: first practice session, {tally}."
+        flat.append(
+            "One session on a lesson is a starting point, not a trend. "
+            "Practise this lesson again to see how it moves."
+        )
     else:
-        previous = points[-2]
+        previous = same[-2]
         delta = float(last["accuracy"]) - float(previous["accuracy"])
         if delta >= CHANGE_THRESHOLD:
-            headline = f"Moving up: {tally}."
-            improved.append("You got more right on the first try than in your last session.")
+            headline = f"{topic}: moving up, {tally}."
+            improved.append(
+                "You got more right on the first try than in your last session on this lesson."
+            )
         elif delta <= -CHANGE_THRESHOLD:
-            headline = f"A dip this time: {tally}."
-            flat.append("Fewer right on the first try than last session. One session can be off.")
+            headline = f"{topic}: a dip this time, {tally}."
+            flat.append(
+                "Fewer right on the first try than in your last session on this lesson. "
+                "One session can be off."
+            )
         else:
-            headline = f"Steady: {tally}."
-            flat.append("About the same as your last session.")
+            headline = f"{topic}: steady, {tally}."
+            flat.append("About the same as your last session on this lesson.")
         if int(last["hints"]) < int(previous["hints"]):
-            improved.append("You used fewer hints than last time.")
+            improved.append("You used fewer hints than last time on this lesson.")
+    practised = {str(p["group"]) for p in points}
+    upcoming = [title for key, title in (lesson_order or []) if key not in practised]
     if float(last["accuracy"]) >= STEADY_LEVEL and not tag:
-        next_steps.append(
-            "Squares and square roots look solid. More topics come in later versions."
-        )
+        if upcoming:
+            next_steps.append(f"This lesson looks solid. Next lesson to try: {upcoming[0]}.")
+        else:
+            next_steps.append("This lesson looks solid, and you have practised every lesson.")
     elif not tag:
         next_steps.append(
-            "Practise again after a break, starting with questions where you used hints."
+            "Practise this lesson again after a break, starting with the questions where you "
+            "used hints."
         )
     return {
         "headline": headline,

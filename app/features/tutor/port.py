@@ -28,7 +28,7 @@ class Turn:
 
 @dataclass(frozen=True)
 class TutorContext:
-    topic: str
+    topic: str  # what the tutor helps with right now: the lesson, or the chapter
     objective: str
     mental_model: str
     screen: str
@@ -40,6 +40,7 @@ class TutorContext:
     recent_attempts: tuple[AttemptSummary, ...] = ()
     history: tuple[Turn, ...] = ()
     notes: tuple[Note, ...] = ()  # authored notes matched to the question: the source of truth
+    chapter: str = ""  # the wider chapter; closely related questions from it are in scope
 
 
 @dataclass(frozen=True)

@@ -103,20 +103,22 @@ function superscriptInt(k) {
 export function numberLineSvg(N, a = Math.floor(Math.sqrt(N))) {
   const lo = a * a;
   const hi = (a + 1) * (a + 1);
-  const W = 560;
-  const x = (v) => 40 + ((Math.min(Math.max(v, lo), hi) - lo) / (hi - lo)) * (W - 80);
+  const W = 640;
+  const M = 110; // room on each side for long labels such as "83² = 6889"
+  const x = (v) => M + ((Math.min(Math.max(v, lo), hi) - lo) / (hi - lo)) * (W - 2 * M);
   const inside = N >= lo && N < hi;
   const svg = s("svg", { class: "illus-svg illus-svg--wide numline", viewBox: `0 0 ${W} 130`, role: "img",
     "aria-label": `${N} on a number line between ${a}² = ${lo} and ${a + 1}² = ${hi}` });
-  svg.append(s("line", { class: "numline-axis", x1: 40, x2: W - 40, y1: 60, y2: 60 }));
+  svg.append(s("line", { class: "numline-axis", x1: M, x2: W - M, y1: 60, y2: 60 }));
   [[lo, `${a}² = ${lo}`], [hi, `${a + 1}² = ${hi}`]].forEach(([v, label]) => {
     svg.append(s("circle", { class: "pair-dot", cx: x(v), cy: 60, r: 8 }), s("text", { class: "pair-text", x: x(v), y: 92, "text-anchor": "middle" }, label));
   });
   svg.append(s("circle", { class: "numline-mark", cx: x(N), cy: 60, r: 10 }), s("text", { class: "pair-text", x: x(N), y: 36, "text-anchor": "middle" }, inside ? String(N) : `${N} (outside)`));
   if (inside) {
+    // The two notes sit on their own row, each on its side of the marked number.
     svg.append(
-      s("text", { class: "numline-note", x: (40 + x(N)) / 2, y: 118, "text-anchor": "middle" }, `subtract ${N - lo}`),
-      s("text", { class: "numline-note", x: (x(N) + W - 40) / 2, y: 118, "text-anchor": "middle" }, `add ${hi - N}`));
+      s("text", { class: "numline-note", x: Math.min((M + x(N)) / 2, x(N) - 8), y: 120, "text-anchor": "end" }, `subtract ${N - lo}`),
+      s("text", { class: "numline-note", x: Math.max((x(N) + W - M) / 2, x(N) + 8), y: 120, "text-anchor": "start" }, `add ${hi - N}`));
   }
   return svg;
 }

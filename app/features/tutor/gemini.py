@@ -106,6 +106,7 @@ class GeminiAdapter:
     def _context_block(ctx: TutorContext) -> str:
         item = ctx.item
         lines = [
+            f"Chapter (questions from anywhere in it are in scope): {ctx.chapter or ctx.topic}",
             f"Objective: {ctx.objective}",
             f"Mental model: {ctx.mental_model}",
             f"Screen: {ctx.screen}; lesson stage: {ctx.stage or 'n/a'}",

@@ -59,9 +59,13 @@ def _degraded(ctx: TutorContext, adapter: TutorPort) -> TutorOutcome:
 
 
 def answer_question(
-    message: str, ctx: TutorContext, adapter: TutorPort, notes: list[Note] | None = None
+    message: str,
+    ctx: TutorContext,
+    adapter: TutorPort,
+    notes: list[Note] | None = None,
+    lesson_id: str | None = None,
 ) -> TutorOutcome:
-    ctx = replace(ctx, notes=select_notes(message, notes or []))
+    ctx = replace(ctx, notes=select_notes(message, notes or [], lesson_id))
     verdict = classify(message)
     checks = {"pre": "ok"}
     if verdict is Verdict.AMBIGUOUS:
