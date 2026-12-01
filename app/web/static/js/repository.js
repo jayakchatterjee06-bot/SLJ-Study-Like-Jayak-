@@ -3,7 +3,14 @@
 // class later without touching the screens. Interface: data, save(), addAttempt(a),
 // recentAttempts(n), lessonData(id), itemState(key), saveItemState(key, state), practiceSet(id), reset(),
 // persistent.
-const KEY = "slj.progress.v1";
+import { getChoice } from "./choice.js";
+
+// Progress is kept separately for each chapter and grade level. The first chapter at Grade 8 keeps
+// the original key, so progress saved before levels existed is still there.
+const choice = getChoice();
+const KEY = !choice || (choice.chapter === "squares-cubes-exponents" && choice.grade === "8")
+  ? "slj.progress.v1"
+  : `slj.progress.v1.${choice.chapter}.${choice.grade}`;
 
 function fresh() {
   return {

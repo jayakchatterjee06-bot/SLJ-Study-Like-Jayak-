@@ -45,7 +45,8 @@ class CatalogChapter(_Strict):
     kind: Literal["textbook", "extra"]
     books: list[GradeId] = Field(default_factory=list)  # which textbooks have this chapter
     levels: dict[GradeId, Status]
-    content_id: str | None = None  # the content pack behind a ready level
+    # For each ready level, the content file (relative to content/) that teaches it.
+    content: dict[GradeId, str] = Field(default_factory=dict)
 
 
 class Catalog(_Strict):
@@ -66,8 +67,12 @@ class Catalog(_Strict):
                 raise ValueError(f"chapter {chapter.id!r}: unknown category")
             if set(chapter.levels) != grades:
                 raise ValueError(f"chapter {chapter.id!r}: it needs a status for every grade")
-            if "ready" in chapter.levels.values() and not chapter.content_id:
+            ready = {g for g, status in chapter.levels.items() if status == "ready"}
+            if set(chapter.content) != ready:
                 raise ValueError(f"chapter {chapter.id!r}: a ready level needs its content")
+            for path in chapter.content.values():
+                if not (CATALOG_PATH.parent / path).is_file():
+                    raise ValueError(f"chapter {chapter.id!r}: content file {path!r} is missing")
             if (chapter.kind == "extra") != (not chapter.books):
                 raise ValueError(f"chapter {chapter.id!r}: extra topics have no textbook")
         return self

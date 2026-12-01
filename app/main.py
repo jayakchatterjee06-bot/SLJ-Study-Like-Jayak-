@@ -1,19 +1,26 @@
 """FastAPI entry point. Run with: uvicorn app.main:app --reload --port 8001"""
 
 from pathlib import Path
+from typing import Annotated
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Cookie, Depends, FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from app.api import router as api_router
 from app.config import get_settings
-from app.features.curriculum.loader import get_square_numbers
+from app.features.curriculum.selection import current_pack, select_from_cookie
 
 WEB_DIR = Path(__file__).parent / "web"
 
-app = FastAPI(title="SLJ (Study Like Jayak)")
+
+async def _select_pack(slj_choice: Annotated[str | None, Cookie()] = None) -> None:
+    """Remember, for this request, which chapter and level the learner picked on the home page."""
+    select_from_cookie(slj_choice)
+
+
+app = FastAPI(title="SLJ (Study Like Jayak)", dependencies=[Depends(_select_pack)])
 app.include_router(api_router)
 app.mount("/static", StaticFiles(directory=WEB_DIR / "static"), name="static")
 templates = Jinja2Templates(directory=WEB_DIR / "templates")
@@ -22,7 +29,7 @@ templates = Jinja2Templates(directory=WEB_DIR / "templates")
 def _page(
     request: Request, template: str, nav: str, extra: dict[str, object] | None = None
 ) -> HTMLResponse:
-    pack = get_square_numbers()
+    pack = current_pack()
     context = {
         "nav": nav,
         "pack": pack,
@@ -50,7 +57,7 @@ def lesson_redirect() -> RedirectResponse:
 
 @app.get("/lesson/{lesson_id}", response_class=HTMLResponse)
 def lesson(request: Request, lesson_id: str) -> HTMLResponse:
-    if get_square_numbers().concept.lesson(lesson_id) is None:
+    if current_pack().concept.lesson(lesson_id) is None:
         raise HTTPException(404, "unknown lesson")
     return _page(request, "lesson.html", "learn", {"lesson_id": lesson_id})
 

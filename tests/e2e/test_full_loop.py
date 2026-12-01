@@ -1055,9 +1055,11 @@ def test_home_asks_subject_then_chapter_then_level_and_opens_the_chapter(
     pick(page, "squares-cubes-exponents")
     press_continue(page)
     expect(page.get_by_role("heading", name="What level would you like?")).to_be_visible()
-    page.locator('.wcard[data-key="7"]').click(force=True)  # not written yet
     expect(page.get_by_role("button", name="Continue")).to_be_disabled()
+    pick(page, "7")
+    expect(page.get_by_role("button", name="Continue")).to_be_enabled()
     pick(page, "8")
+    expect(page.locator('.wcard[data-key="7"]')).to_have_attribute("aria-pressed", "false")
     press_continue(page)
     expect(page).to_have_url(f"{base_url}/learn")
     expect(page.locator("#choice-chip")).to_contain_text("Squares, cubes and exponents · Grade 8")
@@ -1132,3 +1134,78 @@ def test_home_cards_fit_an_ipad_in_both_directions(
         expect(page.get_by_role("heading", name="What level would you like?")).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth - window.innerWidth") <= 0
     browser.close()
+
+
+# ---- the two levels of a chapter ---------------------------------------------------------------
+def choose_level(page: Page, base_url: str, grade: str) -> None:
+    page.goto(base_url)
+    pick(page, "maths")
+    press_continue(page)
+    pick(page, "squares-cubes-exponents")
+    press_continue(page)
+    pick(page, grade)
+    press_continue(page)
+    expect(page).to_have_url(f"{base_url}/learn")
+
+
+def test_grade_7_opens_a_lighter_path_and_keeps_its_own_progress(page: Page, base_url: str) -> None:
+    choose_level(page, base_url, "7")
+    expect(page.locator("#choice-chip")).to_contain_text("Grade 7")
+    expect(page.locator(".path-item")).to_have_count(4)
+    expect(page.get_by_text("Exponents and powers")).to_be_visible()
+    page.goto(f"{base_url}/practice?set=squares")
+    prompt = page.locator(".item-prompt").inner_text().strip()
+    page.get_by_label("Your answer").fill(answer_for(prompt)) if not answer_for(prompt).startswith(
+        "choice:"
+    ) else page.locator(f'input[value="{answer_for(prompt)[7:]}"]').check()
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Correct.")).to_be_visible()
+    seven = page.evaluate(
+        "JSON.parse(localStorage.getItem('slj.progress.v1.squares-cubes-exponents.7')).attempts.length"
+    )
+    assert seven == 1
+    assert page.evaluate("localStorage.getItem('slj.progress.v1')") is None  # Grade 8 is untouched
+    choose_level(page, base_url, "8")
+    expect(page.locator(".path-item")).to_have_count(11)
+    expect(page.locator("#choice-chip")).to_contain_text("Grade 8")
+
+
+def test_grade_7_exponents_lesson_with_the_powers_lab(page: Page, base_url: str) -> None:
+    choose_level(page, base_url, "7")
+    page.goto(f"{base_url}/lesson/exponents")
+    nxt = page.get_by_role("button", name="Next step")
+    expect(nxt).to_be_disabled()
+    page.get_by_role("button", name="More first power").click()
+    expect(page.locator(".readout")).to_contain_text("2⁴ × 2² = (2 × 2 × 2 × 2) × (2 × 2) = 2⁶")
+    nxt.click()
+    page.locator('input[value="b"]').check()
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Why it works")).to_be_visible()
+    nxt.click()
+    expect(nxt).to_be_disabled()
+    page.get_by_role("button", name="More second power").click()
+    page.get_by_role("button", name="A power of a power").click()
+    expect(page.locator(".readout")).to_contain_text("groups of 2")
+    page.get_by_role("button", name="More groups").click()
+    expect(nxt).to_be_enabled()
+    nxt.click()
+    expect(page.locator(".theory-block").first).to_be_visible()
+    assert page.locator(".theory-block").count() >= 3
+    expect(page.get_by_text("Multiplying powers with the same base")).to_be_visible()
+    assert "negative" not in page.locator("#stage-panel").inner_text().lower()  # none at Grade 7
+    nxt.click()
+    page.get_by_label("Your answer").fill("7")
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Correct.")).to_be_visible()
+    nxt.click()
+    page.get_by_label("I mostly get it").check()
+    page.get_by_role("button", name="Finish").click()
+    expect(page.get_by_text("Lesson complete")).to_be_visible()
+
+
+def test_grade_7_cubes_only_builds_cubes(page: Page, base_url: str) -> None:
+    choose_level(page, base_url, "7")
+    page.goto(f"{base_url}/lesson/cubes")
+    expect(page.get_by_role("button", name="Group in threes")).to_have_count(0)
+    page.get_by_role("button", name="Make the cube one bigger").click()
+    expect(page.get_by_role("button", name="Next step")).to_be_enabled()

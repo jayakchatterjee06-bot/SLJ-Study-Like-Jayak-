@@ -8,8 +8,8 @@ from pydantic import BaseModel, Field
 
 from app.config import Settings, get_settings
 from app.features.curriculum.catalog import get_catalog
-from app.features.curriculum.loader import get_square_numbers
 from app.features.curriculum.models import AssessmentItem, Concept, Lesson
+from app.features.curriculum.selection import current_pack
 from app.features.interactive_models import long_division as ld
 from app.features.lesson_runtime import machine
 from app.features.mastery.engine import LessonMastery, lesson_mastery
@@ -30,7 +30,7 @@ router = APIRouter(prefix="/api")
 
 
 def _item(item_id: str) -> AssessmentItem:
-    item = get_square_numbers().concept.item(item_id)
+    item = current_pack().concept.item(item_id)
     if item is None:
         raise HTTPException(404, "unknown question")
     return item
@@ -49,7 +49,7 @@ def _lesson_summary(lesson: Lesson) -> dict[str, Any]:
 
 @router.get("/lessons")
 def list_lessons() -> dict[str, Any]:
-    concept = get_square_numbers().concept
+    concept = current_pack().concept
     waiting = {
         p.id: sum(1 for i in concept.items if i.group == p.id and i.role == "practice")
         for p in concept.planned_lessons
@@ -66,7 +66,7 @@ def list_lessons() -> dict[str, Any]:
 
 @router.get("/lessons/{lesson_id}")
 def get_lesson(lesson_id: str) -> dict[str, Any]:
-    concept = get_square_numbers().concept
+    concept = current_pack().concept
     lesson = concept.lesson(lesson_id)
     if lesson is None:
         raise HTTPException(404, "unknown lesson")
@@ -138,20 +138,18 @@ def catalog() -> dict[str, Any]:
 # ---- practice -----------------------------------------------------------------------------
 @router.get("/practice/sets")
 def practice_sets() -> dict[str, Any]:
-    return {"sets": practice.set_list(get_square_numbers().concept)}
+    return {"sets": practice.set_list(current_pack().concept)}
 
 
 @router.get("/practice/items")
 def practice_items(group: str = "squares", ids: str = "", think: str = "") -> dict[str, Any]:
     if ids:  # a plan saved on the device: the same questions, in the same order
-        found = [get_square_numbers().concept.item(i) for i in ids.split(",")[:20] if i]
+        found = [current_pack().concept.item(i) for i in ids.split(",")[:20] if i]
         if not found or any(x is None or x.role != "practice" for x in found):
             raise HTTPException(404, "unknown questions")
         asks = set(think.split(","))
         return {"items": [practice.public_item(x, x.id in asks) for x in found if x is not None]}
-    items = [
-        i for i in get_square_numbers().concept.items if practice.is_regular(i) and i.group == group
-    ]
+    items = [i for i in current_pack().concept.items if practice.is_regular(i) and i.group == group]
     if not items:
         raise HTTPException(404, "unknown set")
     return {"items": [practice.public_item(i) for i in items]}
@@ -200,7 +198,7 @@ def practice_reveal(request: FlagRequest) -> dict[str, Any]:
 @router.post("/practice/remember")
 def practice_remember(request: FlagRequest) -> dict[str, Any]:
     """The "remember this answer" card for a question whose answer comes back later."""
-    body = practice.remember(get_square_numbers().concept, request.item_id)
+    body = practice.remember(current_pack().concept, request.item_id)
     if body is None:
         raise HTTPException(404, "nothing to remember here")
     return body
@@ -209,7 +207,7 @@ def practice_remember(request: FlagRequest) -> dict[str, Any]:
 @router.post("/practice/remind")
 def practice_remind(request: FlagRequest) -> dict[str, Any]:
     """A reminder of a remembered value, at the small cost of a "hint used" mark."""
-    body = practice.remind(get_square_numbers().concept, request.item_id)
+    body = practice.remind(current_pack().concept, request.item_id)
     if body is None:
         raise HTTPException(404, "no remembered value for this question")
     return body
@@ -307,7 +305,7 @@ def _remembered_values(concept: Concept, item: AssessmentItem | None) -> tuple[s
 
 
 def _tutor_context(request: TutorRequest) -> TutorContext:
-    concept = get_square_numbers().concept
+    concept = current_pack().concept
     item = concept.item(request.item_id) if request.item_id else None
     lesson = concept.lesson(request.lesson_id or (item.group if item else ""))
     return TutorContext(
@@ -337,7 +335,7 @@ def _tutor_context(request: TutorRequest) -> TutorContext:
 def tutor(
     request: TutorRequest, adapter: Annotated[TutorPort, Depends(get_adapter)]
 ) -> dict[str, Any]:
-    concept = get_square_numbers().concept
+    concept = current_pack().concept
     item = concept.item(request.item_id) if request.item_id else None
     lesson_id = request.lesson_id or (item.group if item else None)
     outcome = answer_question(
@@ -355,7 +353,7 @@ def tutor(
 @router.get("/tutor/topic")
 def tutor_topic(lesson_id: str | None = None) -> dict[str, str]:
     """What the tutor helps with on this screen, so the panel header can say so."""
-    concept = get_square_numbers().concept
+    concept = current_pack().concept
     lesson = concept.lesson(lesson_id or "")
     return {"topic": lesson.title if lesson else concept.title, "chapter": concept.title}
 
@@ -437,7 +435,7 @@ def _attempts(records: list[ReportAttempt]) -> list[Attempt]:
 @router.post("/report")
 def report(request: ReportRequest) -> dict[str, Any]:
     attempts = _attempts(request.attempts)
-    concept = get_square_numbers().concept
+    concept = current_pack().concept
     order = [(lesson.id, lesson.title) for lesson in concept.lessons]
     points = build_curve(attempts, dict(order), {i.id: i for i in concept.items})
     labels = {m.id: m.summary for m in concept.misconceptions}
@@ -485,7 +483,7 @@ def _mastery_body(m: LessonMastery, names: dict[str, str]) -> dict[str, Any]:
 
 
 def _all_mastery(request: MasteryRequest) -> dict[str, LessonMastery]:
-    concept = get_square_numbers().concept
+    concept = current_pack().concept
     items = {i.id: i for i in concept.items}
     attempts = _attempts(request.attempts)
     started = set(request.started) | set(request.completed)
@@ -497,7 +495,7 @@ def _all_mastery(request: MasteryRequest) -> dict[str, LessonMastery]:
 
 @router.post("/mastery")
 def mastery(request: MasteryRequest) -> dict[str, Any]:
-    concept = get_square_numbers().concept
+    concept = current_pack().concept
     states = _all_mastery(request)
     mixups = {m.id: m.summary for m in concept.misconceptions}
     names = {m.id: m.summary.rstrip(".") for m in concept.misconceptions}
@@ -526,7 +524,7 @@ class PlanRequest(MasteryRequest):
 @router.post("/practice/plan")
 def practice_plan(request: PlanRequest) -> dict[str, Any]:
     """The questions for a practice session, chosen from how this lesson is going."""
-    concept = get_square_numbers().concept
+    concept = current_pack().concept
     if concept.lesson(request.group) is None:
         raise HTTPException(404, "unknown set")
     states = _all_mastery(request)

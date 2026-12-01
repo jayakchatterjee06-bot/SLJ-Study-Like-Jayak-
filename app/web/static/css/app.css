@@ -467,3 +467,14 @@ body[data-page="home"] .site-header { border-bottom-color: transparent; backgrou
 .choice-card--soon .chapter-icon { opacity: 0.55; }
 .choice-chip { display: inline-flex; align-items: center; min-height: var(--touch-target); padding: 0 var(--space-3); border: 1px solid var(--border-control); border-radius: 999px; color: var(--text); text-decoration: none; font-size: var(--font-size-small); background: var(--surface); }
 .choice-chip small { color: var(--primary); margin-left: var(--space-2); text-decoration: underline; }
+
+/* Powers lab (Grade 7 exponents) */
+.factor-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-3) 0; }
+.factor-group { display: inline-flex; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-2); border: 1.5px dashed var(--border-control); border-radius: var(--radius-control); }
+.factor-times { font-size: var(--font-size-h2); color: var(--text-muted); }
+.factor-dot { display: inline-grid; place-items: center; min-width: 2.25rem; height: 2.25rem; border-radius: 50%; border: var(--diagram-stroke-width) solid var(--text); font-weight: 600; }
+.factor-dot--a { background: var(--diagram-number-fill); }
+.factor-dot--b { background: var(--diagram-highlight-fill); }
+.stepper { align-items: center; }
+.stepper__label { min-width: 8rem; color: var(--text-muted); }
+.stepper__value { min-width: 1.5rem; text-align: center; }

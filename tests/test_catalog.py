@@ -31,9 +31,12 @@ def test_every_chapter_comes_from_the_books_given_or_is_an_extra() -> None:
 
 def test_only_the_built_chapter_is_ready_and_it_points_at_its_content() -> None:
     ready = [(c.id, g) for c in get_catalog().chapters for g, s in c.levels.items() if s == "ready"]
-    assert ready == [("squares-cubes-exponents", "8")]
+    assert ready == [("squares-cubes-exponents", "7"), ("squares-cubes-exponents", "8")]
     built = next(c for c in get_catalog().chapters if c.id == "squares-cubes-exponents")
-    assert built.content_id == "square-numbers"
+    assert built.content == {
+        "7": "cbse/class7/squares-cubes-exponents.json",
+        "8": "cbse/class8/square-numbers.json",
+    }
 
 
 @pytest.mark.parametrize(
@@ -43,6 +46,7 @@ def test_only_the_built_chapter_is_ready_and_it_points_at_its_content() -> None:
         (lambda d: d["chapters"][0].update(category="nope"), "unknown category"),
         (lambda d: d["chapters"][0]["levels"].pop("8"), "every grade"),
         (lambda d: d["chapters"][0]["levels"].update({"7": "ready"}), "needs its content"),
+        (lambda d: d["chapters"][0].update(content={"7": "cbse/nope.json"}), "needs its content"),
         (lambda d: d["chapters"][0].update(kind="extra"), "no textbook"),
     ],
 )

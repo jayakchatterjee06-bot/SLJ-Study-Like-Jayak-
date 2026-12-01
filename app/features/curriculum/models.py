@@ -257,6 +257,7 @@ InteractiveType = Literal[
     "pattern_lab",
     "cube_lab",
     "exponent_lab",
+    "powers_lab",
 ]
 
 

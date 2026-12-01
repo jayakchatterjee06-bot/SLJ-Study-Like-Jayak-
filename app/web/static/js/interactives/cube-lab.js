@@ -5,6 +5,8 @@ import { primeFactors } from "../math.js";
 
 export function createCubeLab(root, config, hooks) {
   const presets = config.presets ?? [216, 1728, 3375, 500];
+  // Grade 7 only builds cubes; the prime-factor grouping tab is for Grade 8.
+  const activities = config.tabs ?? ["build", "group"];
   let tab = "build";
   let side = 3;
   let number = presets[0];
@@ -19,7 +21,7 @@ export function createCubeLab(root, config, hooks) {
   const note = h("p", { class: "readout readout--line", "aria-live": "polite" });
   const progress = h("ul", { class: "checklist", hidden: true });
   root.append(h("div", { class: "model-head" }, h("p", { class: "eyebrow" }, "Your discovery lab"), h("p", { class: "small muted" }, "Cubes and cube roots")), tabs, body, note, progress);
-  [["build", "Build a cube"], ["group", "Group in threes"]].forEach(([id, label]) => {
+  [["build", "Build a cube"], ["group", "Group in threes"]].filter(([id]) => activities.includes(id)).forEach(([id, label]) => {
     const chip = h("button", { type: "button", class: "chip", "data-tab": id, "aria-pressed": String(id === tab) }, label);
     chip.addEventListener("click", () => { tab = id; render(); });
     tabs.append(chip);
@@ -96,7 +98,10 @@ export function createCubeLab(root, config, hooks) {
 
   function renderProgress() {
     clear(progress);
-    progress.append(h("li", {}, built.size >= 2 ? "✓ " : "○ ", `Built cubes of two different sizes (${Math.min(built.size, 2)} of 2)`), h("li", {}, solved.size >= 2 ? "✓ " : "○ ", `Found the cube root of two numbers (${Math.min(solved.size, 2)} of 2)`));
+    const need = activities.includes("group") ? 2 : 3;
+    progress.append(h("li", {}, built.size >= need ? "✓ " : "○ ", `Built cubes of ${need === 2 ? "two" : "three"} different sizes (${Math.min(built.size, need)} of ${need})`));
+    if (activities.includes("group")) progress.append(h("li", {}, solved.size >= 2 ? "✓ " : "○ ", `Found the cube root of two numbers (${Math.min(solved.size, 2)} of 2)`));
+    else if (built.size >= need) hooks.done();
   }
 
   render();

@@ -7,6 +7,7 @@ import { createRootTiles } from "./root-tiles.js";
 import { createSquareGrid } from "./square-grid.js";
 import { createCubeLab } from "./cube-lab.js";
 import { createExponentLab } from "./exponent-lab.js";
+import { createPowersLab } from "./powers-lab.js";
 import { createPatternLab } from "./pattern-lab.js";
 import { createLongDivision } from "./long-division.js";
 import { createRootEstimator } from "./root-estimator.js";
@@ -24,6 +25,7 @@ const REGISTRY = {
   pattern_lab: createPatternLab,
   cube_lab: createCubeLab,
   exponent_lab: createExponentLab,
+  powers_lab: createPowersLab,
 };
 
 export function createInteractive(type, root, config, hooks) {

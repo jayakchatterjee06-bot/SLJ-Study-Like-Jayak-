@@ -1,5 +1,5 @@
 // App shell behaviour: presentation view, the offline banner and the chosen chapter.
-import { getChoice } from "./choice.js";
+import { getChoice, syncCookie } from "./choice.js";
 
 const root = document.documentElement;
 const presentButton = document.getElementById("present-toggle");
@@ -52,6 +52,7 @@ syncHeaderHeight();
 // The chapter and level picked on the home page, with a way to change them.
 const chip = document.getElementById("choice-chip");
 const choice = getChoice();
+syncCookie(choice); // keeps the server's idea of the chapter in step with this device
 if (chip && choice && location.pathname !== "/") {
   chip.textContent = `${choice.chapterTitle} · Grade ${choice.grade}`;
   const change = document.createElement("small");
