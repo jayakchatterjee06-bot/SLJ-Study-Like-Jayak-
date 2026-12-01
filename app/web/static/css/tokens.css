@@ -61,6 +61,7 @@
   --radius-card: 12px;
   --touch-target: 44px;
   --shadow-raised: 0 1px 3px rgba(43, 47, 54, 0.1);
+  --shadow-button: 0 4px 0 rgba(43, 47, 54, 0.35);
   --scrim: rgba(43, 47, 54, 0.45);
   --panel-border-width: 1px;
   --focus-ring: 3px solid var(--primary);
