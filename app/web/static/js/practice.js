@@ -1,5 +1,6 @@
 // Practice screen: choose a set, then one question at a time. Progress is saved on this device.
 import { api } from "./api.js";
+import { learnerSummary, loadMastery, refreshLearner } from "./learner.js";
 import { mountItem } from "./item-card.js";
 import { mountTutor, wireTutorToggle } from "./tutor.js";
 import { repo } from "./repository.js";
@@ -31,6 +32,10 @@ function renderQuestion() {
   const state = saved();
   if (state.done || state.index >= items.length) return renderDone();
   const item = items[state.index];
+  if (state.reason && state.index === 0) {
+    stage.append(h("section", { class: "plan-note", "aria-label": "Why these questions" },
+      h("p", { class: "eyebrow" }, "Why these questions"), h("p", {}, state.reason)));
+  }
   setBar(`${setInfo.title} · Question ${state.index + 1} of ${items.length}`);
   const holder = h("div", { class: "card stack" });
   const next = h("button", { type: "button", class: "btn btn--primary", hidden: true },
@@ -46,7 +51,7 @@ function renderQuestion() {
     source: "practice",
     getSessionId: () => state.sessionId,
     onAttempt: (attempt) => repo.addAttempt(attempt),
-    onResolved: () => { next.hidden = false; if (!holder.contains(next)) holder.append(next); },
+    onResolved: () => { next.hidden = false; if (!holder.contains(next)) holder.append(next); refreshLearner(); },
   });
   holder.append(next);
   current.focus();
@@ -68,8 +73,11 @@ function renderDone() {
   current = null;
 }
 
-function startNew() {
-  repo.data.practice.sets[setInfo.id] = { sessionId: newId(), index: 0, done: false };
+async function startNew() {
+  loading("Choosing your questions…");
+  const plan = await choosePlan(setInfo.id);
+  items = plan.items;
+  repo.data.practice.sets[setInfo.id] = { sessionId: newId(), index: 0, done: false, itemIds: items.map((i) => i.id), reason: plan.reason, strategy: plan.strategy };
   repo.save();
   renderQuestion();
 }
@@ -103,24 +111,37 @@ async function showSets() {
 }
 
 async function openSet(id) {
-  loading("Getting your questions ready…");
+  loading("Choosing your questions…");
+  let state = repo.practiceSet(id);
   try {
     const { sets } = await api("/api/practice/sets");
     setInfo = sets.find((s) => s.id === id);
     if (!setInfo) return showSets();
-    items = (await api(`/api/practice/items?group=${encodeURIComponent(id)}`)).items;
+    if (state && !state.done && state.itemIds?.length) {
+      // Resume: the same questions, in the same order.
+      items = (await api(`/api/practice/items?ids=${state.itemIds.join(",")}`)).items;
+    } else {
+      const plan = await choosePlan(id);
+      items = plan.items;
+      repo.data.practice.sets[id] = { sessionId: newId(), index: 0, done: false, itemIds: items.map((i) => i.id), reason: plan.reason, strategy: plan.strategy };
+      repo.save();
+      state = repo.practiceSet(id);
+    }
   } catch {
     return failed(() => openSet(id));
   }
-  const state = repo.practiceSet(id);
-  if (!state) {
-    repo.data.practice.sets[id] = { sessionId: newId(), index: 0, done: false };
-    repo.save();
-  } else if (state.done) {
-    startNew();
-    return;
-  }
   renderQuestion();
+}
+
+// The questions depend on how this lesson is going. If the server cannot be reached the fixed
+// set is used, so practice never stops.
+async function choosePlan(id) {
+  try {
+    return await api("/api/practice/plan", { group: id, ...repo.progressPayload() });
+  } catch {
+    const fallback = await api(`/api/practice/items?group=${encodeURIComponent(id)}`);
+    return { items: fallback.items.slice(0, 8), reason: "", strategy: "fixed" };
+  }
 }
 
 mountTutor(document.getElementById("tutor-root"), {
@@ -129,9 +150,11 @@ mountTutor(document.getElementById("tutor-root"), {
     screen: "practice",
     current_n: null,
     recent_attempts: repo.recentAttempts(5),
+    learner: learnerSummary(wanted),
     ...(current ? current.tutorState() : { item_id: null, hints_used: 0, item_state: "open" }),
   }),
   onBack: () => current?.focus(),
 });
 wireTutorToggle();
+loadMastery().catch(() => {});
 if (wanted) openSet(wanted); else showSets();

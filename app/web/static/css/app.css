@@ -375,3 +375,16 @@ span.pair-tile { cursor: default; }
 .chart-label--run { font-size: 13px; fill: var(--text); }
 .chart-run { stroke: var(--border-control); }
 .model-veil { text-align: center; padding: var(--space-6) var(--space-4); }
+
+/* ---- Phase 3: mastery on the path, the next-step card, the plan note ---- */
+.next-card { margin-bottom: var(--space-4); border-left: 4px solid var(--primary); }
+.next-card h2 { margin-bottom: var(--space-2); }
+.mastery { display: grid; gap: var(--space-1); }
+.mastery p { margin: 0; }
+.mastery-chip { display: inline-block; padding: 0 var(--space-3); min-height: 1.75rem; line-height: 1.75rem; border-radius: 999px; font-size: var(--font-size-small); font-weight: 500; border: 1.5px solid var(--border-control); background: var(--surface-muted); color: var(--text); }
+.mastery-chip--developing { background: var(--info-soft); border-color: var(--info); }
+.mastery-chip--proficient { background: var(--correct-soft); border-color: var(--correct); }
+.mastery-chip--retained { background: var(--correct-soft); border-color: var(--correct); font-weight: 600; }
+.mastery-chip--exploring { background: var(--primary-soft); border-color: var(--primary); }
+.plan-note { background: var(--info-soft); border-left: 4px solid var(--info); border-radius: var(--radius-control); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-3); }
+.plan-note p { margin: 0; }

@@ -102,6 +102,10 @@ class AssessmentItem(_Strict):
     id: str
     role: ItemRole
     group: str  # id of the lesson that teaches this item (built or planned)
+    # core: the main questions. near: an easier variant of the same idea (for a learner who is
+    # struggling). transfer: the idea in a new setting (for a learner who is doing well).
+    variant: Literal["core", "near", "transfer"] = "core"
+    targets: list[str] = Field(default_factory=list)  # misconceptions a near item helps with
     type: Literal["numeric", "multiple_choice"]
     prompt: str
     difficulty: int = Field(ge=1, le=3)
@@ -291,6 +295,14 @@ class Concept(_Strict):
                     raise ValueError(
                         f"lesson {lesson.id!r}: {key!r} must be a {role} item of this lesson"
                     )
+            variants = {
+                i.variant for i in self.items if i.role == "practice" and i.group == lesson.id
+            }
+            missing = {"core", "near", "transfer"} - variants
+            if missing:
+                raise ValueError(
+                    f"lesson {lesson.id!r} needs practice questions of kinds {missing}"
+                )
             if not any(i.role == "practice" and i.group == lesson.id for i in self.items):
                 if lesson.id not in {"squares"}:
                     raise ValueError(f"lesson {lesson.id!r} has no practice questions")
@@ -308,6 +320,11 @@ class Concept(_Strict):
             if set(note.lessons) - set(lesson_ids):
                 raise ValueError(f"note {note.id!r} names an unknown lesson")
         declared = {m.id for m in self.misconceptions}
+        for item in self.items:
+            if set(item.targets) - declared:
+                raise ValueError(f"item {item.id!r} targets undeclared misconceptions")
+            if item.targets and item.variant != "near":
+                raise ValueError(f"item {item.id!r}: only near items name targets")
         for item in self.items:
             tags = [r.tag for r in item.misconceptions] + [
                 o.misconception_tag for o in item.options if o.misconception_tag

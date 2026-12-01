@@ -1,6 +1,9 @@
-from app.features.reports.curve import Attempt, build_curve, build_report
+from app.features.curriculum.loader import get_square_numbers
+from app.features.practice.attempt import Attempt
+from app.features.reports.curve import build_curve, build_report
 
 LABELS = {"square_as_double": "Treats n² as n × 2."}
+ITEMS = {i.id: i for i in get_square_numbers().concept.items}
 
 
 TITLES = {"squares": "Squares", "cubes": "Cubes"}
@@ -20,7 +23,7 @@ def session(
 
 
 def report_for(attempts: list[Attempt]) -> dict:  # type: ignore[type-arg]
-    points = build_curve(attempts, TITLES)
+    points = build_curve(attempts, TITLES, ITEMS)
     return {"points": points, **build_report(attempts, points, LABELS, ORDER)}
 
 

@@ -4,6 +4,7 @@ import { repo } from "./repository.js";
 import { banner, clear, h, s } from "./ui.js";
 
 const root = document.getElementById("progress-root");
+const STATE_WORD = { new: "not started", exploring: "getting started", developing: "building", proficient: "strong", retained: "has stuck" };
 const fmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short" });
 
 // One chart for the subject. Each lesson's sessions are joined by their own line, so sessions
@@ -21,8 +22,8 @@ function chart(points) {
   const x = (i) => (n === 1 ? (L + W - R) / 2 : L + i * step);
   const y = (value) => T + (1 - value) * (H - T - B);
   const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-labelledby": "curve-title curve-desc" },
-    s("title", { id: "curve-title" }, "Learning curve: answers right on the first try, by practice session"),
-    s("desc", { id: "curve-desc" }, points.map((p, i) => `Session ${i + 1}, ${p.topic}: ${Math.round(p.accuracy * 100)} percent right on the first try.`).join(" ")));
+    s("title", { id: "curve-title" }, "Learning curve: mastery after each practice session"),
+    s("desc", { id: "curve-desc" }, points.map((p, i) => `Session ${i + 1}, ${p.topic}: ${Math.round(p.mastery * 100)} percent mastery.`).join(" ")));
   [0, 0.5, 1].forEach((tick) => {
     svg.append(s("line", { class: "chart-axis", x1: L, x2: W - R, y1: y(tick), y2: y(tick) }),
       s("text", { class: "chart-label", x: L - 8, y: y(tick) + 4, "text-anchor": "end" }, `${tick * 100}%`));
@@ -34,7 +35,7 @@ function chart(points) {
   }
   const every = Math.max(1, Math.ceil(28 / Math.max(step, 1)));
   points.forEach((p, i) => {
-    const dot = s("circle", { class: "chart-point", cx: x(i), cy: y(p.accuracy), r: 7 }, s("title", {}, `Session ${i + 1}: ${p.topic}, ${p.first_try_correct} of ${p.items}`));
+    const dot = s("circle", { class: "chart-point", cx: x(i), cy: y(p.mastery), r: 7 }, s("title", {}, `Session ${i + 1}: ${p.topic}, ${p.first_try_correct} of ${p.items}`));
     svg.append(dot);
     if (i % every === 0) svg.append(s("text", { class: "chart-label chart-label--tick", x: x(i), y: H - B + 22, "text-anchor": "middle" }, String(i + 1)));
   });
@@ -57,10 +58,11 @@ function chart(points) {
 
 function table(points) {
   return h("table", { class: "data-table" },
-    h("thead", {}, h("tr", {}, ["Session", "Date", "Lesson", "Right first try", "Hints used"].map((t) => h("th", { scope: "col" }, t)))),
+    h("thead", {}, h("tr", {}, ["Session", "Date", "Lesson", "Mastery", "Right first try", "Hints used"].map((t) => h("th", { scope: "col" }, t)))),
     h("tbody", {}, points.map((p, i) => h("tr", {},
       h("td", {}, String(i + 1)), h("td", {}, fmt.format(new Date(p.date))), h("td", {}, p.topic),
-      h("td", {}, `${p.first_try_correct} of ${p.items} (${Math.round(p.accuracy * 100)}%)`), h("td", {}, String(p.hints))))));
+      h("td", {}, `${Math.round(p.mastery * 100)}% (${STATE_WORD[p.state] ?? p.state})`),
+      h("td", {}, `${p.first_try_correct} of ${p.items} (${Math.round(p.mastery * 100)}%)`), h("td", {}, String(p.hints))))));
 }
 
 function list(title, lines) {
@@ -85,14 +87,14 @@ async function load() {
   clear(root);
   root.append(h("div", { class: "state panel", role: "status" }, h("h2", {}, "Loading"), h("p", { class: "muted" }, "Drawing your curve…")));
   try {
-    const attempts = repo.data.attempts.filter((a) => a.source === "practice").map(({ time_ms, response, approach, ...rest }) => rest);
+    const attempts = repo.data.attempts.filter((a) => a.source === "practice").map(({ response, ...rest }) => rest);
     const { points, report } = await api("/api/report", { attempts });
     clear(root);
     root.append(h("div", { class: "stack" },
       repo.persistent ? null : banner("info", "Progress will not be kept.", "This browser is blocking storage, so progress is only kept until you close the page."),
       points.length
         ? h("figure", { class: "chart-frame" }, chart(points),
-            h("figcaption", {}, "Answers right on the first try in each practice session. Lines join sessions on the same lesson."),
+            h("figcaption", {}, "Mastery of each lesson after each practice session, built from accuracy, hints and repeated mix-ups. Lines join sessions on the same lesson."),
             h("details", {}, h("summary", {}, "View as a table"), table(points)))
         : h("div", { class: "state panel" }, h("h2", {}, "Your curve will appear after practice"),
             h("p", { class: "muted" }, "Finish a practice set of at least four questions and your first point appears here."),

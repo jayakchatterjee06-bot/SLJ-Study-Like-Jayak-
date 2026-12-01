@@ -2,6 +2,7 @@
 // Stage rules live on the server (state machine); this file draws the current stage, shows the
 // teaching blocks, and reports evidence. The picture comes from the lesson's interactive.
 import { api } from "./api.js";
+import { learnerSummary, loadMastery, refreshLearner } from "./learner.js";
 import { drawIllustration } from "./illustrations.js";
 import { createInteractive } from "./interactives/index.js";
 import { mountItem } from "./item-card.js";
@@ -124,7 +125,7 @@ function renderAll() {
 }
 
 const noop = () => {};
-const attemptRecorder = (attempt) => repo.addAttempt(attempt);
+const attemptRecorder = (attempt) => { repo.addAttempt(attempt); refreshLearner(); };
 
 function predict() {
   const holder = h("div", { class: "stack" });
@@ -199,10 +200,12 @@ mountTutor(document.getElementById("tutor-root"), {
     lesson_id: lessonId,
     stage: body?.state.stage ?? null,
     recent_attempts: repo.recentAttempts(5),
+    learner: learnerSummary(lessonId),
     ...(interactive ? interactive.tutor() : { current_n: null }),
     ...(activeItem ? activeItem.tutorState() : { item_id: null, hints_used: 0, item_state: "open" }),
   }),
   onBack: () => activeItem?.focus(),
 });
 wireTutorToggle();
+loadMastery().catch(() => {});
 init();

@@ -4108,6 +4108,913 @@
             }
           ]
         }
+      },
+      {
+        "id": "sq-n1",
+        "role": "practice",
+        "group": "squares",
+        "type": "numeric",
+        "difficulty": 1,
+        "focus_n": 6,
+        "prompt": "What is 6²?",
+        "hints": [
+          "Picture a square of tiles with 6 rows. How many tiles are in each row?",
+          "6² means 6 × 6, not 6 × 2."
+        ],
+        "idea": "The small 2 tells you to use 6 as a factor twice, so the tiles make a whole square: as many rows as tiles in a row.",
+        "intuition": "6² is 6 rows of 6 tiles, so 6 × 6 = 36. The mix-up 6 × 2 = 12 is only two rows of 6.",
+        "correct_explanation": "6 rows of 6 tiles.",
+        "solution": "6 × 6 = 36.",
+        "check": [
+          "6*6==36",
+          "6*2==12"
+        ],
+        "answer": 36,
+        "misconceptions": [
+          {
+            "tag": "square_as_double",
+            "kind": "double",
+            "feedback": "12 is 6 doubled. 6² is 6 rows with 6 tiles in each row.",
+            "visual": "square_vs_double",
+            "base": 6
+          }
+        ],
+        "variant": "near",
+        "targets": [
+          "square_as_double"
+        ]
+      },
+      {
+        "id": "sq-t1",
+        "role": "practice",
+        "group": "squares",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "The sum of the first 20 odd numbers is a perfect square. What is the sum?",
+        "hints": [
+          "The first n odd numbers add up to a square. Which number is n here?",
+          "Count the odd numbers: there are 20 of them. Square that count."
+        ],
+        "idea": "Each odd number is one more L-shaped layer, so the total is the square of the number of layers.",
+        "intuition": "1 + 3 + 5 + … + 39 has 20 terms (the last is 2 × 20 − 1 = 39), so the sum is 20² = 400. Squaring the last number, 39² = 1521, is the common mistake.",
+        "correct_explanation": "20 layers make 20².",
+        "solution": "20 odd numbers add up to 20² = 400.",
+        "check": [
+          "sum(range(1,40,2))==400",
+          "20*20==400",
+          "2*20-1==39",
+          "39*39==1521"
+        ],
+        "answer": 400,
+        "misconceptions": [
+          {
+            "tag": "squared_the_last_number",
+            "kind": "literal",
+            "feedback": "1521 is 39², the square of the last odd number. The square is of the NUMBER of terms, 20.",
+            "visual": "none",
+            "values": [
+              1521
+            ]
+          },
+          {
+            "tag": "square_as_double",
+            "kind": "double",
+            "feedback": "40 is 20 doubled. The sum is 20² = 20 × 20.",
+            "visual": "none",
+            "base": 20
+          }
+        ],
+        "variant": "transfer"
+      },
+      {
+        "id": "sr-n1",
+        "role": "practice",
+        "group": "square-roots",
+        "type": "numeric",
+        "difficulty": 1,
+        "focus_n": null,
+        "prompt": "What is √36?",
+        "hints": [
+          "Which number multiplied by itself gives 36?",
+          "Try 5 × 5 and 7 × 7, and see which side of 36 each is on."
+        ],
+        "idea": "A square root asks for the side of a square from its area: the number that multiplies by itself to give the area.",
+        "intuition": "6 × 6 = 36, so √36 = 6. (−6) × (−6) = 36 as well, but the √ sign means the positive root.",
+        "correct_explanation": "6 × 6 = 36.",
+        "solution": "6 × 6 = 36, so √36 = 6.",
+        "check": [
+          "6*6==36",
+          "5*5==25",
+          "7*7==49"
+        ],
+        "answer": 6,
+        "misconceptions": [
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "18 is half of 36. Halving does not undo squaring.",
+            "visual": "none",
+            "base": 36
+          }
+        ],
+        "variant": "near",
+        "targets": [
+          "halves_instead_of_root"
+        ]
+      },
+      {
+        "id": "sr-t1",
+        "role": "practice",
+        "group": "square-roots",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "How many perfect squares are there between 50 and 200?",
+        "hints": [
+          "Find the first perfect square above 50 and the last one below 200.",
+          "The squares of consecutive numbers are consecutive perfect squares. Count the numbers you used."
+        ],
+        "idea": "Count the roots, not the squares: each whole number in a range gives one perfect square.",
+        "intuition": "8² = 64 is the first perfect square above 50, and 14² = 196 is the last one below 200. The numbers 8, 9, 10, 11, 12, 13, 14 give 7 perfect squares: 64, 81, 100, 121, 144, 169, 196.",
+        "correct_explanation": "From 8² to 14².",
+        "solution": "The roots run from 8 to 14, which is 7 numbers.",
+        "check": [
+          "8*8==64",
+          "14*14==196",
+          "7*7==49",
+          "15*15==225",
+          "14-8+1==7"
+        ],
+        "answer": 7,
+        "misconceptions": [
+          {
+            "tag": "difference_not_count",
+            "kind": "literal",
+            "feedback": "6 is 14 − 8, the gap between the roots. Count both ends: 8 up to 14 is one more.",
+            "visual": "none",
+            "values": [
+              6
+            ]
+          },
+          {
+            "tag": "gave_root",
+            "kind": "literal",
+            "feedback": "8 is the first root. Count how many roots there are from the first to the last.",
+            "visual": "none",
+            "values": [
+              8
+            ]
+          }
+        ],
+        "variant": "transfer"
+      },
+      {
+        "id": "pf-n1",
+        "role": "practice",
+        "group": "prime-factors",
+        "type": "multiple_choice",
+        "difficulty": 1,
+        "focus_n": null,
+        "prompt": "Which of these numbers is a prime number?",
+        "hints": [
+          "A prime number can only be divided by 1 and by itself.",
+          "Try dividing each number by 3 and by 5."
+        ],
+        "idea": "Test each number for a smaller factor. A number with one is not prime.",
+        "intuition": "17 has no factor except 1 and 17, so it is prime. 15 = 3 × 5, 21 = 3 × 7 and 25 = 5 × 5 all split.",
+        "correct_explanation": "17 has only the factors 1 and 17.",
+        "solution": "15 = 3 × 5, 21 = 3 × 7, 25 = 5 × 5, so 17 is the prime.",
+        "check": [
+          "3*5==15",
+          "3*7==21",
+          "5*5==25"
+        ],
+        "options": [
+          {
+            "id": "a",
+            "text": "15",
+            "misconception_tag": "non_prime_factor_listed",
+            "feedback": "15 = 3 × 5, so it can be split."
+          },
+          {
+            "id": "b",
+            "text": "17"
+          },
+          {
+            "id": "c",
+            "text": "21",
+            "misconception_tag": "non_prime_factor_listed",
+            "feedback": "21 = 3 × 7, so it can be split."
+          },
+          {
+            "id": "d",
+            "text": "25",
+            "misconception_tag": "non_prime_factor_listed",
+            "feedback": "25 = 5 × 5, so it can be split."
+          }
+        ],
+        "correct_option": "b",
+        "variant": "near",
+        "targets": [
+          "non_prime_factor_listed"
+        ]
+      },
+      {
+        "id": "pf-t1",
+        "role": "practice",
+        "group": "prime-factors",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Add up the different prime factors of 30, using each prime once. What is the total?",
+        "hints": [
+          "First write 30 as a product of primes.",
+          "Then add up the different primes, not multiply them."
+        ],
+        "idea": "A prime factorisation gives a list of primes. This question asks for their sum, with each different prime counted once.",
+        "intuition": "30 = 2 × 3 × 5, so the different primes are 2, 3 and 5, and 2 + 3 + 5 = 10. Multiplying them would give back 30.",
+        "correct_explanation": "30 = 2 × 3 × 5.",
+        "solution": "2 + 3 + 5 = 10.",
+        "check": [
+          "2*3*5==30",
+          "2+3+5==10"
+        ],
+        "answer": 10,
+        "misconceptions": [
+          {
+            "tag": "gave_original_number",
+            "kind": "literal",
+            "feedback": "30 is the product of the primes. The question asks for their sum.",
+            "visual": "none",
+            "values": [
+              30
+            ]
+          }
+        ],
+        "variant": "transfer"
+      },
+      {
+        "id": "rp-n1",
+        "role": "practice",
+        "group": "pairing-roots",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Find √144 by pairing prime factors.",
+        "hints": [
+          "Divide 144 by 2 until you can't, then by 3.",
+          "Group equal primes in pairs and take one from each pair."
+        ],
+        "idea": "The method is the same every time: factorise, pair, take one from each pair, multiply.",
+        "intuition": "144 = 2 × 2 × 2 × 2 × 3 × 3 = (2 × 2) × (2 × 2) × (3 × 3). One from each pair gives 2 × 2 × 3 = 12. Check: 12 × 12 = 144.",
+        "correct_explanation": "144 = 2⁴ × 3².",
+        "solution": "2 × 2 × 3 = 12.",
+        "check": [
+          "2*2*2*2*3*3==144",
+          "2*2*3==12",
+          "12*12==144"
+        ],
+        "answer": 12,
+        "misconceptions": [
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "72 is half of 144. Use pairs of prime factors.",
+            "visual": "none",
+            "base": 144
+          }
+        ],
+        "variant": "near",
+        "targets": [
+          "halves_instead_of_root"
+        ]
+      },
+      {
+        "id": "rp-t1",
+        "role": "practice",
+        "group": "pairing-roots",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "The area of a square is 2 × 2 × 3 × 3 × 5 × 5 × 7 × 7 square cm. What is its perimeter, in cm?",
+        "hints": [
+          "The side is the square root of the area. Pair the primes and take one from each pair.",
+          "Then go round the four sides: perimeter = 4 × side."
+        ],
+        "idea": "This has two steps: a root by pairing, then a perimeter. You do not need to multiply the area out.",
+        "intuition": "The pairs are (2, 2), (3, 3), (5, 5), (7, 7), so the side is 2 × 3 × 5 × 7 = 210 cm. The perimeter is 4 × 210 = 840 cm.",
+        "correct_explanation": "Side = 2 × 3 × 5 × 7.",
+        "solution": "Side 210 cm, perimeter 4 × 210 = 840 cm.",
+        "check": [
+          "2*2*3*3*5*5*7*7==44100",
+          "2*3*5*7==210",
+          "4*210==840",
+          "210*210==44100"
+        ],
+        "answer": 840,
+        "misconceptions": [
+          {
+            "tag": "gave_the_other",
+            "kind": "literal",
+            "feedback": "210 is the side. The perimeter goes round all four sides.",
+            "visual": "none",
+            "values": [
+              210
+            ]
+          },
+          {
+            "tag": "gave_original_number",
+            "kind": "literal",
+            "feedback": "44100 is the area. The perimeter is a length, round the edge.",
+            "visual": "none",
+            "values": [
+              44100
+            ]
+          }
+        ],
+        "variant": "transfer"
+      },
+      {
+        "id": "pm-n1",
+        "role": "practice",
+        "group": "perfect-square-fix",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "What is the smallest number you must multiply 12 by to get a perfect square?",
+        "hints": [
+          "Write 12 as a product of primes. Look for a prime without a partner.",
+          "Multiply by that prime to give it one."
+        ],
+        "idea": "Only the prime factors with no partner need attention.",
+        "intuition": "12 = 2 × 2 × 3. The 2s are a pair, but the 3 is alone. Multiply by 3: 12 × 3 = 36 = 6 × 6.",
+        "correct_explanation": "12 = 2² × 3.",
+        "solution": "12 × 3 = 36 = 6².",
+        "check": [
+          "2*2*3==12",
+          "12*3==36",
+          "6*6==36"
+        ],
+        "answer": 3,
+        "misconceptions": [
+          {
+            "tag": "gave_multiplier_not_square",
+            "kind": "literal",
+            "feedback": "36 is the perfect square you get. The question asks what to multiply by.",
+            "visual": "none",
+            "values": [
+              36
+            ]
+          }
+        ],
+        "variant": "near",
+        "targets": [
+          "gave_multiplier_not_square"
+        ]
+      },
+      {
+        "id": "pm-t1",
+        "role": "practice",
+        "group": "perfect-square-fix",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find the smallest square number that is divisible by both 12 and 18.",
+        "hints": [
+          "Find the least common multiple of 12 and 18 first.",
+          "Then check whether it is already a perfect square. Look at its prime factors."
+        ],
+        "idea": "The smallest common multiple is the first candidate. Sometimes it is already a perfect square and needs no repair.",
+        "intuition": "The LCM of 12 and 18 is 36 = 2 × 2 × 3 × 3, and every prime is in a pair, so 36 = 6 × 6 is already a perfect square. It is the smallest, because any common multiple is a multiple of 36.",
+        "correct_explanation": "LCM(12, 18) = 36 = 6².",
+        "solution": "36 is both the LCM and a perfect square.",
+        "check": [
+          "36%12==0 and 36%18==0",
+          "2*2*3*3==36",
+          "6*6==36",
+          "12*18==216"
+        ],
+        "answer": 36,
+        "misconceptions": [
+          {
+            "tag": "gave_original_number",
+            "kind": "literal",
+            "feedback": "216 is 12 × 18, a common multiple but not the smallest. Use the least common multiple.",
+            "visual": "none",
+            "values": [
+              216
+            ]
+          },
+          {
+            "tag": "gave_root",
+            "kind": "literal",
+            "feedback": "6 is the root of the answer, and 6 is not divisible by 12.",
+            "visual": "none",
+            "values": [
+              6
+            ]
+          }
+        ],
+        "variant": "transfer"
+      },
+      {
+        "id": "er-n1",
+        "role": "practice",
+        "group": "estimating-roots",
+        "type": "numeric",
+        "difficulty": 1,
+        "focus_n": null,
+        "prompt": "√30 lies between two whole numbers. What is the smaller one?",
+        "hints": [
+          "Find the perfect squares just below and just above 30.",
+          "Look at 25 and 36: are they on either side of 30?"
+        ],
+        "idea": "Trap the number between two consecutive perfect squares. The roots of those squares are the two whole numbers.",
+        "intuition": "25 < 30 < 36, and 25 = 5² and 36 = 6². So √30 is between 5 and 6, and the smaller number is 5.",
+        "correct_explanation": "25 < 30 < 36.",
+        "solution": "5² = 25 and 6² = 36, so the smaller number is 5.",
+        "check": [
+          "5*5==25",
+          "6*6==36"
+        ],
+        "answer": 5,
+        "misconceptions": [
+          {
+            "tag": "gave_the_other",
+            "kind": "literal",
+            "feedback": "6 is the larger of the two numbers. The question asks for the smaller.",
+            "visual": "none",
+            "values": [
+              6
+            ]
+          }
+        ],
+        "variant": "near",
+        "targets": [
+          "gave_the_other"
+        ]
+      },
+      {
+        "id": "er-t1",
+        "role": "practice",
+        "group": "estimating-roots",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "What is the smallest 4-digit perfect square?",
+        "hints": [
+          "The smallest 4-digit number is 1000. Which perfect square is just above it?",
+          "31 × 31 = 961 has only 3 digits."
+        ],
+        "idea": "Work from the boundary: find the first perfect square that reaches 1000.",
+        "intuition": "31² = 961 is still a 3-digit number, and 32² = 1024 is the first 4-digit square. So the smallest 4-digit perfect square is 1024.",
+        "correct_explanation": "31² = 961 and 32² = 1024.",
+        "solution": "The first square past 1000 is 32² = 1024.",
+        "check": [
+          "31*31==961",
+          "32*32==1024"
+        ],
+        "answer": 1024,
+        "misconceptions": [
+          {
+            "tag": "gave_original_number",
+            "kind": "literal",
+            "feedback": "1000 is the smallest 4-digit number, but it is not a perfect square.",
+            "visual": "none",
+            "values": [
+              1000
+            ]
+          },
+          {
+            "tag": "gave_root",
+            "kind": "literal",
+            "feedback": "32 is the root of the answer. The question asks for the square.",
+            "visual": "none",
+            "values": [
+              32
+            ]
+          }
+        ],
+        "variant": "transfer"
+      },
+      {
+        "id": "ld-n1",
+        "role": "practice",
+        "group": "long-division",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Find √169 using long division.",
+        "hints": [
+          "Bar the pairs from the right: 1 | 69. The biggest square not more than 1 is 1 × 1.",
+          "Bring down 69, double the first digit and find the next digit."
+        ],
+        "idea": "Each pair of digits gives one digit of the root.",
+        "intuition": "1 | 69: the first digit is 1 (1² = 1), remainder 0. Bring down 69. Double 1 to get 2. Find d with 2d × d ≤ 69: 23 × 3 = 69. So √169 = 13.",
+        "correct_explanation": "1 | 69 gives 1 then 3.",
+        "solution": "1² = 1, then 23 × 3 = 69. So 13.",
+        "check": [
+          "1*1==1",
+          "23*3==69",
+          "13*13==169"
+        ],
+        "answer": 13,
+        "misconceptions": [
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "84.5 is half of 169. Use long division on the pairs 1 | 69.",
+            "visual": "none",
+            "base": 169
+          }
+        ],
+        "variant": "near",
+        "targets": [
+          "halves_instead_of_root"
+        ]
+      },
+      {
+        "id": "ld-t1",
+        "role": "practice",
+        "group": "long-division",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find √(1.44 + 0.25).",
+        "hints": [
+          "Add the two numbers inside the root first.",
+          "Then find the square root of the sum, with pairs counted from the decimal point."
+        ],
+        "idea": "The root sign covers the whole sum, so you cannot take the roots one by one and add them.",
+        "intuition": "1.44 + 0.25 = 1.69, and √1.69 = 1.3 because 13 × 13 = 169 and 1.69 is 169 ÷ 100. Adding the roots, 1.2 + 0.5 = 1.7, is the common mistake: √a + √b is not √(a + b).",
+        "correct_explanation": "1.44 + 0.25 = 1.69.",
+        "solution": "√1.69 = 1.3.",
+        "check": [
+          "144+25==169",
+          "13*13==169",
+          "12*12==144",
+          "5*5==25"
+        ],
+        "answer": 1.3,
+        "misconceptions": [
+          {
+            "tag": "gave_the_other",
+            "kind": "literal",
+            "feedback": "1.7 adds the two roots, 1.2 + 0.5. But √(a + b) is not √a + √b: add inside first.",
+            "visual": "none",
+            "values": [
+              1.7
+            ]
+          }
+        ],
+        "variant": "transfer"
+      },
+      {
+        "id": "ss-n1",
+        "role": "practice",
+        "group": "story-sums",
+        "type": "numeric",
+        "difficulty": 1,
+        "focus_n": null,
+        "prompt": "A square field has a side of 9 m. How long is the fence all the way round it?",
+        "hints": [
+          "The side is given, so no square root is needed.",
+          "The fence goes round four equal sides."
+        ],
+        "idea": "Read the clue: the side is given, and the question asks for the distance round the edge.",
+        "intuition": "The perimeter is 4 × 9 = 36 m. The area, 9 × 9 = 81, answers a different question.",
+        "correct_explanation": "Perimeter = 4 × side.",
+        "solution": "4 × 9 = 36 m.",
+        "check": [
+          "4*9==36",
+          "9*9==81"
+        ],
+        "answer": 36,
+        "misconceptions": [
+          {
+            "tag": "gave_the_other",
+            "kind": "literal",
+            "feedback": "81 is the area, 9 × 9. The fence goes round the edge: four sides.",
+            "visual": "none",
+            "values": [
+              81
+            ]
+          },
+          {
+            "tag": "gave_the_other",
+            "kind": "literal",
+            "feedback": "9 is one side. The fence goes all the way round.",
+            "visual": "none",
+            "values": [
+              9
+            ]
+          }
+        ],
+        "variant": "near",
+        "targets": [
+          "gave_the_other"
+        ]
+      },
+      {
+        "id": "ss-t1",
+        "role": "practice",
+        "group": "story-sums",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Raju has 300 coins. How many more coins must he buy to make the next bigger square arrangement with all of them?",
+        "hints": [
+          "Find the biggest perfect square not more than 300, and the next one above it.",
+          "He needs to reach the next one: subtract 300 from it."
+        ],
+        "idea": "'The next bigger square' means going UP. The coins he already has are used up first.",
+        "intuition": "17² = 289 is below 300, and 18² = 324 is above it. For the next bigger square he needs 324 coins in all, so he must buy 324 − 300 = 24 more.",
+        "correct_explanation": "The next square above 300 is 18² = 324.",
+        "solution": "324 − 300 = 24.",
+        "check": [
+          "17*17==289",
+          "18*18==324",
+          "324-300==24",
+          "300-289==11"
+        ],
+        "answer": 24,
+        "misconceptions": [
+          {
+            "tag": "added_instead_of_subtract",
+            "kind": "literal",
+            "feedback": "11 is 300 − 289, the coins left over after the 17 × 17 square. The question asks how many more to buy.",
+            "visual": "none",
+            "values": [
+              11
+            ]
+          },
+          {
+            "tag": "gave_root",
+            "kind": "literal",
+            "feedback": "18 is the side of the next square. The question asks how many more coins.",
+            "visual": "none",
+            "values": [
+              18
+            ]
+          }
+        ],
+        "variant": "transfer"
+      },
+      {
+        "id": "pp-n1",
+        "role": "practice",
+        "group": "patterns-shortcuts",
+        "type": "numeric",
+        "difficulty": 1,
+        "focus_n": null,
+        "prompt": "What is the units digit of 14²?",
+        "hints": [
+          "Only the last digit of 14 matters.",
+          "Square that digit and look at its last digit."
+        ],
+        "idea": "The last digit of a square depends only on the last digit of the number.",
+        "intuition": "14 ends in 4, and 4 × 4 = 16, which ends in 6, so 14² ends in 6. Check: 14² = 196.",
+        "correct_explanation": "4 × 4 = 16.",
+        "solution": "14 ends in 4, and 4 × 4 = 16, so the units digit is 6.",
+        "check": [
+          "4*4==16",
+          "14*14==196"
+        ],
+        "answer": 6,
+        "misconceptions": [
+          {
+            "tag": "units_digit_of_base",
+            "kind": "literal",
+            "feedback": "4 is the last digit of 14. You need the last digit of its square.",
+            "visual": "none",
+            "values": [
+              4
+            ]
+          }
+        ],
+        "variant": "near",
+        "targets": [
+          "units_digit_of_base"
+        ]
+      },
+      {
+        "id": "pp-t1",
+        "role": "practice",
+        "group": "patterns-shortcuts",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Use the shortcut for squares ending in 5 to find 45² + 55².",
+        "hints": [
+          "For a number 'a5', a × (a + 1) hundreds plus 25 is the square. Do it for 45 and for 55.",
+          "Then add the two squares."
+        ],
+        "idea": "The shortcut works for every number ending in 5, so you can square both numbers without multiplying and then add.",
+        "intuition": "45² = 4 × 5 = 20 hundreds + 25 = 2025, and 55² = 5 × 6 = 30 hundreds + 25 = 3025. The sum is 2025 + 3025 = 5050.",
+        "correct_explanation": "Use a × (a + 1) hundreds + 25 twice.",
+        "solution": "2025 + 3025 = 5050.",
+        "check": [
+          "4*5*100+25==2025",
+          "5*6*100+25==3025",
+          "45*45==2025",
+          "55*55==3025",
+          "2025+3025==5050"
+        ],
+        "answer": 5050,
+        "misconceptions": [
+          {
+            "tag": "pattern_sign_slip",
+            "kind": "literal",
+            "feedback": "5000 forgets the two 25s: each square has + 25 at the end.",
+            "visual": "none",
+            "values": [
+              5000
+            ]
+          }
+        ],
+        "variant": "transfer"
+      },
+      {
+        "id": "cb-n1",
+        "role": "practice",
+        "group": "cubes",
+        "type": "numeric",
+        "difficulty": 1,
+        "focus_n": null,
+        "prompt": "What is 4³?",
+        "hints": [
+          "4³ means 4 × 4 × 4: a cube with 4 cubes along each edge.",
+          "One layer is 4 × 4. How many layers are there?"
+        ],
+        "idea": "A cube number multiplies the edge by itself three times.",
+        "intuition": "4 × 4 = 16 cubes in one layer and 4 layers, so 16 × 4 = 64. That is 4³ = 64. The mix-ups 4 × 3 = 12 and 4² = 16 each leave out part of the cube.",
+        "correct_explanation": "16 per layer, 4 layers.",
+        "solution": "4 × 4 × 4 = 64.",
+        "check": [
+          "4*4*4==64",
+          "4*4==16"
+        ],
+        "answer": 64,
+        "misconceptions": [
+          {
+            "tag": "cube_as_triple",
+            "kind": "literal",
+            "feedback": "12 is 4 × 3. A cube multiplies 4 by itself three times.",
+            "visual": "none",
+            "values": [
+              12
+            ]
+          },
+          {
+            "tag": "cube_as_square",
+            "kind": "literal",
+            "feedback": "16 is 4², only one flat layer. A cube has 4 layers.",
+            "visual": "none",
+            "values": [
+              16
+            ]
+          }
+        ],
+        "variant": "near",
+        "targets": [
+          "cube_as_square",
+          "cube_as_triple"
+        ]
+      },
+      {
+        "id": "cb-t1",
+        "role": "practice",
+        "group": "cubes",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "A box measures 5 cm by 5 cm by 5 cm and is full of 1 cm cubes. How many cubes are NOT in the bottom layer?",
+        "hints": [
+          "Find the total number of cubes first.",
+          "Then find how many are in one layer, and take that away."
+        ],
+        "idea": "Use the cube picture: a whole cube is made of layers, and the bottom layer is a flat square.",
+        "intuition": "The box holds 5 × 5 × 5 = 125 cubes. The bottom layer is 5 × 5 = 25 cubes. So 125 − 25 = 100 cubes are not in the bottom layer. (That is 4 layers of 25.)",
+        "correct_explanation": "Total minus one layer.",
+        "solution": "125 − 25 = 100.",
+        "check": [
+          "5*5*5==125",
+          "5*5==25",
+          "125-25==100",
+          "4*25==100"
+        ],
+        "answer": 100,
+        "misconceptions": [
+          {
+            "tag": "gave_original_number",
+            "kind": "literal",
+            "feedback": "125 is all the cubes. The bottom layer must be taken away.",
+            "visual": "none",
+            "values": [
+              125
+            ]
+          },
+          {
+            "tag": "cube_as_square",
+            "kind": "literal",
+            "feedback": "25 is the bottom layer, the cubes you were told to leave out.",
+            "visual": "none",
+            "values": [
+              25
+            ]
+          }
+        ],
+        "variant": "transfer"
+      },
+      {
+        "id": "ex-n1",
+        "role": "practice",
+        "group": "exponents",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Evaluate 2⁻². You can answer with a fraction or a decimal.",
+        "hints": [
+          "A negative exponent means 'one divided by': a⁻ᵐ = 1 ÷ aᵐ.",
+          "Work out 2² first, then take one over it."
+        ],
+        "idea": "A negative exponent turns the power into a fraction. It does not make the answer negative.",
+        "intuition": "2⁻² = 1 ÷ 2² = 1/4 = 0.25. On the ladder: 2² = 4, 2¹ = 2, 2⁰ = 1, 2⁻¹ = 1/2, 2⁻² = 1/4.",
+        "correct_explanation": "2⁻² = 1/2².",
+        "solution": "2² = 4, so 2⁻² = 1/4.",
+        "check": [
+          "2**-2==1/4",
+          "1/4==0.25"
+        ],
+        "answer": 0.25,
+        "misconceptions": [
+          {
+            "tag": "negative_power_negative",
+            "kind": "literal",
+            "feedback": "−4 treats the negative exponent as a negative answer. It means 'one over'.",
+            "visual": "none",
+            "values": [
+              -4
+            ]
+          },
+          {
+            "tag": "negative_power_negative",
+            "kind": "literal",
+            "feedback": "4 is 2² with the exponent made positive. The negative exponent puts it under 1.",
+            "visual": "none",
+            "values": [
+              4
+            ]
+          }
+        ],
+        "variant": "near",
+        "targets": [
+          "negative_power_negative"
+        ]
+      },
+      {
+        "id": "ex-t1",
+        "role": "practice",
+        "group": "exponents",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "A virus is 0.00002 cm wide. Write that as 2 × 10^k. What is k?",
+        "hints": [
+          "How many places does the decimal point move to the right to turn 0.00002 into 2?",
+          "A number smaller than 1 has a negative power of ten."
+        ],
+        "idea": "Standard form for a small number uses a negative power of ten, one for each place the decimal point moves.",
+        "intuition": "The decimal point moves 5 places to the right to make 2, so 0.00002 = 2 × 10⁻⁵. Check: 2 × 0.00001 = 0.00002.",
+        "correct_explanation": "5 places to the right.",
+        "solution": "0.00002 = 2 × 10⁻⁵, so k = −5.",
+        "check": [
+          "2*10**-5==0.00002",
+          "2*0.00001==0.00002"
+        ],
+        "answer": -5,
+        "misconceptions": [
+          {
+            "tag": "negative_power_negative",
+            "kind": "literal",
+            "feedback": "5 has the wrong sign. The number is smaller than 1, so the power of ten is negative.",
+            "visual": "none",
+            "values": [
+              5
+            ]
+          },
+          {
+            "tag": "exponent_times_base",
+            "kind": "literal",
+            "feedback": "−4 counts the zeros after the point. Count how many places the point moves to reach 2.",
+            "visual": "none",
+            "values": [
+              -4
+            ]
+          }
+        ],
+        "variant": "transfer"
       }
     ],
     "notes": [

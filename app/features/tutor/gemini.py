@@ -112,6 +112,17 @@ class GeminiAdapter:
             f"Screen: {ctx.screen}; lesson stage: {ctx.stage or 'n/a'}",
             f"ANSWER_ALLOWED: {str(ctx.answer_allowed).lower()}",
         ]
+        if ctx.learner_state:
+            depth = {
+                "new": "very gentle, tiny steps, lots of pictures",
+                "exploring": "gentle, small steps, refer to the picture",
+                "developing": "step by step, one idea at a time, link to the mix-ups below",
+                "proficient": "go deeper: ask why, offer a harder or faster method",
+                "retained": "go deeper: ask why, offer a harder or faster method",
+            }[ctx.learner_state]
+            lines.append(f"LEARNER: mastery of this lesson is {ctx.learner_state}. Depth: {depth}.")
+            if ctx.learner_note:
+                lines.append(f"LEARNER DETAILS: {ctx.learner_note}.")
         if item is not None:
             lines.append(f"Current question: {item.prompt}")
             lines.append(f"Hints the learner has used on it: {ctx.hints_used}")

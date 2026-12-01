@@ -11,7 +11,12 @@ class MockAdapter:
     mode: Literal["demo", "ai"] = "demo"
 
     def reply(self, message: str, intent: Intent, ctx: TutorContext) -> AdapterReply:
-        return AdapterReply(self._text(message, intent, ctx))
+        text = self._text(message, intent, ctx)
+        if ctx.learner_state in ("exploring", "developing"):
+            text += " Take it one small step at a time."
+        elif ctx.learner_state in ("proficient", "retained"):
+            text += " And can you say why it works?"
+        return AdapterReply(text)
 
     def in_scope(self, message: str, ctx: TutorContext) -> bool:
         return False  # the demo tutor cannot judge unclear messages, so it stays careful

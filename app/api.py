@@ -11,8 +11,12 @@ from app.features.curriculum.loader import get_square_numbers
 from app.features.curriculum.models import AssessmentItem, Lesson
 from app.features.interactive_models import long_division as ld
 from app.features.lesson_runtime import machine
+from app.features.mastery.engine import LessonMastery, lesson_mastery
+from app.features.mastery.recommend import Recommendation, next_step, recommend_for
+from app.features.mastery.selection import plan_practice
 from app.features.practice import service as practice
-from app.features.reports.curve import Attempt, build_curve, build_report
+from app.features.practice.attempt import Attempt
+from app.features.reports.curve import build_curve, build_report
 from app.features.tutor.port import AttemptSummary, Turn, TutorContext, TutorPort
 from app.features.tutor.service import (
     answer_question,
@@ -129,7 +133,12 @@ def practice_sets() -> dict[str, Any]:
 
 
 @router.get("/practice/items")
-def practice_items(group: str = "squares") -> dict[str, Any]:
+def practice_items(group: str = "squares", ids: str = "") -> dict[str, Any]:
+    if ids:  # a plan saved on the device: the same questions, in the same order
+        found = [get_square_numbers().concept.item(i) for i in ids.split(",")[:20] if i]
+        if not found or any(x is None or x.role != "practice" for x in found):
+            raise HTTPException(404, "unknown questions")
+        return {"items": [practice.public_item(x) for x in found if x is not None]}
     items = [
         i for i in get_square_numbers().concept.items if i.role == "practice" and i.group == group
     ]
@@ -193,6 +202,15 @@ class TurnIn(BaseModel):
     text: Annotated[str, Field(max_length=500)]
 
 
+class LearnerIn(BaseModel):
+    """How the learner is doing in this lesson, so the tutor can adjust its depth."""
+
+    state: Literal["new", "exploring", "developing", "proficient", "retained"]
+    repeated: Annotated[list[Annotated[str, Field(max_length=120)]], Field(max_length=3)] = []
+    hint_rate: Annotated[float, Field(ge=0, le=10)] = 0
+    plans_wrong: Annotated[int, Field(ge=0, le=20)] = 0
+
+
 class TutorRequest(BaseModel):
     message: Annotated[str, Field(max_length=2000)]  # scope check rejects over-long messages
     screen: Literal["lesson", "practice"]
@@ -204,6 +222,7 @@ class TutorRequest(BaseModel):
     current_n: Annotated[int, Field(ge=1, le=15)] | None = None
     recent_attempts: Annotated[list[AttemptIn], Field(max_length=5)] = []
     history: Annotated[list[TurnIn], Field(max_length=4)] = []
+    learner: LearnerIn | None = None
 
 
 @lru_cache
@@ -213,6 +232,19 @@ def _adapter(provider: str, key_present: bool, model: str) -> TutorPort:
 
 def get_adapter(settings: Annotated[Settings, Depends(get_settings)]) -> TutorPort:
     return _adapter(settings.tutor_provider, settings.gemini_key_configured, settings.gemini_model)
+
+
+def _learner_note(learner: LearnerIn | None) -> str:
+    if learner is None:
+        return ""
+    parts = []
+    if learner.repeated:
+        parts.append("repeated mix-ups: " + "; ".join(learner.repeated))
+    if learner.hint_rate >= 0.5:
+        parts.append("uses hints often")
+    if learner.plans_wrong >= 2:
+        parts.append("their planned approach has often not worked")
+    return ", ".join(parts)
 
 
 def _tutor_context(request: TutorRequest) -> TutorContext:
@@ -235,6 +267,8 @@ def _tutor_context(request: TutorRequest) -> TutorContext:
             for a in request.recent_attempts
         ),
         history=tuple(Turn(t.role, t.text) for t in request.history),
+        learner_state=request.learner.state if request.learner else "",
+        learner_note=_learner_note(request.learner),
     )
 
 
@@ -306,26 +340,124 @@ class ReportAttempt(BaseModel):
     misconception_tags: Annotated[list[str], Field(max_length=4)] = []
     ts: Annotated[str, Field(max_length=40)]
     source: Literal["practice", "lesson"] = "practice"
-    group: Annotated[str, Field(max_length=20)] = ""
+    group: Annotated[str, Field(max_length=40)] = ""
     response: Annotated[str, Field(max_length=40)] = ""
     approach: Annotated[str, Field(max_length=20)] = ""
+    time_ms: Annotated[int, Field(ge=0, le=3_600_000)] = 0
 
 
 class ReportRequest(BaseModel):
     attempts: Annotated[list[ReportAttempt], Field(max_length=2000)]
 
 
-@router.post("/report")
-def report(request: ReportRequest) -> dict[str, Any]:
-    attempts = [
+def _attempts(records: list[ReportAttempt]) -> list[Attempt]:
+    return [
         Attempt(
             a.session_id, a.item_id, a.correct, a.attempt_no, a.hints_used,
-            tuple(a.misconception_tags), a.ts, a.source, a.group,
+            tuple(a.misconception_tags), a.ts, a.source, a.group, a.time_ms, a.approach,
         )
-        for a in request.attempts
+        for a in records
     ]  # fmt: skip
+
+
+@router.post("/report")
+def report(request: ReportRequest) -> dict[str, Any]:
+    attempts = _attempts(request.attempts)
     concept = get_square_numbers().concept
     order = [(lesson.id, lesson.title) for lesson in concept.lessons]
-    points = build_curve(attempts, dict(order))
+    points = build_curve(attempts, dict(order), {i.id: i for i in concept.items})
     labels = {m.id: m.summary for m in concept.misconceptions}
     return {"points": points, "report": build_report(attempts, points, labels, order)}
+
+
+# ---- mastery, recommendations and adaptive practice ---------------------------------------
+class MasteryRequest(BaseModel):
+    attempts: Annotated[list[ReportAttempt], Field(max_length=2000)] = []
+    started: Annotated[list[str], Field(max_length=20)] = []  # lessons the learner has opened
+    completed: Annotated[list[str], Field(max_length=20)] = []  # lessons finished
+
+
+def _href(rec: Recommendation) -> str:
+    if rec.kind in ("lesson", "review", "next_lesson"):
+        return f"/lesson/{rec.lesson_id}"
+    if rec.kind in ("practice", "harder"):
+        return f"/practice?set={rec.lesson_id}"
+    return "/learn"
+
+
+def _rec_body(rec: Recommendation) -> dict[str, str]:
+    return {
+        "kind": rec.kind, "lesson_id": rec.lesson_id, "title": rec.title,
+        "reason": rec.reason, "action": rec.action, "href": _href(rec),
+    }  # fmt: skip
+
+
+def _mastery_body(m: LessonMastery, names: dict[str, str]) -> dict[str, Any]:
+    return {
+        "lesson_id": m.lesson_id,
+        "state": m.state,
+        "score": m.score,
+        "questions": m.questions,
+        "sessions": m.sessions,
+        "hint_rate": m.hint_rate,
+        "repeated": [names.get(t, t) for t in m.repeated_tags],
+        "reasons": list(m.reasons),
+    }
+
+
+def _all_mastery(request: MasteryRequest) -> dict[str, LessonMastery]:
+    concept = get_square_numbers().concept
+    items = {i.id: i for i in concept.items}
+    attempts = _attempts(request.attempts)
+    started = set(request.started) | set(request.completed)
+    return {
+        lesson.id: lesson_mastery(lesson.id, attempts, items, lesson.id in started)
+        for lesson in concept.lessons
+    }
+
+
+@router.post("/mastery")
+def mastery(request: MasteryRequest) -> dict[str, Any]:
+    concept = get_square_numbers().concept
+    states = _all_mastery(request)
+    mixups = {m.id: m.summary for m in concept.misconceptions}
+    names = {m.id: m.summary.rstrip(".") for m in concept.misconceptions}
+    completed = set(request.completed)
+    lessons = []
+    for index, lesson in enumerate(concept.lessons):
+        following = concept.lessons[index + 1] if index + 1 < len(concept.lessons) else None
+        rec = recommend_for(lesson, states[lesson.id], mixups, following, lesson.id in completed)
+        lessons.append(
+            {
+                **_mastery_body(states[lesson.id], names),
+                "title": lesson.title,
+                "recommendation": _rec_body(rec),
+            }
+        )
+    return {
+        "lessons": lessons,
+        "next": _rec_body(next_step(concept.lessons, states, mixups, completed)),
+    }
+
+
+class PlanRequest(MasteryRequest):
+    group: Annotated[str, Field(max_length=40)]
+
+
+@router.post("/practice/plan")
+def practice_plan(request: PlanRequest) -> dict[str, Any]:
+    """The questions for a practice session, chosen from how this lesson is going."""
+    concept = get_square_numbers().concept
+    if concept.lesson(request.group) is None:
+        raise HTTPException(404, "unknown set")
+    states = _all_mastery(request)
+    plan = plan_practice(
+        concept.items, states[request.group], _attempts(request.attempts), request.group
+    )
+    by_id = {i.id: i for i in concept.items}
+    return {
+        "items": [practice.public_item(by_id[i]) for i in plan.item_ids],
+        "reason": plan.reason,
+        "strategy": plan.strategy,
+        "state": states[request.group].state,
+    }

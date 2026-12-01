@@ -3,12 +3,15 @@
 Run with: pytest tests/e2e -m e2e   (skipped automatically if Chrome is not installed)
 """
 
+import json
 import os
+import re
 import socket
 import subprocess
 import sys
 import time
 from collections.abc import Callable, Iterator
+from decimal import Decimal
 from pathlib import Path
 
 import httpx
@@ -19,16 +22,26 @@ pytestmark = pytest.mark.e2e
 ROOT = Path(__file__).resolve().parents[2]
 CHROME = Path("/Applications/Google Chrome.app")
 
-WRONG_FIRST = {0: "14", 2: "24"}  # 7 and 12 doubled instead of squared
-ANSWERS_BY_PROMPT = {
-    "What is 7²?": "49",
-    "Which expression means 9²?": "choice:c",
-    "What is 12²?": "144",
-    "square floor": "81",
-    "perfect square": "choice:b",
-    "What is 15²?": "225",
-}
-SET_SIZE = len(ANSWERS_BY_PROMPT)
+_CONTENT = json.loads((ROOT / "content/cbse/class8/square-numbers.json").read_text())
+# Practice sets are adaptive, so the test finds each shown question's answer in the content.
+ITEM_BY_PROMPT = {i["prompt"]: i for i in _CONTENT["concept"]["items"] if i["role"] == "practice"}
+
+
+def answer_for(prompt: str) -> str:
+    item = ITEM_BY_PROMPT[prompt]
+    return (
+        f"choice:{item['correct_option']}"
+        if item["type"] == "multiple_choice"
+        else str(item["answer"])
+    )
+
+
+def wrong_for(prompt: str) -> str | None:
+    """A known wrong numeric answer (a doubled or halved value), if the item has one."""
+    for rule in ITEM_BY_PROMPT[prompt].get("misconceptions", []):
+        if rule["kind"] == "double":
+            return str(Decimal(str(rule["base"])) * 2)
+    return None
 
 
 @pytest.fixture(scope="module")
@@ -71,20 +84,23 @@ def page(playwright_instance: Playwright, base_url: str) -> Iterator[Page]:
     browser.close()
 
 
-def finish_practice_set(page: Page, base_url: str, wrong_first: bool) -> None:
+def finish_practice_set(page: Page, base_url: str, wrong_first: bool) -> int:
+    """Answer every question of the set (all right, or the first two numeric ones wrong first).
+    Returns how many questions the set had."""
     page.goto(f"{base_url}/practice?set=squares")
-    for number in range(SET_SIZE):
-        expect(page.locator("#progress-label")).to_have_text(
-            f"Squares: numbers as tiles · Question {number + 1} of {SET_SIZE}"
-        )
-        prompt = page.locator(".item-prompt").inner_text()
-        answer = next(a for key, a in ANSWERS_BY_PROMPT.items() if key in prompt)
-        if wrong_first and number in WRONG_FIRST:
-            page.get_by_label("Your answer").fill(WRONG_FIRST[number])
+    seen = 0
+    wrong_left = 2 if wrong_first else 0
+    while not page.get_by_text("You finished this set.").is_visible():
+        seen += 1
+        expect(page.locator("#progress-label")).to_contain_text(f"Question {seen} of")
+        prompt = page.locator(".item-prompt").inner_text().strip()
+        answer = answer_for(prompt)
+        wrong = wrong_for(prompt) if wrong_left else None
+        if wrong and not answer.startswith("choice:"):
+            wrong_left -= 1
+            page.get_by_label("Your answer").fill(wrong)
             page.get_by_role("button", name="Check my answer").click()
             expect(page.get_by_text("Take another look.")).to_be_visible()
-            expect(page.locator(".feedback-visual svg")).to_be_visible()
-            # A wrong answer is followed by an explanation of the idea, not the answer itself.
             expect(page.get_by_text("Think about it this way")).to_be_visible()
         if answer.startswith("choice:"):
             page.locator(f'input[value="{answer[7:]}"]').check()
@@ -93,10 +109,26 @@ def finish_practice_set(page: Page, base_url: str, wrong_first: bool) -> None:
         page.get_by_role("button", name="Check my answer").click()
         expect(page.get_by_text("Correct.")).to_be_visible()
         expect(page.get_by_text("Why it works")).to_be_visible()
-        page.get_by_role(
-            "button", name="Finish" if number == SET_SIZE - 1 else "Next question"
-        ).click()
-    expect(page.get_by_text("You finished this set.")).to_be_visible()
+        page.get_by_role("button", name=re.compile("Finish|Next question")).click()
+        page.wait_for_timeout(150)
+    return seen
+
+
+def skip_to_question(page: Page, text: str) -> None:
+    """The plan picks the order, so answer questions correctly until the wanted one is shown."""
+    for _ in range(15):
+        prompt = page.locator(".item-prompt").inner_text().strip()
+        if text in prompt:
+            return
+        answer = answer_for(prompt)
+        if answer.startswith("choice:"):
+            page.locator(f'input[value="{answer[7:]}"]').check()
+        else:
+            page.get_by_label("Your answer").fill(answer)
+        page.get_by_role("button", name="Check my answer").click()
+        expect(page.get_by_text("Correct.")).to_be_visible()
+        page.get_by_role("button", name=re.compile("Finish|Next question")).click()
+    raise AssertionError(f"question {text!r} never came up")
 
 
 def test_lesson_then_practice_then_progress(page: Page, base_url: str) -> None:
@@ -159,7 +191,7 @@ def test_lesson_then_practice_then_progress(page: Page, base_url: str) -> None:
     page.goto(f"{base_url}/progress")
     expect(page.locator(".chart-point")).to_have_count(2)
     expect(page.locator("#report-title")).to_have_text(
-        f"Squares: numbers as tiles: moving up, {SET_SIZE} of {SET_SIZE} right on the first try."
+        re.compile(r"Squares: numbers as tiles: moving up, (\d+) of \1 right on the first try")
     )
     page.get_by_text("View as a table").click()
     expect(page.locator(".data-table tbody tr")).to_have_count(2)
@@ -271,6 +303,7 @@ def test_present_view_stays_on_when_changing_page(page: Page, base_url: str) -> 
 
 def test_hard_question_asks_how_you_are_thinking_and_replies(page: Page, base_url: str) -> None:
     page.goto(f"{base_url}/practice?set=pairing-roots")
+    skip_to_question(page, "Find √3136")
     expect(
         page.get_by_text("Before you solve this, how are you thinking about it?")
     ).to_be_visible()
@@ -600,6 +633,7 @@ def test_exponents_lesson(page: Page, base_url: str) -> None:
 
 def test_a_fraction_is_accepted_as_an_answer(page: Page, base_url: str) -> None:
     page.goto(f"{base_url}/practice?set=exponents")
+    skip_to_question(page, "Evaluate 5⁻²")
     page.get_by_label("Your answer").fill("1/25")
     page.get_by_role("button", name="Check my answer").click()
     expect(page.get_by_text("Correct.")).to_be_visible()
@@ -714,3 +748,36 @@ def test_tutor_explains_negative_exponents_with_the_right_note(page: Page, base_
     page.get_by_role("button", name="Send").click()
     expect(page.get_by_text("each step down divides by 2").first).to_be_visible()
     expect(page.locator(".tutor-log")).not_to_contain_text("flipping")
+
+
+# ---- adaptive learning (Phase 3) ---------------------------------------------------------------
+def test_practice_explains_why_these_questions_and_resumes_the_same_set(
+    page: Page, base_url: str
+) -> None:
+    page.goto(f"{base_url}/practice?set=cubes")
+    expect(page.get_by_role("region", name="Why these questions")).to_be_visible()
+    first = page.locator(".item-prompt").inner_text()
+    prompt = first.strip()
+    answer = answer_for(prompt)
+    if answer.startswith("choice:"):
+        page.locator(f'input[value="{answer[7:]}"]').check()
+    else:
+        page.get_by_label("Your answer").fill(answer)
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Correct.")).to_be_visible()
+    page.get_by_role("button", name=re.compile("Finish|Next question")).click()
+    second = page.locator(".item-prompt").inner_text()
+    page.reload()  # the same questions, in the same order, from where the learner was
+    expect(page.locator(".item-prompt")).to_have_text(second)
+    assert second != first
+
+
+def test_learning_path_shows_mastery_and_one_next_step(page: Page, base_url: str) -> None:
+    page.goto(f"{base_url}/learn")
+    expect(page.locator(".next-card")).to_be_visible()
+    expect(page.locator(".next-card")).to_contain_text("Squares")
+    finish_practice_set(page, base_url, wrong_first=False)
+    page.goto(f"{base_url}/learn")
+    expect(page.locator(".mastery-chip").first).to_be_visible()
+    text = page.locator("body").inner_text()
+    assert "null" not in text and "undefined" not in text

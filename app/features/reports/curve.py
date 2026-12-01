@@ -5,40 +5,36 @@ count, and a trend needs two such sessions, so one wrong answer never defines th
 """
 
 from collections import Counter, defaultdict
-from dataclasses import dataclass
 from typing import Any
+
+from app.features.curriculum.models import AssessmentItem
+from app.features.mastery.engine import lesson_mastery
+from app.features.practice.attempt import Attempt
 
 MIN_ITEMS_PER_SESSION = 4
 CHANGE_THRESHOLD = 0.15
 STEADY_LEVEL = 0.8
 
 
-@dataclass(frozen=True)
-class Attempt:
-    session_id: str
-    item_id: str
-    correct: bool
-    attempt_no: int
-    hints_used: int
-    misconception_tags: tuple[str, ...]
-    ts: str
-    source: str = "practice"
-    group: str = ""
-
-
 def build_curve(
-    attempts: list[Attempt], titles: dict[str, str] | None = None
+    attempts: list[Attempt],
+    titles: dict[str, str] | None = None,
+    items: dict[str, AssessmentItem] | None = None,
 ) -> list[dict[str, Any]]:
-    """One point per practice session. `titles` maps a lesson id to its title."""
+    """One point per practice session. `titles` maps a lesson id to its title.
+
+    Each point carries the lesson's MASTERY as it stood at the end of that session (worked out
+    from everything up to that moment), as well as the plain first-try accuracy.
+    """
     titles = titles or {}
     by_session: dict[str, list[Attempt]] = defaultdict(list)
     for attempt in attempts:
         if attempt.source == "practice":
             by_session[attempt.session_id].append(attempt)
     points: list[dict[str, Any]] = []
-    for session_id, items in by_session.items():
+    for session_id, in_session in by_session.items():
         per_item: dict[str, list[Attempt]] = defaultdict(list)
-        for attempt in items:
+        for attempt in in_session:
             per_item[attempt.item_id].append(attempt)
         # The first try of a question is its earliest attempt. This stays correct even if the
         # page was reloaded mid-question and the attempt counter started again.
@@ -48,7 +44,7 @@ def build_curve(
         points.append(
             {
                 "session_id": session_id,
-                "date": min(a.ts for a in items),
+                "date": min(a.ts for a in in_session),
                 "items": len(first),
                 "first_try_correct": sum(1 for a in first if a.correct),
                 "accuracy": round(sum(1 for a in first if a.correct) / len(first), 3),
@@ -58,7 +54,18 @@ def build_curve(
                 "topic": titles.get(first[0].group, first[0].group or "Practice"),
             }
         )
-    return sorted(points, key=lambda p: str(p["date"]))
+    points.sort(key=lambda p: str(p["date"]))
+    for point in points:
+        end = _session_end(attempts, str(point["session_id"]))
+        so_far = [a for a in attempts if a.ts <= end]
+        m = lesson_mastery(str(point["group"]), so_far, items or {}, True)
+        point["mastery"] = m.score
+        point["state"] = m.state
+    return points
+
+
+def _session_end(attempts: list[Attempt], session_id: str) -> str:
+    return max(a.ts for a in attempts if a.session_id == session_id)
 
 
 def _top_misconception(attempts: list[Attempt], session_ids: list[str]) -> str | None:
@@ -100,28 +107,36 @@ def build_report(
         )
     improved: list[str] = []
     flat: list[str] = []
+    state_name = {
+        "exploring": "getting started",
+        "developing": "building",
+        "proficient": "strong",
+        "retained": "has stuck",
+        "new": "not started",
+    }.get(str(last.get("state")), "")
+    where = f", mastery: {state_name}" if state_name else ""
     if len(same) == 1:
-        headline = f"{topic}: first practice session, {tally}."
+        headline = f"{topic}: first practice session, {tally}{where}."
         flat.append(
             "One session on a lesson is a starting point, not a trend. "
             "Practise this lesson again to see how it moves."
         )
     else:
         previous = same[-2]
-        delta = float(last["accuracy"]) - float(previous["accuracy"])
+        delta = float(last["mastery"]) - float(previous["mastery"])
         if delta >= CHANGE_THRESHOLD:
-            headline = f"{topic}: moving up, {tally}."
+            headline = f"{topic}: moving up, {tally}{where}."
             improved.append(
-                "You got more right on the first try than in your last session on this lesson."
+                "Your mastery of this lesson is higher than after your last session on it."
             )
         elif delta <= -CHANGE_THRESHOLD:
-            headline = f"{topic}: a dip this time, {tally}."
+            headline = f"{topic}: a dip this time, {tally}{where}."
             flat.append(
-                "Fewer right on the first try than in your last session on this lesson. "
+                "Your mastery of this lesson is a little lower than after your last session on it. "
                 "One session can be off."
             )
         else:
-            headline = f"{topic}: steady, {tally}."
+            headline = f"{topic}: steady, {tally}{where}."
             flat.append("About the same as your last session on this lesson.")
         if int(last["hints"]) < int(previous["hints"]):
             improved.append("You used fewer hints than last time on this lesson.")

@@ -81,6 +81,21 @@ class LocalStorageProgressRepository {
     this.save();
   }
 
+  // What the server needs to work out mastery: answers and which lessons were opened or finished.
+  progressPayload() {
+    const attempts = this.data.attempts.slice(-2000).map((a) => ({
+      session_id: a.session_id, item_id: a.item_id, correct: a.correct, attempt_no: a.attempt_no,
+      hints_used: a.hints_used, misconception_tags: a.misconception_tags ?? [], ts: a.ts,
+      source: a.source, group: a.group ?? "", time_ms: a.time_ms ?? 0, approach: a.approach ?? "",
+    }));
+    const lessons = this.data.lessons;
+    return {
+      attempts,
+      started: Object.keys(lessons).filter((id) => lessons[id].state),
+      completed: Object.keys(lessons).filter((id) => lessons[id].state?.completed),
+    };
+  }
+
   lessonData(id) {
     if (!this.data.lessons[id]) this.data.lessons[id] = { state: null, explanation: "", reflection: null };
     return this.data.lessons[id];
