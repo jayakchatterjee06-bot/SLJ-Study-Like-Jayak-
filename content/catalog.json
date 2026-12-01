@@ -1,41 +1,427 @@
 {
   "subjects": [
-    {"id": "maths", "title": "Maths", "summary": "Number, algebra, geometry, measurement and data.", "ready": true}
+    {
+      "id": "maths",
+      "title": "Maths",
+      "summary": "Number, algebra, geometry, measurement and data.",
+      "ready": true
+    },
+    {
+      "id": "physics",
+      "title": "Physics",
+      "summary": "Motion, forces, light, heat and electricity.",
+      "ready": false
+    },
+    {
+      "id": "chemistry",
+      "title": "Chemistry",
+      "summary": "Materials, mixtures, acids and reactions.",
+      "ready": false
+    },
+    {
+      "id": "biology",
+      "title": "Biology",
+      "summary": "Plants, animals, the human body and life.",
+      "ready": false
+    }
   ],
   "grades": [
-    {"id": "7", "title": "Grade 7", "blurb": "Gentler: simpler pictures, shorter explanations and easier questions."},
-    {"id": "8", "title": "Grade 8", "blurb": "Fuller: deeper ideas, the shortcuts, and harder questions."}
+    {
+      "id": "7",
+      "title": "Grade 7",
+      "blurb": "Gentler: simpler pictures, shorter explanations and easier questions."
+    },
+    {
+      "id": "8",
+      "title": "Grade 8",
+      "blurb": "Fuller: deeper ideas, the shortcuts, and harder questions."
+    }
   ],
   "categories": [
-    {"id": "numbers", "title": "Numbers"},
-    {"id": "algebra", "title": "Algebra"},
-    {"id": "geometry", "title": "Geometry"},
-    {"id": "measure-data", "title": "Measurement and data"}
+    {
+      "id": "numbers",
+      "title": "Numbers"
+    },
+    {
+      "id": "algebra",
+      "title": "Algebra"
+    },
+    {
+      "id": "geometry",
+      "title": "Geometry"
+    },
+    {
+      "id": "measure-data",
+      "title": "Measurement and data"
+    }
   ],
   "chapters": [
-    {"id": "large-numbers", "title": "Large numbers", "summary": "Lakhs and crores, and getting a feel for very big numbers.", "category": "numbers", "icon": "bars", "kind": "textbook", "books": ["7"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "integers", "title": "Integers", "summary": "Adding, subtracting, multiplying and dividing numbers below zero.", "category": "numbers", "icon": "plusminus", "kind": "textbook", "books": ["7"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "fractions-decimals", "title": "Fractions and decimals", "summary": "Multiplying and dividing fractions and decimals.", "category": "numbers", "icon": "pie", "kind": "textbook", "books": ["7"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "rational-numbers", "title": "Rational numbers", "summary": "Numbers that are fractions, and where they sit on the number line.", "category": "numbers", "icon": "numberline", "kind": "textbook", "books": ["7", "8"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "squares-cubes-exponents", "title": "Squares, cubes and exponents", "summary": "Square numbers and roots, cubes and cube roots, and powers.", "category": "numbers", "icon": "squares", "kind": "textbook", "books": ["7", "8"], "levels": {"7": "ready", "8": "ready"}, "content": {"7": "cbse/class7/squares-cubes-exponents.json", "8": "cbse/class8/square-numbers.json"}},
-    {"id": "playing-numbers", "title": "Playing with numbers", "summary": "Digits, divisibility tests and number puzzles.", "category": "numbers", "icon": "digits", "kind": "textbook", "books": ["8"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "comparing-quantities", "title": "Comparing quantities", "summary": "Ratios, percentages, profit and loss, and interest.", "category": "numbers", "icon": "percent", "kind": "textbook", "books": ["7", "8"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "proportions", "title": "Direct and inverse proportions", "summary": "When two quantities grow together, and when one shrinks as the other grows.", "category": "numbers", "icon": "proportion", "kind": "textbook", "books": ["8"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "linear-one-variable", "title": "Linear equations in one variable", "summary": "Finding the unknown number in an equation.", "category": "algebra", "icon": "balance", "kind": "textbook", "books": ["7", "8"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "algebraic-expressions", "title": "Algebraic expressions and identities", "summary": "Letters for numbers, and rules that always work.", "category": "algebra", "icon": "expression", "kind": "textbook", "books": ["7", "8"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "factorisation", "title": "Factorisation", "summary": "Writing an expression as a product.", "category": "algebra", "icon": "factors", "kind": "textbook", "books": ["8"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "linear-two-variables", "title": "Linear equations in two variables", "summary": "Two unknowns, two equations, one answer.", "category": "algebra", "icon": "twolines", "kind": "extra", "books": [], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "quadratic-equations", "title": "Quadratic equations", "summary": "Equations with a square in them, and their two answers.", "category": "algebra", "icon": "parabola", "kind": "extra", "books": [], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "lines-angles", "title": "Lines and angles", "summary": "Pairs of angles, parallel lines and transversals.", "category": "geometry", "icon": "angle", "kind": "textbook", "books": ["7"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "triangles", "title": "The triangle and its properties", "summary": "Angle sum, medians, altitudes and the Pythagoras property.", "category": "geometry", "icon": "triangle", "kind": "textbook", "books": ["7"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "congruence", "title": "Congruence of triangles", "summary": "When two triangles are exactly the same.", "category": "geometry", "icon": "twotriangles", "kind": "textbook", "books": ["7"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "symmetry", "title": "Symmetry", "summary": "Lines of symmetry and rotations.", "category": "geometry", "icon": "symmetry", "kind": "textbook", "books": ["7"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "quadrilaterals", "title": "Understanding quadrilaterals", "summary": "Four-sided shapes and their angles and diagonals.", "category": "geometry", "icon": "quad", "kind": "textbook", "books": ["8"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "practical-geometry", "title": "Practical geometry", "summary": "Constructing shapes with a ruler and compass.", "category": "geometry", "icon": "compass", "kind": "textbook", "books": ["7", "8"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "solid-shapes", "title": "Visualising solid shapes", "summary": "Seeing 3D shapes from different sides.", "category": "geometry", "icon": "cube", "kind": "textbook", "books": ["7", "8"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "mensuration", "title": "Perimeter, area and mensuration", "summary": "Measuring the boundary, the surface and the space inside a shape.", "category": "measure-data", "icon": "area", "kind": "textbook", "books": ["7", "8"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "data-handling", "title": "Data handling", "summary": "Averages, bar graphs and pie charts.", "category": "measure-data", "icon": "chart", "kind": "textbook", "books": ["7", "8"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "graphs", "title": "Introduction to graphs", "summary": "Drawing and reading graphs of how things change.", "category": "measure-data", "icon": "graph", "kind": "textbook", "books": ["8"], "levels": {"7": "soon", "8": "soon"}},
-    {"id": "probability", "title": "Probability", "summary": "How likely something is, as a number.", "category": "measure-data", "icon": "dice", "kind": "extra", "books": [], "levels": {"7": "soon", "8": "soon"}}
+    {
+      "id": "large-numbers",
+      "title": "Large numbers",
+      "summary": "Lakhs and crores, and getting a feel for very big numbers.",
+      "category": "numbers",
+      "icon": "bars",
+      "kind": "textbook",
+      "books": [
+        "7"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "integers",
+      "title": "Integers",
+      "summary": "Adding, subtracting, multiplying and dividing numbers below zero.",
+      "category": "numbers",
+      "icon": "plusminus",
+      "kind": "textbook",
+      "books": [
+        "7"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "fractions-decimals",
+      "title": "Fractions and decimals",
+      "summary": "Multiplying and dividing fractions and decimals.",
+      "category": "numbers",
+      "icon": "pie",
+      "kind": "textbook",
+      "books": [
+        "7"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "rational-numbers",
+      "title": "Rational numbers",
+      "summary": "Numbers that are fractions, and where they sit on the number line.",
+      "category": "numbers",
+      "icon": "numberline",
+      "kind": "textbook",
+      "books": [
+        "7",
+        "8"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "squares-cubes-exponents",
+      "title": "Squares, cubes and exponents",
+      "summary": "Square numbers and roots, cubes and cube roots, and powers.",
+      "category": "numbers",
+      "icon": "squares",
+      "kind": "textbook",
+      "books": [
+        "7",
+        "8"
+      ],
+      "levels": {
+        "7": "ready",
+        "8": "ready"
+      },
+      "content": {
+        "7": "cbse/class7/squares-cubes-exponents.json",
+        "8": "cbse/class8/square-numbers.json"
+      }
+    },
+    {
+      "id": "playing-numbers",
+      "title": "Playing with numbers",
+      "summary": "Digits, divisibility tests and number puzzles.",
+      "category": "numbers",
+      "icon": "digits",
+      "kind": "textbook",
+      "books": [
+        "8"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "comparing-quantities",
+      "title": "Comparing quantities",
+      "summary": "Ratios, percentages, profit and loss, and interest.",
+      "category": "numbers",
+      "icon": "percent",
+      "kind": "textbook",
+      "books": [
+        "7",
+        "8"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "proportions",
+      "title": "Direct and inverse proportions",
+      "summary": "When two quantities grow together, and when one shrinks as the other grows.",
+      "category": "numbers",
+      "icon": "proportion",
+      "kind": "textbook",
+      "books": [
+        "8"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "linear-one-variable",
+      "title": "Linear equations in one variable",
+      "summary": "Finding the unknown number in an equation.",
+      "category": "algebra",
+      "icon": "balance",
+      "kind": "textbook",
+      "books": [
+        "7",
+        "8"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "algebraic-expressions",
+      "title": "Algebraic expressions and identities",
+      "summary": "Letters for numbers, and rules that always work.",
+      "category": "algebra",
+      "icon": "expression",
+      "kind": "textbook",
+      "books": [
+        "7",
+        "8"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "factorisation",
+      "title": "Factorisation",
+      "summary": "Writing an expression as a product.",
+      "category": "algebra",
+      "icon": "factors",
+      "kind": "textbook",
+      "books": [
+        "8"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "linear-two-variables",
+      "title": "Linear equations in two variables",
+      "summary": "Two unknowns, two equations, one answer.",
+      "category": "algebra",
+      "icon": "twolines",
+      "kind": "extra",
+      "books": [],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "quadratic-equations",
+      "title": "Quadratic equations",
+      "summary": "Equations with a square in them, and their two answers.",
+      "category": "algebra",
+      "icon": "parabola",
+      "kind": "extra",
+      "books": [],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "lines-angles",
+      "title": "Lines and angles",
+      "summary": "Pairs of angles, parallel lines and transversals.",
+      "category": "geometry",
+      "icon": "angle",
+      "kind": "textbook",
+      "books": [
+        "7"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "triangles",
+      "title": "The triangle and its properties",
+      "summary": "Angle sum, medians, altitudes and the Pythagoras property.",
+      "category": "geometry",
+      "icon": "triangle",
+      "kind": "textbook",
+      "books": [
+        "7"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "congruence",
+      "title": "Congruence of triangles",
+      "summary": "When two triangles are exactly the same.",
+      "category": "geometry",
+      "icon": "twotriangles",
+      "kind": "textbook",
+      "books": [
+        "7"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "symmetry",
+      "title": "Symmetry",
+      "summary": "Lines of symmetry and rotations.",
+      "category": "geometry",
+      "icon": "symmetry",
+      "kind": "textbook",
+      "books": [
+        "7"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "quadrilaterals",
+      "title": "Understanding quadrilaterals",
+      "summary": "Four-sided shapes and their angles and diagonals.",
+      "category": "geometry",
+      "icon": "quad",
+      "kind": "textbook",
+      "books": [
+        "8"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "practical-geometry",
+      "title": "Practical geometry",
+      "summary": "Constructing shapes with a ruler and compass.",
+      "category": "geometry",
+      "icon": "compass",
+      "kind": "textbook",
+      "books": [
+        "7",
+        "8"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "solid-shapes",
+      "title": "Visualising solid shapes",
+      "summary": "Seeing 3D shapes from different sides.",
+      "category": "geometry",
+      "icon": "cube",
+      "kind": "textbook",
+      "books": [
+        "7",
+        "8"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "mensuration",
+      "title": "Perimeter, area and mensuration",
+      "summary": "Measuring the boundary, the surface and the space inside a shape.",
+      "category": "measure-data",
+      "icon": "area",
+      "kind": "textbook",
+      "books": [
+        "7",
+        "8"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "data-handling",
+      "title": "Data handling",
+      "summary": "Averages, bar graphs and pie charts.",
+      "category": "measure-data",
+      "icon": "chart",
+      "kind": "textbook",
+      "books": [
+        "7",
+        "8"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "graphs",
+      "title": "Introduction to graphs",
+      "summary": "Drawing and reading graphs of how things change.",
+      "category": "measure-data",
+      "icon": "graph",
+      "kind": "textbook",
+      "books": [
+        "8"
+      ],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    },
+    {
+      "id": "probability",
+      "title": "Probability",
+      "summary": "How likely something is, as a number.",
+      "category": "measure-data",
+      "icon": "dice",
+      "kind": "extra",
+      "books": [],
+      "levels": {
+        "7": "soon",
+        "8": "soon"
+      }
+    }
   ]
 }

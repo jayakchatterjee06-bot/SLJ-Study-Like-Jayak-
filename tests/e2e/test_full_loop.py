@@ -1042,6 +1042,11 @@ def test_home_asks_subject_then_chapter_then_level_and_opens_the_chapter(
     page.goto(base_url)
     expect(page.get_by_role("heading", name="What do you want to learn?")).to_be_visible()
     expect(page.get_by_role("button", name="Continue")).to_be_disabled()  # nothing picked yet
+    expect(page.locator(".wcard--subject")).to_have_count(4)  # maths, physics, chemistry, biology
+    expect(page.locator(".wcard--soon")).to_have_count(3)
+    for other in ("physics", "chemistry", "biology"):  # coming soon: they cannot be picked
+        page.locator(f'.wcard[data-key="{other}"]').click(force=True)
+        expect(page.get_by_role("button", name="Continue")).to_be_disabled()
     pick(page, "maths")
     expect(page.locator('.wcard[data-key="maths"]')).to_have_attribute("aria-pressed", "true")
     press_continue(page)

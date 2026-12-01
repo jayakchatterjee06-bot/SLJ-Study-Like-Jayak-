@@ -20,7 +20,8 @@ def test_the_catalogue_lists_the_24_agreed_chapters() -> None:
     extras = {c.id for c in catalog.chapters if c.kind == "extra"}
     assert extras == {"probability", "quadratic-equations", "linear-two-variables"}
     assert [g.id for g in catalog.grades] == ["7", "8"]
-    assert [s.id for s in catalog.subjects] == ["maths"]
+    assert [s.id for s in catalog.subjects] == ["maths", "physics", "chemistry", "biology"]
+    assert [s.ready for s in catalog.subjects] == [True, False, False, False]
 
 
 def test_every_chapter_comes_from_the_books_given_or_is_an_extra() -> None:

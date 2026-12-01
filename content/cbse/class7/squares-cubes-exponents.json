@@ -307,15 +307,15 @@
           }
         ],
         "hints": [
-          "Picture a square grid with 7 rows and 7 tiles in each row.",
-          "7² means 7 × 7, which is a different thing from 7 × 2.",
-          "Try 7 × 5 first, then add 7 × 2."
+          "Picture a square of tiles with 7 rows and 7 tiles in each row.",
+          "7² means 7 × 7. It is not 7 × 2.",
+          "Try 7 × 5 first. Then add 7 × 2."
         ],
         "correct_explanation": "7² is 7 rows of 7 tiles, so 7 × 7.",
-        "solution": "7² = 7 × 7. Seven rows with seven tiles each: 7 × 5 = 35 and 7 × 2 = 14, and 35 + 14 = 49.",
+        "solution": "7² = 7 × 7. Seven rows with seven tiles each. 7 × 5 = 35 and 7 × 2 = 14, and 35 + 14 = 49.",
         "group": "squares",
-        "idea": "The small 2 in 7² tells you how many times 7 is used as a factor. It does not mean 'times 2'. Picture the grid: how many rows, and how many tiles in each row?",
-        "intuition": "7² means 7 rows with 7 tiles in each row, so 7 × 7 = 49. Compare 7 × 2 = 14: that is only two rows of 7. A square number counts a whole square of tiles.",
+        "idea": "The small 2 in 7² tells you to use 7 two times in the multiplication. It does not mean 'times 2'. Picture the tiles: how many rows, and how many tiles in each row?",
+        "intuition": "7² is 7 rows with 7 tiles in each row, so 7 × 7 = 49. Now compare 7 × 2 = 14. That is only two rows of 7. A square number is a whole square of tiles.",
         "check": [
           "7*7==49"
         ]
@@ -326,13 +326,13 @@
         "type": "multiple_choice",
         "difficulty": 1,
         "focus_n": 9,
-        "prompt": "Which expression means 9²?",
+        "prompt": "Which of these means 9²?",
         "options": [
           {
             "id": "a",
             "text": "9 × 2",
             "misconception_tag": "square_as_double",
-            "feedback": "9 × 2 is two rows of 9. 9² is 9 rows of 9."
+            "feedback": "9 × 2 is only two rows of 9. 9² is 9 rows of 9."
           },
           {
             "id": "b",
@@ -348,19 +348,19 @@
             "id": "d",
             "text": "9 + 2",
             "misconception_tag": "adds_instead_of_squares",
-            "feedback": "The small 2 in 9² is not something to add. It tells you to use 9 as a factor twice."
+            "feedback": "The small 2 in 9² is not something to add. It tells you to use 9 two times in a multiplication."
           }
         ],
         "correct_option": "c",
         "hints": [
           "Picture 9 rows. How many tiles are in each row?",
-          "9² is a square, so the number of rows matches the number of tiles in a row."
+          "9² is a square, so the number of rows is the same as the number of tiles in a row."
         ],
-        "correct_explanation": "9² is 9 rows of 9 tiles, which is 9 × 9.",
-        "solution": "9² means 9 × 9: a square grid with 9 rows and 9 tiles in each row.",
+        "correct_explanation": "9² is 9 rows of 9 tiles. That is 9 × 9.",
+        "solution": "9² means 9 × 9: a square of tiles with 9 rows and 9 tiles in each row.",
         "group": "squares",
-        "idea": "Read the small 2 as 'use the number twice as a factor', and think of the square grid: as many rows as tiles in each row.",
-        "intuition": "9² is a 9 by 9 square of tiles, so it equals 9 × 9. Adding (9 + 9) or multiplying by 2 (9 × 2) gives a row or two, not a whole square.",
+        "idea": "Read the small 2 as 'use the number two times in a multiplication'. Think of a square of tiles: as many rows as tiles in each row.",
+        "intuition": "9² is a 9 by 9 square of tiles, so it is 9 × 9. Adding (9 + 9) or doing 9 × 2 gives only a row or two, not a whole square.",
         "check": [
           "9*9==81"
         ]
@@ -383,15 +383,15 @@
           }
         ],
         "hints": [
-          "Picture a square grid with 12 rows and 12 tiles in each row.",
-          "12² means 12 × 12, which is a different thing from 12 × 2.",
-          "Try 12 × 10, then add 12 × 2."
+          "Picture a square of tiles with 12 rows and 12 tiles in each row.",
+          "12² means 12 × 12. It is not 12 × 2.",
+          "Try 12 × 10. Then add 12 × 2."
         ],
         "correct_explanation": "12² is 12 rows of 12 tiles, so 12 × 12.",
-        "solution": "12² = 12 × 12. Ten rows of 12 is 120, and two more rows of 12 is 24. So 120 + 24 = 144.",
+        "solution": "12² = 12 × 12. Ten rows of 12 is 120. Two more rows of 12 is 24. So 120 + 24 = 144.",
         "group": "squares",
-        "idea": "12² is a square with 12 rows. Think about how many tiles are in each of those rows, and then how many rows there are.",
-        "intuition": "12² means 12 rows of 12 tiles, which is 12 × 12 = 144. A quick way: 12 × 10 = 120 and 12 × 2 = 24, and 120 + 24 = 144. The mix-up 12 × 2 = 24 is only two rows of 12.",
+        "idea": "12² is a square with 12 rows. How many tiles are in each row? And how many rows are there?",
+        "intuition": "12² is 12 rows of 12 tiles, so 12 × 12 = 144. A quick way: 12 × 10 = 120 and 12 × 2 = 24, and 120 + 24 = 144. The mix-up 12 × 2 = 24 is only two rows of 12.",
         "check": [
           "12*12==144",
           "12*10+12*2==144"
@@ -415,14 +415,14 @@
           }
         ],
         "hints": [
-          "How many rows of tiles are there, and how many tiles are in each row?",
+          "How many rows of tiles are there? How many tiles are in each row?",
           "Rows × tiles in each row. Both numbers are 9."
         ],
         "correct_explanation": "9 rows of 9 tiles is 9 × 9, which is 9².",
         "solution": "The floor is 9 rows of 9 tiles, so 9 × 9 = 81 tiles. That is 9².",
         "group": "squares",
-        "idea": "A floor covered in square tiles forms a grid. How many rows are there, and how many tiles fit in each row?",
-        "intuition": "The floor has 9 rows and each row has 9 tiles, so the number of tiles is 9 × 9 = 81. Whenever the number of rows equals the number in each row, the total is a square number.",
+        "idea": "A floor covered with square tiles makes a grid. How many rows are there, and how many tiles are in each row?",
+        "intuition": "The floor has 9 rows and each row has 9 tiles, so the number of tiles is 9 × 9 = 81. When the number of rows is the same as the number in each row, the total is a square number.",
         "check": [
           "9*9==81"
         ]
@@ -433,12 +433,12 @@
         "type": "multiple_choice",
         "difficulty": 2,
         "focus_n": 6,
-        "prompt": "Which of these is a perfect square, so that its tiles can make a square grid exactly?",
+        "prompt": "Which of these is a square number, so that its tiles can make a square grid exactly?",
         "options": [
           {
             "id": "a",
             "text": "24",
-            "feedback": "24 = 4 × 6. It can make a rectangle, but not a square."
+            "feedback": "24 = 4 × 6. Its tiles can make a rectangle, but not a square."
           },
           {
             "id": "b",
@@ -447,24 +447,24 @@
           {
             "id": "c",
             "text": "48",
-            "feedback": "48 = 6 × 8. It can make a rectangle, but not a square."
+            "feedback": "48 = 6 × 8. Its tiles can make a rectangle, but not a square."
           },
           {
             "id": "d",
             "text": "50",
-            "feedback": "No whole number multiplied by itself gives 50: 7 × 7 is 49 and 8 × 8 is 64."
+            "feedback": "No whole number times itself gives 50. 7 × 7 is 49 and 8 × 8 is 64."
           }
         ],
         "correct_option": "b",
         "hints": [
-          "A perfect square is a number that comes from a whole number times itself.",
-          "Try 5 × 5 and 6 × 6 and 7 × 7. Which one is in the list?"
+          "A square number comes from a number multiplied by itself.",
+          "Try 5 × 5, 6 × 6 and 7 × 7. Which one is in the list?"
         ],
-        "correct_explanation": "6 × 6 makes a square grid, so 6² is the number in the list.",
-        "solution": "A perfect square is n × n for a whole number n. Of the choices, only one comes from a number times itself: 6 × 6.",
+        "correct_explanation": "6 × 6 makes a square of tiles, so 36 is the square number.",
+        "solution": "A square number is n × n for a whole number n. Only one number in the list is a number times itself: 6 × 6 = 36.",
         "group": "squares",
-        "idea": "A perfect square is a number you get from a whole number times itself, so its tiles can form a square exactly. Which of the numbers is the result of 'something times itself'?",
-        "intuition": "36 = 6 × 6, so 36 tiles make a 6 by 6 square. 24 = 4 × 6 and 48 = 6 × 8 only make rectangles. 50 sits between 7 × 7 = 49 and 8 × 8 = 64, so no whole number times itself gives 50.",
+        "idea": "A square number is what you get when you multiply a whole number by itself. Its tiles can make a square exactly. Which number in the list is 'a number times itself'?",
+        "intuition": "36 = 6 × 6, so 36 tiles make a 6 by 6 square. 24 = 4 × 6 and 48 = 6 × 8 only make rectangles. 50 is between 7 × 7 = 49 and 8 × 8 = 64, so no whole number times itself gives 50.",
         "check": [
           "6*6==36",
           "7*7==49",
@@ -483,7 +483,7 @@
           "Picture a square of tiles with 6 rows. How many tiles are in each row?",
           "6² means 6 × 6, not 6 × 2."
         ],
-        "idea": "The small 2 tells you to use 6 as a factor twice, so the tiles make a whole square: as many rows as tiles in a row.",
+        "idea": "The small 2 tells you to use 6 two times in a multiplication, so the tiles make a whole square: as many rows as tiles in a row.",
         "intuition": "6² is 6 rows of 6 tiles, so 6 × 6 = 36. The mix-up 6 × 2 = 12 is only two rows of 6.",
         "correct_explanation": "6 rows of 6 tiles.",
         "solution": "6 × 6 = 36.",
@@ -513,13 +513,13 @@
         "type": "numeric",
         "difficulty": 3,
         "focus_n": null,
-        "prompt": "The sum of the first 20 odd numbers is a perfect square. What is the sum?",
+        "prompt": "The sum of the first 20 odd numbers is a square number. What is the sum?",
         "hints": [
-          "The first n odd numbers add up to a square. Which number is n here?",
-          "Count the odd numbers: there are 20 of them. Square that count."
+          "The first few odd numbers add up to a square number. How many odd numbers are there here?",
+          "There are 20 odd numbers. Square that count."
         ],
-        "idea": "Each odd number is one more L-shaped layer, so the total is the square of the number of layers.",
-        "intuition": "1 + 3 + 5 + … + 39 has 20 terms (the last is 2 × 20 − 1 = 39), so the sum is 20² = 400. Squaring the last number, 39² = 1521, is the common mistake.",
+        "idea": "Each odd number is one more layer of the square, so the total is the number of layers times itself.",
+        "intuition": "1 + 3 + 5 + … + 39 has 20 numbers (the last one is 2 × 20 − 1 = 39), so the sum is 20² = 400. A common mistake is to square the last number, 39² = 1521.",
         "correct_explanation": "20 layers make 20².",
         "solution": "20 odd numbers add up to 20² = 400.",
         "check": [
@@ -533,7 +533,7 @@
           {
             "tag": "squared_the_last_number",
             "kind": "literal",
-            "feedback": "1521 is 39², the square of the last odd number. The square is of the NUMBER of terms, 20.",
+            "feedback": "1521 is 39², the square of the last odd number. You need the square of how many numbers there are: 20.",
             "visual": "none",
             "values": [
               1521
@@ -565,7 +565,7 @@
             "values": [
               30
             ],
-            "feedback": "15 + 15 = 30 counts the new row and the new column separately. But the two share one corner tile, so that tile was counted twice. Check how many tiles each of them really adds.",
+            "feedback": "15 + 15 = 30 counts the new row and the new column separately. But they share one corner tile, so that tile was counted two times. Check how many tiles each one really adds.",
             "visual": "none"
           },
           {
@@ -574,16 +574,16 @@
             "values": [
               28
             ],
-            "feedback": "14 + 14 = 28 counts a row and a column along the old square but forgets the corner tile where the new row and column meet. That tile is new as well.",
+            "feedback": "14 + 14 = 28 counts a row and a column along the old square, but forgets the corner tile where the new row and column meet. That tile is new too.",
             "visual": "none"
           }
         ],
         "hints": [
           "Draw the 14 by 14 square. Where do the new tiles go?",
-          "The new tiles form an L-shape: one row and one column that share a corner tile."
+          "The new tiles make an L-shape: one row and one column that share a corner tile."
         ],
-        "idea": "The new tiles go along two sides, and those two sides meet at one corner tile. Count the row, count the column, then check that the corner has been counted exactly once.",
-        "intuition": "A 15 × 15 square has 225 tiles and a 14 × 14 square has 196, so 225 − 196 = 29 new tiles. As a picture: a row of 15, plus a column of 14 that does not include the shared corner: 15 + 14 = 29.",
+        "idea": "The new tiles go along two sides, and the two sides meet at one corner tile. Count the row, count the column, then check the corner is counted only once.",
+        "intuition": "A 15 × 15 square has 225 tiles and a 14 × 14 square has 196, so 225 − 196 = 29 new tiles. As a picture: a row of 15 and a column of 14 (the corner is already in the row): 15 + 14 = 29.",
         "correct_explanation": "225 − 196 = 29: a row of 15 and a column of 14, with the shared corner counted once.",
         "solution": "15² − 14² = 225 − 196 = 29.",
         "check": [
@@ -596,7 +596,7 @@
           "double_counted_corner",
           "missed_corner"
         ],
-        "trap_note": "The trap was the corner tile. The new row and the new column share one tile, so 15 + 15 counts it twice and 14 + 14 forgets it."
+        "trap_note": "The trap was the corner tile. The new row and new column share one tile. So 15 + 15 counts it two times, and 14 + 14 forgets it."
       },
       {
         "id": "sq-tr2",
@@ -614,7 +614,7 @@
             "values": [
               7
             ],
-            "feedback": "7 is one new row. Growing the square also needs a new column.",
+            "feedback": "7 is one new row. A bigger square also needs a new column.",
             "visual": "none"
           },
           {
@@ -623,15 +623,15 @@
             "values": [
               14
             ],
-            "feedback": "7 + 7 = 14 counts the shared corner tile twice.",
+            "feedback": "7 + 7 = 14 counts the shared corner tile two times.",
             "visual": "none"
           }
         ],
         "hints": [
           "Draw the 6 by 6 square and mark the new tiles.",
-          "The new tiles form an L-shape along two sides."
+          "The new tiles make an L-shape along two sides."
         ],
-        "idea": "The new tiles form an L: one row and one column, sharing a corner tile.",
+        "idea": "The new tiles make an L: one row and one column that share a corner tile.",
         "intuition": "7² − 6² = 49 − 36 = 13. As a picture: a new row of 7 and a new column of 6 (the corner is already in the row): 7 + 6 = 13.",
         "correct_explanation": "49 − 36 = 13.",
         "solution": "7² − 6² = 13.",
@@ -644,7 +644,7 @@
           "added_row_only",
           "double_counted_corner"
         ],
-        "trap_note": "The trap was stopping at one row, or counting both rows with the corner twice. The new tiles are an L-shape."
+        "trap_note": "The trap was stopping at one row, or counting both rows with the corner two times. The new tiles make an L-shape."
       },
       {
         "id": "sq-f1",
@@ -664,7 +664,7 @@
         "variant": "flawed",
         "targets": [],
         "flaw": {
-          "catch": "A side is a length, and a length can never be negative, so a square with side −7 cm cannot exist. The sum (−7) × (−7) = 49 still gives a number, but it is the area of a square nobody can draw.",
+          "catch": "A side is a length, and a length can never be negative. So a square with a side of −7 cm cannot exist. The sum (−7) × (−7) = 49 still gives a number, but it is the area of a square nobody can draw.",
           "repair": "If the side were 7 cm, the area would be 7 × 7 = 49 cm².",
           "illustration": {
             "type": "square_tiles",
@@ -710,7 +710,7 @@
           "If you cannot recall it, the reminder is there for you."
         ],
         "idea": "Recall the remembered number and add 25 to it.",
-        "intuition": "The remembered number was 12² = 144, and 144 + 25 = 169. Since 25 = 5², this shows 5² + 12² = 13²: a triangle with sides 5, 12 and 13 has a right angle.",
+        "intuition": "The remembered number was 12² = 144, and 144 + 25 = 169. Since 25 = 5², this shows 5² + 12² = 13². A triangle with sides 5, 12 and 13 has a right angle.",
         "correct_explanation": "144 + 25 = 169.",
         "solution": "144 + 25 = 169 = 13².",
         "check": [
@@ -771,8 +771,8 @@
           "13² means 13 rows of 13 tiles.",
           "Work out 13 × 13: ten 13s plus three 13s."
         ],
-        "idea": "13² means 13 multiplied by itself, which is 13 rows of 13 tiles.",
-        "intuition": "13² = 13 × 13 = 130 + 39 = 169. The small 2 means use 13 twice as a factor, not multiply by 2: 13 × 2 = 26 is only two rows.",
+        "idea": "13² means 13 times itself: 13 rows of 13 tiles.",
+        "intuition": "13² = 13 × 13 = 130 + 39 = 169. The small 2 means use 13 two times in the multiplication. It does not mean times 2. 13 × 2 = 26 is only two rows.",
         "correct_explanation": "13 × 13 = 169.",
         "solution": "13 × 13 = 169.",
         "check": [
@@ -804,10 +804,10 @@
         ],
         "hints": [
           "A square has as many rows as tiles in each row.",
-          "Multiply the number of rows by the number in each row."
+          "Multiply the number of rows by the number of tiles in each row."
         ],
-        "idea": "The tiles fill rows and columns of equal length, so multiply the side by itself.",
-        "intuition": "11 rows of 11 tiles make 11 × 11 = 121 tiles. That is 11², a square number, and it is much more than the 22 tiles along the two sides.",
+        "idea": "The tiles fill rows and columns that are equally long, so multiply the side by itself.",
+        "intuition": "11 rows of 11 tiles make 11 × 11 = 121 tiles. That is 11², a square number. It is much more than 22, which is only the tiles along two sides.",
         "correct_explanation": "11 × 11 = 121.",
         "solution": "11 × 11 = 121 tiles.",
         "check": [
@@ -837,10 +837,10 @@
           }
         ],
         "hints": [
-          "The garden is a square: the rows and the slabs in each row are equal.",
+          "The garden is a square: the rows and the slabs in each row are the same number.",
           "Work out 16 × 16: ten 16s plus six 16s."
         ],
-        "idea": "Rows times slabs per row, and the two are the same number.",
+        "idea": "Rows times slabs in each row. Both numbers are the same.",
         "intuition": "16 × 16 = 160 + 96 = 256, so 16² = 256 slabs. Adding 16 + 16 = 32 would count only two rows.",
         "correct_explanation": "16 × 16 = 256.",
         "solution": "16 × 16 = 256 slabs.",
@@ -867,7 +867,7 @@
             "values": [
               20
             ],
-            "feedback": "10 + 10 = 20 counts the shared corner tile twice.",
+            "feedback": "10 + 10 = 20 counts the shared corner tile two times.",
             "visual": "none"
           },
           {
@@ -876,16 +876,16 @@
             "values": [
               18
             ],
-            "feedback": "9 + 9 = 18 leaves out the corner tile, which is new as well.",
+            "feedback": "9 + 9 = 18 leaves out the corner tile. That tile is new too.",
             "visual": "none"
           }
         ],
         "hints": [
-          "Draw the 9 by 9 square. The new tiles form an L-shape along two sides.",
+          "Draw the 9 by 9 square. The new tiles make an L-shape along two sides.",
           "The new row and the new column share a corner tile."
         ],
-        "idea": "The new tiles form one row and one column that share a corner tile. Count each part once.",
-        "intuition": "10² − 9² = 100 − 81 = 19. As a picture: a row of 10, plus a column of 9 below it because the corner is already in the row: 10 + 9 = 19.",
+        "idea": "The new tiles are one row and one column that share a corner tile. Count each part once.",
+        "intuition": "10² − 9² = 100 − 81 = 19. As a picture: a new row of 10, and a new column of 9 (the corner is already in the row). 10 + 9 = 19.",
         "correct_explanation": "100 − 81 = 19.",
         "solution": "10² − 9² = 100 − 81 = 19.",
         "check": [
@@ -907,10 +907,10 @@
         "misconceptions": [],
         "hints": [
           "Work out how many tiles each square has.",
-          "Subtract the smaller number of tiles from the larger."
+          "Take the smaller number of tiles away from the larger one."
         ],
-        "idea": "Find the number of tiles in each square, then take the difference.",
-        "intuition": "12² = 144 and 9² = 81, so the difference is 144 − 81 = 63 tiles. It is not 12 − 9 = 3, because squares grow in area, not just in side.",
+        "idea": "Find the number of tiles in each square. Then find the difference.",
+        "intuition": "12² = 144 and 9² = 81, so the difference is 144 − 81 = 63 tiles. It is not 12 − 9 = 3, because the number of tiles grows much faster than the side.",
         "correct_explanation": "144 − 81 = 63.",
         "solution": "12² − 9² = 144 − 81 = 63.",
         "check": [
@@ -930,11 +930,11 @@
         "answer": 99,
         "misconceptions": [],
         "hints": [
-          "Work out 11² and 11 × 2 separately.",
+          "Work out 11² and 11 × 2 on their own.",
           "Then find the difference."
         ],
-        "idea": "Find both values first, then subtract the smaller from the larger.",
-        "intuition": "11² = 121 and 11 × 2 = 22, so 121 − 22 = 99. The two are very different: 11² is 11 rows of 11 tiles, but 11 × 2 is only two rows.",
+        "idea": "Find both numbers first. Then take the smaller from the larger.",
+        "intuition": "11² = 121 and 11 × 2 = 22, so 121 − 22 = 99. They are very different: 11² is 11 rows of 11 tiles, but 11 × 2 is only two rows.",
         "correct_explanation": "121 − 22 = 99.",
         "solution": "11² = 121, 11 × 2 = 22 and 121 − 22 = 99.",
         "check": [
@@ -968,7 +968,7 @@
           "Think of 25 × 25 as 25 × 20 plus 25 × 5.",
           "Add the two parts."
         ],
-        "idea": "Split one of the 25s into 20 and 5 and add the two products.",
+        "idea": "Split one of the 25s into 20 and 5. Then add the two answers.",
         "intuition": "25 × 25 = 25 × 20 + 25 × 5 = 500 + 125 = 625. Every number ending in 5 has a square ending in 25.",
         "correct_explanation": "500 + 125 = 625.",
         "solution": "25 × 25 = 500 + 125 = 625.",
@@ -986,13 +986,13 @@
         "type": "multiple_choice",
         "difficulty": 1,
         "focus_n": null,
-        "prompt": "81 tiles are laid out in a perfect square. How many tiles are along one side?",
+        "prompt": "81 tiles are laid out in a square number. How many tiles are along one side?",
         "hints": [
           "A square has the same number of tiles along every side.",
-          "You need a number that, multiplied by itself, makes 81."
+          "You need a number that makes 81 when you multiply it by itself."
         ],
-        "idea": "A perfect square has the same number of rows as tiles in each row. So the side is the number that, multiplied by itself, gives the total.",
-        "intuition": "Each side has 9 tiles, because 9 × 9 = 81. Going from the total number of tiles back to the side length is called finding the square root, so √81 = 9. It is the opposite of squaring: 9² = 81.",
+        "idea": "A square has as many rows as tiles in each row. So the side is the number that makes the total when you multiply it by itself.",
+        "intuition": "Each side has 9 tiles, because 9 × 9 = 81. Going from the number of tiles back to the side is called finding the square root, so √81 = 9. It is the opposite of squaring: 9² = 81.",
         "correct_explanation": "9 × 9 = 81.",
         "solution": "9 × 9 = 81, so each side has 9 tiles.",
         "check": [
@@ -1004,7 +1004,7 @@
           {
             "id": "a",
             "text": "8",
-            "feedback": "8 × 8 = 64, which is fewer tiles than 81."
+            "feedback": "8 × 8 = 64. That is fewer tiles than 81."
           },
           {
             "id": "b",
@@ -1013,7 +1013,7 @@
           {
             "id": "c",
             "text": "11",
-            "feedback": "11 × 11 = 121, which is more tiles than 81."
+            "feedback": "11 × 11 = 121. That is more tiles than 81."
           },
           {
             "id": "d",
@@ -1033,10 +1033,10 @@
         "focus_n": null,
         "prompt": "A square notice board has an area of 196 square cm. How long is each side, in cm?",
         "hints": [
-          "Area of a square = side × side. So which number multiplied by itself gives 196?",
-          "10 × 10 = 100 and 15 × 15 = 225, so the answer is between 10 and 15. The units digit 6 means the side ends in 4 or 6."
+          "Area of a square = side × side. Which number times itself gives 196?",
+          "10 × 10 = 100 and 15 × 15 = 225, so the answer is between 10 and 15. The last digit 6 means the side ends in 4 or 6."
         ],
-        "idea": "Area tells you how many unit tiles cover the board. The side is how many tiles fit along one edge.",
+        "idea": "The area tells you how many tiles cover the board. The side is how many tiles fit along one edge.",
         "intuition": "Side × side = 196. 13 × 13 = 169 is too small and 15 × 15 = 225 is too big, so try 14: 14 × 14 = 196. Each side is 14 cm, and √196 = 14.",
         "correct_explanation": "14 × 14 = 196.",
         "solution": "side² = 196, so side = √196 = 14, because 14 × 14 = 196.",
@@ -1050,7 +1050,7 @@
           {
             "tag": "halves_instead_of_root",
             "kind": "half",
-            "feedback": "98 is half of 196. Halving does not undo squaring. You need a number that multiplies by itself.",
+            "feedback": "98 is half of 196. Halving does not undo a square. You need a number that multiplies by itself.",
             "visual": "none",
             "base": 196
           }
@@ -1069,19 +1069,19 @@
             "tag": "halves_instead_of_root",
             "kind": "half",
             "base": 64,
-            "feedback": "Halving 64 would split the tiles into two equal parts. A square grid needs the side length that multiplies by itself to give 64.",
+            "feedback": "Halving 64 splits the tiles into two equal parts. A square needs the side that multiplies by itself to give 64.",
             "visual": "none"
           }
         ],
         "hints": [
-          "The side length is the same number of rows and of tiles in a row.",
-          "Which number times itself gives 64? Try 6 × 6 and 7 × 7 and 9 × 9."
+          "The tiles make as many rows as there are tiles in a row.",
+          "Which number times itself gives 64? Try 6 × 6, 7 × 7 and 9 × 9."
         ],
         "correct_explanation": "8 × 8 = 64, so one side has 8 tiles.",
         "solution": "We need a number that multiplied by itself gives 64. 7 × 7 = 49 is too small and 9 × 9 = 81 is too big. 8 × 8 = 64, so each side has 8 tiles.",
         "group": "square-roots",
-        "idea": "The side of a square is the same number of tiles along each direction. So you need a number that, multiplied by itself, matches the total number of tiles.",
-        "intuition": "We need a number n with n × n = 64. 7 × 7 = 49 is too small and 9 × 9 = 81 is too big, and 8 × 8 = 64. So one side has 8 tiles. Finding that number is called finding the square root of 64.",
+        "idea": "A square has the same number of tiles along each side. So find the number that makes 64 when you multiply it by itself.",
+        "intuition": "We need a number n with n × n = 64. 7 × 7 = 49 is too small and 9 × 9 = 81 is too big. 8 × 8 = 64. So one side has 8 tiles. Finding that number is called finding the square root of 64.",
         "check": [
           "8*8==64"
         ]
@@ -1099,13 +1099,13 @@
             "tag": "halves_instead_of_root",
             "kind": "half",
             "base": 121,
-            "feedback": "Halving 121 does not give a side of a square. Look for a number that multiplied by itself gives 121.",
+            "feedback": "Halving 121 does not give the side of a square. Look for a number that multiplies by itself to give 121.",
             "visual": "none"
           }
         ],
         "hints": [
-          "Area of a square is side × side. So which number multiplied by itself gives 121?",
-          "Try 10 × 10 and then the next whole number."
+          "Area of a square = side × side. Which number times itself gives 121?",
+          "Try 10 × 10. Then try the next number."
         ],
         "correct_explanation": "11 × 11 = 121, so the side is 11 cm.",
         "solution": "Area = side × side. 10 × 10 = 100 is too small. 11 × 11 = 121, so each side is 11 cm long.",
@@ -1130,14 +1130,14 @@
           {
             "tag": "halves_instead_of_root",
             "kind": "half",
-            "feedback": "84.5 is half of 169. Halving does not undo squaring: you need a number that multiplies by itself to give 169.",
+            "feedback": "84.5 is half of 169. Halving does not undo a square. You need a number that multiplies by itself to give 169.",
             "visual": "none",
             "base": 169
           },
           {
             "tag": "negative_root_ignored",
             "kind": "literal",
-            "feedback": "(−13)² is 169 too, so −13 is also a square root, but this question says a is positive.",
+            "feedback": "(−13)² is 169 too, so −13 is also a square root. But this question says a is positive.",
             "visual": "none",
             "values": [
               -13
@@ -1145,11 +1145,11 @@
           }
         ],
         "hints": [
-          "You need a number that, multiplied by itself, gives 169.",
-          "10 × 10 = 100 is too small and 15 × 15 = 225 is too big. Try the numbers in between. The units digit of 169 is 9, so the units digit of a is 3 or 7."
+          "You need a number that gives 169 when you multiply it by itself.",
+          "10 × 10 = 100 is too small and 15 × 15 = 225 is too big. Try the numbers in between. The last digit of 169 is 9, so the last digit of a is 3 or 7."
         ],
         "idea": "Finding a when a² is known is the opposite of squaring. It is called finding the square root.",
-        "intuition": "a² = 169 means a × a = 169. 13 × 13 = 169, so a = 13. Strictly, (−13)² = 169 as well, so 169 has two square roots, 13 and −13. The question says a is positive, so a = 13, and the symbol √169 also means the positive root, 13.",
+        "intuition": "a² = 169 means a × a = 169. 13 × 13 = 169, so a = 13. Also (−13) × (−13) = 169, so 169 has two square roots, 13 and −13. This question says a is positive, so a = 13.",
         "correct_explanation": "13 × 13 = 169.",
         "solution": "Test numbers: 12 × 12 = 144 is too small, 13 × 13 = 169 matches. So a = 13.",
         "check": [
@@ -1167,11 +1167,11 @@
         "focus_n": null,
         "prompt": "Start with 144 and take away 1, then 3, then 5, then 7, and so on (the odd numbers in order). How many numbers can you take away before you reach exactly 0?",
         "hints": [
-          "Each odd number you take away removes one L-shaped layer of the square. How many layers does a square with side n have?",
-          "If the answer is a perfect square, the number of steps is its square root. Which number times itself is 144?"
+          "Each odd number you take away removes one layer of the square. How many layers does a square with side n have?",
+          "If the answer is a square number, the number of steps is its square root. Which number times itself is 144?"
         ],
-        "idea": "The first n odd numbers add up to n². So taking odd numbers away one by one from n² uses exactly n of them.",
-        "intuition": "1 + 3 + 5 + ... (12 odd numbers) = 144, because the sum of the first n odd numbers is n² and 12² = 144. So you can take away 12 numbers and reach exactly 0. The number of steps is the square root.",
+        "idea": "The first n odd numbers add up to n². So if you take odd numbers away one by one from n², you use exactly n of them.",
+        "intuition": "1 + 3 + 5 + ... (12 odd numbers) = 144, because the first n odd numbers add up to n² and 12² = 144. So you can take away 12 numbers and reach exactly 0. The number of steps is the square root.",
         "correct_explanation": "The first n odd numbers add to n², and 12² = 144.",
         "solution": "144 = 12², so it is the sum of the first 12 odd numbers: 12 steps.",
         "check": [
@@ -1182,7 +1182,7 @@
           {
             "tag": "halves_instead_of_root",
             "kind": "half",
-            "feedback": "72 is half of 144. Count how many odd numbers add up to 144: that number is the square root.",
+            "feedback": "72 is half of 144. Count how many odd numbers add up to 144. That count is the square root.",
             "visual": "none",
             "base": 144
           }
@@ -1197,11 +1197,11 @@
         "focus_n": null,
         "prompt": "What is the value of √49?",
         "hints": [
-          "The symbol √ means the square root. What number multiplied by itself gives 49?",
-          "There are two numbers that square to 49, but the √ sign picks only one of them."
+          "The √ sign means the square root. Which number times itself gives 49?",
+          "Two numbers have a square of 49, but the √ sign picks only one of them."
         ],
-        "idea": "Taking a square root asks which number, multiplied by itself, gives the number. Usually there is a positive one and a negative one, and the √ symbol means the positive one.",
-        "intuition": "7 × 7 = 49 and (−7) × (−7) = 49, so 49 has two square roots, 7 and −7. But the symbol √ always means the positive square root, so √49 = 7.",
+        "idea": "A square root asks which number, multiplied by itself, gives the number. There is a positive one and a negative one, and the √ sign means the positive one.",
+        "intuition": "7 × 7 = 49 and (−7) × (−7) = 49, so 49 has two square roots, 7 and −7. But the √ sign always means the positive one, so √49 = 7.",
         "correct_explanation": "√49 = 7 (the positive root).",
         "solution": "7 × 7 = 49. The √ sign means the positive root, so √49 = 7.",
         "check": [
@@ -1229,7 +1229,7 @@
             "id": "d",
             "text": "24.5",
             "misconception_tag": "halves_instead_of_root",
-            "feedback": "24.5 is half of 49. Square roots are not halves."
+            "feedback": "24.5 is half of 49. A square root is not half."
           }
         ],
         "correct_option": "b"
@@ -1243,11 +1243,11 @@
         "focus_n": null,
         "prompt": "What is √36?",
         "hints": [
-          "Which number multiplied by itself gives 36?",
-          "Try 5 × 5 and 7 × 7, and see which side of 36 each is on."
+          "Which number times itself gives 36?",
+          "Try 5 × 5 and 7 × 7. See which side of 36 each one is on."
         ],
-        "idea": "A square root asks for the side of a square from its area: the number that multiplies by itself to give the area.",
-        "intuition": "6 × 6 = 36, so √36 = 6. (−6) × (−6) = 36 as well, but the √ sign means the positive root.",
+        "idea": "A square root asks for the side of a square when you know its area: the number that multiplies by itself to give the area.",
+        "intuition": "6 × 6 = 36, so √36 = 6. (−6) × (−6) = 36 too, but the √ sign means the positive one.",
         "correct_explanation": "6 × 6 = 36.",
         "solution": "6 × 6 = 36, so √36 = 6.",
         "check": [
@@ -1260,7 +1260,7 @@
           {
             "tag": "halves_instead_of_root",
             "kind": "half",
-            "feedback": "18 is half of 36. Halving does not undo squaring.",
+            "feedback": "18 is half of 36. Halving does not undo a square.",
             "visual": "none",
             "base": 36
           }
@@ -1277,13 +1277,13 @@
         "type": "numeric",
         "difficulty": 3,
         "focus_n": null,
-        "prompt": "How many perfect squares are there between 50 and 200?",
+        "prompt": "How many square numbers are there between 50 and 200?",
         "hints": [
-          "Find the first perfect square above 50 and the last one below 200.",
-          "The squares of consecutive numbers are consecutive perfect squares. Count the numbers you used."
+          "Find the first square number above 50 and the last one below 200.",
+          "The squares of the numbers 8, 9, 10 and so on are square numbers one after another. Count the numbers you used."
         ],
-        "idea": "Count the roots, not the squares: each whole number in a range gives one perfect square.",
-        "intuition": "8² = 64 is the first perfect square above 50, and 14² = 196 is the last one below 200. The numbers 8, 9, 10, 11, 12, 13, 14 give 7 perfect squares: 64, 81, 100, 121, 144, 169, 196.",
+        "idea": "Count the roots, not the squares: each whole number in the list gives one square number.",
+        "intuition": "8² = 64 is the first square number above 50, and 14² = 196 is the last one below 200. The numbers 8, 9, 10, 11, 12, 13, 14 give 7 square numbers: 64, 81, 100, 121, 144, 169, 196.",
         "correct_explanation": "From 8² to 14².",
         "solution": "The roots run from 8 to 14, which is 7 numbers.",
         "check": [
@@ -1298,7 +1298,7 @@
           {
             "tag": "difference_not_count",
             "kind": "literal",
-            "feedback": "6 is 14 − 8, the gap between the roots. Count both ends: 8 up to 14 is one more.",
+            "feedback": "6 is 14 − 8, the gap between the roots. Count both ends: 8 up to 14 has one more.",
             "visual": "none",
             "values": [
               6
@@ -1332,16 +1332,16 @@
             "values": [
               98
             ],
-            "feedback": "98 is half of 196. Halving undoes doubling, not squaring. The side is the number that, multiplied by itself, gives 196.",
+            "feedback": "98 is half of 196. Halving undoes doubling, not squaring. The side is the number that multiplies by itself to give 196.",
             "visual": "none"
           }
         ],
         "hints": [
-          "The area of a square is side × side. So the side is the number that, multiplied by itself, makes 196.",
-          "It lies between 10 × 10 = 100 and 20 × 20 = 400. The last digit 6 means the side ends in 4 or 6."
+          "The area of a square is side × side. So the side is the number that makes 196 when you multiply it by itself.",
+          "It is between 10 × 10 = 100 and 20 × 20 = 400. The last digit 6 means the side ends in 4 or 6."
         ],
-        "idea": "Area = side × side, so you need the number that multiplies by itself to give the area. Estimate between two tens, then use the last digit.",
-        "intuition": "14 × 14 = 196, so each side is 14 cm. The tempting 98 is only 196 ÷ 2. That would be the answer for a rectangle that is 2 cm wide, but a square's width equals its length.",
+        "idea": "Area = side × side, so you need the number that multiplies by itself to give the area. Find which two tens it is between, then use the last digit.",
+        "intuition": "14 × 14 = 196, so each side is 14 cm. The answer 98 is only 196 ÷ 2. That works for a rectangle that is 2 wide, but a square is as wide as it is long.",
         "correct_explanation": "14 × 14 = 196.",
         "solution": "14 × 14 = 196, so the side is 14 cm.",
         "check": [
@@ -1354,7 +1354,7 @@
         "targets": [
           "halves_instead_of_root"
         ],
-        "trap_note": "The trap was halving. 196 ÷ 2 = 98 is an easy sum, but it finds a number that doubles to 196, not one that squares to it."
+        "trap_note": "The trap was halving. 196 ÷ 2 = 98 is an easy sum, but it finds a number that doubles to 196. It does not find one that squares to 196."
       },
       {
         "id": "sr-tr2",
@@ -1377,11 +1377,11 @@
           }
         ],
         "hints": [
-          "Find a number that multiplied by itself gives 49.",
+          "Find a number that makes 49 when you multiply it by itself.",
           "Does a negative number work too?"
         ],
         "idea": "Look for every number whose square is 49, including negative ones.",
-        "intuition": "7 × 7 = 49 and (−7) × (−7) = 49, because a negative times a negative is positive. So 7 and −7 both have a square of 49: two numbers.",
+        "intuition": "7 × 7 = 49 and (−7) × (−7) = 49, because a negative times a negative is positive. So 7 and −7 both have a square of 49. That is two numbers.",
         "correct_explanation": "7 and −7.",
         "solution": "7² = 49 and (−7)² = 49, so two numbers.",
         "check": [
@@ -1392,7 +1392,7 @@
         "targets": [
           "negative_root_ignored"
         ],
-        "trap_note": "The trap was forgetting the negative number. A positive number has two square roots, one positive and one negative."
+        "trap_note": "The trap was forgetting the negative number. A positive number has two square roots: one positive and one negative."
       },
       {
         "id": "sr-f1",
@@ -1412,7 +1412,7 @@
         "variant": "flawed",
         "targets": [],
         "flaw": {
-          "catch": "An area is the amount of space a shape covers, so it can never be negative. And no length multiplied by itself gives a negative number: 4 × 4 = 16 and (−4) × (−4) = 16 too. A square with area −16 cm² does not exist.",
+          "catch": "An area is the amount of space a shape covers, so it can never be negative. And no number times itself gives a negative number: 4 × 4 = 16 and (−4) × (−4) = 16 too. So a square with an area of −16 cm² does not exist.",
           "repair": "A square with area 16 cm² has a side of 4 cm.",
           "illustration": {
             "type": "square_tiles",
@@ -1513,10 +1513,10 @@
         ],
         "hints": [
           "Area = side × side.",
-          "Find the number that multiplied by itself gives 169."
+          "Find the number that makes 169 when you multiply it by itself."
         ],
         "idea": "The side is the number that multiplies by itself to give the area.",
-        "intuition": "13 × 13 = 169, so each side is 13 cm. The tempting 84.5 is half of 169, which undoes doubling, not squaring.",
+        "intuition": "13 × 13 = 169, so each side is 13 cm. 84.5 is half of 169, but that is not the answer. Halving undoes doubling, not squaring.",
         "correct_explanation": "13 × 13 = 169.",
         "solution": "√169 = 13 cm.",
         "check": [
@@ -1547,8 +1547,8 @@
           }
         ],
         "hints": [
-          "The tiles make as many rows as there are tiles in a row.",
-          "Which number multiplied by itself gives 144?"
+          "The tiles make as many rows as tiles in a row.",
+          "Which number times itself gives 144?"
         ],
         "idea": "The number of tiles along a side is the number that multiplies by itself to give the total.",
         "intuition": "12 rows of 12 tiles make 144 tiles, because 12 × 12 = 144. So there are 12 tiles along one side.",
@@ -1583,9 +1583,9 @@
         ],
         "hints": [
           "a² means a × a.",
-          "Squares ending in 5 come from numbers ending in 5."
+          "A square that ends in 5 comes from a number that ends in 5."
         ],
-        "idea": "Find the positive number that multiplied by itself gives 225.",
+        "idea": "Find the positive number that makes 225 when you multiply it by itself.",
         "intuition": "15 × 15 = 225, so a = 15. Check a nearby number: 14 × 14 = 196, which is too small.",
         "correct_explanation": "15 × 15 = 225.",
         "solution": "a = √225 = 15.",
@@ -1608,10 +1608,10 @@
         "answer": 10,
         "misconceptions": [],
         "hints": [
-          "The sum of the first n odd numbers is n².",
+          "The first n odd numbers add up to n².",
           "Which n gives n² = 100?"
         ],
-        "idea": "The first n odd numbers add up to n², so ask which n gives a square of 100.",
+        "idea": "The first n odd numbers add up to n², so ask which n gives 100.",
         "intuition": "The first n odd numbers add up to n². Since 10² = 100, you take away 10 odd numbers: 1 + 3 + 5 + 7 + 9 + 11 + 13 + 15 + 17 + 19 = 100.",
         "correct_explanation": "10² = 100.",
         "solution": "√100 = 10 odd numbers.",
@@ -1643,11 +1643,11 @@
           }
         ],
         "hints": [
-          "Rows × chairs per row = 1296, and the two numbers are equal.",
+          "Rows × chairs in each row = 1296, and the two numbers are the same.",
           "Estimate: 30² = 900 and 40² = 1600."
         ],
-        "idea": "Find the number that multiplies by itself to give 1296, using an estimate to narrow it down.",
-        "intuition": "36 × 36 = 1296, so there are 36 rows of 36 chairs. The root lies between 30 and 40 and ends in 6, and 34 × 34 = 1156 is too small.",
+        "idea": "Find the number that makes 1296 when you multiply it by itself. Use an estimate to narrow it down.",
+        "intuition": "36 × 36 = 1296, so there are 36 rows of 36 chairs. The root is between 30 and 40 and ends in 6, and 34 × 34 = 1156 is too small.",
         "correct_explanation": "36 × 36 = 1296.",
         "solution": "√1296 = 36 rows.",
         "check": [
@@ -1667,11 +1667,11 @@
         "focus_n": null,
         "prompt": "A cube is built from small unit cubes, with 3 along each edge. How many unit cubes make it?",
         "hints": [
-          "Think of layers. How many cubes are in one flat layer, and how many layers are there?",
+          "Think of layers. How many cubes are in one flat layer? How many layers are there?",
           "A flat layer of 3 by 3 has 9. How many layers?"
         ],
-        "idea": "A cube has three equal dimensions: length, width and height. So the number of unit cubes is the number multiplied by itself three times.",
-        "intuition": "One layer is 3 × 3 = 9 cubes, and there are 3 layers, so 9 × 3 = 27 cubes. That is 3 × 3 × 3 = 3³. Numbers like 1, 8, 27, 64 are called cube numbers.",
+        "idea": "A cube has three equal sides: length, width and height. So the number of small cubes is the number multiplied by itself three times.",
+        "intuition": "One layer is 3 × 3 = 9 cubes, and there are 3 layers, so 9 × 3 = 27 cubes. That is 3 × 3 × 3 = 3³. Numbers like 1, 8, 27 and 64 are called cube numbers.",
         "correct_explanation": "3 × 3 × 3 = 27.",
         "solution": "3 layers of 9 cubes: 3 × 3 × 3 = 27.",
         "check": [
@@ -1694,12 +1694,12 @@
             "id": "c",
             "text": "6",
             "misconception_tag": "cube_as_triple",
-            "feedback": "6 = 3 × 2 is not it. A cube number multiplies the edge by itself three times, not by 3 or 2."
+            "feedback": "6 = 3 × 2 is not right. A cube number multiplies the edge by itself three times."
           },
           {
             "id": "d",
             "text": "81",
-            "feedback": "81 = 3 × 3 × 3 × 3 uses four threes. A cube needs three."
+            "feedback": "81 = 3 × 3 × 3 × 3 uses four 3s. A cube needs three."
           }
         ],
         "correct_option": "b"
@@ -1716,10 +1716,10 @@
         "misconceptions": [],
         "hints": [
           "The volume of a cube is edge × edge × edge.",
-          "Try cubing small whole numbers. Which one gives 343?"
+          "Try the cubes you know. Which one gives 343?"
         ],
-        "idea": "Find the number that, used as a factor three times, gives 343: try the cubes you know.",
-        "intuition": "6³ = 216 is too small and 8³ = 512 is too big, so the edge is 7 cm because 7 × 7 × 7 = 343. A tempting 114.3 is 343 ÷ 3, but dividing by 3 does not undo a cube.",
+        "idea": "Find the number that makes 343 when you multiply it by itself three times. Try the cubes you know.",
+        "intuition": "6³ = 216 is too small and 8³ = 512 is too big, so the edge is 7 cm, because 7 × 7 × 7 = 343.",
         "correct_explanation": "7 × 7 × 7 = 343.",
         "solution": "6³ = 216 < 343 < 512 = 8³, and 7³ = 343, so 7 cm.",
         "check": [
@@ -1737,15 +1737,15 @@
         "type": "numeric",
         "difficulty": 2,
         "focus_n": null,
-        "prompt": "What is the units digit of 77³?",
+        "prompt": "What is the last digit of 77³?",
         "hints": [
           "The last digit of a cube only depends on the last digit of the number.",
           "Cube the digit 7 and look at its last digit."
         ],
         "idea": "Just like squares, only the last digit of the number matters for the last digit of its cube.",
-        "intuition": "7 × 7 × 7 = 343, which ends in 3, so 77³ ends in 3. The tens digit of 77 only changes the digits to the left of the units place, never the last one. The table of last digits for cubes (0→0, 1→1, 2→8, 3→7, 4→4, 5→5, 6→6, 7→3, 8→2, 9→9) gives the same answer.",
+        "intuition": "7 × 7 × 7 = 343, which ends in 3, so 77³ ends in 3. The other digit of 77 never changes the last digit of the answer.",
         "correct_explanation": "7³ = 343.",
-        "solution": "7 × 7 × 7 = 343, so the units digit is 3.",
+        "solution": "7 × 7 × 7 = 343, so the last digit is 3.",
         "check": [
           "7*7*7==343",
           "77**3%10==3"
@@ -1764,7 +1764,7 @@
           {
             "tag": "cube_as_square",
             "kind": "literal",
-            "feedback": "9 is the last digit of 7², a square. A cube multiplies three sevens.",
+            "feedback": "9 is the last digit of 7², a square. A cube multiplies three 7s.",
             "visual": "none",
             "values": [
               9
@@ -1781,11 +1781,11 @@
         "focus_n": null,
         "prompt": "What is 4³?",
         "hints": [
-          "4³ means 4 × 4 × 4: a cube with 4 cubes along each edge.",
+          "4³ means 4 × 4 × 4: a cube with 4 small cubes along each edge.",
           "One layer is 4 × 4. How many layers are there?"
         ],
         "idea": "A cube number multiplies the edge by itself three times.",
-        "intuition": "4 × 4 = 16 cubes in one layer and 4 layers, so 16 × 4 = 64. That is 4³ = 64. The mix-ups 4 × 3 = 12 and 4² = 16 each leave out part of the cube.",
+        "intuition": "4 × 4 = 16 cubes in one layer, and there are 4 layers, so 16 × 4 = 64. That is 4³ = 64. The mix-ups 4 × 3 = 12 and 4² = 16 each leave out part of the cube.",
         "correct_explanation": "16 per layer, 4 layers.",
         "solution": "4 × 4 × 4 = 64.",
         "check": [
@@ -1828,10 +1828,10 @@
         "focus_n": null,
         "prompt": "A box measures 5 cm by 5 cm by 5 cm and is full of 1 cm cubes. How many cubes are NOT in the bottom layer?",
         "hints": [
-          "Find the total number of cubes first.",
+          "Find the total number of small cubes first.",
           "Then find how many are in one layer, and take that away."
         ],
-        "idea": "Use the cube picture: a whole cube is made of layers, and the bottom layer is a flat square.",
+        "idea": "Use the picture of a cube: it is made of layers, and the bottom layer is a flat square.",
         "intuition": "The box holds 5 × 5 × 5 = 125 cubes. The bottom layer is 5 × 5 = 25 cubes. So 125 − 25 = 100 cubes are not in the bottom layer. (That is 4 layers of 25.)",
         "correct_explanation": "Total minus one layer.",
         "solution": "125 − 25 = 100.",
@@ -1855,7 +1855,7 @@
           {
             "tag": "cube_as_square",
             "kind": "literal",
-            "feedback": "25 is the bottom layer, the cubes you were told to leave out.",
+            "feedback": "25 is the bottom layer. The question asks about the cubes that are NOT in it.",
             "visual": "none",
             "values": [
               25
@@ -1880,7 +1880,7 @@
             "values": [
               36
             ],
-            "feedback": "6 × 6 = 36 is the area of one face, not the volume. A volume multiplies the side three times, not twice.",
+            "feedback": "6 × 6 = 36 is the area of one face, not the volume. A volume multiplies the side three times, not two times.",
             "visual": "none"
           },
           {
@@ -1889,7 +1889,7 @@
             "values": [
               18
             ],
-            "feedback": "6 × 3 = 18 treats the cube as 'times 3'. 6³ means the side multiplied by itself, three times in all.",
+            "feedback": "6 × 3 = 18 treats the cube as 'times 3'. 6³ means 6 multiplied by itself three times.",
             "visual": "none"
           }
         ],
@@ -1897,8 +1897,8 @@
           "The volume of a box is length × width × height.",
           "For a cube all three are the same number."
         ],
-        "idea": "Volume is length × width × height. For a cube they are all equal, so the number is used three times.",
-        "intuition": "6 × 6 × 6 = 216. The first 6 × 6 = 36 gives one layer of 36 small cubes, and 6 layers make 216.",
+        "idea": "Volume is length × width × height. For a cube they are all the same, so the number is used three times.",
+        "intuition": "6 × 6 × 6 = 216. First 6 × 6 = 36 gives one layer of 36 small cubes, and 6 layers make 216.",
         "correct_explanation": "6 × 6 × 6 = 216.",
         "solution": "6 × 6 × 6 = 216 cm³.",
         "check": [
@@ -1920,7 +1920,7 @@
         "type": "numeric",
         "difficulty": 2,
         "focus_n": null,
-        "prompt": "What is the units digit of 13³?",
+        "prompt": "What is the last digit of 13³?",
         "answer": 7,
         "misconceptions": [
           {
@@ -1929,16 +1929,16 @@
             "values": [
               3
             ],
-            "feedback": "3 is the units digit of 13, not of its cube. Cube the 3 first: 3 × 3 × 3.",
+            "feedback": "3 is the last digit of 13, not of its cube. Cube the 3 first: 3 × 3 × 3.",
             "visual": "none"
           }
         ],
         "hints": [
-          "Only the units digit of 13 matters.",
-          "Cube it and look at the units digit of the result."
+          "Only the last digit of 13 matters.",
+          "Cube it and look at the last digit of the answer."
         ],
-        "idea": "The units digit of a cube depends only on the units digit of the number. Cube it first.",
-        "intuition": "3³ = 27, which ends in 7, so 13³ ends in 7. Check: 13³ = 2197. A quick way to be sure is to check the result by working it backwards.",
+        "idea": "The last digit of a cube only depends on the last digit of the number. Cube it first.",
+        "intuition": "3³ = 27, which ends in 7, so 13³ ends in 7. Check: 13³ = 2197.",
         "correct_explanation": "3³ = 27 ends in 7.",
         "solution": "3 × 3 × 3 = 27, so 7.",
         "check": [
@@ -1949,7 +1949,7 @@
         "targets": [
           "units_digit_of_base"
         ],
-        "trap_note": "The trap was giving the units digit of the number itself. You have to cube it first, and 3³ = 27 ends in 7."
+        "trap_note": "The trap was giving the last digit of the number itself. You have to cube it first, and 3³ = 27 ends in 7."
       },
       {
         "id": "cb-r2",
@@ -1991,7 +1991,7 @@
             "values": [
               25
             ],
-            "feedback": "5 × 5 = 25 is only the area of one face. 5³ needs three 5s.",
+            "feedback": "5 × 5 = 25 is only one flat layer. 5³ needs three 5s.",
             "visual": "none"
           },
           {
@@ -2006,10 +2006,10 @@
         ],
         "hints": [
           "5³ = 5 × 5 × 5.",
-          "Work out 5 × 5 first, then multiply by 5 again."
+          "Work out 5 × 5 first. Then multiply by 5 again."
         ],
-        "idea": "5³ means 5 used three times as a factor. Take it one step at a time.",
-        "intuition": "5 × 5 = 25 and 25 × 5 = 125. 5³ is a cube number: 5 layers of 5 × 5 small cubes. A quick way to be sure is to check the result by working it backwards.",
+        "idea": "5³ means 5 used three times in a multiplication.",
+        "intuition": "5 × 5 = 25 and 25 × 5 = 125. 5³ is a cube number: 5 layers of 5 × 5 small cubes.",
         "correct_explanation": "5 × 5 × 5 = 125.",
         "solution": "25 × 5 = 125.",
         "check": [
@@ -2034,7 +2034,7 @@
             "values": [
               81
             ],
-            "feedback": "9 × 9 = 81 is only the area of one face. 9³ needs three 9s.",
+            "feedback": "9 × 9 = 81 is only one flat layer. 9³ needs three 9s.",
             "visual": "none"
           },
           {
@@ -2049,9 +2049,9 @@
         ],
         "hints": [
           "9³ = 9 × 9 × 9.",
-          "Work out 9 × 9 first, then multiply by 9 again."
+          "Work out 9 × 9 first. Then multiply by 9 again."
         ],
-        "idea": "9³ means 9 used three times as a factor. Take it one step at a time.",
+        "idea": "9³ means 9 used three times in a multiplication.",
         "intuition": "9 × 9 = 81 and 81 × 9 = 729. 9³ is the number of small cubes in a 9 by 9 by 9 cube.",
         "correct_explanation": "9 × 9 × 9 = 729.",
         "solution": "81 × 9 = 729.",
@@ -2068,7 +2068,7 @@
         "type": "numeric",
         "difficulty": 1,
         "focus_n": null,
-        "prompt": "What is the units digit of 38³?",
+        "prompt": "What is the last digit of 38³?",
         "answer": 2,
         "misconceptions": [
           {
@@ -2077,16 +2077,16 @@
             "values": [
               8
             ],
-            "feedback": "8 is the units digit of the number, not of its cube.",
+            "feedback": "8 is the last digit of the number, not of its cube.",
             "visual": "none"
           }
         ],
         "hints": [
-          "Only the units digit of 38 matters.",
-          "Work out 8 × 8 × 8 and look at its units digit."
+          "Only the last digit of 38 matters.",
+          "Work out 8 × 8 × 8 and look at its last digit."
         ],
-        "idea": "The units digit of a cube depends only on the units digit of the number.",
-        "intuition": "The units digit of a cube depends only on the units digit of the number. 8³ = 512, so 38³ ends in 2.",
+        "idea": "The last digit of a cube only depends on the last digit of the number.",
+        "intuition": "The last digit of a cube only depends on the last digit of the number. 8³ = 512, so 38³ ends in 2.",
         "correct_explanation": "8³ = 512 ends in 2.",
         "solution": "8 × 8 × 8 = 512, so 2.",
         "check": [
@@ -2129,7 +2129,7 @@
           "Work out 12 × 12 first."
         ],
         "idea": "The volume of a cube uses the edge three times.",
-        "intuition": "12 × 12 = 144 and 144 × 12 = 1728, so the volume is 1728 cm³. A quick way to be sure is to check the result by working it backwards.",
+        "intuition": "12 × 12 = 144 and 144 × 12 = 1728, so the volume is 1728 cm³.",
         "correct_explanation": "12 × 12 × 12 = 1728.",
         "solution": "144 × 12 = 1728 cm³.",
         "check": [
@@ -2150,10 +2150,10 @@
         "misconceptions": [],
         "hints": [
           "The volume of a cube is edge × edge × edge.",
-          "The units digit 6 means the edge ends in 6."
+          "The last digit 6 means the edge ends in 6."
         ],
-        "idea": "Find the number that multiplies by itself three times to give 4096.",
-        "intuition": "16 × 16 = 256 and 256 × 16 = 4096, so the edge is 16 cm. The units digit 6 means the root ends in 6, and 4096 lies between 15³ = 3375 and 17³ = 4913.",
+        "idea": "Find the number that you multiply by itself three times to get 4096.",
+        "intuition": "16 × 16 = 256 and 256 × 16 = 4096, so the edge is 16 cm. The last digit 6 means the edge ends in 6, and 4096 is between 15³ = 3375 and 17³ = 4913.",
         "correct_explanation": "16 × 16 × 16 = 4096.",
         "solution": "∛4096 = 16 cm.",
         "check": [
@@ -2194,7 +2194,7 @@
           }
         ],
         "hints": [
-          "6³ means 6 used as a factor three times.",
+          "6³ means 6 multiplied three times.",
           "Work out 6 × 6 first, then multiply by 6 again."
         ],
         "idea": "6³ means 6 × 6 × 6: three layers of 6 × 6.",
@@ -2249,7 +2249,7 @@
         "type": "numeric",
         "difficulty": 2,
         "focus_n": null,
-        "prompt": "Which whole number, used as a factor three times, gives 125?",
+        "prompt": "Which whole number, multiplied three times, gives 125?",
         "answer": 5,
         "misconceptions": [
           {
@@ -3071,17 +3071,62 @@
         ],
         "variant": "extra",
         "targets": []
+      },
+      {
+        "id": "cb-f1",
+        "role": "practice",
+        "group": "cubes",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find the whole-number cube root of 100.",
+        "answer": 5,
+        "misconceptions": [],
+        "hints": [
+          "Try cubing the small whole numbers one at a time.",
+          "Compare each cube with 100."
+        ],
+        "correct_explanation": "4 × 4 × 4 = 64 and 5 × 5 × 5 = 125, so 100 is between two cube numbers. It is not a cube number, so it has no whole-number cube root.",
+        "variant": "flawed",
+        "targets": [],
+        "flaw": {
+          "catch": "4 × 4 × 4 = 64 and 5 × 5 × 5 = 125, so 100 is between two cube numbers. It is not a cube number, so it has no whole-number cube root.",
+          "repair": "∛64 = 4 and ∛125 = 5 are whole numbers, and so is the cube root of any cube number.",
+          "illustration": {
+            "type": "cube_stack",
+            "n": 4,
+            "caption": "A cube of side 4 is made of 64 small cubes, and a cube of side 5 of 125. There is no cube made of exactly 100."
+          },
+          "noticing": [
+            "100 (?:is not|isn.?t) (?:a )?(?:perfect )?cube",
+            "(?:is not|isn.?t|not) (?:a )?cube number",
+            "no (?:whole|exact|integer)(?: number)? (?:cube )?root",
+            "(?:no|not any) (?:groups?|triplets?|triples?) of (?:three|3)",
+            "(?:between|in between) (?:4|four).{0,20}(?:5|five)"
+          ],
+          "check": [
+            "4*4*4==64",
+            "5*5*5==125"
+          ],
+          "topic": [
+            "cube",
+            "100",
+            "root",
+            "whole",
+            "groups?"
+          ]
+        }
       }
     ],
     "lessons": [
       {
         "id": "squares",
         "title": "Squares: numbers as tiles",
-        "summary": "What a square number is, why n² is not n × 2, and how a square grows.",
+        "summary": "What a square number is, and how a square grows.",
         "prerequisites": [],
         "objectives": [
-          "Explain n² as n rows of n tiles, which is n × n and not n × 2.",
-          "Work out how many new tiles a square needs when its side grows by one."
+          "Say what n² means: n rows with n tiles in each row (n × n), not n × 2.",
+          "Find how many new tiles a square needs when its side grows by one."
         ],
         "interactive": "square_grid",
         "interactive_config": {},
@@ -3091,61 +3136,61 @@
             "id": "explore",
             "title": "Explore",
             "instruction": "Make the square bigger and smaller. Watch how the number of tiles changes.",
-            "detail": "Use + and − or drag across the grid. Each tile is 1 square unit.",
+            "detail": "Press + and − or drag across the grid. Each tile is one small square.",
             "theory": []
           },
           {
             "id": "predict",
             "title": "Predict",
-            "instruction": "Before you look, make a prediction about how a square grows.",
-            "detail": "Pick the answer you think is right. A prediction is a place to start, not a test.",
+            "instruction": "Before you look, guess how a square grows.",
+            "detail": "Pick the answer you think is right. A guess is just a start. It is not a test.",
             "theory": []
           },
           {
             "id": "interact",
             "title": "Interact",
-            "instruction": "Set the side to 12 and compare 12² with 12 × 2.",
+            "instruction": "Set the side to 12. Then compare 12² with 12 × 2.",
             "detail": "Press the compare button. 12² is 12 rows of 12 tiles. 12 × 2 is only 2 rows of 12 tiles.",
             "theory": []
           },
           {
             "id": "explain",
             "title": "Explain",
-            "instruction": "See why every new square needs a row, a column and one shared corner.",
-            "detail": "Going from n × n to the next square adds one new row, one new column and one corner tile they share: n + n + 1 tiles.",
+            "instruction": "See why a bigger square needs a new row, a new column and one shared corner.",
+            "detail": "To go from one square to the next square, add one new row, one new column and one corner tile.",
             "theory": [
               {
                 "kind": "text",
                 "title": "A square number counts the tiles in a square",
-                "text": "Take 5 rows with 5 tiles in each row. The tiles make a square, and there are 5 × 5 = 25 of them. We write 5 × 5 as 5², read 'five squared'. So 5² = 25 is a square number. The small 2 means 'use the number twice as a factor': it does not mean 'times 2'.",
+                "text": "Take 5 rows with 5 tiles in each row. The tiles make a square. There are 5 × 5 = 25 tiles. We write 5 × 5 as 5² and say 'five squared'. So 25 is a square number. The small 2 means 'use the number two times in the multiplication'. It does not mean 'times 2'.",
                 "steps": [],
                 "illustration": {
                   "type": "square_tiles",
                   "n": 5,
-                  "caption": "5² is a square of 5 rows with 5 tiles in each row: 25 tiles."
+                  "caption": "5² is 5 rows with 5 tiles in each row. That is 25 tiles."
                 }
               },
               {
                 "kind": "warning",
-                "title": "A common mix-up: n² is not n × 2",
-                "text": "5 × 2 = 10 is only two rows of 5. 5² = 5 × 5 = 25 is five rows of 5. For 12: 12 × 2 = 24 but 12² = 144. Whenever you see a small 2 up high, think 'a whole square of tiles'.",
+                "title": "Do not mix up 5² and 5 × 2",
+                "text": "5 × 2 = 10 is only two rows of 5. But 5² = 5 × 5 = 25 is five rows of 5. For 12: 12 × 2 = 24, but 12² = 144. When you see a small 2 up high, think of a whole square of tiles.",
                 "steps": []
               },
               {
                 "kind": "text",
-                "title": "Growing a square: add one row, one column and a corner",
-                "text": "To go from n × n to (n + 1) × (n + 1) you add a row of n tiles, a column of n tiles and 1 corner tile. That is n + n + 1 = 2n + 1 new tiles. For 11² → 12²: 11 + 11 + 1 = 23, and 121 + 23 = 144.",
+                "title": "How a square grows",
+                "text": "To make a 5 × 5 square into a 6 × 6 square, add a new row of 5 tiles, a new column of 5 tiles, and 1 tile in the corner where they meet. That is 5 + 5 + 1 = 11 new tiles. Check: 25 + 11 = 36, and 6 × 6 = 36.",
                 "steps": [],
                 "illustration": {
                   "type": "odd_sum",
-                  "n": 6,
-                  "caption": "Each coloured L-shaped layer is the next odd number of tiles: 1, 3, 5, 7, 9, 11."
+                  "n": 5,
+                  "caption": "Each coloured layer is the next odd number of tiles: 1, 3, 5, 7, 9."
                 }
               },
               {
                 "kind": "text",
-                "title": "Next: going backwards",
-                "text": "Squaring turns a side into an area. The next lesson goes the other way: given the area, find the side. That is called the square root, and it is what many Class 8 questions are about.",
+                "title": "What comes next",
+                "text": "Squaring turns a side into an area. The next lesson goes the other way: you know the area and you find the side. That is called a square root.",
                 "steps": []
               }
             ]
@@ -3153,15 +3198,15 @@
           {
             "id": "apply",
             "title": "Apply",
-            "instruction": "Use the pattern on a new problem, without drawing.",
-            "detail": "Use the same pattern. You can ask for a hint if you need one.",
+            "instruction": "Use the same idea on a new problem. You do not need to draw.",
+            "detail": "You can ask for a hint if you need one.",
             "theory": []
           },
           {
             "id": "reflect",
             "title": "Reflect",
             "instruction": "How sure do you feel about square numbers?",
-            "detail": "There is no right answer here. It helps you decide what to do next. After this comes the lesson on square roots.",
+            "detail": "There is no right answer. This just helps you decide what to do next. After this comes the lesson on square roots.",
             "theory": []
           }
         ],
@@ -3176,14 +3221,14 @@
       {
         "id": "square-roots",
         "title": "Square roots: undoing a square",
-        "summary": "From the area back to the side: what √ means and the two roots of a square.",
+        "summary": "From the area back to the side: what the √ sign means.",
         "prerequisites": [
           "squares"
         ],
         "objectives": [
-          "Explain a square root as the opposite of squaring, using tiles.",
-          "Use the √ sign correctly and know that a square has two roots.",
-          "Find the root of a small perfect square by taking away odd numbers."
+          "Say that a square root undoes a square, using tiles.",
+          "Use the √ sign, and know that a square has two roots.",
+          "Find the root of a small square number by taking away odd numbers."
         ],
         "interactive": "root_tiles",
         "interactive_config": {
@@ -3205,57 +3250,57 @@
           {
             "id": "explore",
             "title": "Explore",
-            "instruction": "Pick a number of tiles, then choose the side to see if they make a perfect square.",
-            "detail": "Change the side length until the tiles fit exactly. Then try 50 tiles.",
+            "instruction": "Choose a number of tiles. Then choose the side to see if the tiles make a square.",
+            "detail": "Change the side until the tiles fit exactly. Then try 50 tiles.",
             "theory": []
           },
           {
             "id": "predict",
             "title": "Predict",
-            "instruction": "Before you try more, make a prediction about a new square.",
+            "instruction": "Before you try more, guess about a new square.",
             "detail": "",
             "theory": []
           },
           {
             "id": "interact",
             "title": "Interact",
-            "instruction": "Find the exact side for two different numbers, then try 50.",
-            "detail": "Pick a number of tiles and move the side. When the square fits exactly you have found the square root.",
+            "instruction": "Find the exact side for two different numbers. Then try 50.",
+            "detail": "Pick a number of tiles and move the side. When the square fits exactly, you have found the square root.",
             "theory": []
           },
           {
             "id": "explain",
             "title": "Explain",
-            "instruction": "Here is the idea in full: what a square root is and how to find one.",
+            "instruction": "Here is the whole idea: what a square root is, and how to find one.",
             "detail": "",
             "theory": [
               {
                 "kind": "text",
                 "title": "The square root undoes squaring",
-                "text": "Squaring turns a side into an area: 9 → 9² = 81. Taking the square root turns an area back into a side: 81 → √81 = 9. It is read 'the square root of 81'. Think of 81 tiles: the square root is how many tiles go along one edge when you arrange them into a perfect square.",
+                "text": "Squaring turns a side into an area: 9 → 9² = 81. A square root turns an area back into a side: 81 → √81 = 9. We read √81 as 'the square root of 81'. Think of 81 tiles. When you arrange them in a square, the square root is the number of tiles along one edge.",
                 "steps": [],
                 "illustration": {
                   "type": "square_tiles",
-                  "n": 9,
-                  "caption": "81 tiles make a 9 by 9 square, so √81 = 9."
+                  "n": 6,
+                  "caption": "36 tiles make a 6 by 6 square, so √36 = 6."
                 }
               },
               {
                 "kind": "text",
                 "title": "Always check by squaring",
-                "text": "If you think √n = s, multiply s × s. If you get n back, you are right. For example 9 × 9 = 81, so √81 = 9. And 8 × 8 = 64 < 81 < 100 = 10 × 10, so the root of 81 cannot be 8 or 10.",
+                "text": "If you think √81 = 9, check it: 9 × 9 = 81. Yes! Now see why 8 and 10 do not work: 8 × 8 = 64 is too small and 10 × 10 = 100 is too big.",
                 "steps": []
               },
               {
                 "kind": "text",
-                "title": "Two square roots, and what the √ sign means",
-                "text": "9 × 9 = 81, but also (−9) × (−9) = 81, because a negative times a negative is positive. So 81 has two square roots, 9 and −9. The symbol √ always means the positive one: √81 = 9. If a question says 'a² = 81' then a = 9 or a = −9, unless it also says a is positive.",
+                "title": "Two square roots, and the √ sign",
+                "text": "9 × 9 = 81. But (−9) × (−9) = 81 too, because a negative number times a negative number is positive. So 81 has two square roots: 9 and −9. The √ sign always means the positive one, so √81 = 9.",
                 "steps": []
               },
               {
                 "kind": "example",
                 "title": "Finding a root by taking away odd numbers",
-                "text": "Because the first n odd numbers add up to n², you can subtract 1, 3, 5, 7, ... from a number. If you reach exactly 0, the number of steps is the square root.",
+                "text": "The first n odd numbers add up to n². So take away 1, then 3, then 5, and so on. If you reach exactly 0, the number of steps is the square root.",
                 "steps": [
                   "81 − 1 = 80",
                   "80 − 3 = 77",
@@ -3265,18 +3310,18 @@
                   "56 − 11 = 45",
                   "45 − 13 = 32",
                   "32 − 15 = 17",
-                  "17 − 17 = 0 after 9 steps, so √81 = 9."
+                  "17 − 17 = 0. That took 9 steps, so √81 = 9."
                 ],
                 "illustration": {
                   "type": "odd_sum",
-                  "n": 9,
-                  "caption": "Each L-shaped layer is the next odd number. Nine layers build a 9 by 9 square."
+                  "n": 5,
+                  "caption": "Each layer is the next odd number: 1, 3, 5, 7, 9. Together they make 5² = 25."
                 }
               },
               {
                 "kind": "warning",
-                "title": "Not every number has a whole-number root, and halving does not work",
-                "text": "√50 is not a whole number: 7 × 7 = 49 and 8 × 8 = 64, so √50 is between 7 and 8. Numbers that are not perfect squares simply have no whole-number root. And remember: √64 is not 32. Halving undoes doubling; the square root undoes squaring.",
+                "title": "Not every number has a whole-number root",
+                "text": "√50 is not a whole number. 7 × 7 = 49 and 8 × 8 = 64, so √50 is between 7 and 8. Also, √64 is not 32. Halving undoes doubling, but a square root undoes squaring.",
                 "steps": []
               }
             ]
@@ -3292,7 +3337,7 @@
             "id": "reflect",
             "title": "Reflect",
             "instruction": "How sure do you feel about square roots?",
-            "detail": "There is no right answer here. It helps you decide what to do next. Next: prime factorisation, which gives a powerful way to find roots of big numbers.",
+            "detail": "There is no right answer. This just helps you decide what to do next. Next comes the lesson on cubes.",
             "theory": []
           }
         ],
@@ -3312,13 +3357,13 @@
       {
         "id": "cubes",
         "title": "Cubes and cube roots",
-        "summary": "Cube numbers, their patterns, and the cube roots of small cubes.",
+        "summary": "Cube numbers, and the cube roots of small cubes.",
         "prerequisites": [
           "square-roots"
         ],
         "objectives": [
-          "Explain a cube number as a cube of small cubes, n × n × n, not n × 3.",
-          "Find the cube root of a small cube by trying numbers, and read off the last digit of a cube."
+          "Say that a cube number is n × n × n, the small cubes in a big cube.",
+          "Find the cube root of a small cube, and find the last digit of a cube."
         ],
         "interactive": "cube_lab",
         "interactive_config": {
@@ -3333,22 +3378,22 @@
           {
             "id": "explore",
             "title": "Explore",
-            "instruction": "Build cubes of different sizes and watch how many small cubes it takes.",
-            "detail": "Use the − and + buttons. The text under the picture counts the small cubes.",
+            "instruction": "Build cubes of different sizes. Watch how many small cubes each one needs.",
+            "detail": "Press the − and + buttons. The words under the picture count the small cubes.",
             "theory": []
           },
           {
             "id": "predict",
             "title": "Predict",
-            "instruction": "Before you try more, make a prediction about a cube.",
+            "instruction": "Before you try more, guess about a cube.",
             "detail": "",
             "theory": []
           },
           {
             "id": "interact",
             "title": "Interact",
-            "instruction": "Build cubes of three different sizes and count the small cubes in each.",
-            "detail": "Use the − and + buttons. The text under the picture counts the layers and the small cubes.",
+            "instruction": "Build cubes of three different sizes. Count the small cubes in each.",
+            "detail": "Press the − and + buttons. The words under the picture count the layers and the small cubes.",
             "theory": []
           },
           {
@@ -3360,24 +3405,24 @@
               {
                 "kind": "text",
                 "title": "What a cube number is",
-                "text": "A cube of side 3 is built from 3 × 3 × 3 = 27 small cubes: 3 layers, and each layer is 3 × 3. We write 3 × 3 × 3 as 3³, read 'three cubed'. 27, 64 and 125 are cube numbers. Careful: 3³ = 27, not 9. Nine is only one flat layer (3 × 3), and a cube has three layers.",
+                "text": "A cube with sides of 3 is made of 3 × 3 × 3 = 27 small cubes. It has 3 layers, and each layer is 3 × 3. We write 3 × 3 × 3 as 3³ and say 'three cubed'. 27, 64 and 125 are cube numbers. Careful: 3³ = 27, not 9. Nine is only one flat layer, and a cube has three layers.",
                 "steps": [],
                 "illustration": {
                   "type": "cube_stack",
                   "n": 3,
-                  "caption": "3³ is a cube with 3 layers of 3 × 3 small cubes: 27 in all."
+                  "caption": "3³ is 3 layers of 3 × 3 small cubes. That is 27 in all."
                 }
               },
               {
                 "kind": "text",
                 "title": "The first cubes to know",
-                "text": "1³ = 1, 2³ = 8, 3³ = 27, 4³ = 64, 5³ = 125, 6³ = 216, 7³ = 343, 8³ = 512, 9³ = 729 and 10³ = 1000. It helps to know the first few by heart, like your tables.",
+                "text": "1³ = 1, 2³ = 8, 3³ = 27, 4³ = 64, 5³ = 125, 6³ = 216, 7³ = 343, 8³ = 512, 9³ = 729 and 10³ = 1000. It helps to know the first few, like your tables.",
                 "steps": []
               },
               {
                 "kind": "text",
                 "title": "Cube roots: going backwards",
-                "text": "The cube root of 343 is the edge of a cube made of 343 small cubes. Try small numbers: 6³ = 216 is too small and 8³ = 512 is too big, so 7³ = 343 and ∛343 = 7. A cube root undoes a cube, just as a square root undoes a square.",
+                "text": "The cube root of 343 is the length of one edge of a cube made of 343 small cubes. Try small numbers. 6³ = 216 is too small and 8³ = 512 is too big. So 7³ = 343, and we write ∛343 = 7. A cube root undoes a cube, like a square root undoes a square.",
                 "steps": [],
                 "illustration": {
                   "type": "cube_stack",
@@ -3388,13 +3433,13 @@
               {
                 "kind": "shortcut",
                 "title": "The last digit of a cube",
-                "text": "The last digit of a cube depends only on the last digit of the number. 2³ = 8, so 12³ ends in 8. 3³ = 27, so 13³ ends in 7. 8³ = 512, so 38³ ends in 2. Numbers ending in 0, 1, 4, 5, 6 or 9 have cubes that end in the same digit.",
+                "text": "The last digit of a cube only depends on the last digit of the number. 2³ = 8, so 12³ ends in 8. 3³ = 27, so 13³ ends in 7. 8³ = 512, so 38³ ends in 2. For numbers ending in 0, 1, 4, 5, 6 or 9, the cube ends in that same digit.",
                 "steps": []
               },
               {
                 "kind": "warning",
-                "title": "Easy slips",
-                "text": "Do not mix up squares and cubes: 4² = 16 but 4³ = 64. And 4³ is not 4 × 3 = 12: the small 3 counts how many times 4 is used as a factor.",
+                "title": "Easy mistakes",
+                "text": "Do not mix up squares and cubes: 4² = 16, but 4³ = 64. And 4³ is not 4 × 3 = 12. The small 3 tells you to multiply 4 by itself three times.",
                 "steps": []
               }
             ]
@@ -3410,7 +3455,7 @@
             "id": "reflect",
             "title": "Reflect",
             "instruction": "How sure do you feel about cubes?",
-            "detail": "There is no right answer here. It helps you decide what to do next. Next: exponents and powers.",
+            "detail": "There is no right answer. This just helps you decide what to do next. Next comes the lesson on exponents.",
             "theory": []
           }
         ],
@@ -3431,13 +3476,13 @@
       {
         "id": "exponents",
         "title": "Exponents and powers",
-        "summary": "What a power means, and the laws for multiplying and dividing powers.",
+        "summary": "What a power means, and how to multiply and divide powers.",
         "prerequisites": [
           "cubes"
         ],
         "objectives": [
-          "Explain aᵐ as m factors of a, and see squares and cubes as powers 2 and 3.",
-          "Use aᵐ × aⁿ = aᵐ⁺ⁿ, aᵐ ÷ aⁿ = aᵐ⁻ⁿ and (aᵐ)ⁿ = aᵐⁿ.",
+          "Say that aᵐ means a used m times in a multiplication. Squares and cubes are powers 2 and 3.",
+          "Use the rules for multiplying, dividing and powers of powers.",
           "Know that a⁰ = 1, and write powers of 10."
         ],
         "interactive": "powers_lab",
@@ -3474,8 +3519,8 @@
           {
             "id": "predict",
             "title": "Predict",
-            "instruction": "Before you look, make a prediction about multiplying two powers.",
-            "detail": "Pick the answer you think is right. A prediction is a place to start, not a test.",
+            "instruction": "Before you look, guess what happens when you multiply two powers.",
+            "detail": "Pick the answer you think is right. A guess is just a start. It is not a test.",
             "theory": []
           },
           {
@@ -3550,7 +3595,7 @@
             "id": "reflect",
             "title": "Reflect",
             "instruction": "How sure do you feel about exponents?",
-            "detail": "There is no right answer here. It helps you decide what to do next.",
+            "detail": "There is no right answer. This just helps you decide what to do next.",
             "theory": []
           }
         ]
@@ -3714,7 +3759,7 @@
           "groups of three",
           "triples"
         ],
-        "text": "A cube number is a whole number multiplied by itself three times: 3³ = 3 × 3 × 3 = 27, like a 3 by 3 by 3 block of unit cubes. A number is a perfect cube when its prime factors come in groups of three, and its cube root takes one prime from each group: 3375 = 3³ × 5³, so ∛3375 = 3 × 5 = 15.",
+        "text": "A cube number is a whole number multiplied by itself three times: 3³ = 3 × 3 × 3 = 27, like a 3 by 3 by 3 block of unit cubes. A number is a cube number when its prime factors come in groups of three, and its cube root takes one prime from each group: 3375 = 3³ × 5³, so ∛3375 = 3 × 5 = 15.",
         "check": [
           "3*3*3==27",
           "3*3*3*5*5*5==3375",
@@ -3738,7 +3783,7 @@
           "subtracting odd numbers",
           "taking away odd numbers"
         ],
-        "text": "The first n odd numbers add up to n². So if you subtract 1, 3, 5, 7, ... from a number and reach exactly 0, the number of steps is its square root. For 81 you need 9 steps, so √81 = 9. If you pass 0 without hitting it, the number is not a perfect square.",
+        "text": "The first n odd numbers add up to n². So if you subtract 1, 3, 5, 7, ... from a number and reach exactly 0, the number of steps is its square root. For 81 you need 9 steps, so √81 = 9. If you pass 0 without hitting it, the number is not a square number.",
         "check": [
           "81-1-3-5-7-9-11-13-15-17==0"
         ],
@@ -3767,7 +3812,7 @@
         "lessons": [
           "cubes"
         ],
-        "text": "The last digit of a cube depends only on the last digit of the number you cube: 0→0, 1→1, 2→8, 3→7, 4→4, 5→5, 6→6, 7→3, 8→2, 9→9. So a number ending in 7 has a cube ending in 3, because 7 × 7 × 7 = 343. Every digit appears exactly once, so the last digit of a perfect cube tells you the last digit of its cube root.",
+        "text": "The last digit of a cube depends only on the last digit of the number you cube: 0→0, 1→1, 2→8, 3→7, 4→4, 5→5, 6→6, 7→3, 8→2, 9→9. So a number ending in 7 has a cube ending in 3, because 7 × 7 × 7 = 343. Every digit appears exactly once, so the last digit of a cube number tells you the last digit of its cube root.",
         "check": [
           "2*2*2==8",
           "3*3*3==27",
@@ -3800,7 +3845,7 @@
           "\\d\\s*\\^\\s*\\d",
           "[⁴⁵⁶]"
         ],
-        "text": "In 2⁵, 2 is the base and 5 is the exponent. The exponent tells you how many times the base is used as a factor: 2⁵ = 2 × 2 × 2 × 2 × 2 = 32. It does not multiply the base by the exponent: 2⁵ is not 2 × 5.",
+        "text": "In 2⁵, 2 is the base and 5 is the exponent. The exponent tells you how many times the base is multiplied: 2⁵ = 2 × 2 × 2 × 2 × 2 = 32. It does not multiply the base by the exponent: 2⁵ is not 2 × 5.",
         "check": [
           "2*2*2*2*2==32"
         ]

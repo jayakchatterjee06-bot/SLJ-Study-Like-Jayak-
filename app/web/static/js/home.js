@@ -34,6 +34,23 @@ function mascot() {
   return svg;
 }
 
+function subjectArt(id) {
+  if (id === "maths") return mathsArt();
+  const svg = s("svg", { viewBox: "0 0 80 80", width: 88, height: 88, "aria-hidden": "true", focusable: "false" });
+  const line = { fill: "none", stroke: "var(--text-muted)", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" };
+  if (id === "physics") {
+    svg.append(s("ellipse", { cx: 40, cy: 40, rx: 32, ry: 13, ...line }), s("ellipse", { cx: 40, cy: 40, rx: 32, ry: 13, transform: "rotate(60 40 40)", ...line }),
+      s("ellipse", { cx: 40, cy: 40, rx: 32, ry: 13, transform: "rotate(-60 40 40)", ...line }), s("circle", { cx: 40, cy: 40, r: 6, fill: "var(--diagram-number-fill)" }));
+  } else if (id === "chemistry") {
+    svg.append(s("path", { d: "M32 10h16M35 10v20L16 62a6 6 0 0 0 5 9h38a6 6 0 0 0 5-9L45 30V10", ...line }),
+      s("path", { d: "M25 52h30l7 11a3 3 0 0 1-2 5H20a3 3 0 0 1-2-5z", fill: "var(--diagram-geometry-fill)" }), s("circle", { cx: 38, cy: 42, r: 3, fill: "var(--diagram-algebra-fill)" }), s("circle", { cx: 46, cy: 36, r: 2, fill: "var(--diagram-algebra-fill)" }));
+  } else {
+    svg.append(s("path", { d: "M40 70V36", ...line }), s("path", { d: "M40 44C24 44 14 34 14 18c16 0 26 10 26 26z", fill: "var(--diagram-geometry-fill)", stroke: "var(--text-muted)", "stroke-width": 2 }),
+      s("path", { d: "M40 52c14 0 26-8 26-24-14 0-26 8-26 24z", fill: "var(--diagram-data-fill)", stroke: "var(--text-muted)", "stroke-width": 2 }));
+  }
+  return svg;
+}
+
 function mathsArt() {
   const svg = s("svg", { viewBox: "0 0 80 80", width: 88, height: 88, "aria-hidden": "true", focusable: "false" });
   const fills = ["var(--diagram-number-outline)", "var(--diagram-number-fill)", "var(--diagram-algebra-fill)", "var(--diagram-geometry-fill)"];
@@ -74,8 +91,8 @@ function pill(text, ready) {
 
 function subjectCards() {
   return catalog.subjects.map((subject) => card({
-    key: subject.id, kind: "subject", art: mathsArt(), title: subject.title, text: subject.summary,
-    pill: pill(`${catalog.chapters.length} chapters`, false), soon: !subject.ready, selected: picked.subject === subject.id,
+    key: subject.id, kind: "subject", art: subjectArt(subject.id), title: subject.title, text: subject.summary,
+    pill: subject.ready ? pill(`${catalog.chapters.length} chapters`, true) : pill("Coming soon", false), soon: !subject.ready, selected: picked.subject === subject.id,
     onPick: () => { picked.subject = subject.id; sync(); },
   }));
 }
