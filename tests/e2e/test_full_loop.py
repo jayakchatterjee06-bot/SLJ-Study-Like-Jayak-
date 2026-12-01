@@ -453,3 +453,72 @@ def test_perfect_square_lesson_multiply_and_divide(page: Page, base_url: str) ->
         interact=interact,
         apply="5",
     )
+
+
+def test_estimating_roots_lesson(page: Page, base_url: str) -> None:
+    def explore(p: Page) -> None:
+        p.get_by_role("button", name="Make the lower number one bigger").click()
+
+    def interact(p: Page) -> None:
+        for number in ("50", "200", "750"):
+            p.get_by_role("group", name="Number to trap").get_by_role(
+                "button", name=number, exact=True
+            ).click()
+            for _ in range(3):
+                p.get_by_role("button", name="Make the lower number one bigger").click()
+        expect(p.get_by_text("✓ Trapped three different numbers")).to_be_visible()
+
+    _walk(
+        page,
+        base_url,
+        "estimating-roots",
+        explore=explore,
+        predict="c",
+        interact=interact,
+        apply="25",
+    )
+
+
+def test_long_division_lesson_steps_come_from_the_server(page: Page, base_url: str) -> None:
+    def run_to_the_end(p: Page) -> None:
+        step = p.locator(".model-card .btn--primary")  # "Next move", and "Finish" on the last move
+        for _ in range(8):
+            if step.is_disabled():
+                break
+            step.click()
+
+    def explore(p: Page) -> None:
+        p.get_by_role("button", name="Next move").click()
+        expect(p.get_by_text("5 | 29").first).to_be_visible()
+
+    def interact(p: Page) -> None:
+        run_to_the_end(p)
+        expect(p.get_by_text("so √529 = 23.")).to_be_visible()
+        p.get_by_role("group", name="Number to take the root of").get_by_role(
+            "button", name="12.96"
+        ).click()
+        expect(p.locator(".ld-step")).to_have_count(1)  # the new steps have loaded
+        run_to_the_end(p)
+        expect(p.get_by_text("so √12.96 = 3.6.")).to_be_visible()
+
+    _walk(
+        page, base_url, "long-division", explore=explore, predict="b", interact=interact, apply="64"
+    )
+
+
+def test_story_sums_lesson_decodes_stories(page: Page, base_url: str) -> None:
+    def explore(p: Page) -> None:
+        p.get_by_role("button", name="Story 1", exact=True).click()
+
+    def interact(p: Page) -> None:
+        p.get_by_role("button", name="How many rows there are (the side of the square)").click()
+        p.get_by_role("button", name="Take a square root", exact=True).click()
+        expect(p.get_by_text("There are 45 rows.")).to_be_visible()
+        p.get_by_role("button", name="Story 2", exact=True).click()
+        p.get_by_role(
+            "button", name="How many more students are needed to complete the next square"
+        ).click()
+        p.get_by_role("button", name="Go up to the next perfect square and subtract 1000").click()
+        expect(p.get_by_text("1024 − 1000 = 24.")).to_be_visible()
+
+    _walk(page, base_url, "story-sums", explore=explore, predict="b", interact=interact, apply="43")

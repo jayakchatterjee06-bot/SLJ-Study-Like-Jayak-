@@ -177,7 +177,14 @@ class StageContent(_Strict):
 
 
 InteractiveType = Literal[
-    "square_grid", "root_tiles", "factor_tree", "pairing_board", "make_square"
+    "square_grid",
+    "root_tiles",
+    "factor_tree",
+    "pairing_board",
+    "make_square",
+    "root_estimator",
+    "long_division",
+    "story_decoder",
 ]
 
 

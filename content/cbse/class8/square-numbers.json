@@ -95,6 +95,10 @@
         "summary": "Ignores the decimal point when taking the root of a decimal."
       },
       {
+        "id": "subtracted_instead_of_added",
+        "summary": "Subtracts to reach the square below when the question asks what to add to reach the next square."
+      },
+      {
         "id": "picked_wrong_candidate",
         "summary": "Narrows the root to two candidates using the last digit but does not use the size to choose between them."
       },
@@ -1100,7 +1104,7 @@
       {
         "id": "sq-q14",
         "role": "practice",
-        "group": "estimating-roots",
+        "group": "long-division",
         "type": "numeric",
         "difficulty": 3,
         "focus_n": null,
@@ -2037,6 +2041,808 @@
             ]
           }
         ]
+      },
+      {
+        "id": "er-predict",
+        "role": "lesson_predict",
+        "group": "estimating-roots",
+        "type": "multiple_choice",
+        "difficulty": 1,
+        "focus_n": null,
+        "prompt": "√50 lies between which two whole numbers?",
+        "hints": [
+          "Find a perfect square just below 50 and one just above it.",
+          "7 × 7 and 8 × 8: which side of 50 are they on?"
+        ],
+        "idea": "A number that is not a perfect square is trapped between two perfect squares. Its square root is trapped between the two matching whole numbers.",
+        "intuition": "7 × 7 = 49 is just below 50 and 8 × 8 = 64 is above it. So 50 is trapped between 7² and 8², and √50 is between 7 and 8. Since 50 is only 1 more than 49, √50 is very close to 7.",
+        "correct_explanation": "49 < 50 < 64, and 49 = 7², 64 = 8².",
+        "solution": "7² = 49 < 50 < 64 = 8², so 7 < √50 < 8.",
+        "check": [
+          "5*5==25",
+          "6*6==36",
+          "7*7==49",
+          "8*8==64"
+        ],
+        "options": [
+          {
+            "id": "a",
+            "text": "5 and 6",
+            "feedback": "5² = 25 and 6² = 36 are both below 50."
+          },
+          {
+            "id": "b",
+            "text": "6 and 7",
+            "feedback": "6² = 36 and 7² = 49 are both below 50."
+          },
+          {
+            "id": "c",
+            "text": "7 and 8"
+          },
+          {
+            "id": "d",
+            "text": "25 and 26",
+            "misconception_tag": "halves_instead_of_root",
+            "feedback": "25 is half of 50. A square root is not half of the number: look for squares on either side of 50."
+          }
+        ],
+        "correct_option": "c"
+      },
+      {
+        "id": "er-apply",
+        "role": "lesson_apply",
+        "group": "estimating-roots",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Find the least number that must be added to 2000 to make it a perfect square.",
+        "hints": [
+          "Find the perfect square just ABOVE 2000. Try 40², 45² and 44².",
+          "Subtract: the next square minus 2000."
+        ],
+        "idea": "To make a number bigger until it is a square, you go UP to the next perfect square, and the answer is how far up that is.",
+        "intuition": "44² = 1936 is below 2000 and 45² = 2025 is above it. The next perfect square above 2000 is 2025, so you need to add 2025 − 2000 = 25. (Going down instead would mean subtracting 2000 − 1936 = 64.)",
+        "correct_explanation": "The next square above 2000 is 45² = 2025.",
+        "solution": "44² = 1936 < 2000 < 2025 = 45². Add 2025 − 2000 = 25.",
+        "check": [
+          "44*44==1936",
+          "45*45==2025",
+          "2025-2000==25",
+          "2000-1936==64"
+        ],
+        "answer": 25,
+        "misconceptions": [
+          {
+            "tag": "subtracted_instead_of_added",
+            "kind": "literal",
+            "feedback": "64 is 2000 − 1936, the amount to SUBTRACT to reach the square below. The question asks what to add, so go up to the next square.",
+            "visual": "none",
+            "values": [
+              64
+            ]
+          },
+          {
+            "tag": "gave_root",
+            "kind": "literal",
+            "feedback": "45 is the root of the next square. The question asks how much to add to reach it.",
+            "visual": "none",
+            "values": [
+              45
+            ]
+          }
+        ]
+      },
+      {
+        "id": "er-q1",
+        "role": "practice",
+        "group": "estimating-roots",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "What is the greatest 3-digit perfect square?",
+        "hints": [
+          "The greatest 3-digit number is 999. Which perfect square is just below it?",
+          "30 × 30 = 900 and 32 × 32 = 1024. Check the one in between."
+        ],
+        "idea": "Work from the top: find the square root's whole part of the biggest number allowed, then square it.",
+        "intuition": "999 is between 31² = 961 and 32² = 1024. 1024 has four digits, so the greatest 3-digit perfect square is 31² = 961.",
+        "correct_explanation": "31² = 961 and 32² = 1024.",
+        "solution": "The perfect squares near 999 are 31² = 961 and 32² = 1024, which is too big. So 961.",
+        "check": [
+          "31*31==961",
+          "32*32==1024",
+          "30*30==900"
+        ],
+        "answer": 961,
+        "misconceptions": [
+          {
+            "tag": "gave_original_number",
+            "kind": "literal",
+            "feedback": "999 is the greatest 3-digit number, but it is not a perfect square.",
+            "visual": "none",
+            "values": [
+              999
+            ]
+          },
+          {
+            "tag": "gave_root",
+            "kind": "literal",
+            "feedback": "31 is the root. The question asks for the square itself.",
+            "visual": "none",
+            "values": [
+              31
+            ]
+          }
+        ]
+      },
+      {
+        "id": "er-q2",
+        "role": "practice",
+        "group": "estimating-roots",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "√750 lies between two consecutive whole numbers. What is the smaller one?",
+        "hints": [
+          "Find the perfect squares on either side of 750. Use the landmarks 20² = 400 and 30² = 900.",
+          "The root is in the twenties. Try squaring numbers near the top of the twenties until you pass 750."
+        ],
+        "idea": "Use the squares of tens as landmarks (20² = 400 and 30² = 900), then narrow down.",
+        "intuition": "26² = 676 and 27² = 729 are both below 750, and 28² = 784 is above it. So 27² = 729 < 750 < 784 = 28², and √750 is between 27 and 28. The smaller number is 27.",
+        "correct_explanation": "729 < 750 < 784.",
+        "solution": "27² = 729 and 28² = 784 trap 750, so the smaller whole number is 27.",
+        "check": [
+          "26*26==676",
+          "27*27==729",
+          "28*28==784",
+          "20*20==400",
+          "30*30==900"
+        ],
+        "answer": 27,
+        "misconceptions": [
+          {
+            "tag": "gave_root",
+            "kind": "literal",
+            "feedback": "28 is the larger of the two numbers. The question asks for the smaller one.",
+            "visual": "none",
+            "values": [
+              28
+            ]
+          },
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "375 is half of 750. Use perfect squares on either side of 750.",
+            "visual": "none",
+            "base": 750
+          }
+        ]
+      },
+      {
+        "id": "er-q3",
+        "role": "practice",
+        "group": "estimating-roots",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "What is the least number that must be subtracted from 5000 to get a perfect square?",
+        "hints": [
+          "Find the biggest perfect square that is not more than 5000. Try 70² and 71².",
+          "Subtract that square from 5000."
+        ],
+        "idea": "Subtracting means going DOWN to the nearest square at or below the number.",
+        "intuition": "70² = 4900 is below 5000 and 71² = 5041 is above it. Since we can only subtract, we go down to 4900: 5000 − 4900 = 100.",
+        "correct_explanation": "70² = 4900 ≤ 5000 < 5041 = 71².",
+        "solution": "5000 − 4900 = 100.",
+        "check": [
+          "70*70==4900",
+          "71*71==5041",
+          "5000-4900==100",
+          "5041-5000==41"
+        ],
+        "answer": 100,
+        "misconceptions": [
+          {
+            "tag": "added_instead_of_subtract",
+            "kind": "literal",
+            "feedback": "41 is 5041 − 5000, the amount to ADD to reach 71². The question asks what to subtract.",
+            "visual": "none",
+            "values": [
+              41
+            ]
+          },
+          {
+            "tag": "gave_root",
+            "kind": "literal",
+            "feedback": "70 is the root of the square below 5000. The question asks what to subtract.",
+            "visual": "none",
+            "values": [
+              70
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ld-predict",
+        "role": "lesson_predict",
+        "group": "long-division",
+        "type": "multiple_choice",
+        "difficulty": 1,
+        "focus_n": null,
+        "prompt": "To find √529 by long division you put a bar over every pair of digits, starting from the right. How many digits will √529 have?",
+        "hints": [
+          "529 has three digits. Group from the right: the last two digits form one pair. What is left over?",
+          "Each pair of digits in the number gives one digit of the root."
+        ],
+        "idea": "A square root has about half as many digits as the number. The pairs tell you exactly how many.",
+        "intuition": "529 splits as 5 | 29: two groups (a single digit, then a pair). Each group gives one digit of the root, so √529 has 2 digits (and it is 23).",
+        "correct_explanation": "5 | 29 makes two groups, so the root has two digits.",
+        "solution": "Pairs from the right: 5 | 29. Two groups give a 2-digit root.",
+        "check": [
+          "23*23==529",
+          "10*10==100",
+          "31*31==961",
+          "32*32==1024",
+          "99*99==9801"
+        ],
+        "options": [
+          {
+            "id": "a",
+            "text": "1 digit",
+            "feedback": "The pairs are 5 | 29, which is two groups, so the root has two digits."
+          },
+          {
+            "id": "b",
+            "text": "2 digits"
+          },
+          {
+            "id": "c",
+            "text": "3 digits",
+            "feedback": "That is for 5-digit and 6-digit numbers. 529 gives only two groups."
+          },
+          {
+            "id": "d",
+            "text": "It depends on the last digit",
+            "feedback": "The number of digits comes from the number of pairs, not from the last digit."
+          }
+        ],
+        "correct_option": "b"
+      },
+      {
+        "id": "ld-apply",
+        "role": "lesson_apply",
+        "group": "long-division",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Use long division to find √4096.",
+        "hints": [
+          "Bar the pairs from the right: 40 | 96. The biggest square not more than 40 is 6 × 6.",
+          "Subtract, bring down 96, double the 6 and find the next digit."
+        ],
+        "idea": "The method repeats the same four moves for each pair: biggest square or digit, subtract, bring down, double.",
+        "intuition": "Pairs: 40 | 96. The biggest square not more than 40 is 36 = 6 × 6, so the first digit is 6 and the remainder is 40 − 36 = 4. Bring down 96 to make 496. Double 6 to get 12. Then 124 × 4 = 496, so the next digit is 4 and the remainder is 0. √4096 = 64.",
+        "correct_explanation": "40 | 96 gives 6 then 4.",
+        "solution": "36 ≤ 40 gives 6. 496 = 124 × 4 gives 4. √4096 = 64.",
+        "check": [
+          "6*6==36",
+          "40-36==4",
+          "124*4==496",
+          "64*64==4096"
+        ],
+        "answer": 64,
+        "misconceptions": [
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "2048 is half of 4096. Use long division on the pairs 40 | 96.",
+            "visual": "none",
+            "base": 4096
+          }
+        ]
+      },
+      {
+        "id": "ld-q1",
+        "role": "practice",
+        "group": "long-division",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Find √6889 using long division.",
+        "hints": [
+          "Bar the pairs from the right: 68 | 89. The biggest square not more than 68 is 64.",
+          "After 64 you have a remainder of 4. Bring down 89, double the first digit, and find the next digit."
+        ],
+        "idea": "Check with estimation first: 80² = 6400 and 90² = 8100, so the root is in the eighties.",
+        "intuition": "68 | 89: the biggest square not more than 68 is 64 = 8², so the first digit is 8, remainder 4. Bring down 89 → 489. Double 8 → 16. 163 × 3 = 489, so the next digit is 3. √6889 = 83.",
+        "correct_explanation": "68 | 89 gives 8 then 3.",
+        "solution": "64 ≤ 68 gives 8. 163 × 3 = 489 gives 3. So √6889 = 83.",
+        "check": [
+          "8*8==64",
+          "68-64==4",
+          "163*3==489",
+          "83*83==6889",
+          "80*80==6400",
+          "90*90==8100"
+        ],
+        "answer": 83,
+        "misconceptions": [
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "3444.5 is half of 6889. Use long division on the pairs 68 | 89.",
+            "visual": "none",
+            "base": 6889
+          }
+        ]
+      },
+      {
+        "id": "ld-q2",
+        "role": "practice",
+        "group": "long-division",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find √15.21 using long division.",
+        "hints": [
+          "Bar the pairs from the decimal point outwards: 15 . 21. The biggest square not more than 15 is 9.",
+          "After the first digit, bring down 21. The point goes in the root where you cross it."
+        ],
+        "idea": "For decimals, pair the digits from the decimal point in both directions. The root has half as many decimal places as the number.",
+        "intuition": "15 . 21: the biggest square not more than 15 is 9 = 3², so the first digit is 3, remainder 6. Bring down 21 → 621. Double 3 → 6. 69 × 9 = 621, so the next digit is 9, after the decimal point. √15.21 = 3.9. Check: 3.9 × 3.9 = 15.21.",
+        "correct_explanation": "15.21 = 1521 ÷ 100 and 39 × 39 = 1521.",
+        "solution": "3² = 9 ≤ 15, then 69 × 9 = 621. So 3.9.",
+        "check": [
+          "3*3==9",
+          "15-9==6",
+          "69*9==621",
+          "39*39==1521"
+        ],
+        "answer": 3.9,
+        "misconceptions": [
+          {
+            "tag": "ignores_decimal_point",
+            "kind": "literal",
+            "feedback": "39 is √1521. The decimal point matters: 15.21 is 1521 ÷ 100, so the root is 39 ÷ 10.",
+            "visual": "none",
+            "values": [
+              39
+            ]
+          },
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "7.605 is half of 15.21. Use long division with pairs from the decimal point.",
+            "visual": "none",
+            "base": 15.21
+          }
+        ]
+      },
+      {
+        "id": "ld-q3",
+        "role": "practice",
+        "group": "long-division",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "How many digits does √1000000 have? (1000000 has 7 digits.)",
+        "hints": [
+          "Count the pairs from the right: a 7-digit number has three pairs and one digit left over.",
+          "Each group, pair or single digit, gives one digit of the root."
+        ],
+        "idea": "A number with n digits has a root with n ÷ 2 digits if n is even, or (n + 1) ÷ 2 digits if n is odd.",
+        "intuition": "1000000 has 7 digits, which is odd, so the root has (7 + 1) ÷ 2 = 4 digits. Check: 1 | 00 | 00 | 00 is four groups, and √1000000 = 1000, which has 4 digits.",
+        "correct_explanation": "7 is odd, so (7 + 1) ÷ 2 = 4.",
+        "solution": "Groups: 1 | 00 | 00 | 00 = 4 groups, so the root has 4 digits.",
+        "check": [
+          "(7+1)//2==4",
+          "1000*1000==1000000"
+        ],
+        "answer": 4,
+        "misconceptions": [
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "literal",
+            "feedback": "3 or 3.5 is just half of 7. A single leftover digit still makes a group, so round up.",
+            "visual": "none",
+            "values": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ld-q4",
+        "role": "practice",
+        "group": "long-division",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find √20736 using long division.",
+        "hints": [
+          "Bar the pairs from the right: 2 | 07 | 36. How many digits will the root have?",
+          "The first group is 2. The biggest square not more than 2 is 1."
+        ],
+        "idea": "Three groups give a 3-digit root. Estimate first: 100² = 10000 and 200² = 40000.",
+        "intuition": "2 | 07 | 36: the first digit is 1 (since 1² = 1 ≤ 2), remainder 1. Bring down 07 → 107. Double 1 → 2. 24 × 4 = 96 ≤ 107 gives 4, remainder 11. Bring down 36 → 1136. Double 14 → 28. 284 × 4 = 1136 gives 4, remainder 0. √20736 = 144.",
+        "correct_explanation": "2 | 07 | 36 gives 1, 4, 4.",
+        "solution": "1² = 1, then 24 × 4 = 96, then 284 × 4 = 1136. So 144.",
+        "check": [
+          "1*1==1",
+          "24*4==96",
+          "107-96==11",
+          "284*4==1136",
+          "144*144==20736"
+        ],
+        "answer": 144,
+        "misconceptions": [
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "10368 is half of 20736. Use long division on the pairs.",
+            "visual": "none",
+            "base": 20736
+          }
+        ]
+      },
+      {
+        "id": "ld-q5",
+        "role": "practice",
+        "group": "long-division",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Use long division to find the least number that must be subtracted from 7000 to make it a perfect square.",
+        "hints": [
+          "Find √7000 by long division. The pairs are 70 | 00. The biggest square not more than 70 is 64.",
+          "The remainder you end up with is exactly what you subtract."
+        ],
+        "idea": "When long division does not finish with 0, the remainder tells you how far the number is above the perfect square just below it.",
+        "intuition": "70 | 00: first digit 8, remainder 70 − 64 = 6. Bring down 00 → 600. Double 8 → 16. 163 × 3 = 489 ≤ 600 (164 × 4 = 656 is too big), so the next digit is 3, remainder 600 − 489 = 111. So 83² = 6889 is 111 less than 7000, and 111 is the number to subtract.",
+        "correct_explanation": "The remainder is 111.",
+        "solution": "83² = 6889 and 7000 − 6889 = 111.",
+        "check": [
+          "8*8==64",
+          "70-64==6",
+          "163*3==489",
+          "164*4==656",
+          "600-489==111",
+          "83*83==6889",
+          "7000-6889==111",
+          "84*84==7056",
+          "7056-7000==56"
+        ],
+        "answer": 111,
+        "misconceptions": [
+          {
+            "tag": "added_instead_of_subtract",
+            "kind": "literal",
+            "feedback": "56 is 7056 − 7000, the amount to ADD to reach 84². The question asks what to subtract.",
+            "visual": "none",
+            "values": [
+              56
+            ]
+          },
+          {
+            "tag": "gave_root",
+            "kind": "literal",
+            "feedback": "83 is the whole part of the root. The question asks for the remainder you subtract.",
+            "visual": "none",
+            "values": [
+              83
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ss-predict",
+        "role": "lesson_predict",
+        "group": "story-sums",
+        "type": "multiple_choice",
+        "difficulty": 1,
+        "focus_n": null,
+        "prompt": "'2025 plants are planted so that each row has as many plants as there are rows. How many rows are there?' Which idea does this story need?",
+        "hints": [
+          "'As many plants in a row as there are rows' means rows × rows. What is rows × rows = 2025?",
+          "You are given the total (the area) and asked for the side."
+        ],
+        "idea": "Spot the clue 'as many … as there are …'. It tells you the rows and the plants in a row are the same number, so the plants form a square.",
+        "intuition": "Rows × plants per row = 2025 and the two numbers are equal, so side × side = 2025. To get the side from the total, you take the square root: √2025 = 45. The tool is the square root.",
+        "correct_explanation": "side × side = 2025, so side = √2025.",
+        "solution": "Equal rows and plants per row mean a square, so rows = √2025 = 45.",
+        "check": [
+          "45*45==2025"
+        ],
+        "options": [
+          {
+            "id": "a",
+            "text": "Squaring a number",
+            "feedback": "Squaring goes from the side to the total. Here the total is given and the side is asked."
+          },
+          {
+            "id": "b",
+            "text": "Taking a square root"
+          },
+          {
+            "id": "c",
+            "text": "Taking a cube root",
+            "feedback": "Cubes need three equal factors. Rows and plants in a row are two."
+          },
+          {
+            "id": "d",
+            "text": "Dividing 2025 by 2",
+            "misconception_tag": "halves_instead_of_root",
+            "feedback": "Halving does not undo squaring. Two equal numbers multiply to make the total."
+          }
+        ],
+        "correct_option": "b"
+      },
+      {
+        "id": "ss-apply",
+        "role": "lesson_apply",
+        "group": "story-sums",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "The students of a class donated ₹1849 in all. Each student gave as many rupees as there are students in the class. How many students are there?",
+        "hints": [
+          "Let n be the number of students. Each gives ₹n, so the total is n × n.",
+          "n × n = 1849. Estimate: 40² = 1600 and 50² = 2500. The units digit 9 means n ends in 3 or 7."
+        ],
+        "idea": "A story that says 'each … as many … as the number of …' is describing a square: number × same number.",
+        "intuition": "n students each give ₹n, so n × n = 1849. 40² = 1600 and 50² = 2500 put n in the forties. 1849 ends in 9 so n ends in 3 or 7: 43 or 47. 45² = 2025 is already bigger than 1849, so n = 43. Check: 43 × 43 = 1849.",
+        "correct_explanation": "n × n = 1849.",
+        "solution": "43 × 43 = 1849, so there are 43 students.",
+        "check": [
+          "43*43==1849",
+          "47*47==2209",
+          "45*45==2025",
+          "40*40==1600",
+          "50*50==2500"
+        ],
+        "answer": 43,
+        "misconceptions": [
+          {
+            "tag": "picked_wrong_candidate",
+            "kind": "literal",
+            "feedback": "47 × 47 = 2209, which is too big. Use the size too: 45² = 2025 is already bigger than 1849.",
+            "visual": "none",
+            "values": [
+              47
+            ]
+          },
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "924.5 is half of 1849, and students cannot be half-numbers. Find n with n × n = 1849.",
+            "visual": "none",
+            "base": 1849
+          }
+        ]
+      },
+      {
+        "id": "ss-q1",
+        "role": "practice",
+        "group": "story-sums",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "A square field has an area of 1296 square metres. How long is the fence that goes all the way round it?",
+        "hints": [
+          "First find the side of the field: side × side = 1296.",
+          "Then the fence goes round four sides. Perimeter = 4 × side."
+        ],
+        "idea": "This story has two steps. The first is a square root, the second is a perimeter. Do not stop after the first one.",
+        "intuition": "side² = 1296, and 1296 = 2 × 2 × 2 × 2 × 3 × 3 × 3 × 3, so the side is 2 × 2 × 3 × 3 = 36 m. The fence goes round four sides: 4 × 36 = 144 m.",
+        "correct_explanation": "Side = √1296 = 36, perimeter = 4 × 36.",
+        "solution": "Side 36 m, fence 4 × 36 = 144 m.",
+        "check": [
+          "2*2*2*2*3*3*3*3==1296",
+          "2*2*3*3==36",
+          "36*36==1296",
+          "4*36==144",
+          "1296//4==324"
+        ],
+        "answer": 144,
+        "misconceptions": [
+          {
+            "tag": "gave_root",
+            "kind": "literal",
+            "feedback": "36 is the side of the field. The fence goes all the way round: four sides.",
+            "visual": "none",
+            "values": [
+              36
+            ]
+          },
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "literal",
+            "feedback": "324 is 1296 ÷ 4. To find the perimeter, first find the side (a square root), then multiply it by 4.",
+            "visual": "none",
+            "values": [
+              324
+            ]
+          }
+        ],
+        "thinking": {
+          "prompt": "This story has two steps. How are you planning to start?",
+          "best_method": "Underline what is given (area) and what is asked (distance round the edge). Use the area to find the side (square root), then perimeter = 4 × side.",
+          "approaches": [
+            {
+              "id": "root-first",
+              "text": "Find the side with a square root first, then go round four sides",
+              "verdict": "sound",
+              "response": "That is the right order. The area gives the side through a root, and the fence is the perimeter, four sides."
+            },
+            {
+              "id": "times4",
+              "text": "Multiply the area by 4",
+              "verdict": "wrong",
+              "response": "Multiplying the area by 4 gives four times the TILES, not the length round the edge. The fence needs the side length first."
+            },
+            {
+              "id": "divide4",
+              "text": "Divide the area by 4 to get the side",
+              "verdict": "wrong",
+              "response": "Dividing the area by 4 does not give the side of a square. The side is the number that multiplies by itself to make the area."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ss-q2",
+        "role": "practice",
+        "group": "story-sums",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "1000 students must stand in a square formation, with the same number in each row as there are rows. How many more students are needed to make a complete square?",
+        "hints": [
+          "Find the perfect squares just below and just above 1000: try 31² and 32².",
+          "You need to ADD students, so go up to the next square."
+        ],
+        "idea": "Read the verb: 'more students are needed' means adding. Go up to the next perfect square.",
+        "intuition": "31² = 961 is below 1000, and 32² = 1024 is above it. To make a complete square you need 1024 students, so 1024 − 1000 = 24 more students are needed.",
+        "correct_explanation": "The next square above 1000 is 32² = 1024.",
+        "solution": "1024 − 1000 = 24.",
+        "check": [
+          "31*31==961",
+          "32*32==1024",
+          "1024-1000==24",
+          "1000-961==39"
+        ],
+        "answer": 24,
+        "misconceptions": [
+          {
+            "tag": "subtracted_instead_of_added",
+            "kind": "literal",
+            "feedback": "39 is 1000 − 961, the number of students who would be left out of a 31 × 31 square. The question asks how many more are needed.",
+            "visual": "none",
+            "values": [
+              39
+            ]
+          },
+          {
+            "tag": "gave_root",
+            "kind": "literal",
+            "feedback": "32 is the side of the square. The question asks how many more students are needed.",
+            "visual": "none",
+            "values": [
+              32
+            ]
+          }
+        ],
+        "thinking": {
+          "prompt": "Before you solve this, how are you thinking about it?",
+          "best_method": "Decide first whether you must ADD or SUBTRACT. To add, go up to the next perfect square: here 32² = 1024, so 1024 − 1000.",
+          "approaches": [
+            {
+              "id": "up",
+              "text": "Go UP to the next perfect square and see how far away it is",
+              "verdict": "sound",
+              "response": "That is it. 'More students needed' means you must add, so aim for the next square above 1000."
+            },
+            {
+              "id": "down",
+              "text": "Go DOWN to the nearest square below 1000",
+              "verdict": "partial",
+              "response": "That tells you how many students would be left out, not how many more are needed. The question wants the number to add."
+            },
+            {
+              "id": "sqrt",
+              "text": "Take √1000 and use the decimal part",
+              "verdict": "partial",
+              "response": "The root of 1000 lies between 31 and 32, which helps you find the squares around 1000. But the decimal part itself does not give the answer: use the squares."
+            }
+          ]
+        }
+      },
+      {
+        "id": "ss-q3",
+        "role": "practice",
+        "group": "story-sums",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "The PT teacher makes the largest possible square formation from 1000 students. How many students are left out?",
+        "hints": [
+          "The largest square formation uses the biggest perfect square that is not more than 1000.",
+          "Subtract that square from 1000."
+        ],
+        "idea": "Same numbers as the last question, but the verb has changed: 'left out' means subtracting.",
+        "intuition": "The largest perfect square not more than 1000 is 31² = 961. So 961 students stand in a 31 × 31 square, and 1000 − 961 = 39 are left out.",
+        "correct_explanation": "31² = 961 ≤ 1000.",
+        "solution": "1000 − 961 = 39.",
+        "check": [
+          "31*31==961",
+          "1000-961==39"
+        ],
+        "answer": 39,
+        "misconceptions": [
+          {
+            "tag": "added_instead_of_subtract",
+            "kind": "literal",
+            "feedback": "24 is how many MORE students would complete a 32 × 32 square. Here the formation is the largest square that fits, so some are left out.",
+            "visual": "none",
+            "values": [
+              24
+            ]
+          },
+          {
+            "tag": "gave_root",
+            "kind": "literal",
+            "feedback": "31 is the side of the formation. The question asks how many are left out.",
+            "visual": "none",
+            "values": [
+              31
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ss-q4",
+        "role": "practice",
+        "group": "story-sums",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "A gardener has 450 plants and plants them in a square, with as many rows as plants in each row, using as many plants as she can. How many plants are left over?",
+        "hints": [
+          "Find the biggest perfect square not more than 450. Try 20², 21² and 22².",
+          "Subtract it from 450."
+        ],
+        "idea": "'Using as many as she can' means the biggest square that fits. What is left is the remainder.",
+        "intuition": "20² = 400 and 21² = 441 are not more than 450, and 22² = 484 is more. So the biggest square is 21² = 441, which uses 441 plants. 450 − 441 = 9 plants are left over.",
+        "correct_explanation": "21² = 441 ≤ 450 < 484.",
+        "solution": "450 − 441 = 9.",
+        "check": [
+          "20*20==400",
+          "21*21==441",
+          "22*22==484",
+          "450-441==9",
+          "484-450==34"
+        ],
+        "answer": 9,
+        "misconceptions": [
+          {
+            "tag": "gave_root",
+            "kind": "literal",
+            "feedback": "21 is the number of rows. The question asks how many plants are left over.",
+            "visual": "none",
+            "values": [
+              21
+            ]
+          },
+          {
+            "tag": "added_instead_of_subtract",
+            "kind": "literal",
+            "feedback": "34 is 484 − 450, the plants needed to complete a 22 × 22 square. The question asks what is left over.",
+            "visual": "none",
+            "values": [
+              34
+            ]
+          }
+        ]
       }
     ],
     "notes": [
@@ -2225,6 +3031,78 @@
           "14*14==196",
           "15*15==225"
         ]
+      },
+      {
+        "id": "trap-between-squares",
+        "title": "Estimating a square root between two squares",
+        "keywords": [
+          "estimate",
+          "between two",
+          "trap",
+          "nearest square",
+          "lies between",
+          "approximately"
+        ],
+        "text": "If a² < N < (a + 1)², then a < √N < a + 1. For 50: 7² = 49 and 8² = 64, so √50 is between 7 and 8, very close to 7. For a closer guess, slide along the gap: √N ≈ a + (N − a²) ÷ (2a + 1), so √50 ≈ 7 + 1 ÷ 15 ≈ 7.07. Note it is not 7.5: 7.5 × 7.5 = 56.25 is more than 50.",
+        "check": [
+          "7*7==49",
+          "8*8==64",
+          "7.5*7.5==56.25",
+          "2*7+1==15"
+        ]
+      },
+      {
+        "id": "add-or-subtract",
+        "title": "What to add or subtract to reach a perfect square",
+        "keywords": [
+          "to add",
+          "to subtract",
+          "least number",
+          "must be added",
+          "must be subtracted",
+          "make it a perfect square",
+          "left over",
+          "left out"
+        ],
+        "text": "Find the perfect squares on either side of the number N: a² ≤ N < (a + 1)². To SUBTRACT down to a perfect square, subtract N − a². To ADD up to a perfect square, add (a + 1)² − N. For 3000: 54² = 2916 and 55² = 3025, so subtract 84 or add 25. Read the question: 'added' goes up, 'subtracted', 'left over' or 'left out' goes down.",
+        "check": [
+          "54*54==2916",
+          "55*55==3025",
+          "3000-2916==84",
+          "3025-3000==25"
+        ]
+      },
+      {
+        "id": "long-division-method",
+        "title": "The long-division method for square roots",
+        "keywords": [
+          "long division",
+          "division method",
+          "bar over",
+          "pairs of digits",
+          "bring down",
+          "double the quotient",
+          "long divison"
+        ],
+        "text": "Put a bar over every pair of digits from the right (from the decimal point outwards for decimals). Take the biggest square not more than the first group: that is the first digit. Subtract, bring down the next pair, double the root so far, and find the largest digit d so that (double followed by d) × d is not more than what you have. Repeat. A remainder of 0 with no pairs left means a perfect square. For 529: 2, then 43 × 3 = 129, so √529 = 23.",
+        "check": [
+          "43*3==129",
+          "23*23==529"
+        ]
+      },
+      {
+        "id": "story-plan",
+        "title": "A plan for story sums",
+        "keywords": [
+          "story",
+          "word problem",
+          "story sum",
+          "word sum",
+          "how to solve",
+          "which method"
+        ],
+        "text": "Underline what is given and what is asked. Draw a picture. Say in words what the numbers mean. Choose the tool: 'as many as there are' or 'area is given' means a square root; 'side is given' means square it; 'more needed' means go up to the next square; 'left over' means go down to the nearest square; 'round the edge' means 4 × side. Solve, check by squaring, and make sure you answered what was asked.",
+        "check": []
       },
       {
         "id": "what-is-prime",
@@ -3048,19 +3926,576 @@
           "30*30==900",
           "900%6==0 and 900%9==0 and 900%15==0"
         ]
-      }
-    ],
-    "planned_lessons": [
+      },
       {
         "id": "estimating-roots",
-        "title": "Estimating roots, long division and decimals",
-        "summary": "Roots between two whole numbers, the long-division method, decimals, and what to add or subtract to reach a perfect square."
+        "title": "Estimating roots, and what to add or subtract",
+        "summary": "Trap a number between two perfect squares, estimate its root, and find what to add or subtract to reach a perfect square.",
+        "prerequisites": [
+          "square-roots"
+        ],
+        "objectives": [
+          "Estimate a square root by trapping it between two whole numbers.",
+          "Find the least number to add to, or subtract from, a number to make it a perfect square.",
+          "Slide along the gap between squares to estimate decimals."
+        ],
+        "interactive": "root_estimator",
+        "interactive_config": {
+          "presets": [
+            50,
+            200,
+            750,
+            2000,
+            3000
+          ]
+        },
+        "estimated_minutes": 12,
+        "predict_item": "er-predict",
+        "apply_item": "er-apply",
+        "stages": [
+          {
+            "id": "explore",
+            "title": "Explore",
+            "instruction": "Pick a number. Move the lower whole number until the two squares trap it.",
+            "detail": "Use the − and + buttons to move the lower number a. The line shows a², the next square, and your number.",
+            "theory": []
+          },
+          {
+            "id": "predict",
+            "title": "Predict",
+            "instruction": "Before you try more, make a prediction about √50.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "interact",
+            "title": "Interact",
+            "instruction": "Trap three different numbers between two consecutive squares.",
+            "detail": "When a² is not more than your number and the next square is more, the root is between a and a + 1.",
+            "theory": []
+          },
+          {
+            "id": "explain",
+            "title": "Explain",
+            "instruction": "Here is how estimating works, and how to find what to add or subtract.",
+            "detail": "",
+            "theory": [
+              {
+                "kind": "text",
+                "title": "Trap a number between two squares",
+                "text": "Every number that is not a perfect square sits between two perfect squares. If a² < N < (a + 1)², then a < √N < a + 1. For N = 50: 7² = 49 and 8² = 64, so 7 < √50 < 8. And because 50 is only 1 above 49, √50 is very close to 7.",
+                "steps": [],
+                "illustration": {
+                  "type": "number_line",
+                  "n": 50,
+                  "caption": "50 sits just above 7² = 49 and well below 8² = 64."
+                }
+              },
+              {
+                "kind": "shortcut",
+                "title": "The squares of tens are your landmarks",
+                "text": "10² = 100, 20² = 400, 30² = 900, 40² = 1600, 50² = 2500, 60² = 3600, 70² = 4900, 80² = 6400, 90² = 8100. To estimate √N, find which two landmarks it is between, then try the numbers in between. For 5329: between 4900 and 6400, so the root is in the seventies.",
+                "steps": []
+              },
+              {
+                "kind": "text",
+                "title": "What to subtract, what to add",
+                "text": "For a number N between a² and (a + 1)²: to SUBTRACT down to a perfect square, subtract N − a². To ADD up to a perfect square, add (a + 1)² − N. Read the question: 'subtracted' means go down, 'added' means go up. If you are not told, the smallest of the two is the least change.",
+                "steps": [],
+                "illustration": {
+                  "type": "number_line",
+                  "n": 3000,
+                  "caption": "3000 sits between 54² = 2916 and 55² = 3025."
+                }
+              },
+              {
+                "kind": "example",
+                "title": "Example: 3000",
+                "text": "Find the squares around 3000.",
+                "steps": [
+                  "50² = 2500 and 60² = 3600, so the root is in the fifties.",
+                  "54 × 54 = 2916 and 55 × 55 = 3025. So 2916 < 3000 < 3025.",
+                  "To subtract down to a square: 3000 − 2916 = 84.",
+                  "To add up to a square: 3025 − 3000 = 25."
+                ]
+              },
+              {
+                "kind": "shortcut",
+                "title": "Shortcut: slide along the gap",
+                "text": "To guess the decimal part, see how far N is along the gap between a² and (a + 1)². The gap is 2a + 1 wide. √N ≈ a + (N − a²) ÷ (2a + 1). For 50: 7 + 1 ÷ 15 ≈ 7.07. For 200: 14 + 4 ÷ 29 ≈ 14.14. These are very close to the true values, and you only used small numbers.",
+                "steps": []
+              },
+              {
+                "kind": "warning",
+                "title": "The middle of the roots is not the middle of the squares",
+                "text": "√50 is NOT 7.5, even though 7.5 is half-way between 7 and 8. 7.5 × 7.5 = 56.25, which is more than 50. Squares grow faster and faster, so the root of a number half-way between two squares is below the half-way point.",
+                "steps": []
+              },
+              {
+                "kind": "example",
+                "title": "Example: the greatest 3-digit perfect square",
+                "text": "Work from the top.",
+                "steps": [
+                  "The greatest 3-digit number is 999.",
+                  "31 × 31 = 961 and 32 × 32 = 1024 (which has 4 digits).",
+                  "So the greatest 3-digit perfect square is 961."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "apply",
+            "title": "Apply",
+            "instruction": "Use what you learned on a new problem.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "reflect",
+            "title": "Reflect",
+            "instruction": "How sure do you feel about estimating roots?",
+            "detail": "There is no right answer here. It helps you decide what to do next. Next: the long-division method for exact roots of big numbers and decimals.",
+            "theory": []
+          }
+        ],
+        "check": [
+          "7*7==49",
+          "8*8==64",
+          "7.5*7.5==56.25",
+          "54*54==2916",
+          "55*55==3025",
+          "3000-2916==84",
+          "3025-3000==25",
+          "10*10==100",
+          "20*20==400",
+          "30*30==900",
+          "40*40==1600",
+          "50*50==2500",
+          "60*60==3600",
+          "70*70==4900",
+          "80*80==6400",
+          "90*90==8100",
+          "2*7+1==15",
+          "2*14+1==29",
+          "14*14==196",
+          "31*31==961",
+          "32*32==1024"
+        ]
+      },
+      {
+        "id": "long-division",
+        "title": "Long division: big roots and decimals",
+        "summary": "The step-by-step method for square roots of big numbers and decimals, and how the remainder tells you what to subtract.",
+        "prerequisites": [
+          "estimating-roots"
+        ],
+        "objectives": [
+          "Find a square root by the long-division method.",
+          "Work out how many digits a root has, and place the decimal point.",
+          "Use the remainder to find what to subtract to make a perfect square."
+        ],
+        "interactive": "long_division",
+        "interactive_config": {
+          "presets": [
+            "529",
+            "4096",
+            "12.96",
+            "7000"
+          ]
+        },
+        "estimated_minutes": 15,
+        "predict_item": "ld-predict",
+        "apply_item": "ld-apply",
+        "stages": [
+          {
+            "id": "explore",
+            "title": "Explore",
+            "instruction": "Step through the long division for √529, one move at a time.",
+            "detail": "Press Next move to see each move. Every move says what was done and why.",
+            "theory": []
+          },
+          {
+            "id": "predict",
+            "title": "Predict",
+            "instruction": "Before you try more, make a prediction about the digits.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "interact",
+            "title": "Interact",
+            "instruction": "Step all the way through the long division for two different numbers.",
+            "detail": "Pick a number, then press Next move until you reach the end. Try 12.96 to see how decimals work.",
+            "theory": []
+          },
+          {
+            "id": "explain",
+            "title": "Explain",
+            "instruction": "Here is how the method works, move by move.",
+            "detail": "",
+            "theory": [
+              {
+                "kind": "text",
+                "title": "Why long division?",
+                "text": "Prime factorisation works well for numbers like 3136. For numbers like 6889 or 20736 it takes many divisions. Long division finds the root one digit at a time, and always works, even for numbers that are not perfect squares and for decimals.",
+                "steps": []
+              },
+              {
+                "kind": "text",
+                "title": "How many digits will the root have?",
+                "text": "Put a bar over every pair of digits, starting from the right. Every bar gives one digit of the root. So a 3-digit or 4-digit perfect square has a 2-digit root (the smallest 3-digit square is 100 = 10²; the largest 4-digit one is 9801 = 99²). A number with n digits has a root with n ÷ 2 digits if n is even, or (n + 1) ÷ 2 if n is odd.",
+                "steps": []
+              },
+              {
+                "kind": "example",
+                "title": "Example: √529",
+                "text": "Pairs: 5 | 29.",
+                "steps": [
+                  "The biggest square not more than 5 is 4 = 2 × 2. First digit 2. Remainder 5 − 4 = 1.",
+                  "Bring down 29: the number is 129. Double the 2 to get 4.",
+                  "Find a digit d so that 4d × d is not more than 129. 43 × 3 = 129, so d = 3.",
+                  "Remainder 0, so √529 = 23. Check: 23 × 23 = 529."
+                ]
+              },
+              {
+                "kind": "example",
+                "title": "Example: √4096",
+                "text": "Pairs: 40 | 96.",
+                "steps": [
+                  "The biggest square not more than 40 is 36 = 6 × 6. First digit 6. Remainder 4.",
+                  "Bring down 96: 496. Double 6 to get 12.",
+                  "124 × 4 = 496, so the next digit is 4. Remainder 0.",
+                  "√4096 = 64."
+                ]
+              },
+              {
+                "kind": "text",
+                "title": "Square roots of decimals",
+                "text": "Put the bars in pairs starting at the decimal point and moving in both directions. Do the same steps, and put the decimal point in the root when you reach the first pair after the point. For 12.96 the pairs are 12 . 96. The first digit is 3 (3² = 9 ≤ 12), remainder 3. Bring down 96 to make 396, double 3 to get 6, and 66 × 6 = 396. So √12.96 = 3.6. Check: 3.6 × 3.6 = 12.96.",
+                "steps": []
+              },
+              {
+                "kind": "shortcut",
+                "title": "Shortcut: the remainder is what you subtract",
+                "text": "If the remainder is not 0, the number is not a perfect square, and the remainder is exactly how much you must subtract to reach the perfect square just below. For 7000 the root so far is 83 and the remainder is 111, so 7000 − 111 = 6889 = 83². To go up instead, add 84² − 7000 = 7056 − 7000 = 56.",
+                "steps": [],
+                "illustration": {
+                  "type": "number_line",
+                  "n": 7000,
+                  "caption": "7000 sits 111 above 83² = 6889 and 56 below 84² = 7056."
+                }
+              },
+              {
+                "kind": "shortcut",
+                "title": "Shortcut: estimate first, so you can spot slips",
+                "text": "For √6889: 80² = 6400 and 90² = 8100, so the root is in the eighties. If your long division gives 73 or 93, you slipped.",
+                "steps": []
+              },
+              {
+                "kind": "warning",
+                "title": "Common slips",
+                "text": "Putting the bars from the left instead of the right. Forgetting to double the root so far before looking for the next digit. Choosing a digit too big, so the product is more than the number. Forgetting the decimal point, or putting it in the wrong place.",
+                "steps": []
+              }
+            ]
+          },
+          {
+            "id": "apply",
+            "title": "Apply",
+            "instruction": "Use what you learned on a new problem.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "reflect",
+            "title": "Reflect",
+            "instruction": "How sure do you feel about long division?",
+            "detail": "There is no right answer here. It helps you decide what to do next. Next: story sums, which combine everything.",
+            "theory": []
+          }
+        ],
+        "check": [
+          "2*2==4",
+          "5-4==1",
+          "43*3==129",
+          "23*23==529",
+          "6*6==36",
+          "40-36==4",
+          "124*4==496",
+          "64*64==4096",
+          "3*3==9",
+          "12-9==3",
+          "66*6==396",
+          "36*36==1296",
+          "7000-111==6889",
+          "83*83==6889",
+          "84*84==7056",
+          "7056-7000==56",
+          "80*80==6400",
+          "90*90==8100",
+          "99*99==9801",
+          "10*10==100"
+        ]
       },
       {
         "id": "story-sums",
         "title": "Story sums",
-        "summary": "Turning a story into maths: rows and plants, donations, and how many to add or take away."
-      },
+        "summary": "How to turn a story into maths: spot what is given and asked, pick the right tool, then solve and check.",
+        "prerequisites": [
+          "perfect-square-fix",
+          "long-division"
+        ],
+        "objectives": [
+          "Spot the clue words that mean a square, a square root, or a nearest square.",
+          "Choose the right tool and decide between adding and subtracting.",
+          "Solve multi-step stories and check the answer against what was asked."
+        ],
+        "interactive": "story_decoder",
+        "interactive_config": {
+          "stories": [
+            {
+              "text": "2025 plants are planted in a garden so that each row has as many plants as there are rows. How many rows are there?",
+              "asks": [
+                "How many rows there are (the side of the square)",
+                "How many plants there are in all",
+                "How many more plants are needed"
+              ],
+              "asks_correct": 0,
+              "tools": [
+                "Take a square root",
+                "Square a number",
+                "Multiply by a prime to make a perfect square"
+              ],
+              "tool_correct": 0,
+              "steps": [
+                "Rows × plants per row = 2025, and the two numbers are equal, so rows × rows = 2025.",
+                "Rows = √2025. 2025 = 3 × 3 × 3 × 3 × 5 × 5, so one from each pair gives 3 × 3 × 5 = 45.",
+                "Check: 45 × 45 = 2025. There are 45 rows."
+              ],
+              "check": [
+                "3*3*3*3*5*5==2025",
+                "3*3*5==45",
+                "45*45==2025"
+              ]
+            },
+            {
+              "text": "A school wants its 1000 students to stand in a square formation. How many more students are needed?",
+              "asks": [
+                "How many more students are needed to complete the next square",
+                "How many students are in each row",
+                "How many are left out of the largest square"
+              ],
+              "asks_correct": 0,
+              "tools": [
+                "Go up to the next perfect square and subtract 1000",
+                "Go down to the nearest perfect square",
+                "Take √1000 and double it"
+              ],
+              "tool_correct": 0,
+              "steps": [
+                "31 × 31 = 961 is below 1000 and 32 × 32 = 1024 is above it.",
+                "The next square is 1024, so more students are needed: 1024 − 1000 = 24."
+              ],
+              "check": [
+                "31*31==961",
+                "32*32==1024",
+                "1024-1000==24"
+              ]
+            },
+            {
+              "text": "The side of a square plot is 34 m. How much fencing goes all the way round it?",
+              "asks": [
+                "The distance all the way round (the perimeter)",
+                "The area of the plot",
+                "The side of a bigger plot"
+              ],
+              "asks_correct": 0,
+              "tools": [
+                "Perimeter = 4 × side (no square root needed)",
+                "Take the square root of the area",
+                "Square the side"
+              ],
+              "tool_correct": 0,
+              "steps": [
+                "The side is given, so no square root is needed.",
+                "Perimeter = 4 × 34 = 136 m."
+              ],
+              "check": [
+                "4*34==136"
+              ]
+            },
+            {
+              "text": "A square field has an area of 1156 square metres. How much fencing goes all the way round it?",
+              "asks": [
+                "The distance all the way round (the perimeter)",
+                "The area of the field",
+                "The number of fields"
+              ],
+              "asks_correct": 0,
+              "tools": [
+                "Find the side with a square root, then 4 × side",
+                "Multiply the area by 4",
+                "Square the area"
+              ],
+              "tool_correct": 0,
+              "steps": [
+                "Area = side × side = 1156, so side = √1156. 1156 = 2 × 2 × 17 × 17, so the side is 2 × 17 = 34 m.",
+                "The fence goes round four sides: 4 × 34 = 136 m."
+              ],
+              "check": [
+                "2*2*17*17==1156",
+                "2*17==34",
+                "4*34==136"
+              ]
+            }
+          ]
+        },
+        "estimated_minutes": 15,
+        "predict_item": "ss-predict",
+        "apply_item": "ss-apply",
+        "stages": [
+          {
+            "id": "explore",
+            "title": "Explore",
+            "instruction": "Read the story. Say what it is asking before you look at the numbers.",
+            "detail": "Pick what the story asks. You get a quick check each time.",
+            "theory": []
+          },
+          {
+            "id": "predict",
+            "title": "Predict",
+            "instruction": "Before you try more, make a prediction about the tool.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "interact",
+            "title": "Interact",
+            "instruction": "Decode two stories: what is asked, which tool, then the steps.",
+            "detail": "Choose an answer for each question. When you have both right, the steps appear.",
+            "theory": []
+          },
+          {
+            "id": "explain",
+            "title": "Explain",
+            "instruction": "Here is a way of thinking that works for any story sum.",
+            "detail": "",
+            "theory": [
+              {
+                "kind": "text",
+                "title": "A five-step plan",
+                "text": "1. Read the story and underline what is given and what is asked. 2. Draw a quick picture: rows and columns, or a square. 3. Say in words what the numbers mean. 4. Pick the tool (see the clue table). 5. Solve, then read the question again and check that you answered what was asked, with the right units.",
+                "steps": []
+              },
+              {
+                "kind": "example",
+                "title": "Clue table: which tool?",
+                "text": "Match the words in the story to the tool.",
+                "steps": [
+                  "'As many … as there are …', 'in a square', 'side', 'area is given' → square root.",
+                  "'Side is given', 'find the area' → square the side.",
+                  "'Least number to add / more needed / to complete' → go UP to the next perfect square.",
+                  "'Least number to subtract / left out / left over' → go DOWN to the nearest perfect square.",
+                  "'Smallest number to multiply or divide to get a perfect square' → pair the prime factors.",
+                  "'All the way round', 'fence', 'border' → perimeter (four sides) after finding the side."
+                ],
+                "illustration": {
+                  "type": "square_tiles",
+                  "n": 6,
+                  "caption": "Rows and columns equal means a square: 6 rows of 6 is 36."
+                }
+              },
+              {
+                "kind": "example",
+                "title": "Example: 2025 plants",
+                "text": "'2025 plants are planted so each row has as many plants as there are rows.'",
+                "steps": [
+                  "Clue: 'as many as there are' → rows × rows = 2025, so rows = √2025.",
+                  "2025 = 3 × 3 × 3 × 3 × 5 × 5, so the root is 3 × 3 × 5 = 45.",
+                  "Check: 45 × 45 = 2025. There are 45 rows."
+                ]
+              },
+              {
+                "kind": "example",
+                "title": "Example: 1000 students",
+                "text": "'How many more students are needed for a square formation?' versus 'How many are left out?'",
+                "steps": [
+                  "31 × 31 = 961 and 32 × 32 = 1024.",
+                  "More needed: go UP. 1024 − 1000 = 24.",
+                  "Left out: go DOWN. 1000 − 961 = 39.",
+                  "Same numbers, different question, different answer. Read the verb."
+                ],
+                "illustration": {
+                  "type": "number_line",
+                  "n": 1000,
+                  "caption": "1000 sits between 31² = 961 and 32² = 1024."
+                }
+              },
+              {
+                "kind": "example",
+                "title": "Example: the fence round a field",
+                "text": "'A square field has an area of 1156 square metres. How long is the fence all the way round?'",
+                "steps": [
+                  "Area is given and the field is square, so side = √1156.",
+                  "1156 = 2 × 2 × 17 × 17, so the side is 2 × 17 = 34 m.",
+                  "The fence goes round four sides: 4 × 34 = 136 m. Not 34, and not 1156 ÷ 4."
+                ]
+              },
+              {
+                "kind": "shortcut",
+                "title": "Shortcut: check by squaring, and by units",
+                "text": "After a root, square your answer and see if you get the number in the story. After a length, check the unit: metres for a fence, square metres for an area. If the units are wrong, you did the wrong step.",
+                "steps": []
+              },
+              {
+                "kind": "warning",
+                "title": "The most common slips",
+                "text": "Stopping after the first step of a two-step story (finding the side but not the fence). Adding when the story says 'left over'. Taking half of the area as the side. Not reading the last line of the question.",
+                "steps": []
+              }
+            ]
+          },
+          {
+            "id": "apply",
+            "title": "Apply",
+            "instruction": "Use what you learned on a new problem.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "reflect",
+            "title": "Reflect",
+            "instruction": "How sure do you feel about story sums?",
+            "detail": "There is no right answer here. It helps you decide what to do next.",
+            "theory": []
+          }
+        ],
+        "check": [
+          "3*3*3*3*5*5==2025",
+          "3*3*5==45",
+          "45*45==2025",
+          "31*31==961",
+          "32*32==1024",
+          "1024-1000==24",
+          "1000-961==39",
+          "2*2*17*17==1156",
+          "2*17==34",
+          "4*34==136",
+          "6*6==36",
+          "3*3*3*3*5*5==2025",
+          "3*3*5==45",
+          "45*45==2025",
+          "31*31==961",
+          "32*32==1024",
+          "1024-1000==24",
+          "4*34==136",
+          "2*2*17*17==1156",
+          "2*17==34",
+          "4*34==136"
+        ]
+      }
+    ],
+    "planned_lessons": [
       {
         "id": "patterns-shortcuts",
         "title": "Patterns and shortcuts",

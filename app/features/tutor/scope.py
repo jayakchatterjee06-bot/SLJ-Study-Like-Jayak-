@@ -67,7 +67,7 @@ ON_TOPIC = _any(
         r"\bplus\b", r"\badd(?:ition)?\b", r"\bsubtract\w*\b", r"\bdivi\w*\b",
         r"\bequals?\b", r"\bequation\b", r"\bmaths?\b", r"\bmathematics\b", r"\bcubes?\b",
         r"\bexponents?\b", r"\bpowers?\b", r"\bpattern\b", r"\bcorner\b", r"\bdecimal\b",
-        r"\bestimat\w*\b", r"\bintege?r\b", r"\bsquaring\b", r"\bimagine\b.*\bsquare",
+        r"\bestimat\w*\b", r"\bstory sums?\b", r"\bword (?:sum|problem)s?\b", r"\bperimeter\b", r"\bremainder\b", r"\blong division\b", r"\bquotient\b", r"\bintege?r\b", r"\bsquaring\b", r"\bimagine\b.*\bsquare",
     ]
 )  # fmt: skip
 # Short, context-dependent messages that are about the question on screen.

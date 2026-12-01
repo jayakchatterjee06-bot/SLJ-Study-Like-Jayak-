@@ -134,3 +134,25 @@ def test_lesson_order_respects_prerequisites() -> None:
     for lesson in get_square_numbers().concept.lessons:
         assert all(p in seen for p in lesson.prerequisites), lesson.id
         seen.append(lesson.id)
+
+
+def test_story_decoder_stories_are_complete_and_their_arithmetic_is_checked() -> None:
+    lesson = get_square_numbers().concept.lesson("story-sums")
+    assert lesson is not None
+    stories = lesson.interactive_config["stories"]
+    assert len(stories) >= 4
+    for story in stories:
+        assert 0 <= story["asks_correct"] < len(story["asks"])
+        assert 0 <= story["tool_correct"] < len(story["tools"])
+        assert story["steps"] and story["check"]
+        assert all(_holds(e) for e in story["check"])
+
+
+def test_estimating_lesson_numbers_are_trapped_by_the_right_squares() -> None:
+    import math
+
+    lesson = get_square_numbers().concept.lesson("estimating-roots")
+    assert lesson is not None
+    for n in lesson.interactive_config["presets"]:
+        a = math.isqrt(n)
+        assert a * a <= n < (a + 1) ** 2

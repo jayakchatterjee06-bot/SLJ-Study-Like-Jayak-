@@ -89,6 +89,9 @@ def test_practice_sets_and_class8_questions() -> None:
         "prime-factors": 4,
         "pairing-roots": 5,
         "perfect-square-fix": 5,
+        "estimating-roots": 5,
+        "long-division": 6,
+        "story-sums": 4,
     }
     assert client.get("/api/practice/items?group=nope").status_code == 404
     assert (
@@ -161,12 +164,11 @@ def test_lessons_endpoint_lists_built_and_planned_lessons() -> None:
         "prime-factors",
         "pairing-roots",
         "perfect-square-fix",
-    ]
-    assert {p["id"] for p in body["planned"]} >= {
         "estimating-roots",
+        "long-division",
         "story-sums",
-        "patterns-shortcuts",
-    }
+    ]
+    assert {p["id"] for p in body["planned"]} == {"patterns-shortcuts", "cubes", "exponents"}
     assert any(p["questions_waiting"] for p in body["planned"])
     assert client.get("/api/lessons/nope").status_code == 404
 
@@ -177,3 +179,10 @@ def test_every_lesson_endpoint_hides_answers() -> None:
         text = json.dumps(body)
         assert "correct_option" not in text and '"answer"' not in text
         assert body["interactive"] and len(body["stages"]) == 6
+
+
+def test_long_division_endpoint() -> None:
+    body = client.get("/api/models/long-division?n=529").json()
+    assert body["root"] == "23" and body["exact"] and len(body["steps"]) == 6
+    assert client.get("/api/models/long-division?n=abc").status_code == 422
+    assert client.get("/api/models/long-division?n=2&extra_pairs=2").json()["root"] == "1.41"

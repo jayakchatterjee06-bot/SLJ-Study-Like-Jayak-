@@ -3,12 +3,13 @@
 from functools import lru_cache
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from app.config import Settings, get_settings
 from app.features.curriculum.loader import get_square_numbers
 from app.features.curriculum.models import AssessmentItem, Lesson
+from app.features.interactive_models import long_division as ld
 from app.features.lesson_runtime import machine
 from app.features.practice import service as practice
 from app.features.reports.curve import Attempt, build_curve, build_report
@@ -97,6 +98,28 @@ def lesson_transition(request: TransitionRequest) -> dict[str, Any]:
     except machine.InvalidTransition as error:
         raise HTTPException(409, str(error)) from error
     return _state_body(new_state)
+
+
+# ---- interactive models ----------------------------------------------------------------------
+@router.get("/models/long-division")
+def long_division_steps(
+    n: Annotated[str, Query(max_length=20)], extra_pairs: Annotated[int, Query(ge=0, le=2)] = 0
+) -> dict[str, Any]:
+    try:
+        result = ld.long_division(n, extra_pairs)
+    except ld.InvalidNumber as error:
+        raise HTTPException(422, str(error)) from error
+    return {
+        "number": result.number,
+        "pairs": result.pairs,
+        "root": result.root,
+        "remainder": result.remainder,
+        "exact": result.exact,
+        "steps": [
+            {"text": step.text, "quotient": step.quotient, "remainder": step.remainder}
+            for step in result.steps
+        ],
+    }
 
 
 # ---- practice -----------------------------------------------------------------------------
