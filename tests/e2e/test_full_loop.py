@@ -8,7 +8,7 @@ import socket
 import subprocess
 import sys
 import time
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import httpx
@@ -326,8 +326,15 @@ def test_wrong_answer_in_practice_points_back_to_the_lesson(page: Page, base_url
 
 
 def _walk(
-    page: Page, base_url: str, lesson: str, *, explore, predict: str, interact, apply: str
-) -> None:  # type: ignore[no-untyped-def]
+    page: Page,
+    base_url: str,
+    lesson: str,
+    *,
+    explore: Callable[[Page], None],
+    predict: str,
+    interact: Callable[[Page], None],
+    apply: str,
+) -> None:
     page.goto(f"{base_url}/lesson/{lesson}")
     page.evaluate("localStorage.clear()")
     page.reload()
