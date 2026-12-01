@@ -6,6 +6,8 @@ from app.features.curriculum.models import AssessmentItem
 from app.features.mastery.engine import LessonMastery, observations
 from app.features.practice.attempt import Attempt
 
+FLAWED_GAP = 2  # sessions on a lesson between two flawed questions
+
 
 @dataclass(frozen=True)
 class PracticePlan:
@@ -77,4 +79,61 @@ def plan_practice(
     take(fill, max(0, size - len(chosen)))
     chosen = chosen[:size]
     chosen.sort(key=lambda i: (i.variant == "transfer", i.difficulty))
-    return PracticePlan([i.id for i in chosen], reason, strategy)
+    flawed_item = None
+    if mastery.state not in ("new", "exploring"):
+        trap_item = _pick_trap(practice, mastery, attempts, lesson_id, last_seen)
+        if trap_item:
+            chosen.append(trap_item)
+            chosen.sort(key=lambda i: (i.variant == "transfer", i.difficulty))
+            reason += " One question is built around a common trap."
+        flawed_item = _pick_flawed(practice, attempts, lesson_id)
+    ids = [i.id for i in chosen]
+    if flawed_item:
+        # Never first and never last: somewhere in the middle of the set.
+        ids.insert(max(1, len(ids) // 2), flawed_item.id)
+    return PracticePlan(ids, reason, strategy)
+
+
+def _sessions(attempts: list[Attempt], lesson_id: str) -> list[tuple[str, list[Attempt]]]:
+    """This lesson's practice sessions, oldest first, with their attempts."""
+    by_session: dict[str, list[Attempt]] = {}
+    for a in attempts:
+        if a.group == lesson_id and a.source in ("practice", "flawed", "spot"):
+            by_session.setdefault(a.session_id, []).append(a)
+    return sorted(by_session.items(), key=lambda kv: min(a.ts for a in kv[1]))
+
+
+def _pick_trap(
+    practice: list[AssessmentItem],
+    mastery: LessonMastery,
+    attempts: list[Attempt],
+    lesson_id: str,
+    last_seen: dict[str, str],
+) -> AssessmentItem | None:
+    """At most one trap question, and not in two sessions in a row, so it stays occasional."""
+    traps = [i for i in practice if i.variant == "trap"]
+    if not traps:
+        return None
+    sessions = _sessions(attempts, lesson_id)
+    if sessions and any(a.item_id in {t.id for t in traps} for a in sessions[-1][1]):
+        return None
+    aimed = [t for t in traps if set(t.targets) & set(mastery.repeated_tags)]
+    return _order(aimed or traps, last_seen)[0]
+
+
+def _pick_flawed(
+    practice: list[AssessmentItem], attempts: list[Attempt], lesson_id: str
+) -> AssessmentItem | None:
+    """At most one flawed question, and only after at least two sessions since the last one."""
+    flawed = [i for i in practice if i.variant == "flawed"]
+    if not flawed:
+        return None
+    seen = {a.item_id: a.ts for a in attempts if a.source in ("flawed", "spot")}
+    unseen = [i for i in flawed if i.id not in seen]
+    sessions = _sessions(attempts, lesson_id)
+    last_flawed = max((seen[i.id] for i in flawed if i.id in seen), default="")
+    since = sum(1 for _, group in sessions if min(a.ts for a in group) > last_flawed)
+    if last_flawed and since < FLAWED_GAP:
+        return None
+    pool = unseen or flawed
+    return sorted(pool, key=lambda i: (seen.get(i.id, ""), i.id))[0]

@@ -77,6 +77,8 @@ P0 = MVP1, the prototype. P1a = adaptive learning and thinking-path coaching. P1
 - If the learner answers normally, the app reveals the catch positively ("Good try! This question had a hidden catch. Can you spot it?"), then explains it visually (e.g. draggable segments that cannot close). Falling for the catch is not marked as a failure.
 - If the learner flags the flaw before answering and the question is flawed, they earn a "spotted the catch" mark in their learning record, as credit for critical thinking. Flagging a valid question returns a gentle "This one is fine — take another look" without penalty.
 
+- Decided 2 Dec 2026 (Anish): a flawed question is one that still yields an answer but has a conceptual error in it (for example a square with side −7 cm has "area" 49, but a side cannot be negative). The learner answers first; the reveal then says "nice try, but this was actually a flawed question". Before every flawed question the learner is asked for their thought (the thinking-path prompt, with a choice that notices something odd, or typed words), so they can say whether they have found the error. Choosing it or naming the catch counts as spotting it. Because the thought prompt is always shown on flawed questions and only sometimes on valid ones, it is a mild signal; hard valid questions keep showing it too.
+
 ## Memory-linked questions (F09)
 - After a question, the app says "Remember this answer, you'll need it later"; the value returns a few questions later as a value to substitute or as a hint.
 - Earlier answers are hidden during the session, so the learner must recall rather than scroll back.

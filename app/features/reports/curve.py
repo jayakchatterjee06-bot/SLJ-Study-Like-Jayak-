@@ -158,3 +158,11 @@ def build_report(
         "flat_or_dropping": flat,
         "next_steps": next_steps[:2],
     }
+
+
+def catches_summary(attempts: list[Attempt]) -> dict[str, int]:
+    """Hidden catches (flawed questions) the learner has met, and how many they spotted before
+    answering. Falling for one is normal and is never counted as a miss."""
+    spotted = {a.item_id for a in attempts if a.source == "spot" and a.correct}
+    met = spotted | {a.item_id for a in attempts if a.source == "flawed"}
+    return {"met": len(met), "spotted": len(spotted)}

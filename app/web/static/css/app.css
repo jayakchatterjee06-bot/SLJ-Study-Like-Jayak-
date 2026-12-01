@@ -388,3 +388,10 @@ span.pair-tile { cursor: default; }
 .mastery-chip--exploring { background: var(--primary-soft); border-color: var(--primary); }
 .plan-note { background: var(--info-soft); border-left: 4px solid var(--info); border-radius: var(--radius-control); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-3); }
 .plan-note p { margin: 0; }
+
+/* Phase 4: flag button, hidden-catch reveal and trap note */
+.flag-button { margin-inline-start: auto; }
+.explain-card--catch { border-left-color: var(--primary); }
+.explain-card--catch .illus { margin: var(--space-3) 0; max-width: 24rem; }
+.explain-card--trap { border-left-color: var(--info); }
+.item-flag:empty, .item-reveal:empty { display: none; }

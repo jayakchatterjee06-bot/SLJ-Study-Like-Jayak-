@@ -1,6 +1,7 @@
 """Tutor use cases: scope check, adapter call, then output checks. All of them must pass."""
 
 import logging
+import re
 from dataclasses import dataclass, field, replace
 from typing import Literal
 
@@ -21,6 +22,18 @@ from app.features.tutor.scope import (
 
 logger = logging.getLogger("slj.tutor")
 MAX_REPLY_CHARS = 900
+QUESTION_VALIDITY = re.compile(
+    r"(?:question|problem|sum)\b.{0,30}\b(?:wrong|flawed?|invalid|valid|trick\w*|possible|"
+    r"impossible|make sense|right|correct|fine|ok(?:ay)?)\b"
+    r"|\b(?:is|are) (?:this|it|that)\b.{0,20}\b(?:trick\w*|flawed?|invalid|impossible)\b"
+    r"|\bsomething(?:'s| is)? wrong with\b",
+    re.IGNORECASE,
+)
+VALIDITY_TEXT = (
+    "Deciding whether the question itself is right is your job, and a good one. Read each "
+    "number it gives you and ask whether it can really be so. If something looks wrong, press "
+    '"Something\'s wrong with this question".'
+)
 UNAVAILABLE_TEXT = "The tutor isn't available right now. You can still use the hints and carry on."
 
 
@@ -79,6 +92,10 @@ def answer_question(
     if verdict is not Verdict.IN_SCOPE:
         return _refusal(verdict, ctx, adapter, {"pre": "refused"})
     intent = detect_intent(message)
+    if ctx.item is not None and not ctx.answer_allowed and QUESTION_VALIDITY.search(message):
+        # Every question gets the same answer to "is this question wrong?", so the tutor never
+        # gives a flawed question away. The learner can use the flag button to find out.
+        return TutorOutcome(VALIDITY_TEXT, adapter.mode, "in_scope", None, False, {"pre": "ok"})
     try:
         draft = adapter.reply(message, intent, ctx)
     except TutorUnavailable as error:

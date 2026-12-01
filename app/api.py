@@ -16,7 +16,7 @@ from app.features.mastery.recommend import Recommendation, next_step, recommend_
 from app.features.mastery.selection import plan_practice
 from app.features.practice import service as practice
 from app.features.practice.attempt import Attempt
-from app.features.reports.curve import build_curve, build_report
+from app.features.reports.curve import build_curve, build_report, catches_summary
 from app.features.tutor.port import AttemptSummary, Turn, TutorContext, TutorPort
 from app.features.tutor.service import (
     answer_question,
@@ -140,7 +140,7 @@ def practice_items(group: str = "squares", ids: str = "") -> dict[str, Any]:
             raise HTTPException(404, "unknown questions")
         return {"items": [practice.public_item(x) for x in found if x is not None]}
     items = [
-        i for i in get_square_numbers().concept.items if i.role == "practice" and i.group == group
+        i for i in get_square_numbers().concept.items if practice.is_regular(i) and i.group == group
     ]
     if not items:
         raise HTTPException(404, "unknown set")
@@ -165,6 +165,26 @@ class CheckRequest(BaseModel):
 @router.post("/practice/check")
 def practice_check(request: CheckRequest) -> dict[str, Any]:
     return practice.check(_item(request.item_id), request.response)
+
+
+class FlagRequest(BaseModel):
+    item_id: str
+
+
+@router.post("/practice/flag")
+def practice_flag(request: FlagRequest) -> dict[str, Any]:
+    """ "Something's wrong with this question." Works on every question; a mistaken flag on a
+    valid question costs nothing."""
+    return practice.flag(_item(request.item_id))
+
+
+@router.post("/practice/reveal")
+def practice_reveal(request: FlagRequest) -> dict[str, Any]:
+    """The hidden catch, for a flawed question the learner has already met (page reload)."""
+    found = practice.reveal(_item(request.item_id))
+    if found is None:
+        raise HTTPException(404, "nothing to reveal")
+    return found
 
 
 class HintRequest(BaseModel):
@@ -318,6 +338,20 @@ def practice_approach(
         return {**chosen, "source": "authored", "degraded": False}
     if not request.text or not request.text.strip():
         raise HTTPException(422, "send an approach_id or some text")
+    if item.flaw is not None:
+        # A flawed question is never sent to the AI tutor before the reveal: the answer could
+        # give the catch away. A typed thought is matched against the authored patterns.
+        if practice.notices_flaw(item, request.text):
+            return {
+                "verdict": "sound", "source": "authored", "degraded": False, "best_method": "",
+                "response": "Sharp eye. You noticed something worth checking. Let's look at it.",
+                "spotted": True, "reveal": practice.reveal(item),
+            }  # fmt: skip
+        return {
+            "verdict": "unclear", "source": "authored", "degraded": False, "best_method": "",
+            "response": "Thanks for sharing. Go ahead and try it, and we will talk it through "
+            "afterwards.",
+        }  # fmt: skip
     context = _tutor_context(TutorRequest(message=request.text, screen="practice", item_id=item.id))
     outcome = evaluate_typed_approach(request.text, context, adapter)
     best = item.thinking.best_method if item.thinking else ""
@@ -339,7 +373,7 @@ class ReportAttempt(BaseModel):
     hints_used: Annotated[int, Field(ge=0, le=10)] = 0
     misconception_tags: Annotated[list[str], Field(max_length=4)] = []
     ts: Annotated[str, Field(max_length=40)]
-    source: Literal["practice", "lesson"] = "practice"
+    source: Literal["practice", "lesson", "flawed", "spot"] = "practice"
     group: Annotated[str, Field(max_length=40)] = ""
     response: Annotated[str, Field(max_length=40)] = ""
     approach: Annotated[str, Field(max_length=20)] = ""
@@ -367,7 +401,11 @@ def report(request: ReportRequest) -> dict[str, Any]:
     order = [(lesson.id, lesson.title) for lesson in concept.lessons]
     points = build_curve(attempts, dict(order), {i.id: i for i in concept.items})
     labels = {m.id: m.summary for m in concept.misconceptions}
-    return {"points": points, "report": build_report(attempts, points, labels, order)}
+    return {
+        "points": points,
+        "report": build_report(attempts, points, labels, order),
+        "catches": catches_summary(attempts),
+    }
 
 
 # ---- mastery, recommendations and adaptive practice ---------------------------------------

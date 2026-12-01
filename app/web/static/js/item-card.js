@@ -5,6 +5,7 @@ import { api, ApiError } from "./api.js";
 import { repo } from "./repository.js";
 import { banner, clear, h } from "./ui.js";
 import { drawSquareVsDouble } from "./squares.js";
+import { drawIllustration } from "./illustrations.js";
 
 const VERDICT_LABEL = { sound: "A good plan.", partial: "Part of the way there.", wrong: "Take another look at that plan.", unclear: "Thanks for sharing." };
 const VERDICT_KIND = { sound: "correct", partial: "info", wrong: "retry", unclear: "info" };
@@ -26,6 +27,10 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
   const submit = h("button", { type: "submit", class: "btn btn--primary" }, "Check my answer");
   const error = h("p", { class: "error", id: `err-${item.id}`, hidden: true });
   const thinkingHolder = h("div", { class: "thinking" });
+  // On every question, so its presence never gives a flawed question away.
+  const flagButton = h("button", { type: "button", class: "btn btn--quiet flag-button" }, "Something's wrong with this question");
+  const flagNote = h("div", { class: "item-flag", "aria-live": "polite" });
+  const reveal = h("div", { class: "item-reveal", "aria-live": "polite" });
 
   let readResponse;
   let fieldset;
@@ -58,8 +63,8 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
 
   const form = h("form", { class: "item-card", novalidate: true },
     h("div", {}, fieldset), thinkingHolder, error,
-    h("div", { class: "row" }, submit, hintButton, solutionButton),
-    feedback, explanation, hints);
+    h("div", { class: "row" }, submit, hintButton, solutionButton, flagButton),
+    flagNote, feedback, reveal, explanation, hints);
   container.append(form);
 
   function setError(message) {
@@ -70,6 +75,7 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
   function lock() {
     form.querySelectorAll("input, button[type=submit], textarea").forEach((el) => { el.disabled = true; });
     hintButton.disabled = true;
+    flagButton.hidden = true;
   }
 
   function updateButtons() {
@@ -92,10 +98,66 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
       explanation.append(h("section", { class: `explain-card fade-in explain-card--${kind}`, "aria-label": "Explanation" },
         h("p", { class: "eyebrow" }, kind === "idea" ? "Think about it this way" : "Why it works"),
         h("p", {}, body.text)));
+      if (body.trap_note) {
+        explanation.append(h("section", { class: "explain-card explain-card--trap fade-in", "aria-label": "A common trap" },
+          h("p", { class: "eyebrow" }, "A common trap"), h("p", {}, body.trap_note)));
+      }
     } catch {
       // The feedback above still stands; the explanation can be requested again on the next try.
     }
   }
+
+  // ---- flawed questions: the positive reveal of the hidden catch ----------------------------
+  function showReveal(info, how, matchesNaive = false) {
+    clear(reveal);
+    clear(flagNote);
+    const title = how === "spotted" ? "You spotted the catch!" : "Nice try! This was actually a flawed question.";
+    const lead = how === "spotted"
+      ? "You noticed it before answering. A quiet mark is saved in your record."
+      : `It had a hidden catch, and many people miss it. ${matchesNaive ? "The sum itself works out, which is exactly why the catch is easy to miss. " : ""}Falling for it is not a mistake on your record.`;
+    reveal.append(banner("correct", title, lead));
+    reveal.append(h("section", { class: "explain-card explain-card--catch fade-in", "aria-label": "The hidden catch" },
+      h("p", { class: "eyebrow" }, "The hidden catch"),
+      h("p", {}, info.catch),
+      info.illustration ? drawIllustration(info.illustration) : null,
+      h("p", { class: "small" }, h("strong", {}, "What would work: "), info.repair)));
+  }
+
+  function resolveFlawed(how, info, extra = {}) {
+    state.resolved = how === "spotted" ? "spotted" : "flawed";
+    persist();
+    onAttempt?.({
+      session_id: getSessionId?.() ?? "lesson", item_id: item.id, correct: how === "spotted",
+      attempt_no: Math.max(1, state.attempts), hints_used: state.hintsUsed, misconception_tags: [],
+      response: extra.response ?? "", approach: state.approach, group: item.group ?? "",
+      ts: new Date().toISOString(), time_ms: Date.now() - state.startedAt,
+      source: how === "spotted" ? "spot" : "flawed",
+    });
+    thinkingHolder.hidden = true;
+    clear(feedback);
+    showReveal(info, how, extra.matchesNaive);
+    lock();
+    onResolved?.({ resolution: state.resolved, attempts: state.attempts, hintsUsed: state.hintsUsed });
+  }
+
+  flagButton.addEventListener("click", async () => {
+    if (state.resolved) return;
+    flagButton.disabled = true;
+    try {
+      const body = await api("/api/practice/flag", { item_id: item.id });
+      if (body.flawed) {
+        resolveFlawed("spotted", body.reveal);
+      } else {
+        clear(flagNote);
+        flagNote.append(banner("info", body.title, body.message));
+        flagButton.disabled = false;
+      }
+    } catch (failure) {
+      clear(flagNote);
+      flagNote.append(banner("info", "Could not check that.", networkMessage(failure)));
+      flagButton.disabled = false;
+    }
+  });
 
   // ---- "How are you thinking about this?" (only on harder questions, always skippable) -------
   function mountThinking() {
@@ -111,6 +173,11 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
       try {
         const body = await api("/api/practice/approach", { item_id: item.id, ...payload });
         clear(result);
+        if (body.spotted && body.reveal) {
+          state.approach = "noticed";
+          resolveFlawed("spotted", body.reveal);
+          return;
+        }
         const verdict = body.verdict;
         result.append(banner(VERDICT_KIND[verdict] ?? "info", VERDICT_LABEL[verdict] ?? "Thanks for sharing.", body.response,
           body.best_method && verdict !== "unclear" ? h("p", { class: "small" }, h("strong", {}, "A good way to think about it: "), body.best_method) : null));
@@ -148,6 +215,11 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
       const result = await api("/api/practice/check", { item_id: item.id, response });
       if (result.status === "invalid") {
         setError(result.feedback);
+        return;
+      }
+      if (result.status === "flawed") {
+        state.attempts += 1;
+        resolveFlawed("answered", result.reveal, { response, matchesNaive: result.matches_naive });
         return;
       }
       state.attempts += 1;
@@ -227,7 +299,13 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
         } catch { break; }
       }
     }
-    if (state.resolved) {
+    if (state.resolved === "flawed" || state.resolved === "spotted") {
+      lock();
+      try {
+        showReveal(await api("/api/practice/reveal", { item_id: item.id }), state.resolved === "spotted" ? "spotted" : "answered");
+      } catch { /* the reveal can be asked for again after a reload */ }
+      onResolved?.({ resolution: state.resolved, attempts: state.attempts, hintsUsed: state.hintsUsed, resumed: true });
+    } else if (state.resolved) {
       lock();
       feedback.append(banner(state.resolved === "revealed" ? "info" : "correct", state.resolved === "revealed" ? "You looked at the worked explanation." : "Correct.", ""));
       await showExplanation("intuition");

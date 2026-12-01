@@ -27,6 +27,10 @@ _CONTENT = json.loads((ROOT / "content/cbse/class8/square-numbers.json").read_te
 ITEM_BY_PROMPT = {i["prompt"]: i for i in _CONTENT["concept"]["items"] if i["role"] == "practice"}
 
 
+def is_flawed(prompt: str) -> bool:
+    return bool(ITEM_BY_PROMPT[prompt].get("variant") == "flawed")
+
+
 def answer_for(prompt: str) -> str:
     item = ITEM_BY_PROMPT[prompt]
     return (
@@ -95,6 +99,13 @@ def finish_practice_set(page: Page, base_url: str, wrong_first: bool) -> int:
         expect(page.locator("#progress-label")).to_contain_text(f"Question {seen} of")
         prompt = page.locator(".item-prompt").inner_text().strip()
         answer = answer_for(prompt)
+        if is_flawed(prompt):
+            page.get_by_label("Your answer").fill(answer)
+            page.get_by_role("button", name="Check my answer").click()
+            expect(page.get_by_text("This was actually a flawed question")).to_be_visible()
+            page.get_by_role("button", name=re.compile("Finish|Next question")).click()
+            page.wait_for_timeout(150)
+            continue
         wrong = wrong_for(prompt) if wrong_left else None
         if wrong and not answer.startswith("choice:"):
             wrong_left -= 1
@@ -126,7 +137,10 @@ def skip_to_question(page: Page, text: str) -> None:
         else:
             page.get_by_label("Your answer").fill(answer)
         page.get_by_role("button", name="Check my answer").click()
-        expect(page.get_by_text("Correct.")).to_be_visible()
+        if is_flawed(prompt):
+            expect(page.get_by_text("This was actually a flawed question")).to_be_visible()
+        else:
+            expect(page.get_by_text("Correct.")).to_be_visible()
         page.get_by_role("button", name=re.compile("Finish|Next question")).click()
     raise AssertionError(f"question {text!r} never came up")
 
@@ -816,3 +830,98 @@ def test_progress_table_shows_first_try_share_not_mastery(page: Page, base_url: 
     page.reload()
     page.get_by_text("View as a table").click()
     expect(page.locator(".data-table tbody tr").first).to_contain_text("5 of 6 (83%)")
+
+
+# ---- Phase 4: traps and flawed questions ------------------------------------------------------
+def _seed_a_strong_squares_history(page: Page, base_url: str) -> None:
+    """A learner who has done well on squares, so later sets can include traps and catches."""
+    ids = [i["id"] for i in _CONTENT["concept"]["items"]
+           if i["group"] == "squares" and i["role"] == "practice"
+           and i.get("variant", "core") == "core"]  # fmt: skip
+    attempts = [
+        {"session_id": "old", "item_id": ids[k % len(ids)], "correct": True, "attempt_no": 1,
+         "hints_used": 0, "misconception_tags": [], "ts": f"2026-11-30T10:0{k}:00Z",
+         "source": "practice", "group": "squares", "time_ms": 8000}
+        for k in range(6)
+    ]  # fmt: skip
+    page.goto(f"{base_url}/progress")
+    page.evaluate(
+        "(a) => localStorage.setItem('slj.progress.v1', JSON.stringify("
+        "{version: 3, attempts: a, lessons: {}, practice: {sets: {}}, items: {}}))",
+        attempts,
+    )
+
+
+def test_every_question_has_the_flag_button_and_a_valid_one_is_fine(
+    page: Page, base_url: str
+) -> None:
+    page.goto(f"{base_url}/practice?set=squares")
+    flag = page.get_by_role("button", name="Something's wrong with this question")
+    expect(flag).to_be_visible()
+    flag.click()
+    expect(page.get_by_text("This one is fine.")).to_be_visible()
+    prompt = page.locator(".item-prompt").inner_text().strip()  # still answerable, no penalty
+    page.get_by_label("Your answer").fill(answer_for(prompt))
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Correct.")).to_be_visible()
+
+
+def test_a_flawed_question_is_revealed_positively_after_the_learner_answers(
+    page: Page, base_url: str
+) -> None:
+    _seed_a_strong_squares_history(page, base_url)
+    page.goto(f"{base_url}/practice?set=squares")
+    skip_to_question(page, "The side of a square is −7 cm")
+    # The learner is asked what they think before answering.
+    expect(page.get_by_text("Before you answer: how are you thinking about this?")).to_be_visible()
+    page.get_by_role("button", name="Multiply the side by itself").click()
+    expect(page.get_by_text("Go ahead and try it")).to_be_visible()
+    page.get_by_label("Your answer").fill("49")
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Nice try! This was actually a flawed question.")).to_be_visible()
+    expect(page.get_by_text("a length can never be negative")).to_be_visible()
+    expect(page.locator(".explain-card--catch svg")).to_be_visible()
+    expect(page.get_by_text("Correct.")).to_have_count(0)  # never marked right or wrong
+    expect(page.get_by_role("button", name=re.compile("Next question|Finish"))).to_be_visible()
+    page.reload()  # the reveal comes back after a reload
+    expect(page.get_by_text("a length can never be negative")).to_be_visible()
+
+
+def test_spotting_the_catch_before_answering_earns_a_quiet_mark(page: Page, base_url: str) -> None:
+    _seed_a_strong_squares_history(page, base_url)
+    page.goto(f"{base_url}/practice?set=squares")
+    skip_to_question(page, "The side of a square is −7 cm")
+    page.get_by_role("button", name="Something's wrong with this question").click()
+    expect(page.get_by_text("You spotted the catch!")).to_be_visible()
+    expect(page.get_by_text("a length can never be negative")).to_be_visible()
+    page.goto(f"{base_url}/progress")
+    expect(page.get_by_text("spotted 1 of them before answering")).to_be_visible()
+    page.goto(f"{base_url}/practice?set=squares")  # not in the learning curve or mastery
+
+
+def test_naming_the_catch_in_the_thinking_prompt_counts_as_spotting_it(
+    page: Page, base_url: str
+) -> None:
+    _seed_a_strong_squares_history(page, base_url)
+    page.goto(f"{base_url}/practice?set=squares")
+    skip_to_question(page, "The side of a square is −7 cm")
+    page.get_by_label("Say it in your own words").or_(
+        page.locator('input[id^="plan-"]')
+    ).first.fill("a side can't be negative")
+    page.get_by_role("button", name="Send").first.click()
+    expect(page.get_by_text("You spotted the catch!")).to_be_visible()
+
+
+def test_a_trap_names_the_wrong_step_and_explains_the_trap_afterwards(
+    page: Page, base_url: str
+) -> None:
+    _seed_a_strong_squares_history(page, base_url)
+    page.goto(f"{base_url}/practice?set=squares")
+    skip_to_question(page, "14 by 14 square of tiles")
+    page.get_by_label("Your answer").fill("30")
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("counted twice")).to_be_visible()
+    page.get_by_label("Your answer").fill("29")
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Correct.")).to_be_visible()
+    expect(page.get_by_text("The trap was the corner tile")).to_be_visible()

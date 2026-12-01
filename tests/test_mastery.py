@@ -245,7 +245,7 @@ def test_every_lesson_can_build_a_plan_for_every_state() -> None:
             result = plan_practice(
                 CONCEPT.items, mastery(attempts, lesson=lesson.id), attempts, lesson.id
             )
-            assert 4 <= len(result.item_ids) <= 8 and len(set(result.item_ids)) == len(
+            assert 4 <= len(result.item_ids) <= 10 and len(set(result.item_ids)) == len(
                 result.item_ids
             )
             assert all(ITEMS[i].group == lesson.id for i in result.item_ids)

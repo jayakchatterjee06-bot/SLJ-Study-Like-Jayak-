@@ -88,6 +88,7 @@ def _holds(expression: str) -> bool:
 def test_every_authored_arithmetic_check_is_true() -> None:
     concept = get_square_numbers().concept
     expressions = [e for item in concept.items for e in item.check]
+    expressions += [e for item in concept.items if item.flaw for e in item.flaw.check]
     expressions += [e for note in concept.notes for e in note.check]
     expressions += [e for lesson in concept.lessons for e in lesson.check]
     assert len(expressions) > 150
@@ -107,8 +108,9 @@ def test_numeric_answers_and_misconception_values_are_consistent() -> None:
 def test_every_item_explains_itself_and_hard_items_ask_how_the_learner_thinks() -> None:
     concept = get_square_numbers().concept
     for item in concept.items:
-        assert len(item.idea) > 40 and len(item.intuition) > 80, item.id
-    thinking = [i for i in concept.items if i.thinking]
+        if item.variant != "flawed":  # a flawed question explains itself through its flaw
+            assert len(item.idea) > 40 and len(item.intuition) > 80, item.id
+    thinking = [i for i in concept.items if i.thinking and i.variant != "flawed"]
     practice = [i for i in concept.items if i.role == "practice"]
     assert 3 <= len(thinking) <= 0.2 * len(practice)  # occasional, on hard questions only
     assert all(i.difficulty == 3 for i in thinking)

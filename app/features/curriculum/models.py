@@ -65,8 +65,10 @@ class Approach(_Strict):
 
     id: str
     text: str
-    verdict: Literal["sound", "partial", "wrong"]
+    verdict: Literal["sound", "partial", "wrong", "unclear"]
     response: str
+    # Only on flawed questions: choosing this means the learner has noticed the catch.
+    notices_flaw: bool = False
 
 
 class Thinking(_Strict):
@@ -98,14 +100,54 @@ class Note(_Strict):
         return self
 
 
+class Illustration(_Strict):
+    """A picture drawn by the app from a few numbers (so it can never disagree with the text)."""
+
+    type: Literal[
+        "square_tiles",
+        "odd_sum",
+        "factor_tree",
+        "pairs",
+        "number_line",
+        "cube_stack",
+        "power_ladder",
+    ]
+    n: int = Field(ge=1, le=100000)
+    caption: str
+
+
+class Flaw(_Strict):
+    """The hidden catch of an intentionally invalid question. Always authored and verified."""
+
+    catch: str  # what is wrong with the question, said kindly
+    repair: str  # a valid version of the question, or what would make it work
+    illustration: Illustration | None = None
+    # Regular expressions: a typed thought that matches one of these has named the catch.
+    noticing: list[str] = Field(default_factory=list)
+    check: list[str] = Field(default_factory=list)  # arithmetic facts, verified in tests
+
+    @model_validator(mode="after")
+    def _patterns_compile(self) -> Self:
+        for pattern in self.noticing:
+            try:
+                re.compile(pattern)
+            except re.error as error:
+                raise ValueError(f"bad noticing pattern {pattern!r}") from error
+        return self
+
+
 class AssessmentItem(_Strict):
     id: str
     role: ItemRole
     group: str  # id of the lesson that teaches this item (built or planned)
     # core: the main questions. near: an easier variant of the same idea (for a learner who is
     # struggling). transfer: the idea in a new setting (for a learner who is doing well).
-    variant: Literal["core", "near", "transfer"] = "core"
-    targets: list[str] = Field(default_factory=list)  # misconceptions a near item helps with
+    # trap: built around one tempting mix-up. flawed: an invalid question with a hidden catch.
+    variant: Literal["core", "near", "transfer", "trap", "flawed"] = "core"
+    # Misconceptions a near or trap item is built around.
+    targets: list[str] = Field(default_factory=list)
+    trap_note: str = ""  # trap items: what the trap was, shown once the question is resolved
+    flaw: Flaw | None = None  # flawed items only
     type: Literal["numeric", "multiple_choice"]
     prompt: str
     difficulty: int = Field(ge=1, le=3)
@@ -116,9 +158,9 @@ class AssessmentItem(_Strict):
     misconceptions: list[MisconceptionRule] = Field(default_factory=list)
     hints: list[str] = Field(min_length=2)
     correct_explanation: str
-    idea: str  # explains the idea WITHOUT stating the answer; shown after a wrong try
-    intuition: str  # full explanation; shown once the question is resolved
-    solution: str
+    idea: str = ""  # explains the idea WITHOUT stating the answer; shown after a wrong try
+    intuition: str = ""  # full explanation; shown once the question is resolved
+    solution: str = ""
     thinking: Thinking | None = None
     check: list[str] = Field(default_factory=list)  # arithmetic facts, verified in tests
 
@@ -137,6 +179,17 @@ class AssessmentItem(_Strict):
                 raise ValueError(f"item {self.id!r}: correct_option is not one of the options")
             if self.answer is not None or self.misconceptions:
                 raise ValueError(f"item {self.id!r}: choice items use option tags, not rules")
+        if self.variant == "flawed":
+            self._check_flawed()
+        else:
+            if self.flaw is not None:
+                raise ValueError(f"item {self.id!r}: only flawed items carry a flaw")
+            for label, text in (("idea", self.idea), ("intuition", self.intuition),
+                                ("solution", self.solution)):  # fmt: skip
+                if not text:
+                    raise ValueError(f"item {self.id!r} needs its {label} text")
+        if self.variant == "trap" and (not self.trap_note or not self.targets):
+            raise ValueError(f"item {self.id!r}: a trap item needs targets and a trap note")
         texts = [("a hint", h) for h in self.hints] + [("the idea text", self.idea)]
         if self.thinking:
             texts += [("a thinking reply", a.response) for a in self.thinking.approaches]
@@ -145,6 +198,19 @@ class AssessmentItem(_Strict):
             if self.protected_values() & _numbers_in(text):
                 raise ValueError(f"item {self.id!r}: {label} states the final answer")
         return self
+
+    def _check_flawed(self) -> None:
+        if self.flaw is None:
+            raise ValueError(f"item {self.id!r}: a flawed item needs its flaw")
+        if self.type != "numeric" or self.misconceptions or self.targets:
+            raise ValueError(f"item {self.id!r}: a flawed item is numeric with no mix-up rules")
+        if self.thinking is None or not any(a.notices_flaw for a in self.thinking.approaches):
+            raise ValueError(f"item {self.id!r}: a flawed item needs a thinking prompt with a "
+                             "choice that notices the catch")  # fmt: skip
+        if len(self.thinking.approaches) < 3 or all(
+            a.notices_flaw for a in self.thinking.approaches
+        ):
+            raise ValueError(f"item {self.id!r}: a flawed item needs ordinary choices as well")
 
     def protected_values(self) -> set[str]:
         """Numbers the tutor and hints must not state before the answer is allowed."""
@@ -163,22 +229,6 @@ def _plain(value: Decimal) -> str:
 
 def _numbers_in(text: str) -> set[str]:
     return set(re.findall(r"(?<![\d.])\d+(?:\.\d+)?(?!\d)(?!\.\d)", text))
-
-
-class Illustration(_Strict):
-    """A picture drawn by the app from a few numbers (so it can never disagree with the text)."""
-
-    type: Literal[
-        "square_tiles",
-        "odd_sum",
-        "factor_tree",
-        "pairs",
-        "number_line",
-        "cube_stack",
-        "power_ladder",
-    ]
-    n: int = Field(ge=1, le=100000)
-    caption: str
 
 
 class TheoryBlock(_Strict):
@@ -323,8 +373,8 @@ class Concept(_Strict):
         for item in self.items:
             if set(item.targets) - declared:
                 raise ValueError(f"item {item.id!r} targets undeclared misconceptions")
-            if item.targets and item.variant != "near":
-                raise ValueError(f"item {item.id!r}: only near items name targets")
+            if item.targets and item.variant not in ("near", "trap"):
+                raise ValueError(f"item {item.id!r}: only near and trap items name targets")
         for item in self.items:
             tags = [r.tag for r in item.misconceptions] + [
                 o.misconception_tag for o in item.options if o.misconception_tag

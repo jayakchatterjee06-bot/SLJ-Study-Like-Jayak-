@@ -87,8 +87,8 @@ async function load() {
   clear(root);
   root.append(h("div", { class: "state panel", role: "status" }, h("h2", {}, "Loading"), h("p", { class: "muted" }, "Drawing your curve…")));
   try {
-    const attempts = repo.data.attempts.filter((a) => a.source === "practice").map(({ response, ...rest }) => rest);
-    const { points, report } = await api("/api/report", { attempts });
+    const attempts = repo.data.attempts.filter((a) => ["practice", "flawed", "spot"].includes(a.source)).map(({ response, ...rest }) => rest);
+    const { points, report, catches } = await api("/api/report", { attempts });
     clear(root);
     root.append(h("div", { class: "stack" },
       repo.persistent ? null : banner("info", "Progress will not be kept.", "This browser is blocking storage, so progress is only kept until you close the page."),
@@ -102,6 +102,12 @@ async function load() {
       h("section", { class: "card stack", "aria-labelledby": "report-title" },
         h("h2", { id: "report-title" }, report.headline),
         list("What improved", report.improved), list("Flat or dropping", report.flat_or_dropping), list("Next steps", report.next_steps)),
+      catches && catches.met
+        ? h("section", { class: "card stack", "aria-labelledby": "catches-title" },
+            h("h2", { id: "catches-title" }, "Hidden catches"),
+            h("p", {}, `You have met ${catches.met} question${catches.met === 1 ? "" : "s"} with a hidden catch and spotted ${catches.spotted} of them before answering.`),
+            h("p", { class: "small muted" }, "Falling for a catch is normal and does not lower your curve. Spotting one shows careful thinking."))
+        : null,
       resetControl()));
   } catch {
     clear(root);
