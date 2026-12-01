@@ -4,7 +4,7 @@ import { repo } from "./repository.js";
 import { banner, clear, h, s } from "./ui.js";
 
 const root = document.getElementById("progress-root");
-const SET_NAMES = { warmup: "Warm-up", patterns: "Squares and patterns", roots: "Square roots" };
+const SET_NAMES = { squares: "Squares", "square-roots": "Square roots", "prime-factors": "Prime factors", "pairing-roots": "Roots by pairing", "perfect-square-fix": "Making a perfect square", warmup: "Warm-up", patterns: "Patterns", roots: "Roots" };
 const fmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short" });
 
 function chart(points) {

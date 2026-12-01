@@ -2,16 +2,14 @@
 {% from "_tutor_panel.html" import tutor_panel %}
 {% block title %}Lesson{% endblock %}
 {% block content %}
-<div class="page-header">
-  <p class="muted small">{{ pack.curriculum.board }} · Class {{ pack.grade.id }} · {{ pack.subject|capitalize }} · {{ concept.title }}</p>
-  <h1>Why does squaring create an area?</h1>
-  <p class="muted">Build it. Make a prediction. Discover why.</p>
+<div class="page-header" id="lesson-root" data-lesson="{{ lesson_id }}">
+  <p class="muted small"><a href="/learn">← All lessons</a> · {{ pack.curriculum.board }} · Class {{ pack.grade.id }} · {{ pack.subject|capitalize }}</p>
+  <h1 id="lesson-title">{{ concept.lesson(lesson_id).title }}</h1>
 </div>
 <ol class="stepper" id="stepper" aria-label="Lesson stages"></ol>
 <div class="lesson-grid">
-  <section class="card model-card" aria-label="Square model">
+  <section class="card model-card" aria-label="Interactive picture">
     <div id="model"></div>
-    <p class="small muted">Each tile is 1 square unit. Drag the grid, or use + and −.</p>
   </section>
   <div class="lesson-side">
     <section class="card stack" aria-label="Lesson step" id="stage-panel" tabindex="-1"></section>

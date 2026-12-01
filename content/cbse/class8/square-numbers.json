@@ -13,17 +13,17 @@
   "chapter": "Squares and square numbers",
   "concept": {
     "id": "square-numbers",
-    "title": "Square numbers",
+    "title": "Squares and square roots",
     "objectives": [
-      "Explain n² as n rows of n tiles, which is n × n and not n × 2.",
-      "Work out how many tiles a square gains when its side grows by one (2n + 1).",
-      "Use squares to solve simple area problems, including finding the side of a square from its area."
+      "Explain a square number as the tiles of a square, and a square root as its opposite.",
+      "Find square roots using prime factorisation, estimation and long division.",
+      "Solve problems about perfect squares, including 'what to multiply, divide, add or subtract'."
     ],
     "prerequisites": [
       "Multiplication facts up to 15 × 15",
       "Idea of area as covering a surface with unit tiles"
     ],
-    "mental_model": "A square number is the number of tiles in a square grid. n² means n rows with n tiles in each row, so n² = n × n.",
+    "mental_model": "A square number counts the tiles in a square grid: n² is n rows of n tiles. A square root goes the other way: from the number of tiles back to the length of one side.",
     "interactive_model_id": "square-grid",
     "misconceptions": [
       {
@@ -93,50 +93,28 @@
       {
         "id": "ignores_decimal_point",
         "summary": "Ignores the decimal point when taking the root of a decimal."
+      },
+      {
+        "id": "picked_wrong_candidate",
+        "summary": "Narrows the root to two candidates using the last digit but does not use the size to choose between them."
+      },
+      {
+        "id": "non_prime_factor_listed",
+        "summary": "Lists a number that is not prime (such as 4, 6 or 143) in a prime factorisation."
+      },
+      {
+        "id": "counted_distinct_only",
+        "summary": "Counts only the different primes when asked for every prime factor, repeats included."
+      },
+      {
+        "id": "took_too_many_factors",
+        "summary": "Takes more than one number from a pair of equal prime factors when finding a root."
       }
     ],
     "difficulty": 1,
     "version": "0.1.0",
     "author_status": "draft",
     "ncert_reference": "Class 8 mathematics, squares and square roots. Exact NCERT chapter mapping to be confirmed in teacher review.",
-    "stages": [
-      {
-        "id": "explore",
-        "title": "Explore",
-        "instruction": "Make the square bigger and smaller. Watch how the number of tiles changes.",
-        "detail": "Use + and − or drag across the grid. Each tile is 1 square unit."
-      },
-      {
-        "id": "predict",
-        "title": "Predict",
-        "instruction": "Before you look, make a prediction about how a square grows.",
-        "detail": "Pick the answer you think is right. A prediction is a place to start, not a test."
-      },
-      {
-        "id": "interact",
-        "title": "Interact",
-        "instruction": "Set the side to 12 and compare 12² with 12 × 2.",
-        "detail": "Press the compare button. 12² is 12 rows of 12 tiles. 12 × 2 is only 2 rows of 12 tiles."
-      },
-      {
-        "id": "explain",
-        "title": "Explain",
-        "instruction": "See why each new square needs a row, a column and one shared corner.",
-        "detail": "Every new square needs one new row, one new column and one corner tile they share. So going from n × n to the next square adds n + n + 1 tiles."
-      },
-      {
-        "id": "apply",
-        "title": "Apply",
-        "instruction": "Use the pattern on a new problem, without drawing.",
-        "detail": "Use the same pattern. You can ask for a hint if you need one."
-      },
-      {
-        "id": "reflect",
-        "title": "Reflect",
-        "instruction": "How sure do you feel about square numbers?",
-        "detail": "There is no right answer here. It helps you decide what to do next."
-      }
-    ],
     "items": [
       {
         "id": "sq-predict-1",
@@ -176,7 +154,7 @@
         ],
         "correct_explanation": "A new row of 11, a new column of 11 and 1 corner tile gives 11 + 11 + 1 tiles.",
         "solution": "The new row has 11 tiles, the new column has 11 tiles and they meet at 1 corner tile. So 11 + 11 + 1 = 23 new tiles, and 11² + 23 = 12².",
-        "group": "lesson",
+        "group": "squares",
         "idea": "Going from one square to the next means adding tiles on two sides of the grid. Which two sides? And do the two new strips overlap anywhere?",
         "intuition": "To grow an 11 × 11 square into a 12 × 12 square you add a new row of 11 tiles along the bottom and a new column of 11 tiles down the right side. Those two strips leave the bottom-right corner empty, so you add 1 more tile. In all: 11 + 11 + 1 = 23 new tiles. In general, growing n × n into (n + 1) × (n + 1) needs n + n + 1 = 2n + 1 new tiles.",
         "check": [
@@ -224,7 +202,7 @@
         ],
         "correct_explanation": "The new row and column have 19 tiles each, plus 1 corner tile: 19 + 19 + 1.",
         "solution": "A 19 × 19 square grows into 20 × 20 by adding a row of 19, a column of 19 and 1 corner tile: 19 + 19 + 1 = 39. Check: 20² = 400 and 19² = 361, and 400 − 361 = 39.",
-        "group": "lesson",
+        "group": "squares",
         "idea": "Use the same picture as before, now with a side of 19. How long is the new row, how long is the new column, and is there a corner left to add?",
         "intuition": "With a side of 19, the new row has 19 tiles and the new column has 19 tiles, and one corner tile is still missing: 19 + 19 + 1 = 39. You can check with squares: 20² = 400 and 19² = 361, and 400 − 361 = 39. This is the rule (n + 1)² − n² = 2n + 1.",
         "check": [
@@ -256,7 +234,7 @@
         ],
         "correct_explanation": "7² is 7 rows of 7 tiles, so 7 × 7.",
         "solution": "7² = 7 × 7. Seven rows with seven tiles each: 7 × 5 = 35 and 7 × 2 = 14, and 35 + 14 = 49.",
-        "group": "warmup",
+        "group": "squares",
         "idea": "The small 2 in 7² tells you how many times 7 is used as a factor. It does not mean 'times 2'. Picture the grid: how many rows, and how many tiles in each row?",
         "intuition": "7² means 7 rows with 7 tiles in each row, so 7 × 7 = 49. Compare 7 × 2 = 14: that is only two rows of 7. A square number counts a whole square of tiles.",
         "check": [
@@ -301,7 +279,7 @@
         ],
         "correct_explanation": "9² is 9 rows of 9 tiles, which is 9 × 9.",
         "solution": "9² means 9 × 9: a square grid with 9 rows and 9 tiles in each row.",
-        "group": "warmup",
+        "group": "squares",
         "idea": "Read the small 2 as 'use the number twice as a factor', and think of the square grid: as many rows as tiles in each row.",
         "intuition": "9² is a 9 by 9 square of tiles, so it equals 9 × 9. Adding (9 + 9) or multiplying by 2 (9 × 2) gives a row or two, not a whole square.",
         "check": [
@@ -332,7 +310,7 @@
         ],
         "correct_explanation": "12² is 12 rows of 12 tiles, so 12 × 12.",
         "solution": "12² = 12 × 12. Ten rows of 12 is 120, and two more rows of 12 is 24. So 120 + 24 = 144.",
-        "group": "warmup",
+        "group": "squares",
         "idea": "12² is a square with 12 rows. Think about how many tiles are in each of those rows, and then how many rows there are.",
         "intuition": "12² means 12 rows of 12 tiles, which is 12 × 12 = 144. A quick way: 12 × 10 = 120 and 12 × 2 = 24, and 120 + 24 = 144. The mix-up 12 × 2 = 24 is only two rows of 12.",
         "check": [
@@ -363,7 +341,7 @@
         ],
         "correct_explanation": "9 rows of 9 tiles is 9 × 9, which is 9².",
         "solution": "The floor is 9 rows of 9 tiles, so 9 × 9 = 81 tiles. That is 9².",
-        "group": "warmup",
+        "group": "squares",
         "idea": "A floor covered in square tiles forms a grid. How many rows are there, and how many tiles fit in each row?",
         "intuition": "The floor has 9 rows and each row has 9 tiles, so the number of tiles is 9 × 9 = 81. Whenever the number of rows equals the number in each row, the total is a square number.",
         "check": [
@@ -405,7 +383,7 @@
         ],
         "correct_explanation": "6 × 6 makes a square grid, so 6² is the number in the list.",
         "solution": "A perfect square is n × n for a whole number n. Of the choices, only one comes from a number times itself: 6 × 6.",
-        "group": "warmup",
+        "group": "squares",
         "idea": "A perfect square is a number you get from a whole number times itself, so its tiles can form a square exactly. Which of the numbers is the result of 'something times itself'?",
         "intuition": "36 = 6 × 6, so 36 tiles make a 6 by 6 square. 24 = 4 × 6 and 48 = 6 × 8 only make rectangles. 50 sits between 7 × 7 = 49 and 8 × 8 = 64, so no whole number times itself gives 50.",
         "check": [
@@ -437,7 +415,7 @@
         ],
         "correct_explanation": "8 × 8 = 64, so one side has 8 tiles.",
         "solution": "We need a number that multiplied by itself gives 64. 7 × 7 = 49 is too small and 9 × 9 = 81 is too big. 8 × 8 = 64, so each side has 8 tiles.",
-        "group": "warmup",
+        "group": "square-roots",
         "idea": "The side of a square is the same number of tiles along each direction. So you need a number that, multiplied by itself, matches the total number of tiles.",
         "intuition": "We need a number n with n × n = 64. 7 × 7 = 49 is too small and 9 × 9 = 81 is too big, and 8 × 8 = 64. So one side has 8 tiles. Finding that number is called finding the square root of 64.",
         "check": [
@@ -467,7 +445,7 @@
         ],
         "correct_explanation": "15² = 15 × 15: 150 and 75 together.",
         "solution": "15 × 15 is 15 × 10 plus 15 × 5, which is 150 + 75 = 225.",
-        "group": "warmup",
+        "group": "squares",
         "idea": "15² is 15 rows of 15 tiles. Break 15 into a 10 and a 5 to make the multiplication easier.",
         "intuition": "15 × 15 = 15 × 10 + 15 × 5 = 150 + 75 = 225. There is also a shortcut for numbers ending in 5: 15² = (1 × 2) hundreds + 25 = 225.",
         "check": [
@@ -498,7 +476,7 @@
         ],
         "correct_explanation": "11 × 11 = 121, so the side is 11 cm.",
         "solution": "Area = side × side. 10 × 10 = 100 is too small. 11 × 11 = 121, so each side is 11 cm long.",
-        "group": "warmup",
+        "group": "square-roots",
         "idea": "The area of a square is side × side. So the side is the number that multiplies by itself to give the area.",
         "intuition": "We need a number n with n × n = 121. 10 × 10 = 100 is too small. 11 × 11 = 121, so each side is 11 cm.",
         "check": [
@@ -509,7 +487,7 @@
       {
         "id": "sq-q1",
         "role": "practice",
-        "group": "patterns",
+        "group": "patterns-shortcuts",
         "type": "multiple_choice",
         "difficulty": 2,
         "focus_n": null,
@@ -553,7 +531,7 @@
       {
         "id": "sq-q2",
         "role": "practice",
-        "group": "patterns",
+        "group": "patterns-shortcuts",
         "type": "numeric",
         "difficulty": 2,
         "focus_n": null,
@@ -592,7 +570,7 @@
       {
         "id": "sq-q3",
         "role": "practice",
-        "group": "patterns",
+        "group": "patterns-shortcuts",
         "type": "numeric",
         "difficulty": 2,
         "focus_n": null,
@@ -635,7 +613,7 @@
       {
         "id": "sq-q4",
         "role": "practice",
-        "group": "patterns",
+        "group": "patterns-shortcuts",
         "type": "numeric",
         "difficulty": 2,
         "focus_n": null,
@@ -676,7 +654,7 @@
       {
         "id": "sq-q5",
         "role": "practice",
-        "group": "patterns",
+        "group": "patterns-shortcuts",
         "type": "numeric",
         "difficulty": 2,
         "focus_n": null,
@@ -710,7 +688,7 @@
       {
         "id": "sq-q6",
         "role": "practice",
-        "group": "patterns",
+        "group": "patterns-shortcuts",
         "type": "numeric",
         "difficulty": 2,
         "focus_n": null,
@@ -750,7 +728,7 @@
       {
         "id": "sq-q7",
         "role": "practice",
-        "group": "roots",
+        "group": "square-roots",
         "type": "numeric",
         "difficulty": 2,
         "focus_n": null,
@@ -791,7 +769,7 @@
       {
         "id": "sq-q8",
         "role": "practice",
-        "group": "roots",
+        "group": "pairing-roots",
         "type": "numeric",
         "difficulty": 3,
         "focus_n": null,
@@ -853,7 +831,7 @@
       {
         "id": "sq-q9",
         "role": "practice",
-        "group": "roots",
+        "group": "perfect-square-fix",
         "type": "numeric",
         "difficulty": 3,
         "focus_n": null,
@@ -920,7 +898,7 @@
       {
         "id": "sq-q10",
         "role": "practice",
-        "group": "roots",
+        "group": "perfect-square-fix",
         "type": "numeric",
         "difficulty": 3,
         "focus_n": null,
@@ -954,7 +932,7 @@
       {
         "id": "sq-q11",
         "role": "practice",
-        "group": "roots",
+        "group": "perfect-square-fix",
         "type": "numeric",
         "difficulty": 3,
         "focus_n": null,
@@ -1023,7 +1001,7 @@
       {
         "id": "sq-q12",
         "role": "practice",
-        "group": "roots",
+        "group": "square-roots",
         "type": "numeric",
         "difficulty": 3,
         "focus_n": null,
@@ -1055,7 +1033,7 @@
       {
         "id": "sq-q13",
         "role": "practice",
-        "group": "roots",
+        "group": "estimating-roots",
         "type": "numeric",
         "difficulty": 3,
         "focus_n": null,
@@ -1122,7 +1100,7 @@
       {
         "id": "sq-q14",
         "role": "practice",
-        "group": "roots",
+        "group": "estimating-roots",
         "type": "numeric",
         "difficulty": 3,
         "focus_n": null,
@@ -1162,7 +1140,7 @@
       {
         "id": "sq-q15",
         "role": "practice",
-        "group": "roots",
+        "group": "estimating-roots",
         "type": "multiple_choice",
         "difficulty": 3,
         "focus_n": null,
@@ -1201,6 +1179,863 @@
           "14*14==196",
           "15*15==225",
           "13*13==169"
+        ]
+      },
+      {
+        "id": "sr-predict",
+        "role": "lesson_predict",
+        "group": "square-roots",
+        "type": "multiple_choice",
+        "difficulty": 1,
+        "focus_n": null,
+        "prompt": "81 tiles are laid out in a perfect square. How many tiles are along one side?",
+        "hints": [
+          "A square has the same number of tiles along every side.",
+          "You need a number that, multiplied by itself, makes 81."
+        ],
+        "idea": "A perfect square has the same number of rows as tiles in each row. So the side is the number that, multiplied by itself, gives the total.",
+        "intuition": "Each side has 9 tiles, because 9 × 9 = 81. Going from the total number of tiles back to the side length is called finding the square root, so √81 = 9. It is the opposite of squaring: 9² = 81.",
+        "correct_explanation": "9 × 9 = 81.",
+        "solution": "9 × 9 = 81, so each side has 9 tiles.",
+        "check": [
+          "9*9==81",
+          "8*8==64",
+          "11*11==121"
+        ],
+        "options": [
+          {
+            "id": "a",
+            "text": "8",
+            "feedback": "8 × 8 = 64, which is fewer tiles than 81."
+          },
+          {
+            "id": "b",
+            "text": "9"
+          },
+          {
+            "id": "c",
+            "text": "11",
+            "feedback": "11 × 11 = 121, which is more tiles than 81."
+          },
+          {
+            "id": "d",
+            "text": "40",
+            "misconception_tag": "halves_instead_of_root",
+            "feedback": "Half of 81 is about 40, but splitting the tiles in half does not make a square. Look for a number that multiplies by itself."
+          }
+        ],
+        "correct_option": "b"
+      },
+      {
+        "id": "sr-apply",
+        "role": "lesson_apply",
+        "group": "square-roots",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "A square notice board has an area of 196 square cm. How long is each side, in cm?",
+        "hints": [
+          "Area of a square = side × side. So which number multiplied by itself gives 196?",
+          "10 × 10 = 100 and 15 × 15 = 225, so the answer is between 10 and 15. The units digit 6 means the side ends in 4 or 6."
+        ],
+        "idea": "Area tells you how many unit tiles cover the board. The side is how many tiles fit along one edge.",
+        "intuition": "Side × side = 196. 13 × 13 = 169 is too small and 15 × 15 = 225 is too big, so try 14: 14 × 14 = 196. Each side is 14 cm, and √196 = 14.",
+        "correct_explanation": "14 × 14 = 196.",
+        "solution": "side² = 196, so side = √196 = 14, because 14 × 14 = 196.",
+        "check": [
+          "14*14==196",
+          "13*13==169",
+          "15*15==225"
+        ],
+        "answer": 14,
+        "misconceptions": [
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "98 is half of 196. Halving does not undo squaring. You need a number that multiplies by itself.",
+            "visual": "none",
+            "base": 196
+          }
+        ]
+      },
+      {
+        "id": "sr-q1",
+        "role": "practice",
+        "group": "square-roots",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Start with 144 and take away 1, then 3, then 5, then 7, and so on (the odd numbers in order). How many numbers can you take away before you reach exactly 0?",
+        "hints": [
+          "Each odd number you take away removes one L-shaped layer of the square. How many layers does a square with side n have?",
+          "If the answer is a perfect square, the number of steps is its square root. Which number times itself is 144?"
+        ],
+        "idea": "The first n odd numbers add up to n². So taking odd numbers away one by one from n² uses exactly n of them.",
+        "intuition": "1 + 3 + 5 + ... (12 odd numbers) = 144, because the sum of the first n odd numbers is n² and 12² = 144. So you can take away 12 numbers and reach exactly 0. The number of steps is the square root.",
+        "correct_explanation": "The first n odd numbers add to n², and 12² = 144.",
+        "solution": "144 = 12², so it is the sum of the first 12 odd numbers: 12 steps.",
+        "check": [
+          "12*12==144"
+        ],
+        "answer": 12,
+        "misconceptions": [
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "72 is half of 144. Count how many odd numbers add up to 144: that number is the square root.",
+            "visual": "none",
+            "base": 144
+          }
+        ]
+      },
+      {
+        "id": "sr-q2",
+        "role": "practice",
+        "group": "square-roots",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find √5329 using the units digit and estimation.",
+        "hints": [
+          "5329 ends in 9. Which units digits give a square ending in 9? (3 × 3 = 9 and 7 × 7 = 49.)",
+          "70 × 70 = 4900 and 80 × 80 = 6400, so the root is between 70 and 80. Which of the two possible numbers is smaller than 75? Check 75 × 75 = 5625."
+        ],
+        "idea": "Two clues narrow the search: the last digit of the root (from the last digit of the square), and the size (from the squares of tens).",
+        "intuition": "A square ending in 9 comes from a number ending in 3 or 7. 70² = 4900 and 80² = 6400 so the root is in the seventies: 73 or 77. 75² = 5625 is already bigger than 5329, so the root is below 75. Therefore √5329 = 73. Check: 73 × 73 = 5329.",
+        "correct_explanation": "73 × 73 = 5329.",
+        "solution": "Ends in 9, so the root ends in 3 or 7. Between 70 and 80, and below 75: it is 73.",
+        "check": [
+          "70*70==4900",
+          "80*80==6400",
+          "75*75==5625",
+          "73*73==5329",
+          "77*77==5929"
+        ],
+        "answer": 73,
+        "misconceptions": [
+          {
+            "tag": "picked_wrong_candidate",
+            "kind": "literal",
+            "feedback": "77 × 77 = 5929, which is too big. Use the size as well: 75 × 75 = 5625 is already bigger than 5329.",
+            "visual": "none",
+            "values": [
+              77
+            ]
+          }
+        ],
+        "thinking": {
+          "prompt": "Before you solve this, how are you thinking about it?",
+          "best_method": "Use the last digit of the square to find the possible last digits of the root, and use squares of tens to find the size. Then check by multiplying.",
+          "approaches": [
+            {
+              "id": "clues",
+              "text": "Use the last digit to find 2 candidates, then the size to choose",
+              "verdict": "sound",
+              "response": "That is the neat way. Two small clues narrow it down to one number with no long calculation."
+            },
+            {
+              "id": "try",
+              "text": "Try 70, 71, 72, ... until one works",
+              "verdict": "partial",
+              "response": "That would work, but it is slow. Squares ending in 9 only come from numbers ending in 3 or 7, which removes most of your tries."
+            },
+            {
+              "id": "half",
+              "text": "Halve 5329",
+              "verdict": "wrong",
+              "response": "Halving undoes doubling, not squaring. Use the last digit and the size of the number instead."
+            }
+          ]
+        }
+      },
+      {
+        "id": "sr-q3",
+        "role": "practice",
+        "group": "square-roots",
+        "type": "multiple_choice",
+        "difficulty": 1,
+        "focus_n": null,
+        "prompt": "What is the value of √49?",
+        "hints": [
+          "The symbol √ means the square root. What number multiplied by itself gives 49?",
+          "There are two numbers that square to 49, but the √ sign picks only one of them."
+        ],
+        "idea": "Taking a square root asks which number, multiplied by itself, gives the number. Usually there is a positive one and a negative one, and the √ symbol means the positive one.",
+        "intuition": "7 × 7 = 49 and (−7) × (−7) = 49, so 49 has two square roots, 7 and −7. But the symbol √ always means the positive square root, so √49 = 7.",
+        "correct_explanation": "√49 = 7 (the positive root).",
+        "solution": "7 × 7 = 49. The √ sign means the positive root, so √49 = 7.",
+        "check": [
+          "7*7==49",
+          "(-7)*(-7)==49"
+        ],
+        "options": [
+          {
+            "id": "a",
+            "text": "−7",
+            "misconception_tag": "negative_root_ignored",
+            "feedback": "−7 is a square root of 49, but the √ sign means only the positive one."
+          },
+          {
+            "id": "b",
+            "text": "7"
+          },
+          {
+            "id": "c",
+            "text": "±7",
+            "misconception_tag": "negative_root_ignored",
+            "feedback": "49 has the two square roots 7 and −7, but √49 on its own means just the positive one, 7."
+          },
+          {
+            "id": "d",
+            "text": "24.5",
+            "misconception_tag": "halves_instead_of_root",
+            "feedback": "24.5 is half of 49. Square roots are not halves."
+          }
+        ],
+        "correct_option": "b"
+      },
+      {
+        "id": "pf-predict",
+        "role": "lesson_predict",
+        "group": "prime-factors",
+        "type": "multiple_choice",
+        "difficulty": 1,
+        "focus_n": null,
+        "prompt": "Which of these numbers is a prime number?",
+        "hints": [
+          "A prime number can only be divided exactly by 1 and by itself.",
+          "Try dividing each one by 3."
+        ],
+        "idea": "Prime numbers cannot be split into smaller whole-number factors. Composite numbers can.",
+        "intuition": "29 is prime: no whole number other than 1 and 29 divides it. The others split: 21 = 3 × 7, 27 = 3 × 9 and 33 = 3 × 11. A prime number has exactly two factors, 1 and itself.",
+        "correct_explanation": "29 has only the factors 1 and 29.",
+        "solution": "21 = 3 × 7, 27 = 3 × 9, 33 = 3 × 11. Only 29 has no other factor.",
+        "check": [
+          "3*7==21",
+          "3*9==27",
+          "3*11==33"
+        ],
+        "options": [
+          {
+            "id": "a",
+            "text": "21",
+            "feedback": "21 = 3 × 7, so it can be split."
+          },
+          {
+            "id": "b",
+            "text": "27",
+            "feedback": "27 = 3 × 9, so it can be split."
+          },
+          {
+            "id": "c",
+            "text": "29"
+          },
+          {
+            "id": "d",
+            "text": "33",
+            "feedback": "33 = 3 × 11, so it can be split."
+          }
+        ],
+        "correct_option": "c"
+      },
+      {
+        "id": "pf-apply",
+        "role": "lesson_apply",
+        "group": "prime-factors",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Write 360 as a product of prime numbers. How many primes are multiplied in all? (Count repeats, so 2 × 2 × 3 counts as three.)",
+        "hints": [
+          "Divide by 2 as long as you can. Then try 3, then 5.",
+          "360 → 180 → 90 → 45 → 15 → 5. Count how many divisions you made, plus the last prime."
+        ],
+        "idea": "Keep splitting until every number in the product is prime. The count includes repeats.",
+        "intuition": "360 = 2 × 2 × 2 × 3 × 3 × 5. That is three 2s, two 3s and one 5, so six primes are multiplied. In index form 360 = 2³ × 3² × 5. Counting only the different primes (2, 3 and 5) would give 3, which is not what the question asks.",
+        "correct_explanation": "360 = 2 × 2 × 2 × 3 × 3 × 5.",
+        "solution": "360 ÷ 2 = 180, ÷ 2 = 90, ÷ 2 = 45, ÷ 3 = 15, ÷ 3 = 5, and 5 is prime. Primes used: 2, 2, 2, 3, 3, 5.",
+        "check": [
+          "2*2*2*3*3*5==360"
+        ],
+        "answer": 6,
+        "misconceptions": [
+          {
+            "tag": "counted_distinct_only",
+            "kind": "literal",
+            "feedback": "3 counts only the different primes (2, 3 and 5). Count every prime in the product, including repeats.",
+            "visual": "none",
+            "values": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pf-q1",
+        "role": "practice",
+        "group": "prime-factors",
+        "type": "multiple_choice",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Which is the prime factorisation of 84?",
+        "hints": [
+          "Every number in a prime factorisation must itself be a prime.",
+          "Start with 84 ÷ 2 and keep going until all the numbers are prime."
+        ],
+        "idea": "A prime factorisation is a product of primes only. If a number in your product can still be split, you are not finished.",
+        "intuition": "84 = 2 × 42 = 2 × 2 × 21 = 2 × 2 × 3 × 7. Every number in 2 × 2 × 3 × 7 is prime. The other choices contain 4, 42 or 14, which can all be split further.",
+        "correct_explanation": "2 × 2 × 3 × 7: all four numbers are prime.",
+        "solution": "84 ÷ 2 = 42, ÷ 2 = 21, ÷ 3 = 7. So 84 = 2 × 2 × 3 × 7.",
+        "check": [
+          "2*2*3*7==84",
+          "4*3*7==84",
+          "2*42==84",
+          "2*3*14==84"
+        ],
+        "options": [
+          {
+            "id": "a",
+            "text": "4 × 3 × 7",
+            "misconception_tag": "non_prime_factor_listed",
+            "feedback": "4 is not prime: 4 = 2 × 2. Keep splitting."
+          },
+          {
+            "id": "b",
+            "text": "2 × 2 × 3 × 7"
+          },
+          {
+            "id": "c",
+            "text": "2 × 42",
+            "misconception_tag": "non_prime_factor_listed",
+            "feedback": "42 is not prime: 42 = 2 × 21. Keep splitting until every number is prime."
+          },
+          {
+            "id": "d",
+            "text": "2 × 3 × 14",
+            "misconception_tag": "non_prime_factor_listed",
+            "feedback": "14 is not prime: 14 = 2 × 7. Keep splitting."
+          }
+        ],
+        "correct_option": "b"
+      },
+      {
+        "id": "pf-q2",
+        "role": "practice",
+        "group": "prime-factors",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "What is the largest prime factor of 429?",
+        "hints": [
+          "429 is odd, so 2 is out. Add its digits: 4 + 2 + 9 = 15. Is 15 a multiple of 3?",
+          "Divide 429 by 3, then keep dividing the result by the next primes (5, 7, 11) until you reach a prime."
+        ],
+        "idea": "To find the biggest prime factor you need the complete prime factorisation, then pick the largest.",
+        "intuition": "429 ÷ 3 = 143. 143 is not divisible by 2, 3, 5 or 7, but 143 = 11 × 13. So 429 = 3 × 11 × 13, and the largest prime factor is 13.",
+        "correct_explanation": "429 = 3 × 11 × 13.",
+        "solution": "429 = 3 × 143 and 143 = 11 × 13. The prime factors are 3, 11, 13.",
+        "check": [
+          "3*11*13==429",
+          "429//3==143",
+          "11*13==143",
+          "4+2+9==15"
+        ],
+        "answer": 13,
+        "misconceptions": [
+          {
+            "tag": "non_prime_factor_listed",
+            "kind": "literal",
+            "feedback": "143 is a factor of 429, but it is not prime: 143 = 11 × 13. Keep splitting.",
+            "visual": "none",
+            "values": [
+              143
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pf-q3",
+        "role": "practice",
+        "group": "prime-factors",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Multiply together the different prime factors of 180, using each prime once. What do you get?",
+        "hints": [
+          "First write 180 as a product of primes.",
+          "Then list each different prime once and multiply."
+        ],
+        "idea": "A prime factorisation can repeat a prime. Here you only use each different prime once.",
+        "intuition": "180 = 2 × 2 × 3 × 3 × 5. The different primes are 2, 3 and 5, and 2 × 3 × 5 = 30.",
+        "correct_explanation": "180 = 2² × 3² × 5, so the different primes are 2, 3, 5.",
+        "solution": "2 × 3 × 5 = 30.",
+        "check": [
+          "2*2*3*3*5==180",
+          "2*3*5==30"
+        ],
+        "answer": 30,
+        "misconceptions": [
+          {
+            "tag": "gave_original_number",
+            "kind": "literal",
+            "feedback": "180 is the number itself. Use only the different prime factors, each once.",
+            "visual": "none",
+            "values": [
+              180
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pf-q4",
+        "role": "practice",
+        "group": "prime-factors",
+        "type": "multiple_choice",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Which of these numbers is divisible by 9?",
+        "hints": [
+          "A number is divisible by 9 when the sum of its digits is a multiple of 9.",
+          "Add up the digits of each number."
+        ],
+        "idea": "The digit-sum test works for 3 and for 9. A digit sum that is a multiple of 3 means the number divides by 3. A digit sum that is a multiple of 9 means it divides by 9.",
+        "intuition": "2457 has digit sum 2 + 4 + 5 + 7 = 18, a multiple of 9, so it divides by 9 (2457 = 9 × 273). 1236 has digit sum 12, a multiple of 3 but not 9, so it divides by 3 only. 3851 has digit sum 17 and 4505 has digit sum 14.",
+        "correct_explanation": "Digit sum 18 is a multiple of 9.",
+        "solution": "2 + 4 + 5 + 7 = 18, and 18 = 9 × 2, so 2457 is divisible by 9.",
+        "check": [
+          "2+4+5+7==18",
+          "1+2+3+6==12",
+          "3+8+5+1==17",
+          "4+5+0+5==14",
+          "9*273==2457"
+        ],
+        "options": [
+          {
+            "id": "a",
+            "text": "1236",
+            "feedback": "1 + 2 + 3 + 6 = 12. 12 is a multiple of 3 but not 9, so this divides by 3 only."
+          },
+          {
+            "id": "b",
+            "text": "2457"
+          },
+          {
+            "id": "c",
+            "text": "3851",
+            "feedback": "3 + 8 + 5 + 1 = 17, not a multiple of 9."
+          },
+          {
+            "id": "d",
+            "text": "4505",
+            "feedback": "4 + 5 + 0 + 5 = 14, not a multiple of 9."
+          }
+        ],
+        "correct_option": "b"
+      },
+      {
+        "id": "rp-predict",
+        "role": "lesson_predict",
+        "group": "pairing-roots",
+        "type": "multiple_choice",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "324 = 2 × 2 × 3 × 3 × 3 × 3. What is √324?",
+        "hints": [
+          "Put the equal prime factors into pairs. How many pairs are there?",
+          "Take just ONE number from each pair and multiply them."
+        ],
+        "idea": "A square root takes one factor from every pair. Squaring did the opposite: it doubled every factor.",
+        "intuition": "The factors make three pairs: (2 × 2), (3 × 3) and (3 × 3). Taking one from each pair gives 2 × 3 × 3 = 18. So √324 = 18, and 18 × 18 = 324.",
+        "correct_explanation": "One from each pair: 2 × 3 × 3 = 18.",
+        "solution": "324 = (2 × 2) × (3 × 3) × (3 × 3) = (2 × 3 × 3)², so √324 = 18.",
+        "check": [
+          "2*2*3*3*3*3==324",
+          "2*3*3==18",
+          "18*18==324",
+          "2*2*3*3==36",
+          "2*3*3*3==54"
+        ],
+        "options": [
+          {
+            "id": "a",
+            "text": "36",
+            "misconception_tag": "took_too_many_factors",
+            "feedback": "36 = 2 × 2 × 3 × 3 uses four of the six factors. Take just ONE from each pair."
+          },
+          {
+            "id": "b",
+            "text": "18"
+          },
+          {
+            "id": "c",
+            "text": "54",
+            "misconception_tag": "took_too_many_factors",
+            "feedback": "54 = 2 × 3 × 3 × 3 uses four of the six factors. Take just ONE from each pair."
+          },
+          {
+            "id": "d",
+            "text": "162",
+            "misconception_tag": "halves_instead_of_root",
+            "feedback": "162 is half of 324. Halving does not undo squaring."
+          }
+        ],
+        "correct_option": "b"
+      },
+      {
+        "id": "rp-apply",
+        "role": "lesson_apply",
+        "group": "pairing-roots",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Find √1764 by pairing prime factors.",
+        "hints": [
+          "Divide 1764 by 2 until you can't, then by 3, then 5, 7.",
+          "Make pairs of equal primes and take one from each pair."
+        ],
+        "idea": "The method has three steps: factorise, make pairs, take one from each pair.",
+        "intuition": "1764 = 2 × 2 × 3 × 3 × 7 × 7 = (2 × 2) × (3 × 3) × (7 × 7). One from each pair: 2 × 3 × 7 = 42. Check: 42 × 42 = 1764.",
+        "correct_explanation": "1764 = 2² × 3² × 7².",
+        "solution": "1764 ÷ 2 = 882, ÷ 2 = 441, ÷ 3 = 147, ÷ 3 = 49, = 7 × 7. Roots: 2 × 3 × 7 = 42.",
+        "check": [
+          "2*2*3*3*7*7==1764",
+          "2*3*7==42",
+          "42*42==1764",
+          "2*2*3*7==84",
+          "2*2*3*3*7==252"
+        ],
+        "answer": 42,
+        "misconceptions": [
+          {
+            "tag": "took_too_many_factors",
+            "kind": "literal",
+            "feedback": "That is the product of more factors than the pairs allow. Take ONE number from each pair.",
+            "visual": "none",
+            "values": [
+              84,
+              252
+            ]
+          },
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "882 is half of 1764. Halving does not undo squaring.",
+            "visual": "none",
+            "base": 1764
+          }
+        ]
+      },
+      {
+        "id": "rp-q1",
+        "role": "practice",
+        "group": "pairing-roots",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find √9604 by pairing prime factors.",
+        "hints": [
+          "9604 ends in 4, so it is even. Divide by 2 twice, then look at what is left.",
+          "What is left is 2401. It is not divisible by 2, 3 or 5 but it is by 7. Keep dividing by 7."
+        ],
+        "idea": "Some numbers have a prime repeated many times. Four 7s make two pairs.",
+        "intuition": "9604 = 2 × 2 × 7 × 7 × 7 × 7. The pairs are (2 × 2), (7 × 7), (7 × 7). One from each pair: 2 × 7 × 7 = 98. Check: 98 × 98 = 9604.",
+        "correct_explanation": "9604 = 2² × 7⁴.",
+        "solution": "9604 ÷ 4 = 2401 = 7 × 7 × 7 × 7. Roots: 2 × 7 × 7 = 98.",
+        "check": [
+          "2*2*7*7*7*7==9604",
+          "9604//4==2401",
+          "7*7*7*7==2401",
+          "2*7*7==98",
+          "98*98==9604"
+        ],
+        "answer": 98,
+        "misconceptions": [
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "4802 is half of 9604. Use pairs of prime factors.",
+            "visual": "none",
+            "base": 9604
+          }
+        ]
+      },
+      {
+        "id": "rp-q2",
+        "role": "practice",
+        "group": "pairing-roots",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find √7744 by pairing prime factors.",
+        "hints": [
+          "Keep dividing by 2: 7744 → 3872 → 1936 → ... How many times can you divide by 2?",
+          "After the 2s you are left with 121. What is that, as a product of primes?"
+        ],
+        "idea": "When a prime appears 6 times, that makes 3 pairs, and the root keeps 3 copies of it.",
+        "intuition": "7744 = 2 × 2 × 2 × 2 × 2 × 2 × 11 × 11. The six 2s make three pairs and the two 11s make one pair. One from each pair gives 2 × 2 × 2 × 11 = 88. Check: 88 × 88 = 7744.",
+        "correct_explanation": "7744 = 2⁶ × 11².",
+        "solution": "Six 2s and two 11s. Roots: 2 × 2 × 2 × 11 = 88.",
+        "check": [
+          "64*121==7744",
+          "2*2*2*2*2*2*11*11==7744",
+          "2*2*2*11==88",
+          "88*88==7744"
+        ],
+        "answer": 88,
+        "misconceptions": [
+          {
+            "tag": "took_too_many_factors",
+            "kind": "literal",
+            "feedback": "176 uses 2 × 2 × 2 × 2 × 11: four 2s, but only three pairs of 2s exist. Take ONE from each pair.",
+            "visual": "none",
+            "values": [
+              176
+            ]
+          },
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "3872 is half of 7744. Use pairs of prime factors.",
+            "visual": "none",
+            "base": 7744
+          }
+        ]
+      },
+      {
+        "id": "rp-q3",
+        "role": "practice",
+        "group": "pairing-roots",
+        "type": "multiple_choice",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Why is 90 not a perfect square?",
+        "hints": [
+          "Write 90 as a product of primes: 90 = 2 × 3 × 3 × 5.",
+          "In a perfect square every prime factor has a partner. Which factors of 90 are alone?"
+        ],
+        "idea": "A perfect square has every prime factor in pairs. If even one prime factor has no partner, the number cannot be a perfect square.",
+        "intuition": "90 = 2 × 3 × 3 × 5. The 3s make a pair, but 2 and 5 are each alone. Because 2 and 5 have no partners, 90 is not a perfect square. (Ending in 0 does not matter: 100 ends in 0 and is a perfect square.)",
+        "correct_explanation": "The primes 2 and 5 have no partner.",
+        "solution": "90 = 2 × 3 × 3 × 5. 2 and 5 are unpaired, so 90 is not a perfect square.",
+        "check": [
+          "2*3*3*5==90",
+          "10*10==100"
+        ],
+        "options": [
+          {
+            "id": "a",
+            "text": "It is an even number",
+            "feedback": "Even numbers can be perfect squares: 4, 16, 36 are all even."
+          },
+          {
+            "id": "b",
+            "text": "The prime factors 2 and 5 have no partner"
+          },
+          {
+            "id": "c",
+            "text": "It ends in 0",
+            "feedback": "Ending in 0 is fine: 100 = 10 × 10 is a perfect square."
+          },
+          {
+            "id": "d",
+            "text": "It is divisible by 3",
+            "feedback": "Being divisible by 3 does not matter: 9 is divisible by 3 and is a perfect square."
+          }
+        ],
+        "correct_option": "b"
+      },
+      {
+        "id": "rp-q4",
+        "role": "practice",
+        "group": "pairing-roots",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find √640000.",
+        "hints": [
+          "Split off the zeros: 640000 = 64 × 10000.",
+          "√64 and √10000 are both easy to find. Multiply the two roots."
+        ],
+        "idea": "Zeros come in pairs in a perfect square: every pair of zeros turns into one zero in the root.",
+        "intuition": "640000 = 64 × 10000. √64 = 8 and √10000 = 100, so √640000 = 8 × 100 = 800. A quick rule: take the root of 64 and put one zero for every pair of zeros.",
+        "correct_explanation": "64 × 10000 = 640000.",
+        "solution": "√64 = 8 and √10000 = 100, so the root is 800.",
+        "check": [
+          "64*10000==640000",
+          "8*100==800",
+          "800*800==640000",
+          "80*80==6400"
+        ],
+        "answer": 800,
+        "misconceptions": [
+          {
+            "tag": "ignores_decimal_point",
+            "kind": "literal",
+            "feedback": "80 would give 6400 when squared. The number has four zeros, which become two zeros in the root.",
+            "visual": "none",
+            "values": [
+              80,
+              8000
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pm-predict",
+        "role": "lesson_predict",
+        "group": "perfect-square-fix",
+        "type": "multiple_choice",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "48 = 2 × 2 × 2 × 2 × 3. What is the SMALLEST number you can multiply 48 by to get a perfect square?",
+        "hints": [
+          "Make pairs of equal prime factors. Which prime factor is left without a partner?",
+          "Multiply by that lonely factor to give it a partner."
+        ],
+        "idea": "A number is a perfect square when all its prime factors are in pairs. Find the one that is alone, and give it a partner.",
+        "intuition": "48 = (2 × 2) × (2 × 2) × 3. The 3 is alone, so multiply by 3. Then 48 × 3 = 144 = (2 × 2) × (2 × 2) × (3 × 3) = 12 × 12. A bigger multiplier such as 12 also works (48 × 12 = 576 = 24²), but 3 is the smallest.",
+        "correct_explanation": "3 is the only factor without a partner.",
+        "solution": "48 × 3 = 144 = 12². The lonely factor 3 needs one partner.",
+        "check": [
+          "2*2*2*2*3==48",
+          "48*3==144",
+          "12*12==144",
+          "48*12==576",
+          "24*24==576",
+          "48*6==288"
+        ],
+        "options": [
+          {
+            "id": "a",
+            "text": "2",
+            "feedback": "48 × 2 has five 2s and one 3: one 2 and the 3 are still alone."
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "6",
+            "feedback": "48 × 6 = 288 = 2 × 2 × 2 × 2 × 2 × 3 × 3. The 3s pair up now, but there is a lonely 2."
+          },
+          {
+            "id": "d",
+            "text": "12",
+            "feedback": "48 × 12 = 576 is a perfect square, but a smaller number, 3, also works."
+          }
+        ],
+        "correct_option": "b"
+      },
+      {
+        "id": "pm-apply",
+        "role": "lesson_apply",
+        "group": "perfect-square-fix",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find the smallest number by which 1620 must be divided so that the quotient is a perfect square.",
+        "hints": [
+          "Write 1620 as a product of primes: divide by the smallest prime first, then the next, and so on.",
+          "Which prime factor has no partner? Dividing by it removes it."
+        ],
+        "idea": "Dividing removes factors. Remove exactly the ones with no partner.",
+        "intuition": "1620 = (2 × 2) × (3 × 3) × (3 × 3) × 5. The 5 is alone. Divide by 5 and you get 1620 ÷ 5 = 324 = 18 × 18, a perfect square.",
+        "correct_explanation": "Only the factor 5 has no partner.",
+        "solution": "1620 = 2² × 3⁴ × 5. Divide by 5 to get 324 = 18².",
+        "check": [
+          "2*2*3*3*3*3*5==1620",
+          "1620//5==324",
+          "18*18==324"
+        ],
+        "answer": 5,
+        "misconceptions": [
+          {
+            "tag": "gave_multiplier_not_square",
+            "kind": "literal",
+            "feedback": "324 is the perfect square you get. The question asks what you divide by.",
+            "visual": "none",
+            "values": [
+              324
+            ]
+          },
+          {
+            "tag": "gave_original_number",
+            "kind": "literal",
+            "feedback": "1620 is the number you start with. Find the factor that has no partner.",
+            "visual": "none",
+            "values": [
+              1620
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pm-q1",
+        "role": "practice",
+        "group": "perfect-square-fix",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find the smallest number by which 1458 must be multiplied to get a perfect square.",
+        "hints": [
+          "Factorise 1458 by dividing by the smallest prime first, then keep going with the next prime.",
+          "Count how many times each prime appears. A prime that appears an odd number of times leaves one copy alone."
+        ],
+        "idea": "Count carefully: an odd count of a prime always leaves exactly one lonely copy.",
+        "intuition": "1458 = 2 × 3 × 3 × 3 × 3 × 3 × 3. The six 3s make three pairs, but the single 2 has no partner. Multiply by 2: 1458 × 2 = 2916 = 54 × 54.",
+        "correct_explanation": "1458 = 2 × 3⁶.",
+        "solution": "The lonely factor is 2. 1458 × 2 = 2916 = 54².",
+        "check": [
+          "2*3*3*3*3*3*3==1458",
+          "1458*2==2916",
+          "54*54==2916"
+        ],
+        "answer": 2,
+        "misconceptions": [
+          {
+            "tag": "gave_multiplier_not_square",
+            "kind": "literal",
+            "feedback": "2916 is the perfect square you get. The question asks what you multiply by.",
+            "visual": "none",
+            "values": [
+              2916
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pm-q2",
+        "role": "practice",
+        "group": "perfect-square-fix",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find the smallest number by which 2800 must be divided to get a perfect square.",
+        "hints": [
+          "Split into easy pieces: 2800 = 28 × 100. Factorise each piece.",
+          "Put all the primes together and find the one without a partner."
+        ],
+        "idea": "Split a big number into easy pieces first, then collect the primes.",
+        "intuition": "2800 = 2 × 2 × 2 × 2 × 5 × 5 × 7. The 2s and the 5s are in pairs, but 7 is alone. Dividing by 7 gives 400 = 20 × 20.",
+        "correct_explanation": "Only 7 has no partner.",
+        "solution": "2800 = 2⁴ × 5² × 7. Divide by 7 to get 400 = 20².",
+        "check": [
+          "2*2*2*2*5*5*7==2800",
+          "2800//7==400",
+          "20*20==400"
+        ],
+        "answer": 7,
+        "misconceptions": [
+          {
+            "tag": "gave_multiplier_not_square",
+            "kind": "literal",
+            "feedback": "400 is the perfect square you get. The question asks what you divide by.",
+            "visual": "none",
+            "values": [
+              400
+            ]
+          }
         ]
       }
     ],
@@ -1390,6 +2225,856 @@
           "14*14==196",
           "15*15==225"
         ]
+      },
+      {
+        "id": "what-is-prime",
+        "title": "What a prime number is",
+        "keywords": [
+          "prime number",
+          "what is prime",
+          "is 1 prime",
+          "primes",
+          "is 2 prime"
+        ],
+        "text": "A prime number has exactly two factors: 1 and itself, like 2, 3, 5, 7, 11 and 13. The number 1 is not prime because it has only one factor. 2 is the only even prime, because every other even number can be divided by 2. A number with more than two factors, like 12, is composite.",
+        "check": [
+          "2*6==12"
+        ]
+      },
+      {
+        "id": "divisibility",
+        "title": "Divisibility tests",
+        "keywords": [
+          "divisible",
+          "divisibility",
+          "digit sum",
+          "multiple of 3",
+          "multiple of 9",
+          "divide by 3",
+          "divide by 9"
+        ],
+        "text": "A number divides by 2 if its last digit is even, by 5 if it ends in 0 or 5, and by 10 if it ends in 0. It divides by 3 if its digits add up to a multiple of 3, and by 9 if its digits add up to a multiple of 9. For example 2457 has digit sum 18, so it divides by 9.",
+        "check": [
+          "2+4+5+7==18",
+          "9*273==2457"
+        ]
+      },
+      {
+        "id": "factor-tree",
+        "title": "How to build a factor tree",
+        "keywords": [
+          "factor tree",
+          "prime factorisation",
+          "prime factorization",
+          "factorise",
+          "factorize",
+          "factors of"
+        ],
+        "text": "Split the number into any two factors, then split every factor that is not prime, and keep going until every branch ends in a prime. The primes at the ends multiply back to the number. For 84: 84 = 2 × 42, 42 = 2 × 21, 21 = 3 × 7, so 84 = 2 × 2 × 3 × 7. Whatever way you split, you end with the same primes.",
+        "check": [
+          "2*42==84",
+          "2*21==42",
+          "3*7==21",
+          "2*2*3*7==84"
+        ]
+      },
+      {
+        "id": "root-by-pairing",
+        "title": "Square root by pairing prime factors",
+        "keywords": [
+          "pair",
+          "pairing",
+          "root by prime",
+          "square root of 324",
+          "perfect square test",
+          "is it a perfect square"
+        ],
+        "text": "Write the number as a product of primes and group equal primes into pairs. If every prime has a partner the number is a perfect square, and its root is the product of one prime from each pair. For 324 = 2 × 2 × 3 × 3 × 3 × 3 the root is 2 × 3 × 3 = 18. If any prime is alone, the number is not a perfect square.",
+        "check": [
+          "2*2*3*3*3*3==324",
+          "2*3*3==18"
+        ]
+      },
+      {
+        "id": "make-perfect-square",
+        "title": "Making a perfect square by multiplying or dividing",
+        "keywords": [
+          "multiply to get a perfect square",
+          "divide to get a perfect square",
+          "smallest number to multiply",
+          "smallest number to divide",
+          "lonely",
+          "no partner",
+          "make a perfect square"
+        ],
+        "text": "Factorise the number and look for primes with no partner. Multiplying by those primes gives them partners, and dividing by them removes them. The smallest multiplier or divisor uses each lonely prime once. For 48 = 2 × 2 × 2 × 2 × 3 the 3 is alone, so multiply by 3 to get 144, or divide by 3 to get 16.",
+        "check": [
+          "48*3==144",
+          "48//3==16"
+        ]
+      },
+      {
+        "id": "repeated-subtraction",
+        "title": "Square root by subtracting odd numbers",
+        "keywords": [
+          "subtract odd",
+          "repeated subtraction",
+          "odd numbers",
+          "sum of odd"
+        ],
+        "text": "The first n odd numbers add up to n². So if you subtract 1, 3, 5, 7, ... from a number and reach exactly 0, the number of steps is its square root. For 81 you need 9 steps, so √81 = 9. If you pass 0 without hitting it, the number is not a perfect square.",
+        "check": [
+          "81-1-3-5-7-9-11-13-15-17==0"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "squares",
+        "title": "Squares: numbers as tiles",
+        "summary": "What a square number is, why n² is not n × 2, and how a square grows.",
+        "prerequisites": [],
+        "objectives": [
+          "Explain n² as n rows of n tiles, which is n × n and not n × 2.",
+          "Work out how many tiles a square gains when its side grows by one (2n + 1).",
+          "Square a number ending in 5 with a quick rule."
+        ],
+        "interactive": "square_grid",
+        "interactive_config": {},
+        "estimated_minutes": 10,
+        "stages": [
+          {
+            "id": "explore",
+            "title": "Explore",
+            "instruction": "Make the square bigger and smaller. Watch how the number of tiles changes.",
+            "detail": "Use + and − or drag across the grid. Each tile is 1 square unit.",
+            "theory": []
+          },
+          {
+            "id": "predict",
+            "title": "Predict",
+            "instruction": "Before you look, make a prediction about how a square grows.",
+            "detail": "Pick the answer you think is right. A prediction is a place to start, not a test.",
+            "theory": []
+          },
+          {
+            "id": "interact",
+            "title": "Interact",
+            "instruction": "Set the side to 12 and compare 12² with 12 × 2.",
+            "detail": "Press the compare button. 12² is 12 rows of 12 tiles. 12 × 2 is only 2 rows of 12 tiles.",
+            "theory": []
+          },
+          {
+            "id": "explain",
+            "title": "Explain",
+            "instruction": "See why each new square needs a row, a column and one shared corner.",
+            "detail": "Every new square needs one new row, one new column and one corner tile they share. So going from n × n to the next square adds n + n + 1 tiles.",
+            "theory": [
+              {
+                "kind": "text",
+                "title": "A square number counts the tiles in a square",
+                "text": "Take 5 rows with 5 tiles in each row. The tiles make a square, and there are 5 × 5 = 25 of them. We write 5 × 5 as 5², read 'five squared'. So 5² = 25 is a square number. The small 2 means 'use the number twice as a factor': it does not mean 'times 2'.",
+                "steps": [],
+                "illustration": {
+                  "type": "square_tiles",
+                  "n": 5,
+                  "caption": "5² is a square of 5 rows with 5 tiles in each row: 25 tiles."
+                }
+              },
+              {
+                "kind": "warning",
+                "title": "A common mix-up: n² is not n × 2",
+                "text": "5 × 2 = 10 is only two rows of 5. 5² = 5 × 5 = 25 is five rows of 5. For 12: 12 × 2 = 24 but 12² = 144. Whenever you see a small 2 up high, think 'a whole square of tiles'.",
+                "steps": []
+              },
+              {
+                "kind": "text",
+                "title": "Growing a square: add one row, one column and a corner",
+                "text": "To go from n × n to (n + 1) × (n + 1) you add a row of n tiles, a column of n tiles and 1 corner tile. That is n + n + 1 = 2n + 1 new tiles. For 11² → 12²: 11 + 11 + 1 = 23, and 121 + 23 = 144.",
+                "steps": [],
+                "illustration": {
+                  "type": "odd_sum",
+                  "n": 6,
+                  "caption": "Each coloured L-shaped layer is the next odd number of tiles: 1, 3, 5, 7, 9, 11."
+                }
+              },
+              {
+                "kind": "shortcut",
+                "title": "squares are sums of odd numbers",
+                "text": "1 = 1², 1 + 3 = 4 = 2², 1 + 3 + 5 = 9 = 3², 1 + 3 + 5 + 7 = 16 = 4². The sum of the first n odd numbers is n². So 1 + 3 + 5 + 7 + 9 + 11 = 6² = 36, with no adding needed.",
+                "steps": []
+              },
+              {
+                "kind": "shortcut",
+                "title": "squaring a number ending in 5",
+                "text": "For a number like 85 = 'a5' with a = 8: write a × (a + 1) = 8 × 9 = 72, then put 25 after it: 85² = 7225. This is why 25² = 625 (2 × 3 = 6, then 25) and 35² = 1225 (3 × 4 = 12, then 25).",
+                "steps": []
+              },
+              {
+                "kind": "text",
+                "title": "Next: going backwards",
+                "text": "Squaring turns a side into an area. The next lesson goes the other way: given the area, find the side. That is called the square root, and it is what many Class 8 questions are about.",
+                "steps": []
+              }
+            ]
+          },
+          {
+            "id": "apply",
+            "title": "Apply",
+            "instruction": "Use the pattern on a new problem, without drawing.",
+            "detail": "Use the same pattern. You can ask for a hint if you need one.",
+            "theory": []
+          },
+          {
+            "id": "reflect",
+            "title": "Reflect",
+            "instruction": "How sure do you feel about square numbers?",
+            "detail": "There is no right answer here. It helps you decide what to do next. After this comes the lesson on square roots.",
+            "theory": []
+          }
+        ],
+        "predict_item": "sq-predict-1",
+        "apply_item": "sq-apply-1",
+        "check": [
+          "5*5==25",
+          "11+11+1==23",
+          "121+23==144",
+          "1+3+5+7+9+11==36",
+          "6*6==36",
+          "8*9*100+25==7225",
+          "85*85==7225",
+          "2*3*100+25==625",
+          "25*25==625",
+          "3*4*100+25==1225",
+          "35*35==1225"
+        ]
+      },
+      {
+        "id": "square-roots",
+        "title": "Square roots: undoing a square",
+        "summary": "From the area back to the side: what √ means, the two roots, and ways to find them.",
+        "prerequisites": [
+          "squares"
+        ],
+        "objectives": [
+          "Explain a square root as the opposite of squaring, using tiles.",
+          "Use the √ sign correctly and know that a square has two roots.",
+          "Find a square root by repeated subtraction of odd numbers, and by last digit plus size."
+        ],
+        "interactive": "root_tiles",
+        "interactive_config": {
+          "presets": [
+            16,
+            25,
+            36,
+            49,
+            64,
+            81,
+            100,
+            50
+          ]
+        },
+        "estimated_minutes": 12,
+        "predict_item": "sr-predict",
+        "apply_item": "sr-apply",
+        "stages": [
+          {
+            "id": "explore",
+            "title": "Explore",
+            "instruction": "Pick a number of tiles, then choose the side to see if they make a perfect square.",
+            "detail": "Change the side length until the tiles fit exactly. Then try 50 tiles.",
+            "theory": []
+          },
+          {
+            "id": "predict",
+            "title": "Predict",
+            "instruction": "Before you try more, make a prediction about a new square.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "interact",
+            "title": "Interact",
+            "instruction": "Find the exact side for two different numbers, then try 50.",
+            "detail": "Pick a number of tiles and move the side. When the square fits exactly you have found the square root.",
+            "theory": []
+          },
+          {
+            "id": "explain",
+            "title": "Explain",
+            "instruction": "Here is the idea in full: what a square root is and how to find one.",
+            "detail": "",
+            "theory": [
+              {
+                "kind": "text",
+                "title": "The square root undoes squaring",
+                "text": "Squaring turns a side into an area: 9 → 9² = 81. Taking the square root turns an area back into a side: 81 → √81 = 9. It is read 'the square root of 81'. Think of 81 tiles: the square root is how many tiles go along one edge when you arrange them into a perfect square.",
+                "steps": [],
+                "illustration": {
+                  "type": "square_tiles",
+                  "n": 9,
+                  "caption": "81 tiles make a 9 by 9 square, so √81 = 9."
+                }
+              },
+              {
+                "kind": "text",
+                "title": "Always check by squaring",
+                "text": "If you think √n = s, multiply s × s. If you get n back, you are right. For example 9 × 9 = 81, so √81 = 9. And 8 × 8 = 64 < 81 < 100 = 10 × 10, so the root of 81 cannot be 8 or 10.",
+                "steps": []
+              },
+              {
+                "kind": "text",
+                "title": "Two square roots, and what the √ sign means",
+                "text": "9 × 9 = 81, but also (−9) × (−9) = 81, because a negative times a negative is positive. So 81 has two square roots, 9 and −9. The symbol √ always means the positive one: √81 = 9. If a question says 'a² = 81' then a = 9 or a = −9, unless it also says a is positive.",
+                "steps": []
+              },
+              {
+                "kind": "example",
+                "title": "Finding a root by taking away odd numbers",
+                "text": "Because the first n odd numbers add up to n², you can subtract 1, 3, 5, 7, ... from a number. If you reach exactly 0, the number of steps is the square root.",
+                "steps": [
+                  "81 − 1 = 80",
+                  "80 − 3 = 77",
+                  "77 − 5 = 72",
+                  "72 − 7 = 65",
+                  "65 − 9 = 56",
+                  "56 − 11 = 45",
+                  "45 − 13 = 32",
+                  "32 − 15 = 17",
+                  "17 − 17 = 0 after 9 steps, so √81 = 9."
+                ],
+                "illustration": {
+                  "type": "odd_sum",
+                  "n": 9,
+                  "caption": "Each L-shaped layer is the next odd number. Nine layers build a 9 by 9 square."
+                }
+              },
+              {
+                "kind": "shortcut",
+                "title": "the last digit gives you two candidates",
+                "text": "A square's last digit tells you the root's last digit: ends in 1 → root ends in 1 or 9; ends in 4 → 2 or 8; ends in 5 → 5; ends in 6 → 4 or 6; ends in 9 → 3 or 7; ends in 0 → 0. No square ends in 2, 3, 7 or 8.",
+                "steps": []
+              },
+              {
+                "kind": "example",
+                "title": "finding √5329 with two clues",
+                "text": "Use the last digit for the candidates and the size to choose one.",
+                "steps": [
+                  "5329 ends in 9, so the root ends in 3 or 7.",
+                  "70 × 70 = 4900 and 80 × 80 = 6400, so the root is in the seventies: 73 or 77.",
+                  "75 × 75 = 5625 is already bigger than 5329, so the root is below 75.",
+                  "So √5329 = 73. Check: 73 × 73 = 5329."
+                ]
+              },
+              {
+                "kind": "warning",
+                "title": "Not every number has a whole-number root, and halving does not work",
+                "text": "√50 is not a whole number: 7 × 7 = 49 and 8 × 8 = 64, so √50 is between 7 and 8. Numbers that are not perfect squares simply have no whole-number root. And remember: √64 is not 32. Halving undoes doubling; the square root undoes squaring.",
+                "steps": []
+              }
+            ]
+          },
+          {
+            "id": "apply",
+            "title": "Apply",
+            "instruction": "Use what you learned on a new problem.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "reflect",
+            "title": "Reflect",
+            "instruction": "How sure do you feel about square roots?",
+            "detail": "There is no right answer here. It helps you decide what to do next. Next: prime factorisation, which gives a powerful way to find roots of big numbers.",
+            "theory": []
+          }
+        ],
+        "check": [
+          "9*9==81",
+          "(-9)*(-9)==81",
+          "8*8==64",
+          "10*10==100",
+          "81-1-3-5-7-9-11-13-15-17==0",
+          "70*70==4900",
+          "80*80==6400",
+          "75*75==5625",
+          "73*73==5329",
+          "7*7==49"
+        ]
+      },
+      {
+        "id": "prime-factors",
+        "title": "Prime numbers and prime factorisation",
+        "summary": "Primes, divisibility tests and the factor tree: the toolkit for big roots.",
+        "prerequisites": [
+          "square-roots"
+        ],
+        "objectives": [
+          "Recognise prime and composite numbers.",
+          "Use divisibility tests for 2, 3, 5, 9 and 10.",
+          "Write any number as a product of primes, using a factor tree."
+        ],
+        "interactive": "factor_tree",
+        "interactive_config": {
+          "presets": [
+            36,
+            84,
+            360,
+            1764
+          ]
+        },
+        "estimated_minutes": 15,
+        "predict_item": "pf-predict",
+        "apply_item": "pf-apply",
+        "stages": [
+          {
+            "id": "explore",
+            "title": "Explore",
+            "instruction": "Build the factor tree for 36. Tap a number, then tap a prime that divides it.",
+            "detail": "Keep splitting until every number at the end of a branch is a prime.",
+            "theory": []
+          },
+          {
+            "id": "predict",
+            "title": "Predict",
+            "instruction": "Before you try more, make a prediction about prime numbers.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "interact",
+            "title": "Interact",
+            "instruction": "Build the factor tree for 84, then choose another number and build its tree.",
+            "detail": "Pick any number from the list. The product of the primes at the ends of the branches always equals your number.",
+            "theory": []
+          },
+          {
+            "id": "explain",
+            "title": "Explain",
+            "instruction": "Here are the ideas and tools you need.",
+            "detail": "",
+            "theory": [
+              {
+                "kind": "text",
+                "title": "Prime and composite numbers",
+                "text": "A prime number has exactly two factors: 1 and itself. The primes start 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, ... The number 1 is not prime (it has only one factor), and 2 is the only even prime. A number with more than two factors, like 12 or 27, is composite.",
+                "steps": [],
+                "illustration": {
+                  "type": "factor_tree",
+                  "n": 12,
+                  "caption": "12 splits into 2 × 6 and then 6 into 2 × 3: the primes are 2, 2 and 3."
+                }
+              },
+              {
+                "kind": "text",
+                "title": "Every composite number is a product of primes",
+                "text": "You can split a composite number again and again until only primes remain. That product is its prime factorisation. 12 = 2 × 6 = 2 × 2 × 3, and 12 = 3 × 4 = 3 × 2 × 2. The path differs but the primes are always the same. That fact, the same primes whatever order you split in, is why the factorisation is useful.",
+                "steps": []
+              },
+              {
+                "kind": "example",
+                "title": "the factor tree of 84",
+                "text": "Split 84 into two factors, then keep splitting any factor that is not prime.",
+                "steps": [
+                  "84 = 2 × 42",
+                  "42 = 2 × 21",
+                  "21 = 3 × 7",
+                  "Every number at the ends is prime, so 84 = 2 × 2 × 3 × 7 = 2² × 3 × 7."
+                ],
+                "illustration": {
+                  "type": "factor_tree",
+                  "n": 84,
+                  "caption": "The ends of the branches are the prime factors: 2, 2, 3, 7."
+                }
+              },
+              {
+                "kind": "shortcut",
+                "title": "divisibility tests",
+                "text": "Divisible by 2: the last digit is even. By 5: the last digit is 0 or 5. By 10: the last digit is 0. By 3: the digits add up to a multiple of 3 (123 → 1 + 2 + 3 = 6, yes). By 9: the digits add up to a multiple of 9. By 4: the last two digits make a multiple of 4 (316 → 16, yes).",
+                "steps": []
+              },
+              {
+                "kind": "example",
+                "title": "short division by primes",
+                "text": "Divide by the smallest prime that goes, again and again, until you reach 1.",
+                "steps": [
+                  "360 ÷ 2 = 180",
+                  "180 ÷ 2 = 90",
+                  "90 ÷ 2 = 45",
+                  "45 ÷ 3 = 15",
+                  "15 ÷ 3 = 5",
+                  "5 ÷ 5 = 1",
+                  "So 360 = 2 × 2 × 2 × 3 × 3 × 5 = 2³ × 3² × 5."
+                ]
+              },
+              {
+                "kind": "shortcut",
+                "title": "you only test primes up to the square root",
+                "text": "To check whether 97 is prime, test only 2, 3, 5 and 7. Why stop there? Because 11 × 11 = 121 is already bigger than 97, any factor pair would need a number of 7 or below. If none of them divides 97, it is prime.",
+                "steps": []
+              },
+              {
+                "kind": "warning",
+                "title": "Common mistakes",
+                "text": "Do not list 4, 6, 9 or 14 in a prime factorisation: they can be split further. Do not stop early. Do not count 1 as a prime. And when a question says 'count the prime factors', count repeats: 2 × 2 × 3 has three.",
+                "steps": []
+              }
+            ]
+          },
+          {
+            "id": "apply",
+            "title": "Apply",
+            "instruction": "Use what you learned on a new problem.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "reflect",
+            "title": "Reflect",
+            "instruction": "How sure do you feel about prime factorisation?",
+            "detail": "There is no right answer here. It helps you decide what to do next. Next: using prime factors to find square roots.",
+            "theory": []
+          }
+        ],
+        "check": [
+          "2*6==12",
+          "2*2*3==12",
+          "3*4==12",
+          "2*42==84",
+          "2*21==42",
+          "3*7==21",
+          "2*2*3*7==84",
+          "360//2==180",
+          "180//2==90",
+          "90//2==45",
+          "45//3==15",
+          "15//3==5",
+          "2*2*2*3*3*5==360",
+          "11*11==121",
+          "1+2+3==6"
+        ]
+      },
+      {
+        "id": "pairing-roots",
+        "title": "Square roots by pairing prime factors",
+        "summary": "Why a perfect square's prime factors come in pairs, and how to use that to find roots of big numbers.",
+        "prerequisites": [
+          "square-roots",
+          "prime-factors"
+        ],
+        "objectives": [
+          "Explain why every prime factor of a perfect square comes in a pair.",
+          "Find the square root of a perfect square by pairing prime factors.",
+          "Test whether a number is a perfect square from its prime factors, and use the zeros shortcut."
+        ],
+        "interactive": "pairing_board",
+        "interactive_config": {
+          "presets": [
+            324,
+            256,
+            6400,
+            90
+          ]
+        },
+        "estimated_minutes": 15,
+        "predict_item": "rp-predict",
+        "apply_item": "rp-apply",
+        "stages": [
+          {
+            "id": "explore",
+            "title": "Explore",
+            "instruction": "Tap two equal prime tiles to pair them up. Try to pair every tile of 324.",
+            "detail": "Tiles that are equal can be paired. Tiles that have no partner stay alone.",
+            "theory": []
+          },
+          {
+            "id": "predict",
+            "title": "Predict",
+            "instruction": "Before you try more, make a prediction about the root.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "interact",
+            "title": "Interact",
+            "instruction": "Pair up all the primes of 256, then 6400. Then try 90 and see what is left over.",
+            "detail": "Pick a number from the list. When every tile is paired, take one tile from each pair to find the root.",
+            "theory": []
+          },
+          {
+            "id": "explain",
+            "title": "Explain",
+            "instruction": "Here is why pairing works and how to use it.",
+            "detail": "",
+            "theory": [
+              {
+                "kind": "text",
+                "title": "Why prime factors come in pairs",
+                "text": "If n = 2 × 3 then n² = (2 × 3) × (2 × 3) = 2 × 2 × 3 × 3. Squaring doubles every prime factor. So every prime in a perfect square appears an even number of times, and the primes can be grouped into pairs. Taking the square root undoes this: take one prime from each pair.",
+                "steps": [],
+                "illustration": {
+                  "type": "pairs",
+                  "n": 36,
+                  "caption": "36 = 2 × 2 × 3 × 3 makes pairs (2, 2) and (3, 3), so √36 = 2 × 3 = 6."
+                }
+              },
+              {
+                "kind": "example",
+                "title": "The method in four steps",
+                "text": "Use this for any perfect square.",
+                "steps": [
+                  "Write the number as a product of prime factors.",
+                  "Group equal prime factors into pairs.",
+                  "Take one prime from each pair.",
+                  "Multiply those primes. That product is the square root."
+                ]
+              },
+              {
+                "kind": "example",
+                "title": "√324",
+                "text": "324 is even, so start with 2.",
+                "steps": [
+                  "324 = 2 × 2 × 3 × 3 × 3 × 3",
+                  "Pairs: (2 × 2), (3 × 3), (3 × 3)",
+                  "One from each: 2 × 3 × 3 = 18",
+                  "√324 = 18. Check: 18 × 18 = 324."
+                ],
+                "illustration": {
+                  "type": "pairs",
+                  "n": 324,
+                  "caption": "324 has three pairs of primes: (2, 2), (3, 3), (3, 3)."
+                }
+              },
+              {
+                "kind": "example",
+                "title": "√6400",
+                "text": "Zeros are 2 × 5 each, so they come in pairs too.",
+                "steps": [
+                  "6400 = 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 5 × 5",
+                  "Pairs: four pairs of 2 and one pair of 5",
+                  "One from each pair: 2 × 2 × 2 × 2 × 5 = 80",
+                  "√6400 = 80."
+                ]
+              },
+              {
+                "kind": "shortcut",
+                "title": "halve the powers",
+                "text": "Write the factorisation with powers, then halve each power: 324 = 2² × 3⁴ → 2¹ × 3² = 2 × 9 = 18. A number is a perfect square exactly when every power is even.",
+                "steps": []
+              },
+              {
+                "kind": "shortcut",
+                "title": "zeros come in pairs",
+                "text": "A perfect square ends with an even number of zeros, and each pair of zeros in the square becomes one zero in the root. So √640000 = √64 × √10000 = 8 × 100 = 800. And 90, which has only one zero, cannot be a perfect square.",
+                "steps": []
+              },
+              {
+                "kind": "warning",
+                "title": "A number is NOT a perfect square if any prime is alone",
+                "text": "90 = 2 × 3 × 3 × 5. The 3s pair up but 2 and 5 are alone, so 90 is not a perfect square. Do not take more than one number from a pair: for 324 that would give 2 × 2 × 3 × 3 = 36, which is wrong.",
+                "steps": []
+              }
+            ]
+          },
+          {
+            "id": "apply",
+            "title": "Apply",
+            "instruction": "Use what you learned on a new problem.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "reflect",
+            "title": "Reflect",
+            "instruction": "How sure do you feel about finding roots by pairing?",
+            "detail": "There is no right answer here. It helps you decide what to do next. Next: what to do when the primes do not all pair up.",
+            "theory": []
+          }
+        ],
+        "check": [
+          "2*3*2*3==2*2*3*3",
+          "2*2*3*3*3*3==324",
+          "2*3*3==18",
+          "18*18==324",
+          "2*2*2*2*2*2*2*2*5*5==6400",
+          "2*2*2*2*5==80",
+          "80*80==6400",
+          "2*9==18",
+          "8*100==800",
+          "64*10000==640000",
+          "2*3*3*5==90",
+          "2*2*3*3==36"
+        ]
+      },
+      {
+        "id": "perfect-square-fix",
+        "title": "Making a perfect square",
+        "summary": "Find the smallest number to multiply or divide by so that a number becomes a perfect square.",
+        "prerequisites": [
+          "pairing-roots"
+        ],
+        "objectives": [
+          "Find the prime factors that have no partner.",
+          "Find the smallest multiplier or divisor that makes a perfect square.",
+          "Find the smallest perfect square divisible by several numbers."
+        ],
+        "interactive": "make_square",
+        "interactive_config": {
+          "presets": [
+            48,
+            252,
+            396,
+            1620
+          ]
+        },
+        "estimated_minutes": 15,
+        "predict_item": "pm-predict",
+        "apply_item": "pm-apply",
+        "stages": [
+          {
+            "id": "explore",
+            "title": "Explore",
+            "instruction": "See which prime factors of 48 are paired and which are alone.",
+            "detail": "Try multiplying or dividing and watch the pairs change.",
+            "theory": []
+          },
+          {
+            "id": "predict",
+            "title": "Predict",
+            "instruction": "Before you try more, make a prediction about what to multiply by.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "interact",
+            "title": "Interact",
+            "instruction": "Turn two different numbers into perfect squares, once by multiplying and once by dividing.",
+            "detail": "Choose a number, then press × or ÷ with a prime. The goal is a perfect square with every prime paired.",
+            "theory": []
+          },
+          {
+            "id": "explain",
+            "title": "Explain",
+            "instruction": "Here is how to repair a number that is not a perfect square.",
+            "detail": "",
+            "theory": [
+              {
+                "kind": "text",
+                "title": "Two repairs: multiply or divide",
+                "text": "A perfect square has all its prime factors in pairs. If some prime has no partner, you can repair the number in two ways: multiply by the lonely primes to give them partners, or divide by the lonely primes to remove them. The smallest fix uses each lonely prime once.",
+                "steps": [],
+                "illustration": {
+                  "type": "pairs",
+                  "n": 48,
+                  "caption": "48 = 2 × 2 × 2 × 2 × 3. The 2s make two pairs but the 3 is alone."
+                }
+              },
+              {
+                "kind": "example",
+                "title": "48",
+                "text": "Find the lonely prime.",
+                "steps": [
+                  "48 = 2 × 2 × 2 × 2 × 3 = (2 × 2) × (2 × 2) × 3. The 3 is alone.",
+                  "Multiply by 3: 48 × 3 = 144 = 12 × 12, a perfect square.",
+                  "Or divide by 3: 48 ÷ 3 = 16 = 4 × 4, also a perfect square."
+                ]
+              },
+              {
+                "kind": "example",
+                "title": "2352",
+                "text": "The lonely prime is 3.",
+                "steps": [
+                  "2352 = 2 × 2 × 2 × 2 × 3 × 7 × 7",
+                  "Pairs: (2 × 2), (2 × 2), (7 × 7). Alone: 3.",
+                  "Smallest multiplier: 3. 2352 × 3 = 7056 = 84 × 84."
+                ]
+              },
+              {
+                "kind": "text",
+                "title": "What if a prime appears 3 times?",
+                "text": "Three 2s make one pair and one 2 left alone. A prime that appears an odd number of times always leaves exactly one lonely copy. So you only ever need one copy of each lonely prime. 2 × 2 × 2 × 3 × 3 has a lonely 2, so the smallest multiplier is 2.",
+                "steps": []
+              },
+              {
+                "kind": "example",
+                "title": "smallest square divisible by 6, 9 and 15",
+                "text": "Two steps: find the smallest number all three divide, then fix it.",
+                "steps": [
+                  "The LCM of 6, 9 and 15 is 90 = 2 × 3 × 3 × 5.",
+                  "The 2 and the 5 are alone. Multiply by 2 × 5 = 10.",
+                  "90 × 10 = 900 = 30 × 30. It is divisible by 6, 9 and 15."
+                ]
+              },
+              {
+                "kind": "shortcut",
+                "title": "read the question twice",
+                "text": "These questions are easy to get half right. 'Smallest number to multiply by' wants the multiplier (3), not the new square (144). 'Smallest number to divide by' wants the divisor, not the quotient. And 'then find the root' wants one more step. Underline what is asked before you start.",
+                "steps": []
+              },
+              {
+                "kind": "warning",
+                "title": "Multiplying by the number itself always works but is rarely the smallest",
+                "text": "48 × 48 is a perfect square, but 48 × 3 is much smaller. Always find the lonely primes first.",
+                "steps": []
+              }
+            ]
+          },
+          {
+            "id": "apply",
+            "title": "Apply",
+            "instruction": "Use what you learned on a new problem.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "reflect",
+            "title": "Reflect",
+            "instruction": "How sure do you feel about making a perfect square?",
+            "detail": "There is no right answer here. It helps you decide what to do next. Next: estimating roots, long division and story sums.",
+            "theory": []
+          }
+        ],
+        "check": [
+          "2*2*2*2*3==48",
+          "48*3==144",
+          "12*12==144",
+          "48//3==16",
+          "4*4==16",
+          "2*2*2*2*3*7*7==2352",
+          "2352*3==7056",
+          "84*84==7056",
+          "2*3*3*5==90",
+          "90*10==900",
+          "30*30==900",
+          "900%6==0 and 900%9==0 and 900%15==0"
+        ]
+      }
+    ],
+    "planned_lessons": [
+      {
+        "id": "estimating-roots",
+        "title": "Estimating roots, long division and decimals",
+        "summary": "Roots between two whole numbers, the long-division method, decimals, and what to add or subtract to reach a perfect square."
+      },
+      {
+        "id": "story-sums",
+        "title": "Story sums",
+        "summary": "Turning a story into maths: rows and plants, donations, and how many to add or take away."
+      },
+      {
+        "id": "patterns-shortcuts",
+        "title": "Patterns and shortcuts",
+        "summary": "Units digits, gaps between squares, (a + b)² and Pythagorean triplets."
+      },
+      {
+        "id": "cubes",
+        "title": "Cubes and cube roots",
+        "summary": "Cube numbers, cube roots and prime-factor triples."
+      },
+      {
+        "id": "exponents",
+        "title": "Exponents and powers",
+        "summary": "Laws of exponents, negative powers and writing small numbers in standard form."
       }
     ]
   }

@@ -26,10 +26,9 @@ ANSWERS_BY_PROMPT = {
     "What is 12²?": "144",
     "square floor": "81",
     "perfect square": "choice:b",
-    "64 unit tiles": "8",
     "What is 15²?": "225",
-    "121 square cm": "11",
 }
+SET_SIZE = len(ANSWERS_BY_PROMPT)
 
 
 @pytest.fixture(scope="module")
@@ -73,10 +72,10 @@ def page(playwright_instance: Playwright, base_url: str) -> Iterator[Page]:
 
 
 def finish_practice_set(page: Page, base_url: str, wrong_first: bool) -> None:
-    page.goto(f"{base_url}/practice?set=warmup")
-    for number in range(8):
+    page.goto(f"{base_url}/practice?set=squares")
+    for number in range(SET_SIZE):
         expect(page.locator("#progress-label")).to_have_text(
-            f"Warm-up · Question {number + 1} of 8"
+            f"Squares: numbers as tiles · Question {number + 1} of {SET_SIZE}"
         )
         prompt = page.locator(".item-prompt").inner_text()
         answer = next(a for key, a in ANSWERS_BY_PROMPT.items() if key in prompt)
@@ -94,13 +93,15 @@ def finish_practice_set(page: Page, base_url: str, wrong_first: bool) -> None:
         page.get_by_role("button", name="Check my answer").click()
         expect(page.get_by_text("Correct.")).to_be_visible()
         expect(page.get_by_text("Why it works")).to_be_visible()
-        page.get_by_role("button", name="Finish" if number == 7 else "Next question").click()
+        page.get_by_role(
+            "button", name="Finish" if number == SET_SIZE - 1 else "Next question"
+        ).click()
     expect(page.get_by_text("You finished this set.")).to_be_visible()
 
 
 def test_lesson_then_practice_then_progress(page: Page, base_url: str) -> None:
     # Explore: the next step stays locked until the learner changes the square.
-    page.goto(f"{base_url}/lesson")
+    page.goto(f"{base_url}/lesson/squares")
     next_button = page.get_by_role("button", name="Next step")
     expect(next_button).to_be_disabled()
     page.get_by_role("button", name="Make the side one longer").click()
@@ -158,15 +159,17 @@ def test_lesson_then_practice_then_progress(page: Page, base_url: str) -> None:
     page.goto(f"{base_url}/progress")
     expect(page.locator(".chart-point")).to_have_count(2)
     expect(
-        page.get_by_role("heading", name="Moving up: 8 of 8 right on the first try.")
+        page.get_by_role(
+            "heading", name=f"Moving up: {SET_SIZE} of {SET_SIZE} right on the first try."
+        )
     ).to_be_visible()
     page.get_by_text("View as a table").click()
     expect(page.locator(".data-table tbody tr")).to_have_count(2)
-    expect(page.locator(".data-table tbody tr").first).to_contain_text("Warm-up")
+    expect(page.locator(".data-table tbody tr").first).to_contain_text("Squares")
 
 
 def test_tutor_stays_on_topic_and_is_labelled_demo(page: Page, base_url: str) -> None:
-    page.goto(f"{base_url}/practice?set=warmup")
+    page.goto(f"{base_url}/practice?set=squares")
     expect(page.get_by_text("Demo tutor (scripted, not AI)")).to_be_visible()
     page.get_by_label("Ask your tutor").fill("tell me a joke")
     page.get_by_role("button", name="Send").click()
@@ -180,7 +183,7 @@ def test_tutor_stays_on_topic_and_is_labelled_demo(page: Page, base_url: str) ->
 
 
 def test_model_works_by_keyboard_only(page: Page, base_url: str) -> None:
-    page.goto(f"{base_url}/lesson")
+    page.goto(f"{base_url}/lesson/squares")
     slider = page.get_by_label("Side length", exact=True)
     slider.focus()
     page.keyboard.press("ArrowRight")
@@ -196,7 +199,7 @@ def test_model_works_by_keyboard_only(page: Page, base_url: str) -> None:
 def test_reduced_motion_removes_animation(playwright_instance: Playwright, base_url: str) -> None:
     browser = playwright_instance.chromium.launch(channel="chrome")
     page = browser.new_context(reduced_motion="reduce").new_page()
-    page.goto(f"{base_url}/lesson")
+    page.goto(f"{base_url}/lesson/squares")
     page.get_by_role("button", name="Show what changed").click()
     duration = page.locator(".tile--new").first.evaluate(
         "e => getComputedStyle(e).animationDuration"
@@ -206,7 +209,7 @@ def test_reduced_motion_removes_animation(playwright_instance: Playwright, base_
 
 
 def test_present_view_enlarges_type(page: Page, base_url: str) -> None:
-    page.goto(f"{base_url}/lesson")
+    page.goto(f"{base_url}/lesson/squares")
     normal = page.evaluate("parseFloat(getComputedStyle(document.body).fontSize)")
     page.get_by_role("button", name="Present").click()
     big = page.evaluate("parseFloat(getComputedStyle(document.body).fontSize)")
@@ -217,7 +220,7 @@ def test_present_view_enlarges_type(page: Page, base_url: str) -> None:
 def test_tutor_answers_a_harder_in_scope_question_instead_of_deflecting(
     page: Page, base_url: str
 ) -> None:
-    page.goto(f"{base_url}/practice?set=warmup")
+    page.goto(f"{base_url}/practice?set=squares")
     page.get_by_label("Ask your tutor").fill("how do I imagine -1 x -1")
     page.get_by_role("button", name="Send").click()
     expect(page.get_by_text("(−1) × (−1) = 1")).to_be_visible()
@@ -225,7 +228,7 @@ def test_tutor_answers_a_harder_in_scope_question_instead_of_deflecting(
 
 def test_section_bar_stays_in_place_while_the_page_scrolls(page: Page, base_url: str) -> None:
     page.set_viewport_size({"width": 1366, "height": 768})
-    page.goto(f"{base_url}/lesson")
+    page.goto(f"{base_url}/lesson/squares")
     bar = page.locator("#stepper")
     before = bar.bounding_box()
     page.mouse.wheel(0, 900)
@@ -237,7 +240,7 @@ def test_section_bar_stays_in_place_while_the_page_scrolls(page: Page, base_url:
 
 
 def test_pressed_compare_button_stays_readable(page: Page, base_url: str) -> None:
-    page.goto(f"{base_url}/lesson")
+    page.goto(f"{base_url}/lesson/squares")
     page.get_by_role("button", name="Make the side one longer").click()
     page.get_by_role("button", name="Next step").click()
     page.locator('input[value="c"]').check()
@@ -260,7 +263,7 @@ def test_pressed_compare_button_stays_readable(page: Page, base_url: str) -> Non
 
 
 def test_present_view_stays_on_when_changing_page(page: Page, base_url: str) -> None:
-    page.goto(f"{base_url}/lesson")
+    page.goto(f"{base_url}/lesson/squares")
     page.get_by_role("button", name="Exit present").or_(
         page.get_by_role("button", name="Present")
     ).click()
@@ -269,10 +272,7 @@ def test_present_view_stays_on_when_changing_page(page: Page, base_url: str) -> 
 
 
 def test_hard_question_asks_how_you_are_thinking_and_replies(page: Page, base_url: str) -> None:
-    page.goto(f"{base_url}/practice?set=roots")
-    page.get_by_label("Your answer").fill("13")
-    page.get_by_role("button", name="Check my answer").click()
-    page.get_by_role("button", name="Next question").click()
+    page.goto(f"{base_url}/practice?set=pairing-roots")
     expect(
         page.get_by_text("Before you solve this, how are you thinking about it?")
     ).to_be_visible()
@@ -286,18 +286,163 @@ def test_hard_question_asks_how_you_are_thinking_and_replies(page: Page, base_ur
 
 
 def test_progress_survives_a_reload_in_the_middle_of_a_question(page: Page, base_url: str) -> None:
-    page.goto(f"{base_url}/practice?set=patterns")
+    page.goto(f"{base_url}/practice?set=prime-factors")
     page.get_by_role("button", name="Give me a hint (1 of 2)").click()
     expect(page.get_by_text("Hint used")).to_be_visible()
     page.reload()
     expect(page.get_by_text("Hint used")).to_be_visible()
-    page.get_by_role("radio").nth(0).check()
+    page.locator('input[value="a"]').check()
     page.get_by_role("button", name="Check my answer").click()
     expect(page.get_by_text("Take another look.")).to_be_visible()
     page.reload()
-    page.locator('input[value="c"]').check()
+    page.locator('input[value="b"]').check()
     page.get_by_role("button", name="Check my answer").click()
     expect(page.get_by_text("Correct.")).to_be_visible()
     attempts = page.evaluate("JSON.parse(localStorage.getItem('slj.progress.v1')).attempts")
     assert [a["attempt_no"] for a in attempts] == [1, 2]  # numbering continues after the reload
     assert attempts[1]["hints_used"] == 1 and attempts[0]["response"] == "a"
+
+
+# ---- the learning path and every lesson's picture ------------------------------------------------
+def test_learning_path_lists_lessons_and_hides_lessons_that_are_not_built(
+    page: Page, base_url: str
+) -> None:
+    page.goto(f"{base_url}/learn")
+    expect(page.get_by_role("heading", name="Square roots: undoing a square")).to_be_visible()
+    expect(
+        page.get_by_role("heading", name="Prime numbers and prime factorisation")
+    ).to_be_visible()
+    expect(page.get_by_text("Coming in a later update").first).to_be_visible()
+    page.get_by_role("link", name="Start").first.click()
+    expect(page).to_have_url(f"{base_url}/lesson/squares")
+
+
+def test_wrong_answer_in_practice_points_back_to_the_lesson(page: Page, base_url: str) -> None:
+    page.goto(f"{base_url}/practice?set=pairing-roots")
+    page.get_by_label("Your answer").fill("1568")
+    page.get_by_role("button", name="Check my answer").click()
+    page.get_by_role("link", name="Review the lesson").click()
+    expect(page).to_have_url(f"{base_url}/lesson/pairing-roots")
+
+
+def _walk(
+    page: Page, base_url: str, lesson: str, *, explore, predict: str, interact, apply: str
+) -> None:  # type: ignore[no-untyped-def]
+    page.goto(f"{base_url}/lesson/{lesson}")
+    page.evaluate("localStorage.clear()")
+    page.reload()
+    nxt = page.get_by_role("button", name="Next step")
+    expect(nxt).to_be_disabled()
+    explore(page)
+    expect(nxt).to_be_enabled()
+    nxt.click()
+    page.locator(f'input[value="{predict}"]').check()
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Why it works")).to_be_visible()
+    nxt.click()
+    expect(nxt).to_be_disabled()
+    interact(page)
+    expect(nxt).to_be_enabled()
+    nxt.click()
+    # The Explain step teaches: several blocks, with at least one worked example and a shortcut.
+    expect(page.locator(".theory-block").first).to_be_visible()
+    assert page.locator(".theory-block").count() >= 4
+    assert page.locator(".illus svg").count() >= 1
+    expect(page.get_by_text("Shortcut").first).to_be_visible()
+    nxt.click()
+    page.get_by_label("Your answer").fill(apply)
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Correct.")).to_be_visible()
+    nxt.click()
+    page.get_by_label("I mostly get it").check()
+    page.get_by_role("button", name="Finish").click()
+    expect(page.get_by_text("Lesson complete")).to_be_visible()
+
+
+def test_square_roots_lesson(page: Page, base_url: str) -> None:
+    def explore(p: Page) -> None:
+        p.get_by_role("button", name="Make the side one longer").click()
+
+    def interact(p: Page) -> None:
+        for tiles, steps in (("16 tiles", 1), ("25 tiles", 1), ("50 tiles", 2)):
+            p.get_by_role("button", name=tiles, exact=True).click()
+            for _ in range(steps):
+                p.get_by_role("button", name="Make the side one longer").click()
+        expect(p.get_by_text("✓ Tried 50 tiles")).to_be_visible()
+
+    _walk(
+        page, base_url, "square-roots", explore=explore, predict="b", interact=interact, apply="14"
+    )
+
+
+def test_prime_factorisation_lesson_and_factor_tree(page: Page, base_url: str) -> None:
+    def build(p: Page) -> None:
+        for _ in range(8):
+            if p.locator(".readout--line").is_visible():
+                break
+            p.get_by_role("button", name="Show me the next split").click()
+
+    def explore(p: Page) -> None:
+        build(p)
+        expect(p.locator(".readout--line")).to_have_text("36 = 2 × 2 × 3 × 3 = 2² × 3²")
+
+    def interact(p: Page) -> None:
+        build(p)
+        p.get_by_role("group", name="Number to factorise").get_by_role("button", name="84").click()
+        build(p)
+        expect(p.locator(".readout--line")).to_have_text("84 = 2 × 2 × 3 × 7 = 2² × 3 × 7")
+
+    _walk(
+        page, base_url, "prime-factors", explore=explore, predict="c", interact=interact, apply="6"
+    )
+
+
+def test_pairing_lesson_pairs_tiles_by_hand_and_finds_the_root(page: Page, base_url: str) -> None:
+    page.goto(f"{base_url}/lesson/pairing-roots")
+    tiles = page.locator(".pair-tile")
+    # Tapping two different primes explains why they cannot pair.
+    two = page.get_by_role("button", name="2, not paired").first
+    three = page.get_by_role("button", name="3, not paired").first
+    two.click()
+    three.click()
+    expect(page.get_by_text("2 and 3 are different, so they cannot be a pair.")).to_be_visible()
+    page.get_by_role("button", name="Pair them for me").click()
+    page.get_by_role("button", name="Take one from each pair").click()
+    expect(page.locator(".readout--line")).to_have_text("√324 = 2 × 3 × 3 = 18")
+    assert tiles.count() == 6
+
+    def explore(p: Page) -> None:
+        p.get_by_role("button", name="Pair them for me").click()
+
+    def interact(p: Page) -> None:
+        for number in ("324", "256"):
+            p.get_by_role("group", name="Number to take the root of").get_by_role(
+                "button", name=number
+            ).click()
+            p.get_by_role("button", name="Pair them for me").click()
+            p.get_by_role("button", name="Take one from each pair").click()
+
+    _walk(
+        page, base_url, "pairing-roots", explore=explore, predict="b", interact=interact, apply="42"
+    )
+
+
+def test_perfect_square_lesson_multiply_and_divide(page: Page, base_url: str) -> None:
+    def explore(p: Page) -> None:
+        p.get_by_role("button", name="× 3", exact=True).click()
+        expect(p.get_by_text("144 is a perfect square: √144 = 12")).to_be_visible()
+
+    def interact(p: Page) -> None:
+        p.get_by_role("group", name="Starting number").get_by_role("button", name="252").click()
+        p.get_by_role("button", name="÷ 7", exact=True).click()
+        expect(p.get_by_text("36 is a perfect square")).to_be_visible()
+
+    _walk(
+        page,
+        base_url,
+        "perfect-square-fix",
+        explore=explore,
+        predict="b",
+        interact=interact,
+        apply="5",
+    )

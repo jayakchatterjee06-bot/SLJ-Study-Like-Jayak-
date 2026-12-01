@@ -11,21 +11,21 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.features.curriculum.models import LOOP_STAGES
 
 Stage = Literal["explore", "predict", "interact", "explain", "apply", "reflect"]
-EvidenceKey = Literal["model_touched", "prediction_submitted", "contrast_viewed", "apply_resolved"]
+EvidenceKey = Literal["model_touched", "prediction_submitted", "interact_done", "apply_resolved"]
 
 # Evidence needed to leave a stage going forward. None means the stage can be left freely.
 GATES: dict[str, EvidenceKey | None] = {
     "explore": "model_touched",
     "predict": "prediction_submitted",
-    "interact": "contrast_viewed",
+    "interact": "interact_done",
     "explain": None,
     "apply": "apply_resolved",
     "reflect": None,
 }
 GATE_HINTS: dict[str, str] = {
-    "explore": "Change the square to continue.",
+    "explore": "Try the model to continue.",
     "predict": "Make a prediction to continue.",
-    "interact": "Compare 12² with 12 × 2 to continue.",
+    "interact": "Finish the activity to continue.",
     "apply": "Try the question to continue. Hints are there if you need them.",
 }
 

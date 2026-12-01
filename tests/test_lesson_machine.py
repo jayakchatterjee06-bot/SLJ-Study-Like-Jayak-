@@ -23,7 +23,7 @@ def test_cannot_leave_a_stage_without_its_evidence() -> None:
 def test_full_loop_in_order_then_complete() -> None:
     state = LessonState()
     seen = [state.stage]
-    for key in ("model_touched", "prediction_submitted", "contrast_viewed", None,
+    for key in ("model_touched", "prediction_submitted", "interact_done", None,
                 "apply_resolved", None):  # fmt: skip
         if key:
             state = evidence(state, key)

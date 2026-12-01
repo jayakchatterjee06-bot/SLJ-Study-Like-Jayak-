@@ -275,3 +275,68 @@ summary { display: flex; align-items: center; min-height: var(--touch-target); c
   .model-card .small { display: none; }
 }
 [data-present="true"] .sticky-bar, [data-present="true"] .stepper { top: var(--header-h, 4.25rem); }
+
+/* ---- Lessons: teaching blocks, illustrations, path ---- */
+.theory { margin-top: var(--space-3); }
+.theory-block { background: var(--surface); border: var(--panel-border-width) solid var(--border); border-radius: var(--radius-card); padding: var(--space-4); }
+.theory-block h3 { font-family: var(--font-serif); font-weight: 500; font-size: calc(var(--font-size-body) * 1.1); margin: 0 0 var(--space-2); }
+.theory-block p { max-width: none; }
+.theory-block--example { border-left: 4px solid var(--primary); }
+.theory-block--shortcut { background: var(--tutor-soft); border-color: var(--tutor-line); }
+.theory-block--warning { background: var(--retry-soft); border-color: var(--retry); }
+.theory-block--warning .eyebrow { color: var(--retry-text); }
+.steps { margin: var(--space-2) 0 0; padding-left: 1.4rem; display: grid; gap: var(--space-1); }
+.illus { margin: var(--space-3) 0 0; }
+.illus-svg { width: 100%; max-width: 16rem; height: auto; display: block; }
+.illus-svg--wide { max-width: 100%; }
+.illus .tree-svg { max-width: 28rem; }
+.tile--a { fill: var(--diagram-geometry-fill); stroke: var(--diagram-geometry-outline); }
+.tile--b { fill: var(--diagram-number-fill); stroke: var(--diagram-number-outline); }
+
+.tree-svg { width: 100%; height: auto; max-height: 22rem; display: block; margin: 0 auto; }
+.tree-line { stroke: var(--diagram-number-outline); stroke-width: var(--diagram-stroke-width); }
+.tree-node circle { fill: var(--surface); stroke: var(--diagram-number-outline); stroke-width: var(--diagram-stroke-width); }
+.tree-node text { fill: var(--text); font-size: 15px; font-weight: 600; font-family: var(--font-sans); }
+.tree-node--prime circle { fill: var(--diagram-geometry-fill); stroke: var(--diagram-geometry-outline); }
+.tree-node--pick { cursor: pointer; }
+.tree-node--pick circle { stroke: var(--primary); stroke-width: 3px; }
+.tree-node--selected circle { fill: var(--primary-soft); stroke: var(--primary); stroke-width: 4px; }
+[data-present="true"] .tree-node text { font-size: 19px; }
+.tree-holder { padding: var(--space-3); }
+
+.pair-board { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; padding: var(--space-3); min-height: 5rem; }
+.pair-tile { display: inline-grid; place-items: center; min-width: var(--touch-target); min-height: var(--touch-target); padding: 0 var(--space-3); font: inherit; font-weight: 600; font-size: calc(var(--font-size-body) * 1.15); color: var(--text); background: var(--surface); border: 2px solid var(--border-control); border-radius: var(--radius-control); cursor: pointer; }
+span.pair-tile { cursor: default; }
+.pair-tile--selected { background: var(--primary-soft); border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+.pair-tile--paired { border-style: solid; }
+.pair-tile--g0 { background: var(--diagram-geometry-fill); border-color: var(--diagram-geometry-outline); }
+.pair-tile--g1 { background: var(--diagram-number-fill); border-color: var(--diagram-number-outline); }
+.pair-tile--g2 { background: var(--diagram-data-fill); border-color: var(--diagram-data-outline); }
+.pair-tile--g3 { background: var(--diagram-algebra-fill); border-color: var(--diagram-algebra-outline); }
+[data-present="true"] .pair-tile--paired { color: var(--on-primary); }
+.pair-tile--alone { border-style: dashed; border-color: var(--diagram-highlight-outline); background: var(--retry-soft); }
+.pair-box { fill: none; stroke: var(--diagram-geometry-outline); stroke-width: var(--diagram-stroke-width); }
+.pair-box--alone { stroke: var(--diagram-highlight-outline); stroke-dasharray: 5 4; }
+.pair-dot { fill: var(--diagram-geometry-fill); stroke: var(--diagram-geometry-outline); stroke-width: var(--diagram-stroke-width); }
+.pair-text { fill: var(--text); font-size: 16px; font-weight: 600; font-family: var(--font-sans); }
+
+.chip[aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); font-weight: 500; }
+.chip[disabled] { opacity: 0.45; cursor: not-allowed; }
+.readout--line { display: block; margin-top: var(--space-3); }
+.checklist { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: var(--space-1); }
+.interact-slot:empty { display: none; }
+
+.path { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.path-item { display: grid; grid-template-columns: 2.75rem 1fr; gap: var(--space-4); background: var(--surface); border: var(--panel-border-width) solid var(--border); border-radius: var(--radius-card); padding: var(--space-5); box-shadow: var(--shadow-raised); }
+.path-item h2 { margin: 0; }
+.path-item--planned { box-shadow: none; background: transparent; border-style: dashed; }
+.path-mark { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; border: 2px solid var(--border-control); font-weight: 600; }
+.path-item--done .path-mark { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.path-item--started .path-mark { border-color: var(--primary); color: var(--primary); }
+.review-link { margin-top: var(--space-3); }
+
+/* Keep the picture in view while reading a long explanation; keep scroll targets clear of the sticky bars. */
+#stage-panel { scroll-margin-top: calc(var(--header-h, 4.25rem) + 4.5rem); }
+@media (min-width: 1024px) and (min-height: 760px) {
+  .model-card { position: sticky; top: calc(var(--header-h, 4.25rem) + 4.5rem); align-self: start; max-height: calc(100vh - var(--header-h, 4.25rem) - 5.5rem); overflow-y: auto; }
+}

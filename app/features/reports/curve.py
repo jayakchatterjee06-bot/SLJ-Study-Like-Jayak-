@@ -50,7 +50,7 @@ def build_curve(attempts: list[Attempt]) -> list[dict[str, Any]]:
                 "accuracy": round(sum(1 for a in first if a.correct) / len(first), 3),
                 # Hints used on each question, counting hints taken after a wrong first try.
                 "hints": sum(max(a.hints_used for a in v) for v in per_item.values()),
-                "topic": "Square numbers",
+                "topic": "Squares and roots",
                 "group": first[0].group,
             }
         )
@@ -109,7 +109,9 @@ def build_report(
         if int(last["hints"]) < int(previous["hints"]):
             improved.append("You used fewer hints than last time.")
     if float(last["accuracy"]) >= STEADY_LEVEL and not tag:
-        next_steps.append("Square numbers looks solid. More topics come in later versions.")
+        next_steps.append(
+            "Squares and square roots look solid. More topics come in later versions."
+        )
     elif not tag:
         next_steps.append(
             "Practise again after a break, starting with questions where you used hints."

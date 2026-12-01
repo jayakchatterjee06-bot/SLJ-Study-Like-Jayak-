@@ -16,7 +16,9 @@ def raw() -> dict[str, Any]:
 
 def test_sample_content_loads_and_has_the_full_learning_loop() -> None:
     concept = get_square_numbers().concept
-    assert tuple(s.id for s in concept.stages) == LOOP_STAGES
+    assert len(concept.lessons) >= 5
+    for lesson in concept.lessons:
+        assert tuple(s.id for s in lesson.stages) == LOOP_STAGES
     assert concept.author_status == "draft"  # not yet teacher-reviewed
     assert sum(1 for i in concept.items if i.role == "practice") >= 4
 
@@ -35,10 +37,15 @@ def test_every_item_has_staged_hints_and_hints_do_not_state_the_answer() -> None
         (lambda d: d["concept"].update(objectives=["only one"]), "objectives"),
         (lambda d: d["concept"].update(prerequisites=[]), "prerequisites"),
         (lambda d: d["concept"].update(misconceptions=[]), "misconceptions"),
-        (lambda d: d["concept"].update(stages=d["concept"]["stages"][:-1]), "stages must follow"),
+        (
+            lambda d: d["concept"]["lessons"][0].update(
+                stages=d["concept"]["lessons"][0]["stages"][:-1]
+            ),
+            "stages must follow",
+        ),
         (lambda d: d["concept"]["items"][2].update(hints=["only one hint"]), "hints"),
         (lambda d: d["concept"]["items"][2].pop("answer"), "needs an answer"),
-        (lambda d: d["concept"]["items"][1].update(role="practice"), "exactly one"),
+        (lambda d: d["concept"]["items"][1].update(role="practice"), "must be a lesson_apply"),
         (
             lambda d: d["concept"]["items"][2]["misconceptions"][0].update(tag="unknown_tag"),
             "undeclared misconceptions",
@@ -68,7 +75,8 @@ def test_every_authored_arithmetic_check_is_true() -> None:
     concept = get_square_numbers().concept
     expressions = [e for item in concept.items for e in item.check]
     expressions += [e for note in concept.notes for e in note.check]
-    assert len(expressions) > 60
+    expressions += [e for lesson in concept.lessons for e in lesson.check]
+    assert len(expressions) > 150
     wrong = [e for e in expressions if not _holds(e)]
     assert wrong == []
 
@@ -87,7 +95,7 @@ def test_every_item_explains_itself_and_hard_items_ask_how_the_learner_thinks() 
     for item in concept.items:
         assert len(item.idea) > 40 and len(item.intuition) > 80, item.id
     thinking = [i for i in concept.items if i.thinking]
-    assert 3 <= len(thinking) <= 6
+    assert 3 <= len(thinking) <= 8
     assert all(i.difficulty == 3 for i in thinking)
     for item in thinking:
         assert item.thinking is not None
@@ -99,3 +107,30 @@ def test_notes_cover_the_negative_number_questions_learners_ask() -> None:
     notes = {n.id: n for n in get_square_numbers().concept.notes}
     assert "(−1) × (−1) = 1" in notes["neg-times-neg"].text
     assert "(−5)² = (−5) × (−5) = 25" in notes["square-of-negative"].text
+
+
+def test_every_lesson_teaches_before_it_asks() -> None:
+    concept = get_square_numbers().concept
+    built = {lesson.id for lesson in concept.lessons}
+    planned = {p.id for p in concept.planned_lessons}
+    for lesson in concept.lessons:
+        explain = next(st for st in lesson.stages if st.id == "explain")
+        kinds = {b.kind for b in explain.theory}
+        assert len(explain.theory) >= 4, lesson.id
+        assert "example" in kinds or lesson.id == "squares", lesson.id
+        assert any(b.illustration for b in explain.theory), f"{lesson.id} needs a picture"
+        assert any(b.kind == "shortcut" for b in explain.theory), f"{lesson.id} needs a shortcut"
+    for item in concept.items:
+        assert item.group in built | planned
+    # Questions from lessons that are not built yet are never offered.
+    from app.features.practice.service import set_list
+
+    offered = {s["id"] for s in set_list(concept)}
+    assert offered == built and not offered & planned
+
+
+def test_lesson_order_respects_prerequisites() -> None:
+    seen: list[str] = []
+    for lesson in get_square_numbers().concept.lessons:
+        assert all(p in seen for p in lesson.prerequisites), lesson.id
+        seen.append(lesson.id)

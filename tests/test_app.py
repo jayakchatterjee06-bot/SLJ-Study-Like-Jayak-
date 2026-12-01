@@ -8,7 +8,15 @@ from app.main import app
 
 client = TestClient(app)
 STATIC = Path(__file__).resolve().parents[1] / "app" / "web" / "static"
-PAGES = ["/", "/lesson", "/practice", "/progress", "/components"]
+PAGES = [
+    "/",
+    "/learn",
+    "/lesson/squares",
+    "/lesson/prime-factors",
+    "/practice",
+    "/progress",
+    "/components",
+]
 
 
 def test_health_reports_ok_without_leaking_key() -> None:
@@ -29,7 +37,8 @@ def test_pages_render_with_shell_landmarks(path: str) -> None:
 
 
 def test_nav_marks_the_current_page() -> None:
-    assert 'href="/lesson" aria-current="page"' in client.get("/lesson").text
+    assert 'href="/learn" aria-current="page"' in client.get("/learn").text
+    assert 'href="/learn" aria-current="page"' in client.get("/lesson/squares").text
 
 
 def test_no_raw_colours_outside_the_token_file() -> None:

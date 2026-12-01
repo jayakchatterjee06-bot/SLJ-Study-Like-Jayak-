@@ -18,7 +18,7 @@
     <a class="brand" href="/">SLJ <small>Study Like Jayak</small></a>
     <nav class="site-nav" aria-label="Main">
       <ul>
-        {% for key, label, href in [("home","Home","/"),("lesson","Lesson","/lesson"),("practice","Practice","/practice"),("progress","Progress","/progress")] %}
+        {% for key, label, href in [("home","Home","/"),("learn","Learn","/learn"),("practice","Practice","/practice"),("progress","Progress","/progress")] %}
         <li><a href="{{ href }}"{% if nav == key %} aria-current="page"{% endif %}>{{ label }}</a></li>
         {% endfor %}
       </ul>

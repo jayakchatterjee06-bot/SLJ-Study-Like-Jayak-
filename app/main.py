@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
-from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -19,13 +19,16 @@ app.mount("/static", StaticFiles(directory=WEB_DIR / "static"), name="static")
 templates = Jinja2Templates(directory=WEB_DIR / "templates")
 
 
-def _page(request: Request, template: str, nav: str) -> HTMLResponse:
+def _page(
+    request: Request, template: str, nav: str, extra: dict[str, object] | None = None
+) -> HTMLResponse:
     pack = get_square_numbers()
     context = {
         "nav": nav,
         "pack": pack,
         "concept": pack.concept,
         "practice_count": sum(1 for i in pack.concept.items if i.role == "practice"),
+        **(extra or {}),
     }
     return templates.TemplateResponse(request, template, context)
 
@@ -35,9 +38,21 @@ def home(request: Request) -> HTMLResponse:
     return _page(request, "home.html", "home")
 
 
-@app.get("/lesson", response_class=HTMLResponse)
-def lesson(request: Request) -> HTMLResponse:
-    return _page(request, "lesson.html", "lesson")
+@app.get("/learn", response_class=HTMLResponse)
+def learn(request: Request) -> HTMLResponse:
+    return _page(request, "learn.html", "learn")
+
+
+@app.get("/lesson")
+def lesson_redirect() -> RedirectResponse:
+    return RedirectResponse("/learn")
+
+
+@app.get("/lesson/{lesson_id}", response_class=HTMLResponse)
+def lesson(request: Request, lesson_id: str) -> HTMLResponse:
+    if get_square_numbers().concept.lesson(lesson_id) is None:
+        raise HTTPException(404, "unknown lesson")
+    return _page(request, "lesson.html", "learn", {"lesson_id": lesson_id})
 
 
 @app.get("/practice", response_class=HTMLResponse)

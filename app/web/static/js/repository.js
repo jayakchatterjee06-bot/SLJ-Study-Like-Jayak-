@@ -1,15 +1,15 @@
 // ProgressRepository: where learner progress lives. MVP1 keeps it in this browser's local
 // storage, with no sign-in and no personal data. A database-backed version can replace this
 // class later without touching the screens. Interface: data, save(), addAttempt(a),
-// recentAttempts(n), itemState(key), saveItemState(key, state), practiceSet(id), reset(),
+// recentAttempts(n), lessonData(id), itemState(key), saveItemState(key, state), practiceSet(id), reset(),
 // persistent.
 const KEY = "slj.progress.v1";
 
 function fresh() {
   return {
-    version: 2,
+    version: 3,
     attempts: [],
-    lesson: { state: null, explanation: "", reflection: null },
+    lessons: {}, // per lesson: state, explanation, reflection
     practice: { sets: {} },
     items: {}, // per question: attempts, hints, resolution (survives a reload mid-question)
   };
@@ -23,7 +23,17 @@ function migrate(data) {
     base.practice = { sets: old.sessionId ? { warmup: { sessionId: old.sessionId, index: old.index ?? 0, done: !!old.done } } : {} };
   }
   base.items = base.items ?? {};
-  base.version = 2;
+  base.lessons = base.lessons ?? {};
+  if (base.lesson && !base.lessons.squares) {
+    // Version 2 had a single lesson (squares). Keep its place and map the old evidence name.
+    const old = base.lesson;
+    if (old.state) old.state.evidence = (old.state.evidence ?? []).map((e) => (e === "contrast_viewed" ? "interact_done" : e));
+    base.lessons.squares = old;
+  }
+  delete base.lesson;
+  // Practice sets are now one per lesson; sets from earlier versions no longer match.
+  for (const key of Object.keys(base.practice.sets)) if (["warmup", "patterns", "roots"].includes(key)) delete base.practice.sets[key];
+  base.version = 3;
   return base;
 }
 
@@ -69,6 +79,11 @@ class LocalStorageProgressRepository {
   saveItemState(key, state) {
     this.data.items[key] = state;
     this.save();
+  }
+
+  lessonData(id) {
+    if (!this.data.lessons[id]) this.data.lessons[id] = { state: null, explanation: "", reflection: null };
+    return this.data.lessons[id];
   }
 
   practiceSet(id) {

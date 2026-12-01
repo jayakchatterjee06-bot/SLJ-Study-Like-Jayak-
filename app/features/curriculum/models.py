@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 from decimal import Decimal
-from typing import Literal, Self
+from typing import Any, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -90,7 +90,7 @@ class Note(_Strict):
 class AssessmentItem(_Strict):
     id: str
     role: ItemRole
-    group: Literal["lesson", "warmup", "patterns", "roots"] = "lesson"
+    group: str  # id of the lesson that teaches this item (built or planned)
     type: Literal["numeric", "multiple_choice"]
     prompt: str
     difficulty: int = Field(ge=1, le=3)
@@ -150,11 +150,74 @@ def _numbers_in(text: str) -> set[str]:
     return set(re.findall(r"(?<![\d.])\d+(?:\.\d+)?(?!\d)(?!\.\d)", text))
 
 
-class LessonStage(_Strict):
+class Illustration(_Strict):
+    """A picture drawn by the app from a few numbers (so it can never disagree with the text)."""
+
+    type: Literal["square_tiles", "odd_sum", "factor_tree", "pairs", "number_line"]
+    n: int = Field(ge=1, le=100000)
+    caption: str
+
+
+class TheoryBlock(_Strict):
+    """One piece of teaching in the Explain step: a short text, a worked example, a shortcut..."""
+
+    kind: Literal["text", "example", "shortcut", "warning"]
+    title: str
+    text: str = ""
+    steps: list[str] = Field(default_factory=list)
+    illustration: Illustration | None = None
+
+
+class StageContent(_Strict):
     id: Literal["explore", "predict", "interact", "explain", "apply", "reflect"]
     title: str
     instruction: str
     detail: str = ""
+    theory: list[TheoryBlock] = Field(default_factory=list)
+
+
+InteractiveType = Literal[
+    "square_grid", "root_tiles", "factor_tree", "pairing_board", "make_square"
+]
+
+
+class Lesson(_Strict):
+    """One micro-lesson following Explore, Predict, Interact, Explain, Apply, Reflect."""
+
+    id: str
+    title: str
+    summary: str
+    prerequisites: list[str] = Field(default_factory=list)
+    objectives: list[str] = Field(min_length=2)
+    interactive: InteractiveType
+    interactive_config: dict[str, Any] = Field(default_factory=dict)
+    estimated_minutes: int = Field(ge=3, le=30)
+    stages: list[StageContent]
+    predict_item: str
+    apply_item: str
+    check: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _check_stages(self) -> Self:
+        if tuple(stage.id for stage in self.stages) != LOOP_STAGES:
+            raise ValueError(
+                f"lesson {self.id!r}: stages must follow Explore, Predict, Interact, Explain, "
+                "Apply, Reflect"
+            )
+        explain = next(stage for stage in self.stages if stage.id == "explain")
+        if len(explain.theory) < 3:
+            raise ValueError(
+                f"lesson {self.id!r}: the Explain step needs at least 3 teaching blocks"
+            )
+        return self
+
+
+class PlannedLesson(_Strict):
+    """A lesson that is not built yet. Questions that need it stay hidden until it exists."""
+
+    id: str
+    title: str
+    summary: str
 
 
 class Concept(_Strict):
@@ -170,35 +233,63 @@ class Concept(_Strict):
     author_status: Literal["draft", "reviewed"]
     ncert_reference: str
     items: list[AssessmentItem]
-    stages: list[LessonStage]
+    lessons: list[Lesson] = Field(min_length=1)
+    planned_lessons: list[PlannedLesson] = Field(default_factory=list)
     notes: list[Note] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _check_concept(self) -> Self:
-        if tuple(stage.id for stage in self.stages) != LOOP_STAGES:
-            raise ValueError(
-                "stages must follow Explore, Predict, Interact, Explain, Apply, Reflect"
-            )
-        roles = [item.role for item in self.items]
-        if roles.count("lesson_predict") != 1 or roles.count("lesson_apply") != 1:
-            raise ValueError("need exactly one predict item and one transfer (apply) item")
-        if roles.count("practice") < 4:
-            raise ValueError("need at least 4 practice items")
         ids = [item.id for item in self.items]
         if len(set(ids)) != len(ids):
             raise ValueError("item ids must be unique")
-        known = {m.id for m in self.misconceptions}
+        lesson_ids = [lesson.id for lesson in self.lessons]
+        planned_ids = [lesson.id for lesson in self.planned_lessons]
+        if len(set(lesson_ids + planned_ids)) != len(lesson_ids) + len(planned_ids):
+            raise ValueError("lesson ids must be unique")
+        by_id = {item.id: item for item in self.items}
+        for lesson in self.lessons:
+            for earlier in lesson.prerequisites:
+                if earlier not in lesson_ids[: lesson_ids.index(lesson.id)]:
+                    raise ValueError(
+                        f"lesson {lesson.id!r}: prerequisite {earlier!r} must come earlier"
+                    )
+            for key, role in (
+                (lesson.predict_item, "lesson_predict"),
+                (lesson.apply_item, "lesson_apply"),
+            ):
+                item = by_id.get(key)
+                if item is None or item.role != role or item.group != lesson.id:
+                    raise ValueError(
+                        f"lesson {lesson.id!r}: {key!r} must be a {role} item of this lesson"
+                    )
+            if not any(i.role == "practice" and i.group == lesson.id for i in self.items):
+                if lesson.id not in {"squares"}:
+                    raise ValueError(f"lesson {lesson.id!r} has no practice questions")
+        known = set(lesson_ids) | set(planned_ids)
+        practice_per_lesson = {i.group for i in self.items if i.role == "practice"}
+        for item in self.items:
+            if item.group not in known:
+                raise ValueError(f"item {item.id!r} belongs to unknown lesson {item.group!r}")
+            if item.role != "practice" and item.group not in lesson_ids:
+                raise ValueError(f"item {item.id!r}: lesson items must belong to a built lesson")
+        if sum(1 for i in self.items if i.role == "practice") < 4:
+            raise ValueError("need at least 4 practice items")
+        del practice_per_lesson
+        declared = {m.id for m in self.misconceptions}
         for item in self.items:
             tags = [r.tag for r in item.misconceptions] + [
                 o.misconception_tag for o in item.options if o.misconception_tag
             ]
-            unknown = set(tags) - known
+            unknown = set(tags) - declared
             if unknown:
                 raise ValueError(f"item {item.id!r} uses undeclared misconceptions {unknown}")
         return self
 
     def item(self, item_id: str) -> AssessmentItem | None:
         return next((i for i in self.items if i.id == item_id), None)
+
+    def lesson(self, lesson_id: str) -> Lesson | None:
+        return next((lesson for lesson in self.lessons if lesson.id == lesson_id), None)
 
 
 class ContentPack(_Strict):

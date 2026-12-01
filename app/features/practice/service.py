@@ -2,29 +2,25 @@
 
 from typing import Any
 
-from app.features.curriculum.models import AssessmentItem
+from app.features.curriculum.models import AssessmentItem, Concept
 from app.features.practice.checker import check_answer
 
-SETS: dict[str, tuple[str, str]] = {
-    "warmup": ("Warm-up", "Squares as tiles: the basics, with a mix of question types."),
-    "patterns": ("Squares and patterns", "Units digits, gaps between squares and handy shortcuts."),
-    "roots": (
-        "Square roots",
-        "Prime factors, perfect squares and finding roots. Harder, Class 8 level.",
-    ),
-}
 
-
-def set_list(items: list[AssessmentItem]) -> list[dict[str, Any]]:
-    return [
-        {
-            "id": key,
-            "title": title,
-            "description": description,
-            "count": sum(1 for i in items if i.role == "practice" and i.group == key),
-        }
-        for key, (title, description) in SETS.items()
-    ]
+def set_list(concept: Concept) -> list[dict[str, Any]]:
+    """One practice set per built lesson. Questions for lessons not built yet stay hidden."""
+    sets = []
+    for lesson in concept.lessons:
+        count = sum(1 for i in concept.items if i.role == "practice" and i.group == lesson.id)
+        if count:
+            sets.append(
+                {
+                    "id": lesson.id,
+                    "title": lesson.title,
+                    "description": lesson.summary,
+                    "count": count,
+                }
+            )
+    return sets
 
 
 def public_item(item: AssessmentItem) -> dict[str, Any]:
@@ -45,6 +41,7 @@ def public_item(item: AssessmentItem) -> dict[str, Any]:
         "options": [{"id": o.id, "text": o.text} for o in item.options],
         "hint_count": len(item.hints),
         "group": item.group,
+        "lesson_id": item.group,
         "thinking": thinking,
     }
 

@@ -8,15 +8,15 @@ client = TestClient(app)
 
 
 def test_public_practice_items_never_expose_answers_hints_or_solutions() -> None:
-    body = client.get("/api/practice/items?group=warmup").json()
+    body = client.get("/api/practice/items?group=squares").json()
     text = json.dumps(body)
-    assert len(body["items"]) == 8
+    assert len(body["items"]) == 6
     for forbidden in ("answer", "solution", "hints", "misconception", "correct_option", "feedback"):
         assert forbidden not in text.replace("hint_count", "")
 
 
 def test_lesson_endpoint_hides_answers_too() -> None:
-    body = client.get("/api/lesson").json()
+    body = client.get("/api/lessons/squares").json()
     assert [s["id"] for s in body["stages"]][0] == "explore"
     assert "correct_option" not in json.dumps(body)
 
@@ -41,16 +41,16 @@ def test_check_hint_and_solution_flow() -> None:
 
 
 def test_lesson_transition_enforces_the_gate() -> None:
-    state = client.get("/api/lesson").json()["state"]["state"]
+    state = client.get("/api/lessons/squares").json()["state"]["state"]
     blocked = client.post(
-        "/api/lesson/transition", json={"state": state, "event": {"type": "next"}}
+        "/api/lessons/transition", json={"state": state, "event": {"type": "next"}}
     )
     assert blocked.status_code == 409
     ev = {"type": "evidence", "key": "model_touched"}
-    state = client.post("/api/lesson/transition", json={"state": state, "event": ev}).json()[
+    state = client.post("/api/lessons/transition", json={"state": state, "event": ev}).json()[
         "state"
     ]
-    moved = client.post("/api/lesson/transition", json={"state": state, "event": {"type": "next"}})
+    moved = client.post("/api/lessons/transition", json={"state": state, "event": {"type": "next"}})
     assert moved.json()["state"]["stage"] == "predict"
 
 
@@ -83,10 +83,19 @@ def test_report_endpoint() -> None:
 
 def test_practice_sets_and_class8_questions() -> None:
     sets = {s["id"]: s["count"] for s in client.get("/api/practice/sets").json()["sets"]}
-    assert sets == {"warmup": 8, "patterns": 6, "roots": 9}
+    assert sets == {
+        "squares": 6,
+        "square-roots": 7,
+        "prime-factors": 4,
+        "pairing-roots": 5,
+        "perfect-square-fix": 5,
+    }
     assert client.get("/api/practice/items?group=nope").status_code == 404
-    roots = client.get("/api/practice/items?group=roots").json()["items"]
-    thinking = [i for i in roots if i["thinking"]]
+    assert (
+        client.get("/api/practice/items?group=patterns-shortcuts").status_code == 200
+    )  # hidden from the set list
+    pairing = client.get("/api/practice/items?group=pairing-roots").json()["items"]
+    thinking = [i for i in pairing if i["thinking"]]
     assert thinking, "hard questions carry the 'how are you thinking' prompt"
     # Verdicts and replies must not be sent before the learner chooses.
     assert "verdict" not in json.dumps(thinking) and "response" not in json.dumps(thinking)
@@ -142,3 +151,29 @@ def test_tutor_explains_negative_numbers_from_the_notes() -> None:
         json={"message": "how do I imagine -1 x -1", "screen": "practice", "item_id": "sq-p1"},
     ).json()
     assert body["scope"] == "in_scope" and "(−1) × (−1) = 1" in body["reply"]
+
+
+def test_lessons_endpoint_lists_built_and_planned_lessons() -> None:
+    body = client.get("/api/lessons").json()
+    assert [item["id"] for item in body["lessons"]] == [
+        "squares",
+        "square-roots",
+        "prime-factors",
+        "pairing-roots",
+        "perfect-square-fix",
+    ]
+    assert {p["id"] for p in body["planned"]} >= {
+        "estimating-roots",
+        "story-sums",
+        "patterns-shortcuts",
+    }
+    assert any(p["questions_waiting"] for p in body["planned"])
+    assert client.get("/api/lessons/nope").status_code == 404
+
+
+def test_every_lesson_endpoint_hides_answers() -> None:
+    for lesson in client.get("/api/lessons").json()["lessons"]:
+        body = client.get(f"/api/lessons/{lesson['id']}").json()
+        text = json.dumps(body)
+        assert "correct_option" not in text and '"answer"' not in text
+        assert body["interactive"] and len(body["stages"]) == 6

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Learn{% endblock %}
+{% block content %}
+<div class="page-header">
+  <p class="muted small">{{ pack.curriculum.board }} · Class {{ pack.grade.id }} · {{ pack.subject|capitalize }}</p>
+  <h1>{{ concept.title }}</h1>
+  <p class="muted">Short lessons, each with a picture you can play with. Do them in order, or jump to what you need.</p>
+</div>
+<section id="path-root" aria-label="Lessons in this chapter"></section>
+<script type="module" src="{{ url_for('static', path='js/learn.js') }}"></script>
+{% endblock %}

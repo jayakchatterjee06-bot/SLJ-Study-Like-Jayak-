@@ -1,27 +1,33 @@
-// Lesson screen: Explore, Predict, Interact, Explain, Apply, Reflect. Stage rules live on the
-// server (state machine); this file only draws the current stage and reports evidence.
+// Lesson screen for any lesson: Explore, Predict, Interact, Explain, Apply, Reflect.
+// Stage rules live on the server (state machine); this file draws the current stage, shows the
+// teaching blocks, and reports evidence. The picture comes from the lesson's interactive.
 import { api } from "./api.js";
+import { drawIllustration } from "./illustrations.js";
+import { createInteractive } from "./interactives/index.js";
 import { mountItem } from "./item-card.js";
-import { createSquareModel } from "./squares.js";
-import { mountTutor, wireTutorToggle } from "./tutor.js";
 import { repo } from "./repository.js";
+import { mountTutor, wireTutorToggle } from "./tutor.js";
 import { banner, clear, h } from "./ui.js";
 
+const lessonId = document.getElementById("lesson-root").dataset.lesson;
 const stepper = document.getElementById("stepper");
 const panel = document.getElementById("stage-panel");
-const lessonData = { current: null };
+const saved = repo.lessonData(lessonId);
 let lesson;
 let body; // { state, can_advance, gate_hint }
 let activeItem = null;
+let interactive;
+let navHolder;
 
-const model = createSquareModel(document.getElementById("model"), {
-  value: 4,
-  onChange: ({ touched, userChange }) => { if (userChange && touched) sendEvidence("model_touched"); },
-});
+const hooks = {
+  touched: () => sendEvidence("model_touched"),
+  done: () => sendEvidence("interact_done"),
+  isDone: () => !!body && body.state.evidence.includes("interact_done"),
+};
 
 async function transition(event) {
-  body = await api("/api/lesson/transition", { state: body.state, event });
-  repo.data.lesson.state = body.state;
+  body = await api("/api/lessons/transition", { state: body.state, event });
+  saved.state = body.state;
   repo.save();
   return body;
 }
@@ -38,8 +44,7 @@ async function sendEvidence(key) {
 
 function renderStepper() {
   clear(stepper);
-  const order = lesson.stages.map((s) => s.id);
-  const currentIndex = order.indexOf(body.state.stage);
+  const currentIndex = lesson.stages.findIndex((s) => s.id === body.state.stage);
   lesson.stages.forEach((stage, index) => {
     const done = body.state.completed || index < currentIndex;
     stepper.append(h("li", { "aria-current": index === currentIndex && !body.state.completed ? "step" : null },
@@ -49,17 +54,14 @@ function renderStepper() {
   });
 }
 
-let navHolder;
 function renderNav() {
   if (!navHolder) return;
   clear(navHolder);
   const isFirst = body.state.stage === "explore";
   const isLast = body.state.stage === "reflect";
-  const next = h("button", { type: "button", class: "btn btn--primary", disabled: !body.can_advance, onclick: () => go("next") },
-    isLast ? "Finish" : "Next step");
-  navHolder.append(
-    h("div", { class: "row nav-row" },
-      h("button", { type: "button", class: "btn", disabled: isFirst, onclick: () => go("back") }, "Back"), next));
+  const next = h("button", { type: "button", class: "btn btn--primary", disabled: !body.can_advance, onclick: () => go("next") }, isLast ? "Finish" : "Next step");
+  navHolder.append(h("div", { class: "row nav-row" },
+    h("button", { type: "button", class: "btn", disabled: isFirst, onclick: () => go("back") }, "Back"), next));
   if (!body.can_advance) navHolder.append(h("p", { class: "small muted", id: "gate-hint" }, body.gate_hint));
 }
 
@@ -67,83 +69,67 @@ async function go(type) {
   try {
     await transition({ type });
     renderAll();
+    panel.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   } catch {
     panel.prepend(banner("info", "That did not work.", "Please try once more."));
   }
 }
 
-function stageInfo() {
-  return lesson.stages.find((s) => s.id === body.state.stage);
+const stageInfo = () => lesson.stages.find((s) => s.id === body.state.stage);
+
+function renderTheory(blocks) {
+  const wrap = h("div", { class: "theory stack" });
+  const LABEL = { example: "Worked example", shortcut: "Shortcut", warning: "Watch out", text: "" };
+  for (const block of blocks) {
+    wrap.append(h("section", { class: `theory-block theory-block--${block.kind}` },
+      LABEL[block.kind] ? h("p", { class: "eyebrow" }, LABEL[block.kind]) : null,
+      h("h3", {}, block.title),
+      block.text ? h("p", {}, block.text) : null,
+      block.steps.length ? h("ol", { class: "steps" }, block.steps.map((step) => h("li", {}, step))) : null,
+      block.illustration ? drawIllustration(block.illustration) : null));
+  }
+  return wrap;
 }
 
 function renderAll() {
   renderStepper();
   clear(panel);
   activeItem = null;
-  model.setContrast(false);
   if (body.state.completed) return renderComplete();
   const info = stageInfo();
   const index = lesson.stages.indexOf(info) + 1;
   panel.append(
     h("p", { class: "eyebrow" }, `${String(index).padStart(2, "0")} / ${info.title.toUpperCase()}`),
     h("h2", {}, info.instruction),
-    h("p", { class: "muted" }, info.detail));
-  const draw = { explore, predict, interact, explain, apply, reflect }[info.id];
-  draw();
+    info.detail ? h("p", { class: "muted" }, info.detail) : null);
+  const slot = h("div", { class: "interact-slot stack" });
+  interactive.enterStage(info.id, slot);
+  ({ explore: noop, predict, interact: () => panel.append(slot), explain: () => explain(info), apply, reflect }[info.id])();
   navHolder = h("div", { class: "stage-nav" });
   panel.append(navHolder);
   renderNav();
 }
 
-function attemptRecorder(attempt) {
-  repo.addAttempt(attempt);
-}
-
-function explore() {
-  // The instruction and detail text already explain the controls.
-}
+const noop = () => {};
+const attemptRecorder = (attempt) => repo.addAttempt(attempt);
 
 function predict() {
   const holder = h("div", { class: "stack" });
   panel.append(holder);
   activeItem = mountItem(holder, lesson.predict_item, {
-    source: "lesson",
-    explainOn: "first-attempt",
-    getSessionId: () => "lesson",
-    onAttempt: (attempt) => {
-      attemptRecorder(attempt);
-      model.setN(12);
-      model.setShowChange(true);
-      sendEvidence("prediction_submitted");
-    },
+    source: "lesson", explainOn: "first-attempt", getSessionId: () => `lesson-${lessonId}`,
+    onAttempt: (attempt) => { attemptRecorder(attempt); interactive.afterPredict(); sendEvidence("prediction_submitted"); },
   });
-  holder.append(h("p", { class: "small muted" }, "After you answer, the grid shows 11² growing into 12². The highlighted tiles are the new ones."));
+  holder.append(h("p", { class: "small muted" }, "After you answer, the picture shows what happens and an explanation appears below."));
 }
 
-function interact() {
-  model.setN(12);
-  const button = h("button", { type: "button", class: "btn btn--primary", "aria-pressed": "false" }, "Compare 12² with 12 × 2");
-  button.addEventListener("click", () => {
-    model.setN(12);
-    model.setContrast(true);
-    button.setAttribute("aria-pressed", "true");
-    sendEvidence("contrast_viewed");
-  });
-  panel.append(button);
-  if (body.state.evidence.includes("contrast_viewed")) { model.setContrast(true); button.setAttribute("aria-pressed", "true"); }
-}
-
-function explain() {
-  model.setN(12);
-  model.setShowChange(true);
-  const saved = repo.data.lesson.explanation ?? "";
-  const area = h("textarea", { id: "own-words", rows: 3, maxlength: 400, value: saved });
-  area.addEventListener("change", () => { repo.data.lesson.explanation = area.value; repo.save(); });
+function explain(info) {
+  const area = h("textarea", { id: "own-words", rows: 3, maxlength: 400, value: saved.explanation ?? "" });
+  area.addEventListener("change", () => { saved.explanation = area.value; repo.save(); });
   panel.append(
-    h("p", {}, lesson.mental_model),
+    renderTheory(info.theory),
     h("div", { class: "field" },
-      h("label", { for: "own-words" }, "Say it in your own words (optional)"),
-      area,
+      h("label", { for: "own-words" }, "Say it in your own words (optional)"), area,
       h("span", { class: "helper" }, "Stays on this device. You can skip this.")));
 }
 
@@ -151,59 +137,56 @@ function apply() {
   const holder = h("div", { class: "stack" });
   panel.append(holder);
   activeItem = mountItem(holder, lesson.apply_item, {
-    source: "lesson",
-    getSessionId: () => "lesson",
-    onAttempt: attemptRecorder,
-    onResolved: () => sendEvidence("apply_resolved"),
+    source: "lesson", getSessionId: () => `lesson-${lessonId}`,
+    onAttempt: attemptRecorder, onResolved: () => sendEvidence("apply_resolved"),
   });
 }
 
 function reflect() {
   const options = ["I could explain it to a friend", "I mostly get it", "I am still unsure"];
-  const saved = repo.data.lesson.reflection;
-  const group = h("fieldset", { class: "choices" }, h("legend", { class: "item-prompt" }, "How sure do you feel about square numbers?"),
+  panel.append(h("fieldset", { class: "choices" }, h("legend", { class: "item-prompt" }, `How sure do you feel about this lesson?`),
     options.map((label) => h("label", { class: "choice" },
-      h("input", { type: "radio", name: "reflect", value: label, checked: saved === label, onchange: () => { repo.data.lesson.reflection = label; repo.save(); } }),
-      h("span", {}, label))));
-  panel.append(group);
+      h("input", { type: "radio", name: "reflect", value: label, checked: saved.reflection === label, onchange: () => { saved.reflection = label; repo.save(); } }),
+      h("span", {}, label)))));
 }
 
 function renderComplete() {
-  const feeling = repo.data.lesson.reflection;
+  const unsure = saved.reflection === "I am still unsure";
   panel.append(
     h("p", { class: "eyebrow" }, "Lesson complete"),
-    h("h2", {}, "You have built the idea of a square number."),
-    h("p", {}, feeling === "I am still unsure"
-      ? "That is fine. Practice with hints is a good next step, and you can come back to any stage."
-      : "Next, practise it with a few questions. Hints are there if you want them."),
+    h("h2", {}, lesson.title),
+    h("p", {}, unsure ? "That is fine. Practice with hints is a good next step, and you can come back to any stage." : "Next, practise it with a few questions. Hints are there if you want them."),
     h("div", { class: "row" },
-      h("a", { class: "btn btn--primary", href: "/practice" }, "Go to practice"),
+      h("a", { class: "btn btn--primary", href: `/practice?set=${lessonId}` }, "Practise this lesson"),
+      h("a", { class: "btn", href: "/learn" }, "Back to the path"),
       h("button", { type: "button", class: "btn", onclick: () => go("restart") }, "Start the lesson again")));
 }
 
 async function init() {
   panel.append(h("div", { class: "state panel", role: "status" }, h("h2", {}, "Loading"), h("p", { class: "muted" }, "Getting the lesson ready…")));
   try {
-    lesson = await api("/api/lesson");
+    lesson = await api(`/api/lessons/${encodeURIComponent(lessonId)}`);
     body = lesson.state;
-    if (repo.data.lesson.state) body = await api("/api/lesson/transition", { state: repo.data.lesson.state, event: { type: "resume" } });
+    if (saved.state) body = await api("/api/lessons/transition", { state: saved.state, event: { type: "resume" } });
   } catch {
     clear(panel);
-    panel.append(banner("retry", "The lesson did not load.", "Nothing you did is lost.",
-      h("button", { type: "button", class: "btn", onclick: () => location.reload() }, "Try again")));
+    panel.append(banner("retry", "The lesson did not load.", "Nothing you did is lost.", h("button", { type: "button", class: "btn", onclick: () => location.reload() }, "Try again")));
     return;
   }
+  interactive = createInteractive(lesson.interactive, document.getElementById("model"), lesson.interactive_config, hooks);
+  document.getElementById("lesson-title").textContent = lesson.title;
   clear(panel);
   renderAll();
 }
 
 mountTutor(document.getElementById("tutor-root"), {
-  topic: "Square numbers",
+  topic: "Squares and square roots",
   getContext: () => ({
     screen: "lesson",
+    lesson_id: lessonId,
     stage: body?.state.stage ?? null,
-    current_n: model.getN(),
     recent_attempts: repo.recentAttempts(5),
+    ...(interactive ? interactive.tutor() : { current_n: null }),
     ...(activeItem ? activeItem.tutorState() : { item_id: null, hints_used: 0, item_state: "open" }),
   }),
   onBack: () => activeItem?.focus(),

@@ -123,7 +123,7 @@ async function openSet(id) {
 }
 
 mountTutor(document.getElementById("tutor-root"), {
-  topic: "Square numbers",
+  topic: "Squares and square roots",
   getContext: () => ({
     screen: "practice",
     current_n: null,

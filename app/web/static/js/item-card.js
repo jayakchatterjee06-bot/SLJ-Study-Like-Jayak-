@@ -169,7 +169,9 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
         onResolved?.({ resolution: state.resolved, attempts: state.attempts, hintsUsed: state.hintsUsed });
       } else {
         const extra = result.visual === "square_vs_double" ? [h("div", { class: "feedback-visual" }, drawSquareVsDouble(item.focus_n))] : [];
-        feedback.append(banner("retry", "Take another look.", result.feedback, ...extra));
+        const review = source === "practice" && item.lesson_id
+          ? [h("p", { class: "small review-link" }, "Need the idea again? ", h("a", { href: `/lesson/${item.lesson_id}` }, "Review the lesson"))] : [];
+        feedback.append(banner("retry", "Take another look.", result.feedback, ...extra, ...review));
         // After a wrong answer: explain the idea (without giving the answer away). In the lesson's
         // prediction step the question is not graded, so the full explanation comes straight away.
         await showExplanation(explainOn === "first-attempt" ? "intuition" : "idea");

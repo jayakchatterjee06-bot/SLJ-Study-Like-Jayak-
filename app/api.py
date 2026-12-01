@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 
 from app.config import Settings, get_settings
 from app.features.curriculum.loader import get_square_numbers
-from app.features.curriculum.models import AssessmentItem
+from app.features.curriculum.models import AssessmentItem, Lesson
 from app.features.lesson_runtime import machine
 from app.features.practice import service as practice
 from app.features.reports.curve import Attempt, build_curve, build_report
@@ -29,17 +29,50 @@ def _item(item_id: str) -> AssessmentItem:
     return item
 
 
-# ---- lesson -------------------------------------------------------------------------------
-@router.get("/lesson")
-def get_lesson() -> dict[str, Any]:
+# ---- lessons ------------------------------------------------------------------------------
+def _lesson_summary(lesson: Lesson) -> dict[str, Any]:
+    return {
+        "id": lesson.id,
+        "title": lesson.title,
+        "summary": lesson.summary,
+        "prerequisites": lesson.prerequisites,
+        "estimated_minutes": lesson.estimated_minutes,
+    }
+
+
+@router.get("/lessons")
+def list_lessons() -> dict[str, Any]:
     concept = get_square_numbers().concept
-    items = {i.role: i for i in concept.items}
+    waiting = {
+        p.id: sum(1 for i in concept.items if i.group == p.id and i.role == "practice")
+        for p in concept.planned_lessons
+    }
     return {
         "title": concept.title,
+        "lessons": [_lesson_summary(lesson) for lesson in concept.lessons],
+        "planned": [
+            {"id": p.id, "title": p.title, "summary": p.summary, "questions_waiting": waiting[p.id]}
+            for p in concept.planned_lessons
+        ],
+    }
+
+
+@router.get("/lessons/{lesson_id}")
+def get_lesson(lesson_id: str) -> dict[str, Any]:
+    concept = get_square_numbers().concept
+    lesson = concept.lesson(lesson_id)
+    if lesson is None:
+        raise HTTPException(404, "unknown lesson")
+    predict, apply = _item(lesson.predict_item), _item(lesson.apply_item)
+    return {
+        **_lesson_summary(lesson),
+        "objectives": lesson.objectives,
         "mental_model": concept.mental_model,
-        "stages": [s.model_dump() for s in concept.stages],
-        "predict_item": practice.public_item(items["lesson_predict"]),
-        "apply_item": practice.public_item(items["lesson_apply"]),
+        "interactive": lesson.interactive,
+        "interactive_config": lesson.interactive_config,
+        "stages": [s.model_dump() for s in lesson.stages],
+        "predict_item": practice.public_item(predict),
+        "apply_item": practice.public_item(apply),
         "state": _state_body(machine.LessonState()),
     }
 
@@ -57,7 +90,7 @@ class TransitionRequest(BaseModel):
     event: machine.Event
 
 
-@router.post("/lesson/transition")
+@router.post("/lessons/transition")
 def lesson_transition(request: TransitionRequest) -> dict[str, Any]:
     try:
         new_state = machine.apply_event(request.state, request.event)
@@ -69,11 +102,11 @@ def lesson_transition(request: TransitionRequest) -> dict[str, Any]:
 # ---- practice -----------------------------------------------------------------------------
 @router.get("/practice/sets")
 def practice_sets() -> dict[str, Any]:
-    return {"sets": practice.set_list(get_square_numbers().concept.items)}
+    return {"sets": practice.set_list(get_square_numbers().concept)}
 
 
 @router.get("/practice/items")
-def practice_items(group: str = "warmup") -> dict[str, Any]:
+def practice_items(group: str = "squares") -> dict[str, Any]:
     items = [
         i for i in get_square_numbers().concept.items if i.role == "practice" and i.group == group
     ]
@@ -141,6 +174,7 @@ class TutorRequest(BaseModel):
     message: Annotated[str, Field(max_length=2000)]  # scope check rejects over-long messages
     screen: Literal["lesson", "practice"]
     stage: str | None = None
+    lesson_id: Annotated[str, Field(max_length=40)] | None = None
     item_id: str | None = None
     hints_used: Annotated[int, Field(ge=0, le=10)] = 0
     item_state: Literal["open", "solved", "revealed"] = "open"
@@ -161,9 +195,10 @@ def get_adapter(settings: Annotated[Settings, Depends(get_settings)]) -> TutorPo
 def _tutor_context(request: TutorRequest) -> TutorContext:
     concept = get_square_numbers().concept
     item = concept.item(request.item_id) if request.item_id else None
+    lesson = concept.lesson(request.lesson_id or (item.group if item else ""))
     return TutorContext(
         topic=concept.title,
-        objective=concept.objectives[0],
+        objective=lesson.objectives[0] if lesson else concept.objectives[0],
         mental_model=concept.mental_model,
         screen=request.screen,
         stage=request.stage,
