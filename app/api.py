@@ -13,7 +13,11 @@ from app.features.lesson_runtime import machine
 from app.features.practice import service as practice
 from app.features.reports.curve import Attempt, build_curve, build_report
 from app.features.tutor.port import AttemptSummary, Turn, TutorContext, TutorPort
-from app.features.tutor.service import answer_question, build_adapter
+from app.features.tutor.service import (
+    answer_question,
+    build_adapter,
+    evaluate_typed_approach,
+)
 
 router = APIRouter(prefix="/api")
 
@@ -63,10 +67,29 @@ def lesson_transition(request: TransitionRequest) -> dict[str, Any]:
 
 
 # ---- practice -----------------------------------------------------------------------------
+@router.get("/practice/sets")
+def practice_sets() -> dict[str, Any]:
+    return {"sets": practice.set_list(get_square_numbers().concept.items)}
+
+
 @router.get("/practice/items")
-def practice_items() -> dict[str, Any]:
-    items = [i for i in get_square_numbers().concept.items if i.role == "practice"]
+def practice_items(group: str = "warmup") -> dict[str, Any]:
+    items = [
+        i for i in get_square_numbers().concept.items if i.role == "practice" and i.group == group
+    ]
+    if not items:
+        raise HTTPException(404, "unknown set")
     return {"items": [practice.public_item(i) for i in items]}
+
+
+class ExplainRequest(BaseModel):
+    item_id: str
+    kind: Literal["idea", "intuition"]
+
+
+@router.post("/practice/explain")
+def practice_explain(request: ExplainRequest) -> dict[str, str]:
+    return practice.explain(_item(request.item_id), request.kind)
 
 
 class CheckRequest(BaseModel):
@@ -135,13 +158,10 @@ def get_adapter(settings: Annotated[Settings, Depends(get_settings)]) -> TutorPo
     return _adapter(settings.tutor_provider, settings.gemini_key_configured, settings.gemini_model)
 
 
-@router.post("/tutor")
-def tutor(
-    request: TutorRequest, adapter: Annotated[TutorPort, Depends(get_adapter)]
-) -> dict[str, Any]:
+def _tutor_context(request: TutorRequest) -> TutorContext:
     concept = get_square_numbers().concept
     item = concept.item(request.item_id) if request.item_id else None
-    ctx = TutorContext(
+    return TutorContext(
         topic=concept.title,
         objective=concept.objectives[0],
         mental_model=concept.mental_model,
@@ -157,12 +177,51 @@ def tutor(
         ),
         history=tuple(Turn(t.role, t.text) for t in request.history),
     )
-    outcome = answer_question(request.message, ctx, adapter)
+
+
+@router.post("/tutor")
+def tutor(
+    request: TutorRequest, adapter: Annotated[TutorPort, Depends(get_adapter)]
+) -> dict[str, Any]:
+    outcome = answer_question(
+        request.message, _tutor_context(request), adapter, get_square_numbers().concept.notes
+    )
     return {
         "reply": outcome.reply,
         "mode": outcome.mode,
         "scope": outcome.scope,
         "refusal_kind": outcome.refusal_kind,
+        "degraded": outcome.degraded,
+    }
+
+
+class ApproachRequest(BaseModel):
+    item_id: str
+    approach_id: Annotated[str, Field(max_length=20)] | None = None
+    text: Annotated[str, Field(max_length=400)] | None = None
+
+
+@router.post("/practice/approach")
+def practice_approach(
+    request: ApproachRequest, adapter: Annotated[TutorPort, Depends(get_adapter)]
+) -> dict[str, Any]:
+    """Feedback on how the learner plans to solve a question, before they answer it."""
+    item = _item(request.item_id)
+    if request.approach_id:
+        chosen = practice.approach_choice(item, request.approach_id)
+        if chosen is None:
+            raise HTTPException(404, "no such approach")
+        return {**chosen, "source": "authored", "degraded": False}
+    if not request.text or not request.text.strip():
+        raise HTTPException(422, "send an approach_id or some text")
+    context = _tutor_context(TutorRequest(message=request.text, screen="practice", item_id=item.id))
+    outcome = evaluate_typed_approach(request.text, context, adapter)
+    best = item.thinking.best_method if item.thinking else ""
+    return {
+        "verdict": outcome.verdict,
+        "response": outcome.response,
+        "best_method": best if outcome.evaluated else "",
+        "source": "ai" if outcome.evaluated else "none",
         "degraded": outcome.degraded,
     }
 
@@ -177,6 +236,9 @@ class ReportAttempt(BaseModel):
     misconception_tags: Annotated[list[str], Field(max_length=4)] = []
     ts: Annotated[str, Field(max_length=40)]
     source: Literal["practice", "lesson"] = "practice"
+    group: Annotated[str, Field(max_length=20)] = ""
+    response: Annotated[str, Field(max_length=40)] = ""
+    approach: Annotated[str, Field(max_length=20)] = ""
 
 
 class ReportRequest(BaseModel):
@@ -188,7 +250,7 @@ def report(request: ReportRequest) -> dict[str, Any]:
     attempts = [
         Attempt(
             a.session_id, a.item_id, a.correct, a.attempt_no, a.hints_used,
-            tuple(a.misconception_tags), a.ts, a.source,
+            tuple(a.misconception_tags), a.ts, a.source, a.group,
         )
         for a in request.attempts
     ]  # fmt: skip

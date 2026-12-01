@@ -63,3 +63,22 @@ def test_repeated_misconception_becomes_a_next_step() -> None:
 def test_a_single_wrong_answer_never_creates_a_misconception_next_step() -> None:
     result = report_for(session("a", 1, [False, True, True, True], tag="square_as_double"))
     assert "mix-up" not in " ".join(result["next_steps"])
+
+
+def test_a_reload_mid_question_does_not_double_count_the_question() -> None:
+    # Question 0 was tried (wrong), the page reloaded, the counter restarted, then it was right.
+    attempts = [
+        Attempt("s", "q0", False, 1, 0, (), "2026-12-01T10:00:00"),
+        Attempt("s", "q0", True, 1, 0, (), "2026-12-01T10:00:30"),
+    ] + [Attempt("s", f"q{i}", True, 1, 0, (), f"2026-12-01T10:0{i}:00") for i in range(1, 8)]
+    point = build_curve(attempts)[0]
+    assert point["items"] == 8 and point["first_try_correct"] == 7
+
+
+def test_hints_taken_after_a_wrong_first_try_are_counted() -> None:
+    attempts = [Attempt("s", f"q{i}", True, 1, 0, (), f"2026-12-01T10:0{i}:00") for i in range(3)]
+    attempts += [
+        Attempt("s", "q3", False, 1, 0, (), "2026-12-01T10:05:00"),
+        Attempt("s", "q3", True, 2, 3, (), "2026-12-01T10:06:00"),
+    ]
+    assert build_curve(attempts)[0]["hints"] == 3

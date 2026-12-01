@@ -48,10 +48,12 @@ python -m app.features.curriculum.validate   # validates everything in content/
 Phase 0 (foundations) and Phase 1 (square-numbers slice) are built:
 
 - **Lesson** (`/lesson`): Explore, Predict, Interact, Explain, Apply, Reflect, with a manipulable square (buttons, slider, drag, keyboard). Stage rules are a server-side state machine.
-- **Practice** (`/practice`): 8 questions, deterministic checking, misconception-aware feedback (12² vs 12 × 2 shown side by side), staged hints, worked explanation.
-- **Tutor**: topic-scoped. Scope is checked in code before the model is called, and every reply is checked for wrong arithmetic and leaked answers. `TUTOR_PROVIDER=mock` is a labelled demo; `gemini` uses the free tier (default model `gemini-3.1-flash-lite`).
+- **Practice** (`/practice`): three sets (warm-up, squares and patterns, square roots) of 23 questions at NCERT Class 8 level, deterministic checking, misconception-aware feedback, staged hints, a worked explanation, and an authored explanation after every answer. Harder questions also ask "how are you thinking about this?" (optional) and compare the plan with a better method.
+- **Tutor**: topic-scoped. Scope is checked in code before the model is called, and every reply is checked for wrong arithmetic and leaked answers. `TUTOR_PROVIDER=mock` is a labelled demo; `gemini` uses the free tier (default model `gemini-3.1-flash-lite`, with `gemini-3.5-flash-lite` as a fallback when busy). Harder in-scope questions, such as why a negative times a negative is positive, are answered from authored notes in `content/`, and a wrong arithmetic claim from the model is replaced by the note.
 - **Progress** (`/progress`): learning curve (first-try accuracy per practice set) and a short written report. Saved in this browser only, no sign-in.
 
 Not built yet (later phases): accounts and consent, adaptive mastery, thinking-path coaching, trap and flawed questions, memory-linked questions. Content is a draft and has not been reviewed by a teacher.
 
 Run the browser tests with `pytest tests/e2e` (needs Google Chrome installed).
+
+Content source: NCERT Class 8 mathematics, Chapter 6 (the 2008 edition reprinted for 2019-20). The current CBSE book (Ganita Prakash) arranges these topics differently, so the chapter mapping still needs a teacher's review.

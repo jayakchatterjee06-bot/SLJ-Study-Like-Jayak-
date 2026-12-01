@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Literal, Protocol
 
-from app.features.curriculum.models import AssessmentItem
+from app.features.curriculum.models import AssessmentItem, Note
 
 
 class TutorUnavailable(Exception):
@@ -39,6 +39,7 @@ class TutorContext:
     current_n: int | None
     recent_attempts: tuple[AttemptSummary, ...] = ()
     history: tuple[Turn, ...] = ()
+    notes: tuple[Note, ...] = ()  # authored notes matched to the question: the source of truth
 
 
 @dataclass(frozen=True)
@@ -55,7 +56,21 @@ class AdapterReply:
     in_scope: bool = True  # the model's own scope judgement; checked again by code
 
 
+@dataclass(frozen=True)
+class ApproachFeedback:
+    verdict: Literal["sound", "partial", "wrong", "unclear"]
+    response: str
+
+
 class TutorPort(Protocol):
     mode: Literal["demo", "ai"]
 
     def reply(self, message: str, intent: Intent, ctx: TutorContext) -> AdapterReply: ...
+
+    def in_scope(self, message: str, ctx: TutorContext) -> bool:
+        """Judge a message the code rules could not place. Must be conservative."""
+        ...
+
+    def evaluate_approach(self, text: str, ctx: TutorContext) -> ApproachFeedback | None:
+        """React to how a learner plans to solve the current question, or None if unsupported."""
+        ...

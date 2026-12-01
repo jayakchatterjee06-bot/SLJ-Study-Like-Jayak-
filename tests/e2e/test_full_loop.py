@@ -73,9 +73,11 @@ def page(playwright_instance: Playwright, base_url: str) -> Iterator[Page]:
 
 
 def finish_practice_set(page: Page, base_url: str, wrong_first: bool) -> None:
-    page.goto(f"{base_url}/practice")
+    page.goto(f"{base_url}/practice?set=warmup")
     for number in range(8):
-        expect(page.locator("#progress-label")).to_have_text(f"Question {number + 1} of 8")
+        expect(page.locator("#progress-label")).to_have_text(
+            f"Warm-up · Question {number + 1} of 8"
+        )
         prompt = page.locator(".item-prompt").inner_text()
         answer = next(a for key, a in ANSWERS_BY_PROMPT.items() if key in prompt)
         if wrong_first and number in WRONG_FIRST:
@@ -83,12 +85,15 @@ def finish_practice_set(page: Page, base_url: str, wrong_first: bool) -> None:
             page.get_by_role("button", name="Check my answer").click()
             expect(page.get_by_text("Take another look.")).to_be_visible()
             expect(page.locator(".feedback-visual svg")).to_be_visible()
+            # A wrong answer is followed by an explanation of the idea, not the answer itself.
+            expect(page.get_by_text("Think about it this way")).to_be_visible()
         if answer.startswith("choice:"):
             page.locator(f'input[value="{answer[7:]}"]').check()
         else:
             page.get_by_label("Your answer").fill(answer)
         page.get_by_role("button", name="Check my answer").click()
         expect(page.get_by_text("Correct.")).to_be_visible()
+        expect(page.get_by_text("Why it works")).to_be_visible()
         page.get_by_role("button", name="Finish" if number == 7 else "Next question").click()
     expect(page.get_by_text("You finished this set.")).to_be_visible()
 
@@ -106,8 +111,11 @@ def test_lesson_then_practice_then_progress(page: Page, base_url: str) -> None:
     # Predict: a wrong prediction gets specific feedback, then the right one.
     page.locator('input[value="b"]').check()
     page.get_by_role("button", name="Check my answer").click()
-    expect(page.get_by_text("corner tile")).to_be_visible()
+    expect(page.get_by_text("corner tile").first).to_be_visible()
     expect(page.locator(".readout")).to_have_text("12 × 12 = 144")
+    # The explanation comes right after the first answer, not only the changing picture.
+    expect(page.get_by_text("Why it works")).to_be_visible()
+    expect(page.get_by_text("Those two strips leave the bottom-right corner empty")).to_be_visible()
     page.locator('input[value="c"]').check()
     page.get_by_role("button", name="Check my answer").click()
     expect(page.get_by_text("Correct.")).to_be_visible()
@@ -126,7 +134,8 @@ def test_lesson_then_practice_then_progress(page: Page, base_url: str) -> None:
     page.get_by_label("Your answer").fill("40")
     page.get_by_role("button", name="Check my answer").click()
     expect(page.get_by_text("counts the corner tile twice")).to_be_visible()
-    page.get_by_role("button", name="Give me a hint").click()
+    expect(page.get_by_text("Think about it this way")).to_be_visible()
+    page.get_by_role("button", name="Give me a hint (1 of 3)").click()
     expect(page.get_by_text("Hint used")).to_be_visible()
     page.get_by_label("Your answer").fill("39")
     page.get_by_role("button", name="Check my answer").click()
@@ -142,7 +151,7 @@ def test_lesson_then_practice_then_progress(page: Page, base_url: str) -> None:
 
     # Two practice sets: one with a first-try mistake, one clean.
     finish_practice_set(page, base_url, wrong_first=True)
-    page.get_by_role("button", name="Practise again").click()
+    page.get_by_role("button", name="Practise this set again").click()
     finish_practice_set(page, base_url, wrong_first=False)
 
     # Progress: two points on the curve and a plain-language report.
@@ -153,10 +162,11 @@ def test_lesson_then_practice_then_progress(page: Page, base_url: str) -> None:
     ).to_be_visible()
     page.get_by_text("View as a table").click()
     expect(page.locator(".data-table tbody tr")).to_have_count(2)
+    expect(page.locator(".data-table tbody tr").first).to_contain_text("Warm-up")
 
 
 def test_tutor_stays_on_topic_and_is_labelled_demo(page: Page, base_url: str) -> None:
-    page.goto(f"{base_url}/practice")
+    page.goto(f"{base_url}/practice?set=warmup")
     expect(page.get_by_text("Demo tutor (scripted, not AI)")).to_be_visible()
     page.get_by_label("Ask your tutor").fill("tell me a joke")
     page.get_by_role("button", name="Send").click()
@@ -202,3 +212,92 @@ def test_present_view_enlarges_type(page: Page, base_url: str) -> None:
     big = page.evaluate("parseFloat(getComputedStyle(document.body).fontSize)")
     assert big >= 24 and big > normal * 1.4
     expect(page.locator("#tutor-panel")).to_be_hidden()
+
+
+def test_tutor_answers_a_harder_in_scope_question_instead_of_deflecting(
+    page: Page, base_url: str
+) -> None:
+    page.goto(f"{base_url}/practice?set=warmup")
+    page.get_by_label("Ask your tutor").fill("how do I imagine -1 x -1")
+    page.get_by_role("button", name="Send").click()
+    expect(page.get_by_text("(−1) × (−1) = 1")).to_be_visible()
+
+
+def test_section_bar_stays_in_place_while_the_page_scrolls(page: Page, base_url: str) -> None:
+    page.set_viewport_size({"width": 1366, "height": 768})
+    page.goto(f"{base_url}/lesson")
+    bar = page.locator("#stepper")
+    before = bar.bounding_box()
+    page.mouse.wheel(0, 900)
+    page.wait_for_timeout(300)
+    after = bar.bounding_box()
+    assert before and after and abs(after["y"] - before["y"]) < 90  # moved only up under the header
+    assert page.evaluate("window.scrollY") > 100
+    assert 0 <= after["y"] < 140  # still visible at the top
+
+
+def test_pressed_compare_button_stays_readable(page: Page, base_url: str) -> None:
+    page.goto(f"{base_url}/lesson")
+    page.get_by_role("button", name="Make the side one longer").click()
+    page.get_by_role("button", name="Next step").click()
+    page.locator('input[value="c"]').check()
+    page.get_by_role("button", name="Check my answer").click()
+    page.get_by_role("button", name="Next step").click()
+    button = page.get_by_role("button", name="Compare 12² with 12 × 2")
+    button.click()
+    page.wait_for_timeout(600)  # let the colour transition finish
+    colours = button.evaluate(
+        "e => [getComputedStyle(e).color, getComputedStyle(e).backgroundColor]"
+    )
+
+    def luminance(css: str) -> float:
+        r, g, b = [int(v) / 255 for v in css[css.index("(") + 1 : css.index(")")].split(",")[:3]]
+        lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in (r, g, b)]
+        return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+    light, dark = sorted((luminance(colours[0]), luminance(colours[1])), reverse=True)
+    assert (light + 0.05) / (dark + 0.05) >= 4.5
+
+
+def test_present_view_stays_on_when_changing_page(page: Page, base_url: str) -> None:
+    page.goto(f"{base_url}/lesson")
+    page.get_by_role("button", name="Exit present").or_(
+        page.get_by_role("button", name="Present")
+    ).click()
+    page.goto(f"{base_url}/practice")
+    assert page.evaluate("document.documentElement.dataset.present") == "true"
+
+
+def test_hard_question_asks_how_you_are_thinking_and_replies(page: Page, base_url: str) -> None:
+    page.goto(f"{base_url}/practice?set=roots")
+    page.get_by_label("Your answer").fill("13")
+    page.get_by_role("button", name="Check my answer").click()
+    page.get_by_role("button", name="Next question").click()
+    expect(
+        page.get_by_text("Before you solve this, how are you thinking about it?")
+    ).to_be_visible()
+    page.get_by_role("button", name="Divide 3136 by 2").click()
+    expect(page.get_by_text("Take another look at that plan.")).to_be_visible()
+    expect(page.get_by_text("A good way to think about it")).to_be_visible()
+    # The prompt never blocks: the learner can still answer.
+    page.get_by_label("Your answer").fill("56")
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Correct.")).to_be_visible()
+
+
+def test_progress_survives_a_reload_in_the_middle_of_a_question(page: Page, base_url: str) -> None:
+    page.goto(f"{base_url}/practice?set=patterns")
+    page.get_by_role("button", name="Give me a hint (1 of 2)").click()
+    expect(page.get_by_text("Hint used")).to_be_visible()
+    page.reload()
+    expect(page.get_by_text("Hint used")).to_be_visible()
+    page.get_by_role("radio").nth(0).check()
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Take another look.")).to_be_visible()
+    page.reload()
+    page.locator('input[value="c"]').check()
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Correct.")).to_be_visible()
+    attempts = page.evaluate("JSON.parse(localStorage.getItem('slj.progress.v1')).attempts")
+    assert [a["attempt_no"] for a in attempts] == [1, 2]  # numbering continues after the reload
+    assert attempts[1]["hints_used"] == 1 and attempts[0]["response"] == "a"

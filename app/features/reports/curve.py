@@ -23,6 +23,7 @@ class Attempt:
     misconception_tags: tuple[str, ...]
     ts: str
     source: str = "practice"
+    group: str = ""
 
 
 def build_curve(attempts: list[Attempt]) -> list[dict[str, Any]]:
@@ -32,7 +33,12 @@ def build_curve(attempts: list[Attempt]) -> list[dict[str, Any]]:
             by_session[attempt.session_id].append(attempt)
     points: list[dict[str, Any]] = []
     for session_id, items in by_session.items():
-        first = [a for a in items if a.attempt_no == 1]
+        per_item: dict[str, list[Attempt]] = defaultdict(list)
+        for attempt in items:
+            per_item[attempt.item_id].append(attempt)
+        # The first try of a question is its earliest attempt. This stays correct even if the
+        # page was reloaded mid-question and the attempt counter started again.
+        first = [min(v, key=lambda a: (a.ts, a.attempt_no)) for v in per_item.values()]
         if len(first) < MIN_ITEMS_PER_SESSION:
             continue
         points.append(
@@ -42,8 +48,10 @@ def build_curve(attempts: list[Attempt]) -> list[dict[str, Any]]:
                 "items": len(first),
                 "first_try_correct": sum(1 for a in first if a.correct),
                 "accuracy": round(sum(1 for a in first if a.correct) / len(first), 3),
-                "hints": sum(a.hints_used for a in first),
+                # Hints used on each question, counting hints taken after a wrong first try.
+                "hints": sum(max(a.hints_used for a in v) for v in per_item.values()),
                 "topic": "Square numbers",
+                "group": first[0].group,
             }
         )
     return sorted(points, key=lambda p: str(p["date"]))

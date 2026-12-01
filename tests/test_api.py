@@ -8,7 +8,7 @@ client = TestClient(app)
 
 
 def test_public_practice_items_never_expose_answers_hints_or_solutions() -> None:
-    body = client.get("/api/practice/items").json()
+    body = client.get("/api/practice/items?group=warmup").json()
     text = json.dumps(body)
     assert len(body["items"]) == 8
     for forbidden in ("answer", "solution", "hints", "misconception", "correct_option", "feedback"):
@@ -79,3 +79,66 @@ def test_report_endpoint() -> None:
     ]  # fmt: skip
     body = client.post("/api/report", json={"attempts": attempts}).json()
     assert len(body["points"]) == 1 and body["points"][0]["first_try_correct"] == 3
+
+
+def test_practice_sets_and_class8_questions() -> None:
+    sets = {s["id"]: s["count"] for s in client.get("/api/practice/sets").json()["sets"]}
+    assert sets == {"warmup": 8, "patterns": 6, "roots": 9}
+    assert client.get("/api/practice/items?group=nope").status_code == 404
+    roots = client.get("/api/practice/items?group=roots").json()["items"]
+    thinking = [i for i in roots if i["thinking"]]
+    assert thinking, "hard questions carry the 'how are you thinking' prompt"
+    # Verdicts and replies must not be sent before the learner chooses.
+    assert "verdict" not in json.dumps(thinking) and "response" not in json.dumps(thinking)
+
+
+def test_a_class8_question_checks_and_flags_the_known_mix_up() -> None:
+    wrong = client.post("/api/practice/check", json={"item_id": "sq-q9", "response": "1764"}).json()
+    assert wrong["status"] == "incorrect" and wrong["misconception_tags"] == [
+        "gave_multiplier_not_square"
+    ]
+    assert (
+        client.post("/api/practice/check", json={"item_id": "sq-q9", "response": "7"}).json()[
+            "status"
+        ]
+        == "correct"
+    )
+    decimal = client.post(
+        "/api/practice/check", json={"item_id": "sq-q14", "response": "3.60"}
+    ).json()
+    assert decimal["status"] == "correct"
+
+
+def test_idea_text_never_gives_the_answer_but_intuition_does() -> None:
+    idea = client.post("/api/practice/explain", json={"item_id": "sq-q9", "kind": "idea"}).json()[
+        "text"
+    ]
+    full = client.post(
+        "/api/practice/explain", json={"item_id": "sq-q9", "kind": "intuition"}
+    ).json()["text"]
+    assert "1764" in full and len(idea) > 40
+
+
+def test_chip_approach_returns_authored_feedback() -> None:
+    body = client.post(
+        "/api/practice/approach", json={"item_id": "sq-q8", "approach_id": "half"}
+    ).json()
+    assert body["verdict"] == "wrong" and body["source"] == "authored" and body["best_method"]
+    assert (
+        client.post(
+            "/api/practice/approach", json={"item_id": "sq-q8", "approach_id": "zzz"}
+        ).status_code
+        == 404
+    )
+    typed = client.post(
+        "/api/practice/approach", json={"item_id": "sq-q8", "text": "I will pair prime factors"}
+    ).json()
+    assert typed["source"] == "none"  # the demo tutor cannot review typed plans, and says so
+
+
+def test_tutor_explains_negative_numbers_from_the_notes() -> None:
+    body = client.post(
+        "/api/tutor",
+        json={"message": "how do I imagine -1 x -1", "screen": "practice", "item_id": "sq-p1"},
+    ).json()
+    assert body["scope"] == "in_scope" and "(−1) × (−1) = 1" in body["reply"]

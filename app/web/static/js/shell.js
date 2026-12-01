@@ -5,6 +5,7 @@ const offlineBanner = document.getElementById("offline-banner");
 
 function setPresent(on) {
   root.dataset.present = String(on);
+  try { sessionStorage.setItem("slj.present", String(on)); } catch { /* storage blocked */ }
   presentButton.setAttribute("aria-pressed", String(on));
   presentButton.textContent = on ? "Exit present" : "Present";
 }
@@ -12,6 +13,7 @@ function setPresent(on) {
 presentButton.addEventListener("click", async () => {
   const on = root.dataset.present !== "true";
   setPresent(on);
+  syncHeaderHeight();
   try {
     if (on && !document.fullscreenElement) await root.requestFullscreen();
     if (!on && document.fullscreenElement) await document.exitFullscreen();
@@ -30,3 +32,17 @@ function syncOnline() {
 window.addEventListener("online", syncOnline);
 window.addEventListener("offline", syncOnline);
 syncOnline();
+
+// Present view stays on while moving between pages.
+try {
+  if (sessionStorage.getItem("slj.present") === "true") setPresent(true);
+} catch { /* storage blocked */ }
+
+// Sticky bars sit just under the header, whatever its height.
+function syncHeaderHeight() {
+  const header = document.querySelector(".site-header");
+  if (header) root.style.setProperty("--header-h", `${header.offsetHeight}px`);
+}
+window.addEventListener("resize", syncHeaderHeight);
+document.fonts?.ready.then(syncHeaderHeight);
+syncHeaderHeight();

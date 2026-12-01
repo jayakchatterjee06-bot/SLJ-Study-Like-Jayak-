@@ -5,7 +5,7 @@ import ast
 import re
 from decimal import Decimal
 
-_TERM = r"\d{1,6}(?:\s*(?:²|\^\s*2))?"
+_TERM = r"[-−]?(?:\(\s*[-−]?\d{1,6}\s*\)|\d{1,6})(?:\s*(?:²|\^\s*2))?"
 _EXPR = rf"{_TERM}(?:\s*[+\-−×x*]\s*{_TERM})*"
 _CHAIN = re.compile(rf"(?<![\d.]){_EXPR}(?:\s*(?:=|equals)\s*{_EXPR})+(?![\d.])")
 _SQUARED_WORD = re.compile(
@@ -30,6 +30,8 @@ def _evaluate(expression: str) -> int | None:
             return walk(node.body)
         if isinstance(node, ast.Constant) and isinstance(node.value, int):
             return node.value
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            return -walk(node.operand)
         if isinstance(node, ast.BinOp):
             if isinstance(node.op, ast.Pow):
                 if isinstance(node.right, ast.Constant) and node.right.value == 2:

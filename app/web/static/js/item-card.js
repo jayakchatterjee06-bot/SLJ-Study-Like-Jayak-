@@ -1,17 +1,31 @@
-// One question with its answer field, staged hints, specific feedback and a worked solution.
-// Used by the lesson (predict, apply) and by practice. Correctness always comes from the server.
+// One question with its answer field, an optional "how are you thinking?" prompt, staged hints,
+// specific feedback and an explanation. Used by the lesson and by practice. Correctness and
+// explanations always come from the server (authored content), never from this file.
 import { api, ApiError } from "./api.js";
+import { repo } from "./repository.js";
 import { banner, clear, h } from "./ui.js";
 import { drawSquareVsDouble } from "./squares.js";
 
-export function mountItem(container, item, { source, getSessionId, onAttempt, onResolved } = {}) {
-  const state = { attempts: 0, wrong: 0, hintsUsed: 0, resolved: null, startedAt: Date.now() };
+const VERDICT_LABEL = { sound: "A good plan.", partial: "Part of the way there.", wrong: "Take another look at that plan.", unclear: "Thanks for sharing." };
+const VERDICT_KIND = { sound: "correct", partial: "info", wrong: "retry", unclear: "info" };
+
+export function mountItem(container, item, { source, getSessionId, onAttempt, onResolved, explainOn = "resolved" } = {}) {
+  const key = `${getSessionId?.() ?? "lesson"}:${item.id}`;
+  const saved = repo.itemState(key) ?? {};
+  const state = {
+    attempts: saved.attempts ?? 0, wrong: saved.wrong ?? 0, hintsUsed: saved.hintsUsed ?? 0,
+    resolved: saved.resolved ?? null, approach: saved.approach ?? "", startedAt: Date.now(),
+  };
+  const persist = () => repo.saveItemState(key, { attempts: state.attempts, wrong: state.wrong, hintsUsed: state.hintsUsed, resolved: state.resolved, approach: state.approach });
+
   const feedback = h("div", { class: "item-feedback", "aria-live": "polite" });
+  const explanation = h("div", { class: "item-explanation" });
   const hints = h("div", { class: "item-hints stack" });
   const hintButton = h("button", { type: "button", class: "btn" }, "Give me a hint");
   const solutionButton = h("button", { type: "button", class: "btn btn--quiet", hidden: true }, "Show the worked explanation");
   const submit = h("button", { type: "submit", class: "btn btn--primary" }, "Check my answer");
   const error = h("p", { class: "error", id: `err-${item.id}`, hidden: true });
+  const thinkingHolder = h("div", { class: "thinking" });
 
   let readResponse;
   let fieldset;
@@ -43,9 +57,9 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
   }
 
   const form = h("form", { class: "item-card", novalidate: true },
-    fieldset, error,
+    h("div", {}, fieldset), thinkingHolder, error,
     h("div", { class: "row" }, submit, hintButton, solutionButton),
-    feedback, hints);
+    feedback, explanation, hints);
   container.append(form);
 
   function setError(message) {
@@ -54,7 +68,8 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
   }
 
   function lock() {
-    form.querySelectorAll("input, button").forEach((el) => { el.disabled = true; });
+    form.querySelectorAll("input, button[type=submit], textarea").forEach((el) => { el.disabled = true; });
+    hintButton.disabled = true;
   }
 
   function updateButtons() {
@@ -68,6 +83,55 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
     return failure instanceof ApiError && failure.kind === "offline"
       ? "You are offline. Your answer is still here. Try again when you are back online."
       : "That did not go through. Nothing is lost. Please try again.";
+  }
+
+  async function showExplanation(kind) {
+    try {
+      const body = await api("/api/practice/explain", { item_id: item.id, kind });
+      clear(explanation);
+      explanation.append(h("section", { class: `explain-card fade-in explain-card--${kind}`, "aria-label": "Explanation" },
+        h("p", { class: "eyebrow" }, kind === "idea" ? "Think about it this way" : "Why it works"),
+        h("p", {}, body.text)));
+    } catch {
+      // The feedback above still stands; the explanation can be requested again on the next try.
+    }
+  }
+
+  // ---- "How are you thinking about this?" (only on harder questions, always skippable) -------
+  function mountThinking() {
+    if (!item.thinking || state.resolved) return;
+    const result = h("div", { class: "thinking__result", "aria-live": "polite" });
+    const typed = h("input", { id: `plan-${item.id}`, type: "text", maxlength: 300, autocomplete: "off", placeholder: "In a few words…" });
+    const choose = async (payload, label) => {
+      thinkingHolder.querySelectorAll("button, input").forEach((el) => { el.disabled = true; });
+      state.approach = payload.approach_id ?? "typed";
+      persist();
+      clear(result);
+      result.append(h("p", { class: "small muted", role: "status" }, "Looking at your plan…"));
+      try {
+        const body = await api("/api/practice/approach", { item_id: item.id, ...payload });
+        clear(result);
+        const verdict = body.verdict;
+        result.append(banner(VERDICT_KIND[verdict] ?? "info", VERDICT_LABEL[verdict] ?? "Thanks for sharing.", body.response,
+          body.best_method && verdict !== "unclear" ? h("p", { class: "small" }, h("strong", {}, "A good way to think about it: "), body.best_method) : null));
+      } catch (failure) {
+        clear(result);
+        result.append(banner("info", "Could not look at your plan.", networkMessage(failure)));
+        thinkingHolder.querySelectorAll("button, input").forEach((el) => { el.disabled = false; });
+      }
+      void label;
+    };
+    thinkingHolder.append(h("section", { class: "thinking__card", "aria-labelledby": `think-${item.id}` },
+      h("p", { class: "eyebrow" }, "Optional"),
+      h("h3", { id: `think-${item.id}` }, item.thinking.prompt),
+      h("div", { class: "chips" },
+        item.thinking.approaches.map((a) => h("button", { type: "button", class: "chip", onclick: () => choose({ approach_id: a.id }, a.text) }, a.text))),
+      h("div", { class: "thinking__typed" },
+        h("label", { for: typed.id, class: "small muted" }, "Or say it in your own words"),
+        h("div", { class: "row" }, typed,
+          h("button", { type: "button", class: "btn", onclick: () => { if (typed.value.trim()) choose({ text: typed.value.trim() }, "typed"); } }, "Send"),
+          h("button", { type: "button", class: "btn btn--quiet", onclick: () => { state.approach = "skipped"; persist(); thinkingHolder.hidden = true; } }, "Skip"))),
+      result));
   }
 
   form.addEventListener("submit", async (event) => {
@@ -88,21 +152,27 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
       }
       state.attempts += 1;
       const correct = result.status === "correct";
+      if (!correct) state.wrong += 1;
+      if (correct) state.resolved = state.attempts === 1 && state.hintsUsed === 0 ? "first_try" : "after_help";
+      persist();
       onAttempt?.({
         session_id: getSessionId?.() ?? "lesson", item_id: item.id, correct, attempt_no: state.attempts,
-        hints_used: state.hintsUsed, misconception_tags: result.misconception_tags,
-        ts: new Date().toISOString(), time_ms: Date.now() - state.startedAt, source,
+        hints_used: state.hintsUsed, misconception_tags: result.misconception_tags, response,
+        approach: state.approach, group: item.group ?? "", ts: new Date().toISOString(),
+        time_ms: Date.now() - state.startedAt, source,
       });
       clear(feedback);
       if (correct) {
-        state.resolved = state.attempts === 1 && state.hintsUsed === 0 ? "first_try" : "after_help";
         feedback.append(banner("correct", "Correct.", result.explanation));
         lock();
+        await showExplanation("intuition");
         onResolved?.({ resolution: state.resolved, attempts: state.attempts, hintsUsed: state.hintsUsed });
       } else {
-        state.wrong += 1;
         const extra = result.visual === "square_vs_double" ? [h("div", { class: "feedback-visual" }, drawSquareVsDouble(item.focus_n))] : [];
         feedback.append(banner("retry", "Take another look.", result.feedback, ...extra));
+        // After a wrong answer: explain the idea (without giving the answer away). In the lesson's
+        // prediction step the question is not graded, so the full explanation comes straight away.
+        await showExplanation(explainOn === "first-attempt" ? "intuition" : "idea");
       }
       updateButtons();
     } catch (failure) {
@@ -117,6 +187,7 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
     try {
       const body = await api("/api/practice/hint", { item_id: item.id, level: state.hintsUsed + 1 });
       state.hintsUsed += 1;
+      persist();
       hints.append(h("div", { class: "hint-panel fade-in" },
         h("p", {}, h("strong", {}, `Hint ${body.level}. `), body.text),
         h("p", { class: "hint-panel__mark" }, "Hint used")));
@@ -131,10 +202,12 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
     try {
       const body = await api("/api/practice/solution", { item_id: item.id });
       state.resolved = "revealed";
+      persist();
       clear(feedback);
       feedback.append(banner("info", "Here is how it works.", body.solution));
       lock();
       updateButtons();
+      await showExplanation("intuition");
       onResolved?.({ resolution: "revealed", attempts: state.attempts, hintsUsed: state.hintsUsed });
     } catch (failure) {
       clear(feedback);
@@ -142,7 +215,29 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
     }
   });
 
-  updateButtons();
+  // Resume after a reload: show where the learner was.
+  (async () => {
+    if (state.hintsUsed > 0) {
+      for (let level = 1; level <= state.hintsUsed; level += 1) {
+        try {
+          const body = await api("/api/practice/hint", { item_id: item.id, level });
+          hints.append(h("div", { class: "hint-panel" }, h("p", {}, h("strong", {}, `Hint ${body.level}. `), body.text), h("p", { class: "hint-panel__mark" }, "Hint used")));
+        } catch { break; }
+      }
+    }
+    if (state.resolved) {
+      lock();
+      feedback.append(banner(state.resolved === "revealed" ? "info" : "correct", state.resolved === "revealed" ? "You looked at the worked explanation." : "Correct.", ""));
+      await showExplanation("intuition");
+      onResolved?.({ resolution: state.resolved, attempts: state.attempts, hintsUsed: state.hintsUsed, resumed: true });
+    } else {
+      if (state.attempts > 0 && explainOn !== "first-attempt") await showExplanation("idea");
+      if (explainOn === "first-attempt" && state.attempts > 0) await showExplanation("intuition");
+      mountThinking();
+    }
+    updateButtons();
+  })();
+
   return {
     state,
     focus: () => (form.querySelector("input:not([disabled])") ?? submit).focus(),

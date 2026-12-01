@@ -108,6 +108,7 @@ function predict() {
   panel.append(holder);
   activeItem = mountItem(holder, lesson.predict_item, {
     source: "lesson",
+    explainOn: "first-attempt",
     getSessionId: () => "lesson",
     onAttempt: (attempt) => {
       attemptRecorder(attempt);

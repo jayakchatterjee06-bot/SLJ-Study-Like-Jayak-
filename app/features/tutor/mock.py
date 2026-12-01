@@ -4,7 +4,7 @@ Replies are built from the real item, hints and attempt history, and never state
 from typing import Literal
 
 from app.features.practice.checker import check_answer
-from app.features.tutor.port import AdapterReply, Intent, TutorContext
+from app.features.tutor.port import AdapterReply, ApproachFeedback, Intent, TutorContext
 
 
 class MockAdapter:
@@ -12,6 +12,12 @@ class MockAdapter:
 
     def reply(self, message: str, intent: Intent, ctx: TutorContext) -> AdapterReply:
         return AdapterReply(self._text(message, intent, ctx))
+
+    def in_scope(self, message: str, ctx: TutorContext) -> bool:
+        return False  # the demo tutor cannot judge unclear messages, so it stays careful
+
+    def evaluate_approach(self, text: str, ctx: TutorContext) -> ApproachFeedback | None:
+        return None  # typed approaches need the AI tutor; tap choices are authored
 
     @staticmethod
     def _grid_question(ctx: TutorContext) -> str:
@@ -32,6 +38,13 @@ class MockAdapter:
         lowered = message.lower()
         if "thank" in lowered:
             return "You're welcome. Ready for the next step?"
+        if ctx.notes and (
+            intent.asks_why
+            or "?" in message
+            or lowered.split()[0:1] in (["how"], ["what"], ["can"])
+        ):
+            follow = "Try it on the question you are working on. What do you notice?"
+            return f"{ctx.notes[0].text} {follow}"
         if intent.wants_answer and not ctx.answer_allowed:
             hint = self._next_hint(ctx)
             lead = "I won't just hand over the answer, but I'll help you get there."

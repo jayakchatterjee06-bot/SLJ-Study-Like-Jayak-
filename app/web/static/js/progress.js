@@ -4,6 +4,7 @@ import { repo } from "./repository.js";
 import { banner, clear, h, s } from "./ui.js";
 
 const root = document.getElementById("progress-root");
+const SET_NAMES = { warmup: "Warm-up", patterns: "Squares and patterns", roots: "Square roots" };
 const fmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short" });
 
 function chart(points) {
@@ -35,9 +36,9 @@ function chart(points) {
 
 function table(points) {
   return h("table", { class: "data-table" },
-    h("thead", {}, h("tr", {}, ["Session", "Date", "Right first try", "Hints used"].map((t) => h("th", { scope: "col" }, t)))),
+    h("thead", {}, h("tr", {}, ["Session", "Date", "Set", "Right first try", "Hints used"].map((t) => h("th", { scope: "col" }, t)))),
     h("tbody", {}, points.map((p, i) => h("tr", {},
-      h("td", {}, String(i + 1)), h("td", {}, fmt.format(new Date(p.date))),
+      h("td", {}, String(i + 1)), h("td", {}, fmt.format(new Date(p.date))), h("td", {}, SET_NAMES[p.group] ?? ""),
       h("td", {}, `${p.first_try_correct} of ${p.items} (${Math.round(p.accuracy * 100)}%)`), h("td", {}, String(p.hints))))));
 }
 
@@ -63,7 +64,7 @@ async function load() {
   clear(root);
   root.append(h("div", { class: "state panel", role: "status" }, h("h2", {}, "Loading"), h("p", { class: "muted" }, "Drawing your curve…")));
   try {
-    const attempts = repo.data.attempts.filter((a) => a.source === "practice").map(({ time_ms, ...rest }) => rest);
+    const attempts = repo.data.attempts.filter((a) => a.source === "practice").map(({ time_ms, response, approach, ...rest }) => rest);
     const { points, report } = await api("/api/report", { attempts });
     clear(root);
     root.append(h("div", { class: "stack" },

@@ -56,3 +56,46 @@ def test_incomplete_or_inconsistent_content_is_rejected(mutate: Any, message: st
     with pytest.raises(ValidationError) as error:
         ContentPack.model_validate(data)
     assert message in str(error.value)
+
+
+# ---- every arithmetic fact in the authored content is verified by code -----------------------
+def _holds(expression: str) -> bool:
+    assert set(expression) <= set("0123456789+-*/%()=<>! .andor"), expression
+    return bool(eval(expression, {"__builtins__": {}}, {}))  # noqa: S307 - restricted, test only
+
+
+def test_every_authored_arithmetic_check_is_true() -> None:
+    concept = get_square_numbers().concept
+    expressions = [e for item in concept.items for e in item.check]
+    expressions += [e for note in concept.notes for e in note.check]
+    assert len(expressions) > 60
+    wrong = [e for e in expressions if not _holds(e)]
+    assert wrong == []
+
+
+def test_numeric_answers_and_misconception_values_are_consistent() -> None:
+    concept = get_square_numbers().concept
+    for item in concept.items:
+        if item.type != "numeric":
+            continue
+        for rule in item.misconceptions:
+            assert item.answer not in rule.wrong_answers(), (item.id, rule.tag)
+
+
+def test_every_item_explains_itself_and_hard_items_ask_how_the_learner_thinks() -> None:
+    concept = get_square_numbers().concept
+    for item in concept.items:
+        assert len(item.idea) > 40 and len(item.intuition) > 80, item.id
+    thinking = [i for i in concept.items if i.thinking]
+    assert 3 <= len(thinking) <= 6
+    assert all(i.difficulty == 3 for i in thinking)
+    for item in thinking:
+        assert item.thinking is not None
+        verdicts = {a.verdict for a in item.thinking.approaches}
+        assert "sound" in verdicts and ("wrong" in verdicts or "partial" in verdicts)
+
+
+def test_notes_cover_the_negative_number_questions_learners_ask() -> None:
+    notes = {n.id: n for n in get_square_numbers().concept.notes}
+    assert "(−1) × (−1) = 1" in notes["neg-times-neg"].text
+    assert "(−5)² = (−5) × (−5) = 25" in notes["square-of-negative"].text

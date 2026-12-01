@@ -5,7 +5,10 @@ import { h, s, clear } from "./ui.js";
 const MAX = 15;
 const CELL = 26;
 const PAD = 26;
-const viewFor = (n) => Math.max(n + 1, 6) * CELL + PAD * 2; // zoom so the grid fills the canvas
+let dragging = false;
+// Zoom so the grid fills the canvas. While dragging the zoom is frozen at full size, so the
+// cell under the finger does not move as the square grows.
+const viewFor = (n) => (dragging ? MAX + 1 : Math.max(n + 1, 6)) * CELL + PAD * 2;
 let view = viewFor(4);
 
 export function createSquareModel(root, { value = 4, onChange = () => {} } = {}) {
@@ -27,11 +30,15 @@ export function createSquareModel(root, { value = 4, onChange = () => {} } = {})
   const plus = h("button", { type: "button", class: "btn btn--stepper btn--accent", "aria-label": "Make the side one longer" }, "+");
   const sideLabel = h("span", { class: "side-value" });
   const changeToggle = h("button", { type: "button", class: "btn", "aria-pressed": "false" }, "Show what changed");
+  const handle = h("button", {
+    type: "button", class: "drag-handle", role: "slider", "aria-label": "Drag to resize the square",
+    "aria-valuemin": 1, "aria-valuemax": MAX,
+  });
   const contrast = h("figure", { class: "contrast", hidden: true });
 
   root.append(
     h("div", { class: "model-head" }, h("p", { class: "eyebrow" }, "Your discovery lab"), readout),
-    h("div", { class: "model-canvas" }, svg, description),
+    h("div", { class: "model-canvas" }, svg, handle, description),
     h("div", { class: "model-controls" },
       h("div", { class: "stepper-control" }, minus, h("div", { class: "side-box" }, h("label", { for: "side-range", class: "small muted" }, "Side length"), sideLabel), plus),
       range,
@@ -86,6 +93,10 @@ export function createSquareModel(root, { value = 4, onChange = () => {} } = {})
       `A square grid of tiles, ${n} rows with ${n} tiles in each row. ${total} tiles in all.` +
       (showChange && n > 1 ? ` The highlighted tiles are the ${2 * n - 1} added to grow a ${n - 1} by ${n - 1} square into this one.` : "");
     range.value = String(n);
+    handle.style.left = `${((PAD + n * CELL) / view) * 100}%`;
+    handle.style.top = `${((PAD + n * CELL) / view) * 100}%`;
+    handle.setAttribute("aria-valuenow", String(n));
+    handle.setAttribute("aria-valuetext", `${n} by ${n}`);
     minus.disabled = n <= 1;
     plus.disabled = n >= MAX;
     changeToggle.setAttribute("aria-pressed", String(showChange));
@@ -108,16 +119,22 @@ export function createSquareModel(root, { value = 4, onChange = () => {} } = {})
     const row = Math.ceil((y - PAD) / CELL);
     return Math.max(col, row);
   }
-  let dragging = false;
-  svg.addEventListener("pointerdown", (event) => {
+  // Tap or click on the grid sets the size. Dragging uses the handle (so scrolling the page with
+  // a finger over the grid still works on a tablet).
+  svg.addEventListener("click", (event) => setN(pointToN(event), true));
+  handle.addEventListener("pointerdown", (event) => {
     dragging = true;
-    svg.setPointerCapture(event.pointerId);
-    setN(pointToN(event), true);
+    handle.setPointerCapture(event.pointerId);
+    render();
   });
-  svg.addEventListener("pointermove", (event) => { if (dragging) setN(pointToN(event), true); });
-  const stop = () => { dragging = false; };
-  svg.addEventListener("pointerup", stop);
-  svg.addEventListener("pointercancel", stop);
+  handle.addEventListener("pointermove", (event) => { if (dragging) setN(pointToN(event), true); });
+  const stop = () => { if (dragging) { dragging = false; render(); } };
+  handle.addEventListener("pointerup", stop);
+  handle.addEventListener("pointercancel", stop);
+  handle.addEventListener("keydown", (event) => {
+    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
+    if (step) { event.preventDefault(); setN(n + step, true); }
+  });
 
   minus.addEventListener("click", () => setN(n - 1, true));
   plus.addEventListener("click", () => setN(n + 1, true));

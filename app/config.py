@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     # Server-side only. Never sent to the browser, never logged.
     gemini_api_key: SecretStr | None = None
     gemini_model: str = "gemini-3.1-flash-lite"
+    # Tried once if the main model is busy (503, 504 or a rate limit).
+    gemini_fallback_model: str = "gemini-3.5-flash-lite"
 
     @property
     def gemini_key_configured(self) -> bool:

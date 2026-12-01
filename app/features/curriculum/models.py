@@ -60,9 +60,37 @@ class Option(_Strict):
     feedback: str | None = None
 
 
+class Approach(_Strict):
+    """One way a learner might plan to solve a question, with an authored reply."""
+
+    id: str
+    text: str
+    verdict: Literal["sound", "partial", "wrong"]
+    response: str
+
+
+class Thinking(_Strict):
+    """Optional 'how are you thinking about this?' prompt shown before answering."""
+
+    prompt: str
+    approaches: list[Approach] = Field(min_length=2, max_length=4)
+    best_method: str
+
+
+class Note(_Strict):
+    """Authored study note. The tutor treats notes as the source of truth for explanations."""
+
+    id: str
+    title: str
+    keywords: list[str] = Field(min_length=1)
+    text: str
+    check: list[str] = Field(default_factory=list)  # arithmetic facts, verified in tests
+
+
 class AssessmentItem(_Strict):
     id: str
     role: ItemRole
+    group: Literal["lesson", "warmup", "patterns", "roots"] = "lesson"
     type: Literal["numeric", "multiple_choice"]
     prompt: str
     difficulty: int = Field(ge=1, le=3)
@@ -73,7 +101,11 @@ class AssessmentItem(_Strict):
     misconceptions: list[MisconceptionRule] = Field(default_factory=list)
     hints: list[str] = Field(min_length=2)
     correct_explanation: str
+    idea: str  # explains the idea WITHOUT stating the answer; shown after a wrong try
+    intuition: str  # full explanation; shown once the question is resolved
     solution: str
+    thinking: Thinking | None = None
+    check: list[str] = Field(default_factory=list)  # arithmetic facts, verified in tests
 
     @model_validator(mode="after")
     def _check_shape(self) -> Self:
@@ -90,9 +122,13 @@ class AssessmentItem(_Strict):
                 raise ValueError(f"item {self.id!r}: correct_option is not one of the options")
             if self.answer is not None or self.misconceptions:
                 raise ValueError(f"item {self.id!r}: choice items use option tags, not rules")
-        for hint in self.hints:
-            if self.protected_values() & _numbers_in(hint):
-                raise ValueError(f"item {self.id!r}: a hint states the final answer")
+        texts = [("a hint", h) for h in self.hints] + [("the idea text", self.idea)]
+        if self.thinking:
+            texts += [("a thinking reply", a.response) for a in self.thinking.approaches]
+            texts.append(("the best method text", self.thinking.best_method))
+        for label, text in texts:
+            if self.protected_values() & _numbers_in(text):
+                raise ValueError(f"item {self.id!r}: {label} states the final answer")
         return self
 
     def protected_values(self) -> set[str]:
@@ -135,6 +171,7 @@ class Concept(_Strict):
     ncert_reference: str
     items: list[AssessmentItem]
     stages: list[LessonStage]
+    notes: list[Note] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _check_concept(self) -> Self:

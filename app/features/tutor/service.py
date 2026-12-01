@@ -1,18 +1,26 @@
-"""Tutor use case: scope check, adapter call, then output checks. All three must pass."""
+"""Tutor use cases: scope check, adapter call, then output checks. All of them must pass."""
 
 import logging
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Literal
 
 from app.config import Settings
+from app.features.curriculum.models import Note
 from app.features.tutor import facts
 from app.features.tutor.gemini import GeminiAdapter
 from app.features.tutor.mock import MockAdapter
+from app.features.tutor.notes import select_notes
 from app.features.tutor.port import TutorContext, TutorPort, TutorUnavailable
-from app.features.tutor.scope import Verdict, classify, detect_intent, refusal_text
+from app.features.tutor.scope import (
+    Verdict,
+    classify,
+    detect_intent,
+    refusal_text,
+    reply_stays_on_topic,
+)
 
 logger = logging.getLogger("slj.tutor")
-MAX_REPLY_CHARS = 700
+MAX_REPLY_CHARS = 900
 UNAVAILABLE_TEXT = "The tutor isn't available right now. You can still use the hints and carry on."
 
 
@@ -32,29 +40,49 @@ def build_adapter(settings: Settings) -> TutorPort:
     return MockAdapter()
 
 
-def answer_question(message: str, ctx: TutorContext, adapter: TutorPort) -> TutorOutcome:
+def _refusal(
+    verdict: Verdict, ctx: TutorContext, adapter: TutorPort, checks: dict[str, str]
+) -> TutorOutcome:
+    logger.info("tutor_refusal kind=%s", verdict.value)  # kind only, never the message text
+    kind = "off_topic" if verdict is Verdict.AMBIGUOUS else verdict.value
+    return TutorOutcome(
+        refusal_text(verdict, ctx.topic), adapter.mode, "refused", kind, False, checks
+    )
+
+
+def _degraded(ctx: TutorContext, adapter: TutorPort) -> TutorOutcome:
+    """The provider is unavailable. If an authored note answers the question, show it."""
+    if ctx.notes:
+        text = f"The tutor is resting, but here is what the study notes say. {ctx.notes[0].text}"
+        return TutorOutcome(text, adapter.mode, "in_scope", None, True, {"source": "notes"})
+    return TutorOutcome(UNAVAILABLE_TEXT, adapter.mode, "in_scope", None, True, {})
+
+
+def answer_question(
+    message: str, ctx: TutorContext, adapter: TutorPort, notes: list[Note] | None = None
+) -> TutorOutcome:
+    ctx = replace(ctx, notes=select_notes(message, notes or []))
     verdict = classify(message)
+    checks = {"pre": "ok"}
+    if verdict is Verdict.AMBIGUOUS:
+        try:
+            verdict = Verdict.IN_SCOPE if adapter.in_scope(message, ctx) else Verdict.AMBIGUOUS
+        except TutorUnavailable as error:
+            logger.warning("tutor_unavailable reason=%s stage=scope", error)
+            # Scope was not confirmed, so do not offer notes: they may not fit the question.
+            return TutorOutcome(UNAVAILABLE_TEXT, adapter.mode, "in_scope", None, True, {})
+        checks["pre"] = "classifier"
     if verdict is not Verdict.IN_SCOPE:
-        # Log only the kind, never the message text.
-        logger.info("tutor_refusal kind=%s stage=pre", verdict.value)
-        return TutorOutcome(
-            refusal_text(verdict, ctx.topic), adapter.mode, "refused", verdict.value, False,
-            {"pre": "refused"},
-        )  # fmt: skip
+        return _refusal(verdict, ctx, adapter, {"pre": "refused"})
     intent = detect_intent(message)
     try:
         draft = adapter.reply(message, intent, ctx)
     except TutorUnavailable as error:
         logger.warning("tutor_unavailable reason=%s", error)
-        return TutorOutcome(UNAVAILABLE_TEXT, adapter.mode, "in_scope", None, True, {})
+        return _degraded(ctx, adapter)
     if not draft.in_scope:
-        logger.info("tutor_refusal kind=off_topic stage=post")
-        return TutorOutcome(
-            refusal_text(Verdict.OFF_TOPIC, ctx.topic), adapter.mode, "refused", "off_topic",
-            False, {"pre": "ok", "post": "model_out_of_scope"},
-        )  # fmt: skip
+        return _refusal(Verdict.OFF_TOPIC, ctx, adapter, {**checks, "post": "model_out_of_scope"})
     text = draft.text.strip()
-    checks = {"pre": "ok"}
     protected = ctx.item.protected_values() if ctx.item and not ctx.answer_allowed else set()
     if not text or len(text) > MAX_REPLY_CHARS:
         checks["post"] = "bad_length"
@@ -62,9 +90,52 @@ def answer_question(message: str, ctx: TutorContext, adapter: TutorPort) -> Tuto
         checks["post"] = "wrong_arithmetic"
     elif facts.leaks_answer(text, protected):
         checks["post"] = "leaked_answer"
+    elif not reply_stays_on_topic(text):
+        checks["post"] = "reply_off_topic"
     else:
         checks["post"] = "ok"
     if checks["post"] != "ok":
         logger.warning("tutor_reply_replaced reason=%s", checks["post"])
-        text = MockAdapter().reply(message, intent, ctx).text
+        if ctx.notes:
+            text = f"{ctx.notes[0].text} Does that help with the question you are on?"
+            checks["source"] = "notes"
+        else:
+            text = MockAdapter().reply(message, intent, ctx).text
     return TutorOutcome(text, adapter.mode, "in_scope", None, False, checks)
+
+
+@dataclass(frozen=True)
+class ApproachOutcome:
+    verdict: str
+    response: str
+    evaluated: bool
+    degraded: bool = False
+
+
+def evaluate_typed_approach(text: str, ctx: TutorContext, adapter: TutorPort) -> ApproachOutcome:
+    """React to how the learner plans to solve the current question (typed in their own words)."""
+    verdict = classify(text)
+    if verdict in (Verdict.ROLE_CHANGE, Verdict.INAPPROPRIATE, Verdict.SELF_HARM, Verdict.EMPTY,
+                   Verdict.TOO_LONG, Verdict.OFF_TOPIC):  # fmt: skip
+        return ApproachOutcome("unclear", refusal_text(verdict, ctx.topic), False)
+    try:
+        feedback = adapter.evaluate_approach(text, ctx)
+    except TutorUnavailable as error:
+        logger.warning("approach_unavailable reason=%s", error)
+        return ApproachOutcome("unclear", UNAVAILABLE_TEXT, False, True)
+    if feedback is None:
+        return ApproachOutcome(
+            "unclear",
+            "Thanks for telling me. Go ahead and try it. Only the AI tutor can review typed "
+            "plans, so pick one of the options to see a comparison.",
+            False,
+        )
+    protected = ctx.item.protected_values() if ctx.item else set()
+    reply = feedback.response
+    if (facts.wrong_claims(reply) or facts.leaks_answer(reply, protected)
+            or len(reply) > MAX_REPLY_CHARS or not reply_stays_on_topic(reply)):  # fmt: skip
+        best = ctx.item.thinking.best_method if ctx.item and ctx.item.thinking else ""
+        return ApproachOutcome(
+            "unclear", f"Thanks for sharing your plan. One good way to think about it: {best}", True
+        )
+    return ApproachOutcome(feedback.verdict, reply, True)

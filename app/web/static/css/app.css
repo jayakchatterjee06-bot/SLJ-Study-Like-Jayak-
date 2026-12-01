@@ -32,6 +32,7 @@ a { color: var(--primary); text-underline-offset: 3px; }
 
 /* Shell */
 .site-header {
+  position: sticky; top: 0; z-index: 30;
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4);
   padding: var(--space-3) var(--space-5);
   background: var(--surface);
@@ -176,7 +177,7 @@ summary { display: flex; align-items: center; min-height: var(--touch-target); c
 .lesson-side { display: grid; gap: var(--space-4); }
 .stack > * + * { margin-top: var(--space-4); }
 
-.stepper { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: var(--space-2); margin: 0 0 var(--space-5); background: var(--surface); border: var(--panel-border-width) solid var(--border); border-radius: var(--radius-card); }
+.stepper { position: sticky; top: var(--header-h, 4.25rem); z-index: 20; display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: var(--space-2); margin: 0 0 var(--space-5); background: var(--surface); border: var(--panel-border-width) solid var(--border); border-radius: var(--radius-card); }
 .stepper li { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.5rem; padding: 0 var(--space-3); color: var(--text-muted); border-radius: var(--radius-control); }
 .stepper li[aria-current="step"] { background: var(--primary-soft); color: var(--text); font-weight: 500; }
 .step-mark { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; border-radius: 999px; border: 1.5px solid var(--border-control); font-size: var(--font-size-small); }
@@ -229,3 +230,48 @@ summary { display: flex; align-items: center; min-height: var(--touch-target); c
 .tutor-form input { flex: 1; min-width: 0; min-height: var(--touch-target); padding: 0 var(--space-3); font: inherit; color: var(--text); background: var(--surface); border: 1.5px solid var(--border-control); border-radius: var(--radius-control); }
 
 [hidden] { display: none !important; }
+
+/* Sticky section bars: they stay in place while the page scrolls. */
+.sticky-bar { position: sticky; top: var(--header-h, 4.25rem); z-index: 20; background: var(--bg); }
+.sticky-bar:empty { display: none; }
+.sticky-bar__inner { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--panel-border-width) solid var(--border); }
+.sticky-bar__inner .eyebrow { margin: 0; }
+.stepper { box-shadow: var(--shadow-raised); }
+
+/* Pressed buttons keep readable text. */
+.btn--primary[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+/* Drag handle over the corner of the grid (44px target, touch-action only on the handle). */
+.model-canvas { position: relative; }
+.drag-handle { position: absolute; width: var(--touch-target); height: var(--touch-target); transform: translate(-50%, -50%); border-radius: 999px; border: 2px solid var(--primary); background: var(--surface); box-shadow: var(--shadow-raised); cursor: grab; touch-action: none; padding: 0; }
+.drag-handle::after { content: ""; position: absolute; inset: 14px; border-radius: 999px; background: var(--primary); }
+.drag-handle:active { cursor: grabbing; }
+
+/* Explanations and the thinking prompt */
+.explain-card { background: var(--surface-muted); border-left: 4px solid var(--primary); border-radius: var(--radius-control); padding: var(--space-4); }
+.explain-card--idea { border-left-color: var(--info); }
+.explain-card p { margin: 0 0 var(--space-2); }
+.explain-card p:last-child { margin-bottom: 0; }
+.thinking__card { background: var(--info-soft); border: var(--panel-border-width) solid var(--info); border-radius: var(--radius-card); padding: var(--space-4); }
+.thinking__card h3 { font-family: var(--font-serif); font-size: var(--font-size-body); margin: 0 0 var(--space-3); }
+.thinking__typed { margin-top: var(--space-3); display: grid; gap: var(--space-2); }
+.thinking__typed input { flex: 1 1 12rem; min-width: 0; min-height: var(--touch-target); padding: 0 var(--space-3); font: inherit; color: var(--text); background: var(--surface); border: 1.5px solid var(--border-control); border-radius: var(--radius-control); }
+.thinking__result { margin-top: var(--space-3); }
+.item-explanation:empty, .item-feedback:empty, .item-hints:empty { display: none; }
+.item-card > * + * { margin-top: 0; }
+
+/* Smaller laptops (for example 1366 by 768): keep the grid and its controls on one screen. */
+.square-svg { max-height: min(32rem, 52vh); }
+@media (max-height: 820px) {
+  .page { padding-top: var(--space-4); }
+  .page-header { margin-bottom: var(--space-3); }
+  .page-header p { display: none; }
+  .page-header h1 { font-size: calc(var(--font-size-h1) * 0.85); margin-bottom: var(--space-2); }
+  .model-card { padding: var(--space-4); }
+  .model-head { margin-bottom: var(--space-2); }
+  .model-controls { margin-top: var(--space-3); gap: var(--space-3); }
+  .square-svg { max-height: min(32rem, 38vh); }
+  .model-canvas { padding: var(--space-2); }
+  .model-card .small { display: none; }
+}
+[data-present="true"] .sticky-bar, [data-present="true"] .stepper { top: var(--header-h, 4.25rem); }

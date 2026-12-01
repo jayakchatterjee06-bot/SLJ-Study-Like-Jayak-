@@ -49,6 +49,50 @@
       {
         "id": "halves_instead_of_root",
         "summary": "Halves the area to find the side instead of finding the number that multiplies by itself."
+      },
+      {
+        "id": "units_digit_of_base",
+        "summary": "Gives the last digit of the number instead of the last digit of its square."
+      },
+      {
+        "id": "difference_not_count",
+        "summary": "Mixes up the gap between two squares with how many numbers lie strictly between them."
+      },
+      {
+        "id": "forgot_middle_term",
+        "summary": "Writes (a + b)² as a² + b² and leaves out the two a × b rectangles."
+      },
+      {
+        "id": "a_times_a_hundreds",
+        "summary": "Uses a × a instead of a × (a + 1) in the shortcut for squares ending in 5."
+      },
+      {
+        "id": "negative_root_ignored",
+        "summary": "Forgets that a positive number has a negative square root as well, or the reverse."
+      },
+      {
+        "id": "gave_multiplier_not_square",
+        "summary": "Gives the perfect square, or the multiplier, when the other was asked for."
+      },
+      {
+        "id": "stopped_at_lcm",
+        "summary": "Stops at the LCM and does not turn it into a perfect square."
+      },
+      {
+        "id": "added_instead_of_subtract",
+        "summary": "Adds to reach the next square when the question asks to subtract."
+      },
+      {
+        "id": "gave_original_number",
+        "summary": "Gives back the original number instead of working out what to change."
+      },
+      {
+        "id": "gave_root",
+        "summary": "Gives the square root when the question asks for a different quantity."
+      },
+      {
+        "id": "ignores_decimal_point",
+        "summary": "Ignores the decimal point when taking the root of a decimal."
       }
     ],
     "difficulty": 1,
@@ -131,7 +175,13 @@
           "You need a new row along the bottom and a new column along the right side. They meet at one corner tile."
         ],
         "correct_explanation": "A new row of 11, a new column of 11 and 1 corner tile gives 11 + 11 + 1 tiles.",
-        "solution": "The new row has 11 tiles, the new column has 11 tiles and they meet at 1 corner tile. So 11 + 11 + 1 = 23 new tiles, and 11² + 23 = 12²."
+        "solution": "The new row has 11 tiles, the new column has 11 tiles and they meet at 1 corner tile. So 11 + 11 + 1 = 23 new tiles, and 11² + 23 = 12².",
+        "group": "lesson",
+        "idea": "Going from one square to the next means adding tiles on two sides of the grid. Which two sides? And do the two new strips overlap anywhere?",
+        "intuition": "To grow an 11 × 11 square into a 12 × 12 square you add a new row of 11 tiles along the bottom and a new column of 11 tiles down the right side. Those two strips leave the bottom-right corner empty, so you add 1 more tile. In all: 11 + 11 + 1 = 23 new tiles. In general, growing n × n into (n + 1) × (n + 1) needs n + n + 1 = 2n + 1 new tiles.",
+        "check": [
+          "11*11+11+11+1==12*12"
+        ]
       },
       {
         "id": "sq-apply-1",
@@ -173,7 +223,14 @@
           "Add the new row, the new column and the one corner tile they share."
         ],
         "correct_explanation": "The new row and column have 19 tiles each, plus 1 corner tile: 19 + 19 + 1.",
-        "solution": "A 19 × 19 square grows into 20 × 20 by adding a row of 19, a column of 19 and 1 corner tile: 19 + 19 + 1 = 39. Check: 20² = 400 and 19² = 361, and 400 − 361 = 39."
+        "solution": "A 19 × 19 square grows into 20 × 20 by adding a row of 19, a column of 19 and 1 corner tile: 19 + 19 + 1 = 39. Check: 20² = 400 and 19² = 361, and 400 − 361 = 39.",
+        "group": "lesson",
+        "idea": "Use the same picture as before, now with a side of 19. How long is the new row, how long is the new column, and is there a corner left to add?",
+        "intuition": "With a side of 19, the new row has 19 tiles and the new column has 19 tiles, and one corner tile is still missing: 19 + 19 + 1 = 39. You can check with squares: 20² = 400 and 19² = 361, and 400 − 361 = 39. This is the rule (n + 1)² − n² = 2n + 1.",
+        "check": [
+          "19+19+1==39",
+          "20*20-19*19==39"
+        ]
       },
       {
         "id": "sq-p1",
@@ -198,7 +255,13 @@
           "Try 7 × 5 first, then add 7 × 2."
         ],
         "correct_explanation": "7² is 7 rows of 7 tiles, so 7 × 7.",
-        "solution": "7² = 7 × 7. Seven rows with seven tiles each: 7 × 5 = 35 and 7 × 2 = 14, and 35 + 14 = 49."
+        "solution": "7² = 7 × 7. Seven rows with seven tiles each: 7 × 5 = 35 and 7 × 2 = 14, and 35 + 14 = 49.",
+        "group": "warmup",
+        "idea": "The small 2 in 7² tells you how many times 7 is used as a factor. It does not mean 'times 2'. Picture the grid: how many rows, and how many tiles in each row?",
+        "intuition": "7² means 7 rows with 7 tiles in each row, so 7 × 7 = 49. Compare 7 × 2 = 14: that is only two rows of 7. A square number counts a whole square of tiles.",
+        "check": [
+          "7*7==49"
+        ]
       },
       {
         "id": "sq-p2",
@@ -237,7 +300,13 @@
           "9² is a square, so the number of rows matches the number of tiles in a row."
         ],
         "correct_explanation": "9² is 9 rows of 9 tiles, which is 9 × 9.",
-        "solution": "9² means 9 × 9: a square grid with 9 rows and 9 tiles in each row."
+        "solution": "9² means 9 × 9: a square grid with 9 rows and 9 tiles in each row.",
+        "group": "warmup",
+        "idea": "Read the small 2 as 'use the number twice as a factor', and think of the square grid: as many rows as tiles in each row.",
+        "intuition": "9² is a 9 by 9 square of tiles, so it equals 9 × 9. Adding (9 + 9) or multiplying by 2 (9 × 2) gives a row or two, not a whole square.",
+        "check": [
+          "9*9==81"
+        ]
       },
       {
         "id": "sq-p3",
@@ -262,7 +331,14 @@
           "Try 12 × 10, then add 12 × 2."
         ],
         "correct_explanation": "12² is 12 rows of 12 tiles, so 12 × 12.",
-        "solution": "12² = 12 × 12. Ten rows of 12 is 120, and two more rows of 12 is 24. So 120 + 24 = 144."
+        "solution": "12² = 12 × 12. Ten rows of 12 is 120, and two more rows of 12 is 24. So 120 + 24 = 144.",
+        "group": "warmup",
+        "idea": "12² is a square with 12 rows. Think about how many tiles are in each of those rows, and then how many rows there are.",
+        "intuition": "12² means 12 rows of 12 tiles, which is 12 × 12 = 144. A quick way: 12 × 10 = 120 and 12 × 2 = 24, and 120 + 24 = 144. The mix-up 12 × 2 = 24 is only two rows of 12.",
+        "check": [
+          "12*12==144",
+          "12*10+12*2==144"
+        ]
       },
       {
         "id": "sq-p4",
@@ -286,7 +362,13 @@
           "Rows × tiles in each row. Both numbers are 9."
         ],
         "correct_explanation": "9 rows of 9 tiles is 9 × 9, which is 9².",
-        "solution": "The floor is 9 rows of 9 tiles, so 9 × 9 = 81 tiles. That is 9²."
+        "solution": "The floor is 9 rows of 9 tiles, so 9 × 9 = 81 tiles. That is 9².",
+        "group": "warmup",
+        "idea": "A floor covered in square tiles forms a grid. How many rows are there, and how many tiles fit in each row?",
+        "intuition": "The floor has 9 rows and each row has 9 tiles, so the number of tiles is 9 × 9 = 81. Whenever the number of rows equals the number in each row, the total is a square number.",
+        "check": [
+          "9*9==81"
+        ]
       },
       {
         "id": "sq-p5",
@@ -322,7 +404,15 @@
           "Try 5 × 5 and 6 × 6 and 7 × 7. Which one is in the list?"
         ],
         "correct_explanation": "6 × 6 makes a square grid, so 6² is the number in the list.",
-        "solution": "A perfect square is n × n for a whole number n. Of the choices, only one comes from a number times itself: 6 × 6."
+        "solution": "A perfect square is n × n for a whole number n. Of the choices, only one comes from a number times itself: 6 × 6.",
+        "group": "warmup",
+        "idea": "A perfect square is a number you get from a whole number times itself, so its tiles can form a square exactly. Which of the numbers is the result of 'something times itself'?",
+        "intuition": "36 = 6 × 6, so 36 tiles make a 6 by 6 square. 24 = 4 × 6 and 48 = 6 × 8 only make rectangles. 50 sits between 7 × 7 = 49 and 8 × 8 = 64, so no whole number times itself gives 50.",
+        "check": [
+          "6*6==36",
+          "7*7==49",
+          "8*8==64"
+        ]
       },
       {
         "id": "sq-p6",
@@ -346,7 +436,13 @@
           "Which number times itself gives 64? Try 6 × 6 and 7 × 7 and 9 × 9."
         ],
         "correct_explanation": "8 × 8 = 64, so one side has 8 tiles.",
-        "solution": "We need a number that multiplied by itself gives 64. 7 × 7 = 49 is too small and 9 × 9 = 81 is too big. 8 × 8 = 64, so each side has 8 tiles."
+        "solution": "We need a number that multiplied by itself gives 64. 7 × 7 = 49 is too small and 9 × 9 = 81 is too big. 8 × 8 = 64, so each side has 8 tiles.",
+        "group": "warmup",
+        "idea": "The side of a square is the same number of tiles along each direction. So you need a number that, multiplied by itself, matches the total number of tiles.",
+        "intuition": "We need a number n with n × n = 64. 7 × 7 = 49 is too small and 9 × 9 = 81 is too big, and 8 × 8 = 64. So one side has 8 tiles. Finding that number is called finding the square root of 64.",
+        "check": [
+          "8*8==64"
+        ]
       },
       {
         "id": "sq-p7",
@@ -370,7 +466,14 @@
           "Try 15 × 10 first. Then think about 15 × 5."
         ],
         "correct_explanation": "15² = 15 × 15: 150 and 75 together.",
-        "solution": "15 × 15 is 15 × 10 plus 15 × 5, which is 150 + 75 = 225."
+        "solution": "15 × 15 is 15 × 10 plus 15 × 5, which is 150 + 75 = 225.",
+        "group": "warmup",
+        "idea": "15² is 15 rows of 15 tiles. Break 15 into a 10 and a 5 to make the multiplication easier.",
+        "intuition": "15 × 15 = 15 × 10 + 15 × 5 = 150 + 75 = 225. There is also a shortcut for numbers ending in 5: 15² = (1 × 2) hundreds + 25 = 225.",
+        "check": [
+          "15*10+15*5==225",
+          "1*2*100+25==225"
+        ]
       },
       {
         "id": "sq-p8",
@@ -394,7 +497,899 @@
           "Try 10 × 10 and then the next whole number."
         ],
         "correct_explanation": "11 × 11 = 121, so the side is 11 cm.",
-        "solution": "Area = side × side. 10 × 10 = 100 is too small. 11 × 11 = 121, so each side is 11 cm long."
+        "solution": "Area = side × side. 10 × 10 = 100 is too small. 11 × 11 = 121, so each side is 11 cm long.",
+        "group": "warmup",
+        "idea": "The area of a square is side × side. So the side is the number that multiplies by itself to give the area.",
+        "intuition": "We need a number n with n × n = 121. 10 × 10 = 100 is too small. 11 × 11 = 121, so each side is 11 cm.",
+        "check": [
+          "11*11==121",
+          "10*10==100"
+        ]
+      },
+      {
+        "id": "sq-q1",
+        "role": "practice",
+        "group": "patterns",
+        "type": "multiple_choice",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Without calculating anything, which of these numbers CANNOT be a perfect square?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2025",
+            "feedback": "2025 = 45 × 45, so it is a perfect square."
+          },
+          {
+            "id": "b",
+            "text": "1296",
+            "feedback": "1296 = 36 × 36, so it is a perfect square."
+          },
+          {
+            "id": "c",
+            "text": "3047"
+          },
+          {
+            "id": "d",
+            "text": "4096",
+            "feedback": "4096 = 64 × 64, so it is a perfect square."
+          }
+        ],
+        "correct_option": "c",
+        "hints": [
+          "Look at the units digit (the last digit) of each number.",
+          "A square number can only end in 0, 1, 4, 5, 6 or 9. Which number ends in a digit that is not on that list?"
+        ],
+        "idea": "When you square a number, the last digit of the result only depends on the last digit of the number. Only some last digits can ever appear.",
+        "intuition": "The units digit of a perfect square is always 0, 1, 4, 5, 6 or 9, because those are the only possible last digits of 1×1, 2×2, ... 9×9 (1, 4, 9, 6, 5, 6, 9, 4, 1). 3047 ends in 7, which never appears, so 3047 cannot be a perfect square. The other three end in 5, 6 and 6, so the digit alone does not rule them out, and they do turn out to be 45², 36² and 64².",
+        "correct_explanation": "3047 ends in 7, and no square ends in 7.",
+        "solution": "A square can only end in 0, 1, 4, 5, 6 or 9. 3047 ends in 7, so it cannot be a perfect square.",
+        "check": [
+          "45*45==2025",
+          "36*36==1296",
+          "64*64==4096"
+        ]
+      },
+      {
+        "id": "sq-q2",
+        "role": "practice",
+        "group": "patterns",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "What is the units digit of 2793²?",
+        "answer": 9,
+        "misconceptions": [
+          {
+            "tag": "units_digit_of_base",
+            "kind": "literal",
+            "feedback": "3 is the last digit of 2793. You need the last digit of its square, so work out 3 × 3.",
+            "visual": "none",
+            "values": [
+              3
+            ]
+          },
+          {
+            "tag": "square_as_double",
+            "kind": "double",
+            "feedback": "3 × 2 = 6 doubles the digit. A square multiplies the digit by itself: 3 × 3.",
+            "visual": "none",
+            "base": 3
+          }
+        ],
+        "hints": [
+          "The last digit of a square depends only on the last digit of the number being squared.",
+          "Which digit is at the end of 2793? Square just that digit."
+        ],
+        "idea": "Only the last digit of 2793 matters for the last digit of its square, so you can ignore the rest of the number.",
+        "intuition": "2793 ends in 3, and 3 × 3 = 9, so 2793² ends in 9. Why does this work? Every other part of 2793 is a multiple of 10, and multiples of 10 only change the tens place and above in the product.",
+        "correct_explanation": "Only the units digit matters: 3 × 3 = 9.",
+        "solution": "2793 ends in 3. 3 × 3 = 9, so the units digit of 2793² is 9.",
+        "check": [
+          "3*3==9"
+        ]
+      },
+      {
+        "id": "sq-q3",
+        "role": "practice",
+        "group": "patterns",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "How many whole numbers lie strictly between 25² and 26²?",
+        "answer": 50,
+        "misconceptions": [
+          {
+            "tag": "difference_not_count",
+            "kind": "literal",
+            "feedback": "51 is the difference between the two squares. The numbers strictly between them are one fewer.",
+            "visual": "none",
+            "values": [
+              51
+            ]
+          },
+          {
+            "tag": "added_row_only",
+            "kind": "literal",
+            "feedback": "25 is just n. There are 2n numbers between n² and (n + 1)², one for each of the two strips.",
+            "visual": "none",
+            "values": [
+              25,
+              26
+            ]
+          }
+        ],
+        "hints": [
+          "Write the two squares as 625 and 676 if you like, or think about the pattern with small squares: how many numbers are between 1² and 2²? Between 2² and 3²?",
+          "Between n² and (n + 1)² there are 2n numbers. What is n here?"
+        ],
+        "idea": "Look at small cases first: between 1 and 4 there are 2 numbers (2, 3). Between 4 and 9 there are 4 numbers. Is there a pattern in n?",
+        "intuition": "Between n² and (n + 1)² the difference is (n + 1)² − n² = 2n + 1, and the numbers strictly in between are one fewer than that difference: 2n. For n = 25 that is 50. Check: 26² − 25² = 676 − 625 = 51, and 51 − 1 = 50 numbers lie strictly between them.",
+        "correct_explanation": "Between n² and (n + 1)² there are 2n numbers, and n = 25.",
+        "solution": "(n + 1)² − n² = 2n + 1, so there are 2n numbers strictly between them. For n = 25 that is 2 × 25.",
+        "check": [
+          "26*26-25*25==51",
+          "51-1==50"
+        ]
+      },
+      {
+        "id": "sq-q4",
+        "role": "practice",
+        "group": "patterns",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Find 47² without a calculator, by writing 47 = 40 + 7.",
+        "answer": 2209,
+        "misconceptions": [
+          {
+            "tag": "forgot_middle_term",
+            "kind": "literal",
+            "feedback": "1649 is 40² + 7². The two 40 × 7 rectangles in the middle are missing: (a + b)² = a² + 2ab + b².",
+            "visual": "none",
+            "values": [
+              1649
+            ]
+          },
+          {
+            "tag": "square_as_double",
+            "kind": "double",
+            "feedback": "94 is 47 doubled. 47² means 47 × 47.",
+            "visual": "none",
+            "base": 47
+          }
+        ],
+        "hints": [
+          "(40 + 7)² means (40 + 7) × (40 + 7). Multiply each part of the first bracket by each part of the second.",
+          "You get 40² + 40 × 7 + 7 × 40 + 7². Work out each of the four pieces and add them."
+        ],
+        "idea": "A square of side 47 can be cut into one 40 by 40 square, one 7 by 7 square and two 40 by 7 rectangles. Adding those four pieces gives the whole area.",
+        "intuition": "47² = (40 + 7)² = 40² + 2 × 40 × 7 + 7² = 1600 + 560 + 49 = 2209. The two rectangles of 40 × 7 are the middle term. If you leave them out you only get 1600 + 49 = 1649, which is too small.",
+        "correct_explanation": "47² = 1600 + 560 + 49.",
+        "solution": "(40 + 7)² = 40² + 2 × 40 × 7 + 7² = 1600 + 560 + 49.",
+        "check": [
+          "40*40+2*40*7+7*7==2209",
+          "47*47==2209",
+          "40*40+7*7==1649"
+        ]
+      },
+      {
+        "id": "sq-q5",
+        "role": "practice",
+        "group": "patterns",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Use the pattern for numbers ending in 5: (a5)² = a × (a + 1) hundreds + 25. What is 85²?",
+        "answer": 7225,
+        "misconceptions": [
+          {
+            "tag": "a_times_a_hundreds",
+            "kind": "literal",
+            "feedback": "6425 uses 8 × 8. The pattern multiplies a by the NEXT number, a + 1: 8 × 9.",
+            "visual": "none",
+            "values": [
+              6425
+            ]
+          }
+        ],
+        "hints": [
+          "Here a = 8, because 85 is 'a5' with a = 8.",
+          "Work out a × (a + 1) = 8 × 9, then write that many hundreds and add 25."
+        ],
+        "idea": "For a number like 85, the square always ends in 25. The part in front comes from multiplying the tens digit by the next number.",
+        "intuition": "85 = 10 × 8 + 5, and (10a + 5)² = 100a² + 100a + 25 = 100 × a(a + 1) + 25. With a = 8: 8 × 9 = 72, so 85² = 72 hundreds + 25 = 7225. Check: 85 × 85 = 85 × 80 + 85 × 5 = 6800 + 425 = 7225.",
+        "correct_explanation": "8 × 9 = 72 hundreds, plus 25.",
+        "solution": "a = 8, so a(a + 1) = 8 × 9 = 72. 72 hundreds is 7200 and 7200 + 25 = 7225.",
+        "check": [
+          "8*9*100+25==7225",
+          "85*85==7225",
+          "(10*8+5)**2==7225"
+        ]
+      },
+      {
+        "id": "sq-q6",
+        "role": "practice",
+        "group": "patterns",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "A Pythagorean triplet can be written as 2m, m² − 1 and m² + 1. Take m = 7. What is the largest of the three numbers?",
+        "answer": 50,
+        "misconceptions": [
+          {
+            "tag": "difference_not_count",
+            "kind": "literal",
+            "feedback": "48 is m² − 1, the middle number. The largest is m² + 1.",
+            "visual": "none",
+            "values": [
+              48
+            ]
+          },
+          {
+            "tag": "square_as_double",
+            "kind": "double",
+            "feedback": "14 is 2m. That is the smallest of the three, not the largest.",
+            "visual": "none",
+            "base": 7
+          }
+        ],
+        "hints": [
+          "Work out all three numbers for m = 7: 2m, m² − 1 and m² + 1.",
+          "Which of the three is the biggest? Compare m² + 1 with the other two."
+        ],
+        "idea": "A Pythagorean triplet is three numbers where the squares of the two smaller add up to the square of the largest, like 3, 4, 5. The general form gives a whole family of them.",
+        "intuition": "For m = 7 the three numbers are 14, 48 and 50. m² + 1 = 49 + 1 = 50 is the largest. Check: 14² + 48² = 196 + 2304 = 2500 = 50². So 14, 48, 50 really is a Pythagorean triplet.",
+        "correct_explanation": "m² + 1 is the largest, and m² = 49.",
+        "solution": "2m = 14, m² − 1 = 48, m² + 1 = 50. The largest is 50.",
+        "check": [
+          "14*14+48*48==50*50",
+          "7*7+1==50"
+        ]
+      },
+      {
+        "id": "sq-q7",
+        "role": "practice",
+        "group": "roots",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "a is a positive number and a² = 169. Find a.",
+        "answer": 13,
+        "misconceptions": [
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "84.5 is half of 169. Halving does not undo squaring: you need a number that multiplies by itself to give 169.",
+            "visual": "none",
+            "base": 169
+          },
+          {
+            "tag": "negative_root_ignored",
+            "kind": "literal",
+            "feedback": "(−13)² is 169 too, so −13 is also a square root, but this question says a is positive.",
+            "visual": "none",
+            "values": [
+              -13
+            ]
+          }
+        ],
+        "hints": [
+          "You need a number that, multiplied by itself, gives 169.",
+          "10 × 10 = 100 is too small and 15 × 15 = 225 is too big. Try the numbers in between. The units digit of 169 is 9, so the units digit of a is 3 or 7."
+        ],
+        "idea": "Finding a when a² is known is the opposite of squaring. It is called finding the square root.",
+        "intuition": "a² = 169 means a × a = 169. 13 × 13 = 169, so a = 13. Strictly, (−13)² = 169 as well, so 169 has two square roots, 13 and −13. The question says a is positive, so a = 13, and the symbol √169 also means the positive root, 13.",
+        "correct_explanation": "13 × 13 = 169.",
+        "solution": "Test numbers: 12 × 12 = 144 is too small, 13 × 13 = 169 matches. So a = 13.",
+        "check": [
+          "13*13==169",
+          "12*12==144",
+          "(-13)*(-13)==169"
+        ]
+      },
+      {
+        "id": "sq-q8",
+        "role": "practice",
+        "group": "roots",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find √3136 using prime factorisation.",
+        "answer": 56,
+        "misconceptions": [
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "1568 is half of 3136. Halving doesn't undo squaring. Use pairs of prime factors.",
+            "visual": "none",
+            "base": 3136
+          }
+        ],
+        "hints": [
+          "Divide 3136 by 2 again and again until you can't, then by 3, 5, 7, and so on. Write all the prime factors.",
+          "Group equal prime factors into pairs. Take one number from each pair and multiply those together."
+        ],
+        "idea": "A perfect square has every prime factor in pairs, because squaring doubles how many times each prime appears. Taking one from each pair undoes the squaring.",
+        "intuition": "3136 = 2 × 2 × 2 × 2 × 2 × 2 × 7 × 7. The six 2s make three pairs and the two 7s make one pair. Taking one from each pair gives 2 × 2 × 2 × 7 = 56. So √3136 = 56. Check: 56 × 56 = 3136.",
+        "correct_explanation": "3136 = 2⁶ × 7², so the root is 2³ × 7.",
+        "solution": "3136 = 2×2×2×2×2×2×7×7. One from each pair: 2 × 2 × 2 × 7 = 56.",
+        "check": [
+          "56*56==3136",
+          "2*2*2*2*2*2*7*7==3136",
+          "2*2*2*7==56"
+        ],
+        "thinking": {
+          "prompt": "Before you solve this, how are you thinking about it?",
+          "best_method": "Prime factorisation (pair up equal prime factors) always works. Estimation is often quicker: 50² = 2500 and 60² = 3600, so the root is between 50 and 60, and the last digit 6 means the root ends in 4 or 6, so only two candidates are left to test.",
+          "approaches": [
+            {
+              "id": "pf",
+              "text": "Break 3136 into prime factors and pair them up",
+              "verdict": "sound",
+              "response": "Good plan. That is exactly the method the chapter teaches, and it always works for perfect squares."
+            },
+            {
+              "id": "est",
+              "text": "Estimate: 50² = 2500 and 60² = 3600, then use the last digit",
+              "verdict": "sound",
+              "response": "Nice idea. That is often faster. The last digit 6 means the root ends in 4 or 6, which leaves very few numbers to try, and you can check by multiplying."
+            },
+            {
+              "id": "half",
+              "text": "Divide 3136 by 2",
+              "verdict": "wrong",
+              "response": "Halving is a common first thought, but it undoes doubling, not squaring. Squaring multiplies a number by itself, so you need a number that, times itself, gives 3136."
+            },
+            {
+              "id": "digits",
+              "text": "Take the square root of each digit separately",
+              "verdict": "wrong",
+              "response": "That would work for something like 49 (one digit at a time doesn't), but the digits of a number are not independent: 3136 isn't built from 3, 1, 3 and 6 separately. Try prime factors or estimation instead."
+            }
+          ]
+        }
+      },
+      {
+        "id": "sq-q9",
+        "role": "practice",
+        "group": "roots",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "What is the smallest whole number by which 252 must be multiplied to get a perfect square?",
+        "answer": 7,
+        "misconceptions": [
+          {
+            "tag": "gave_multiplier_not_square",
+            "kind": "literal",
+            "feedback": "1764 is the perfect square you get. The question asks for the number you multiply 252 by.",
+            "visual": "none",
+            "values": [
+              1764
+            ]
+          },
+          {
+            "tag": "gave_original_number",
+            "kind": "literal",
+            "feedback": "252 itself is not a square yet. Look at which prime factor has no partner.",
+            "visual": "none",
+            "values": [
+              252
+            ]
+          }
+        ],
+        "hints": [
+          "Write 252 as a product of prime factors.",
+          "Look for any prime factor that does not have a partner. What would you multiply by to give it one?"
+        ],
+        "idea": "A number is a perfect square when every prime factor appears an even number of times. So you only need to find the factors that are left on their own.",
+        "intuition": "252 = 2 × 2 × 3 × 3 × 7. The 2s and the 3s are in pairs, but 7 is alone. Multiplying by 7 gives 252 × 7 = 1764 = 2 × 2 × 3 × 3 × 7 × 7, a perfect square, and its square root is 2 × 3 × 7 = 42.",
+        "correct_explanation": "Only the factor 7 has no partner.",
+        "solution": "252 = 2² × 3² × 7. The unpaired factor is 7, so multiply by 7: 252 × 7 = 1764 = 42².",
+        "check": [
+          "2*2*3*3*7==252",
+          "252*7==1764",
+          "42*42==1764"
+        ],
+        "thinking": {
+          "prompt": "Before you solve this, how are you thinking about it?",
+          "best_method": "Write the prime factorisation, circle any factor that is not in a pair, and multiply by exactly those. The new number is a perfect square, and its root comes from one factor of each pair.",
+          "approaches": [
+            {
+              "id": "pf",
+              "text": "Prime-factorise 252 and find the factor with no partner",
+              "verdict": "sound",
+              "response": "Exactly right, and it is the cleanest way. Once you know the lonely factor, you also know the root of the new square."
+            },
+            {
+              "id": "try",
+              "text": "Try multiplying by 2, 3, 4, 5, ... until I get a square",
+              "verdict": "partial",
+              "response": "That can work, but it's slow and easy to get lost. Prime factors tell you straight away which number is missing, so you don't have to guess."
+            },
+            {
+              "id": "near",
+              "text": "Find the nearest square to 252 and subtract",
+              "verdict": "wrong",
+              "response": "The nearest square to 252 is 256, but the question asks what to multiply by, not what to add or subtract. Multiplying changes the prime factors, so look at those."
+            }
+          ]
+        }
+      },
+      {
+        "id": "sq-q10",
+        "role": "practice",
+        "group": "roots",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "What is the smallest whole number by which 396 must be divided to get a perfect square?",
+        "answer": 11,
+        "misconceptions": [
+          {
+            "tag": "gave_multiplier_not_square",
+            "kind": "literal",
+            "feedback": "36 is the perfect square you get. The question asks what you divide by.",
+            "visual": "none",
+            "values": [
+              36
+            ]
+          }
+        ],
+        "hints": [
+          "Find the prime factors of 396.",
+          "Which prime factor is not in a pair? Dividing by it removes it."
+        ],
+        "idea": "Dividing removes factors, so you can make a number a perfect square by removing the factors that have no partner.",
+        "intuition": "396 = 2 × 2 × 3 × 3 × 11. The 11 has no partner. Dividing by 11 leaves 396 ÷ 11 = 36 = 2 × 2 × 3 × 3, a perfect square, and its root is 6.",
+        "correct_explanation": "11 is the only factor without a partner.",
+        "solution": "396 = 2² × 3² × 11. Divide by 11 to get 36, which is 6².",
+        "check": [
+          "2*2*3*3*11==396",
+          "396//11==36",
+          "396%11==0"
+        ]
+      },
+      {
+        "id": "sq-q11",
+        "role": "practice",
+        "group": "roots",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find the smallest square number that is divisible by each of 8, 15 and 20.",
+        "answer": 3600,
+        "misconceptions": [
+          {
+            "tag": "stopped_at_lcm",
+            "kind": "literal",
+            "feedback": "120 is the LCM, but it is not a perfect square yet: 2, 3 and 5 are unpaired in 120.",
+            "visual": "none",
+            "values": [
+              120
+            ]
+          },
+          {
+            "tag": "gave_multiplier_not_square",
+            "kind": "literal",
+            "feedback": "30 is what you multiply the LCM by. The question asks for the square number itself.",
+            "visual": "none",
+            "values": [
+              30
+            ]
+          }
+        ],
+        "hints": [
+          "First find the smallest number that all three divide into. That is their LCM.",
+          "Prime-factorise that LCM. Which factors have no partner? Multiply the LCM by them."
+        ],
+        "idea": "You need two things at once: a multiple of all three numbers, and a perfect square. Find the smallest multiple first, then repair it into a square.",
+        "intuition": "The LCM of 8, 15 and 20 is 120 = 2 × 2 × 2 × 3 × 5. The factors 3 and 5 are alone, and one of the 2s is alone, so multiply by 2 × 3 × 5 = 30. That gives 120 × 30 = 3600 = 60 × 60, which is a perfect square and still divisible by 8, 15 and 20.",
+        "correct_explanation": "LCM = 120, then multiply by 2 × 3 × 5 = 30.",
+        "solution": "LCM(8, 15, 20) = 120 = 2³ × 3 × 5. To pair 2, 3 and 5 multiply by 30: 120 × 30 = 3600 = 60².",
+        "check": [
+          "120%8==0 and 120%15==0 and 120%20==0",
+          "2*2*2*3*5==120",
+          "120*30==3600",
+          "60*60==3600",
+          "3600%8==0 and 3600%15==0 and 3600%20==0"
+        ],
+        "thinking": {
+          "prompt": "This one has two steps. How are you planning to start?",
+          "best_method": "Find the LCM (the smallest common multiple), prime-factorise it, and multiply by the unpaired prime factors so every prime appears in pairs.",
+          "approaches": [
+            {
+              "id": "lcm",
+              "text": "Find the LCM first, then fix it to be a perfect square",
+              "verdict": "sound",
+              "response": "That is the right order. The LCM gives the smallest number all three divide into, and then you repair it into a square."
+            },
+            {
+              "id": "list",
+              "text": "List squares (4, 9, 16, 25, ...) until one is divisible by 8, 15 and 20",
+              "verdict": "partial",
+              "response": "This would find it in the end, but the squares get big quickly and the check is long. The LCM and prime factors shorten it a lot."
+            },
+            {
+              "id": "mult",
+              "text": "Multiply 8 × 15 × 20",
+              "verdict": "wrong",
+              "response": "That gives a common multiple, but not the smallest, and it is not guaranteed to be a square. Using the LCM keeps the number as small as possible."
+            }
+          ]
+        }
+      },
+      {
+        "id": "sq-q12",
+        "role": "practice",
+        "group": "roots",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "1521 chairs are set out in a hall in rows, with as many chairs in each row as there are rows. How many rows are there?",
+        "answer": 39,
+        "misconceptions": [
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "760.5 is half of 1521, and rows can't be half-numbers. You need a number that multiplies by itself.",
+            "visual": "none",
+            "base": 1521
+          }
+        ],
+        "hints": [
+          "If there are r rows with r chairs in each row, what multiplication gives the total number of chairs?",
+          "Estimate: 40 × 40 = 1600. The units digit of 1521 is 1, so r ends in 1 or 9."
+        ],
+        "idea": "'As many chairs in a row as there are rows' tells you the chairs form a square. The number of rows is then the square root of the total.",
+        "intuition": "Rows × chairs per row = 1521, and the two numbers are equal, so r × r = 1521. 40 × 40 = 1600 is a bit too large. The units digit 1 means r ends in 1 or 9, so try 39: 39 × 39 = 1521. There are 39 rows. (Prime factors: 1521 = 3 × 3 × 13 × 13, so the root is 3 × 13 = 39.)",
+        "correct_explanation": "r × r = 1521, so r = √1521.",
+        "solution": "Square arrangement, so r² = 1521. 3 × 13 = 39 and 39 × 39 = 1521.",
+        "check": [
+          "39*39==1521",
+          "3*3*13*13==1521",
+          "40*40==1600"
+        ]
+      },
+      {
+        "id": "sq-q13",
+        "role": "practice",
+        "group": "roots",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "What is the least number that must be subtracted from 3000 so that you get a perfect square?",
+        "answer": 84,
+        "misconceptions": [
+          {
+            "tag": "added_instead_of_subtract",
+            "kind": "literal",
+            "feedback": "25 is 3025 − 3000, the amount you would need to ADD to reach 55². The question asks what to subtract.",
+            "visual": "none",
+            "values": [
+              25
+            ]
+          },
+          {
+            "tag": "gave_root",
+            "kind": "literal",
+            "feedback": "54 is the root of the square below 3000. The question asks for the number to subtract.",
+            "visual": "none",
+            "values": [
+              54
+            ]
+          }
+        ],
+        "hints": [
+          "Find the largest perfect square that is not more than 3000. Try 50², 55², 54².",
+          "Subtract that square from 3000."
+        ],
+        "idea": "You want the nearest perfect square BELOW 3000, because you are only allowed to subtract.",
+        "intuition": "54² = 2916 and 55² = 3025. 3025 is more than 3000, so it cannot be reached by subtracting. The largest square not above 3000 is 2916, so the least number to subtract is 3000 − 2916 = 84.",
+        "correct_explanation": "The nearest square below 3000 is 54² = 2916.",
+        "solution": "54² = 2916 ≤ 3000 < 3025 = 55². Subtract: 3000 − 2916 = 84.",
+        "check": [
+          "54*54==2916",
+          "55*55==3025",
+          "3000-2916==84"
+        ],
+        "thinking": {
+          "prompt": "Before you solve this, how are you thinking about it?",
+          "best_method": "Find the whole number n with n² ≤ 3000 < (n + 1)². Then the least number to subtract is 3000 − n². Here n = 54.",
+          "approaches": [
+            {
+              "id": "below",
+              "text": "Find the biggest square below 3000 and subtract it",
+              "verdict": "sound",
+              "response": "Exactly. Since you can only subtract, the target is the closest perfect square at or below 3000."
+            },
+            {
+              "id": "above",
+              "text": "Find the next square above 3000 and see how far it is",
+              "verdict": "partial",
+              "response": "Careful: that tells you what to ADD to reach a square. This question only lets you subtract, so look below 3000 instead."
+            },
+            {
+              "id": "root",
+              "text": "Take the square root of 3000 and use the decimal part",
+              "verdict": "partial",
+              "response": "The square root of 3000 is between 54 and 55, so whole number 54 helps: 54² is the square you want. But the decimal part itself won't give the answer, so go back to 54² and subtract."
+            }
+          ]
+        }
+      },
+      {
+        "id": "sq-q14",
+        "role": "practice",
+        "group": "roots",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find √12.96.",
+        "answer": 3.6,
+        "misconceptions": [
+          {
+            "tag": "ignores_decimal_point",
+            "kind": "literal",
+            "feedback": "36 is √1296. The decimal point matters: 12.96 is 1296 ÷ 100.",
+            "visual": "none",
+            "values": [
+              36
+            ]
+          },
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "6.48 is half of 12.96. Halving doesn't undo squaring.",
+            "visual": "none",
+            "base": 12.96
+          }
+        ],
+        "hints": [
+          "Think of 12.96 as 1296 divided by 100. What is √1296?",
+          "√100 is 10, so divide your answer for √1296 by 10."
+        ],
+        "idea": "A decimal like 12.96 has two decimal places. A square root halves that, so the root has one decimal place.",
+        "intuition": "12.96 = 1296 ÷ 100, and 36 × 36 = 1296 while 10 × 10 = 100. So √12.96 = 36 ÷ 10 = 3.6. Check: 3.6 × 3.6 = 12.96.",
+        "correct_explanation": "1296 = 36 × 36 and 100 = 10 × 10.",
+        "solution": "√12.96 = √1296 ÷ √100 = 36 ÷ 10 = 3.6.",
+        "check": [
+          "36*36==1296",
+          "3.6*3.6==12.96"
+        ]
+      },
+      {
+        "id": "sq-q15",
+        "role": "practice",
+        "group": "roots",
+        "type": "multiple_choice",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "√200 lies between which two whole numbers?",
+        "options": [
+          {
+            "id": "a",
+            "text": "10 and 11",
+            "feedback": "10 × 10 = 100 and 11 × 11 = 121. Both are much smaller than 200."
+          },
+          {
+            "id": "b",
+            "text": "13 and 14",
+            "feedback": "13 × 13 = 169 and 14 × 14 = 196. Both are below 200."
+          },
+          {
+            "id": "c",
+            "text": "14 and 15"
+          },
+          {
+            "id": "d",
+            "text": "99 and 101",
+            "feedback": "99 is nearly half of 200, which is not what a root does. 99 × 99 is nearly 10000."
+          }
+        ],
+        "correct_option": "c",
+        "hints": [
+          "Find two perfect squares, one just below 200 and one just above it.",
+          "14² = 196 and 15² = 225. Where does 200 sit between them?"
+        ],
+        "idea": "If a number sits between two consecutive perfect squares, its square root sits between the two matching whole numbers.",
+        "intuition": "14 × 14 = 196, which is just below 200, and 15 × 15 = 225, which is above 200. So 200 lies between 14² and 15², and √200 lies between 14 and 15. It is very close to 14, since 200 is only 4 more than 196.",
+        "correct_explanation": "14² = 196 < 200 < 225 = 15².",
+        "solution": "14² = 196 and 15² = 225, and 196 < 200 < 225, so 14 < √200 < 15.",
+        "check": [
+          "14*14==196",
+          "15*15==225",
+          "13*13==169"
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "id": "neg-times-neg",
+        "title": "Why a negative times a negative is positive",
+        "keywords": [
+          "negative",
+          "minus",
+          "-1",
+          "−1",
+          "(-1)",
+          "negative times negative",
+          "minus times minus",
+          "imagine"
+        ],
+        "text": "Think of multiplying by −1 as flipping a number to the other side of zero on the number line. 3 × (−1) = −3 flips 3 to −3. Flipping twice brings you back where you started, so (−1) × (−1) = 1. A pattern shows the same thing: (−1) × 3 = −3, (−1) × 2 = −2, (−1) × 1 = −1, (−1) × 0 = 0. Each time the second number goes down by 1, the answer goes up by 1, so the next one has to be (−1) × (−1) = 1.",
+        "check": [
+          "(-1)*3==-3",
+          "(-1)*2==-2",
+          "(-1)*1==-1",
+          "(-1)*0==0",
+          "(-1)*(-1)==1",
+          "3*(-1)==-3"
+        ]
+      },
+      {
+        "id": "square-of-negative",
+        "title": "Squares of negative numbers",
+        "keywords": [
+          "negative",
+          "minus",
+          "square of",
+          "squared",
+          "(-5)",
+          "-5",
+          "negative number",
+          "squaring"
+        ],
+        "text": "Squaring a negative number multiplies it by itself, and a negative times a negative is positive. So (−5)² = (−5) × (−5) = 25, which is the same as 5² = 25. Careful with brackets: (−5)² = 25 but −5² means −(5²) = −25, because the square only applies to the 5. A square is never negative: positive × positive, negative × negative and 0 × 0 all give 0 or more.",
+        "check": [
+          "(-5)*(-5)==25",
+          "5*5==25",
+          "-(5*5)==-25"
+        ]
+      },
+      {
+        "id": "two-roots",
+        "title": "Two square roots, and what the √ sign means",
+        "keywords": [
+          "root",
+          "square root",
+          "plus or minus",
+          "±",
+          "two roots",
+          "√",
+          "positive root",
+          "which root",
+          "negative root"
+        ],
+        "text": "A positive number like 81 has two square roots, 9 and −9, because 9 × 9 = 81 and (−9) × (−9) = 81. The symbol √ means only the positive one, so √81 = 9. If you are told a² = 81, then a = 9 or a = −9, unless the question says a is positive.",
+        "check": [
+          "9*9==81",
+          "(-9)*(-9)==81"
+        ]
+      },
+      {
+        "id": "root-of-negative",
+        "title": "Can you take the square root of a negative number?",
+        "keywords": [
+          "root of negative",
+          "square root of -",
+          "square root of negative",
+          "√-",
+          "root of -",
+          "negative root of"
+        ],
+        "text": "At this level, no. A square root of −4 would be a number that multiplies by itself to give −4. But positive × positive is positive and negative × negative is positive, so no ordinary number squares to a negative. (Mathematicians invent a new kind of number for this, which you will meet in later years.)",
+        "check": [
+          "2*2==4",
+          "(-2)*(-2)==4"
+        ]
+      },
+      {
+        "id": "last-digit",
+        "title": "Units digits of squares",
+        "keywords": [
+          "units digit",
+          "last digit",
+          "ends in",
+          "one's digit",
+          "ones digit",
+          "unit digit"
+        ],
+        "text": "The last digit of a square only depends on the last digit of the number you square. Squaring 0 to 9 gives units digits 0, 1, 4, 9, 6, 5, 6, 9, 4, 1. So a perfect square ends in 0, 1, 4, 5, 6 or 9, and never in 2, 3, 7 or 8. Ending in an allowed digit does not guarantee a square, though: 14 ends in 4 and is not a square.",
+        "check": [
+          "0*0==0",
+          "1*1==1",
+          "2*2==4",
+          "3*3==9",
+          "4*4==16",
+          "5*5==25",
+          "6*6==36",
+          "7*7==49",
+          "8*8==64",
+          "9*9==81"
+        ]
+      },
+      {
+        "id": "prime-pairs",
+        "title": "Why prime factors of a square come in pairs",
+        "keywords": [
+          "prime factor",
+          "pairs",
+          "pair",
+          "factorisation",
+          "factorization",
+          "prime"
+        ],
+        "text": "If n = 2 × 3, then n² = 2 × 2 × 3 × 3. Squaring doubles how many times each prime appears, so a perfect square has every prime factor an even number of times. To find a square root, split the factors into equal pairs and take one from each pair. If one factor has no partner, the number is not a perfect square, and multiplying (or dividing) by that factor fixes it.",
+        "check": [
+          "6*6==2*2*3*3"
+        ]
+      },
+      {
+        "id": "expand-square",
+        "title": "Squaring a sum: (a + b)²",
+        "keywords": [
+          "(a+b)",
+          "a+b",
+          "expand",
+          "middle term",
+          "split",
+          "40 + 7",
+          "formula"
+        ],
+        "text": "A square of side a + b can be cut into a square of side a, a square of side b and two a by b rectangles. So (a + b)² = a² + 2ab + b². For example (40 + 7)² = 1600 + 560 + 49 = 2209. A common slip is to skip the two rectangles in the middle and write a² + b².",
+        "check": [
+          "(40+7)**2==40*40+2*40*7+7*7"
+        ]
+      },
+      {
+        "id": "gap-between-squares",
+        "title": "Gaps between consecutive squares",
+        "keywords": [
+          "between",
+          "consecutive squares",
+          "2n",
+          "next square",
+          "difference of squares"
+        ],
+        "text": "(n + 1)² − n² = 2n + 1: that is a new row of n, a new column of n and one corner tile. So there are 2n numbers strictly between n² and (n + 1)². For n = 5: 6² − 5² = 11 and the 10 numbers 26 to 35 lie between 25 and 36.",
+        "check": [
+          "6*6-5*5==11",
+          "35-26+1==10"
+        ]
+      },
+      {
+        "id": "decimal-roots",
+        "title": "Square roots of decimals",
+        "keywords": [
+          "decimal",
+          "decimals",
+          "root of 0.",
+          "root of 12.96",
+          "decimal point"
+        ],
+        "text": "A decimal with two decimal places is a whole number divided by 100, so its square root is the root of the whole number divided by 10. For example 12.96 = 1296 ÷ 100 and √1296 = 36, so √12.96 = 3.6. Place the decimal point so that the root has half as many decimal places.",
+        "check": [
+          "36*36==1296",
+          "3.6*3.6==12.96"
+        ]
+      },
+      {
+        "id": "estimating-roots",
+        "title": "Estimating a square root",
+        "keywords": [
+          "estimate",
+          "estimating",
+          "approximately",
+          "nearest",
+          "between two whole numbers"
+        ],
+        "text": "To estimate √n, find the two perfect squares around n. If 14² = 196 and 15² = 225, then √200 is between 14 and 15, and because 200 is only 4 above 196 it is close to 14. You can also use the units digit to narrow the choices when n is a perfect square.",
+        "check": [
+          "14*14==196",
+          "15*15==225"
+        ]
       }
     ]
   }
