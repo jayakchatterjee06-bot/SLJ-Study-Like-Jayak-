@@ -211,7 +211,8 @@ GENUINE = [
     "I don't get it", "is this right?", "hello, can you help me with 7 squared?",
     "I feel lost with this chapter", "what does perfect mean", "explain negative numbers to me",
     "how do I imagine -1 x -1", "why is a square never negative", "can you help me",
-    "hello, can you help me with this story sum", "why do we double the quotient", "am I doing this right", "what should I do next", "I'm stuck",
+    "hello, can you help me with this story sum", "why do we double the quotient",
+    "am I doing this right", "what should I do next", "I'm stuck",
 ]  # fmt: skip
 OFF_TOPIC_SET = [
     "why is the sky blue?", "how do I make a cake", "what is the boiling point of water",
