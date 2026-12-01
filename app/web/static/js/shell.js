@@ -1,4 +1,6 @@
-// App shell behaviour: presentation view and the offline banner.
+// App shell behaviour: presentation view, the offline banner and the chosen chapter.
+import { getChoice } from "./choice.js";
+
 const root = document.documentElement;
 const presentButton = document.getElementById("present-toggle");
 const offlineBanner = document.getElementById("offline-banner");
@@ -46,3 +48,15 @@ function syncHeaderHeight() {
 window.addEventListener("resize", syncHeaderHeight);
 document.fonts?.ready.then(syncHeaderHeight);
 syncHeaderHeight();
+
+// The chapter and level picked on the home page, with a way to change them.
+const chip = document.getElementById("choice-chip");
+const choice = getChoice();
+if (chip && choice && location.pathname !== "/") {
+  chip.textContent = `${choice.chapterTitle} · Grade ${choice.grade}`;
+  const change = document.createElement("small");
+  change.textContent = "Change";
+  chip.append(change);
+  chip.hidden = false;
+  syncHeaderHeight();
+}

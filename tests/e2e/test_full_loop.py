@@ -1025,3 +1025,71 @@ def test_a_typed_thought_that_only_restates_the_question_is_not_credited(
     page.get_by_label("Your answer").fill("49")
     page.get_by_role("button", name="Check my answer").click()
     expect(page.get_by_text("Nice try! This was actually a flawed question.")).to_be_visible()
+
+
+# ---- the home page: subject, chapter, level ---------------------------------------------------
+def test_home_asks_subject_then_chapter_then_level_and_opens_the_chapter(
+    page: Page, base_url: str
+) -> None:
+    page.goto(base_url)
+    expect(page.get_by_role("heading", name="What would you like to study?")).to_be_visible()
+    page.get_by_role("button", name=re.compile("^Maths")).click()
+    expect(page.get_by_role("heading", name="Which chapter?")).to_be_visible()
+    expect(page.locator(".choice-card[data-chapter]")).to_have_count(24)
+    expect(page.locator(".choice-card--soon")).to_have_count(23)
+    # A chapter that is not written yet cannot be opened.
+    page.locator('[data-chapter="integers"]').click(force=True)
+    expect(page.get_by_role("heading", name="Which chapter?")).to_be_visible()
+    page.locator('[data-chapter="squares-cubes-exponents"]').click()
+    expect(page.get_by_role("heading", name="Squares, cubes and exponents")).to_be_visible()
+    page.locator('[data-grade="7"]').click(force=True)  # not written yet
+    expect(page).to_have_url(f"{base_url}/#level")
+    page.locator('[data-grade="8"]').click()
+    expect(page).to_have_url(f"{base_url}/learn")
+    expect(page.locator("#choice-chip")).to_contain_text("Squares, cubes and exponents · Grade 8")
+
+
+def test_back_goes_one_box_back_and_the_choice_is_remembered(page: Page, base_url: str) -> None:
+    page.goto(base_url)
+    page.get_by_role("button", name=re.compile("^Maths")).click()
+    page.locator('[data-chapter="squares-cubes-exponents"]').click()
+    page.get_by_role("button", name="← Chapter").click()
+    expect(page.get_by_role("heading", name="Which chapter?")).to_be_visible()
+    page.get_by_role("button", name="← Subject").click()
+    expect(page.get_by_role("heading", name="What would you like to study?")).to_be_visible()
+    page.get_by_role("button", name=re.compile("^Maths")).click()
+    page.locator('[data-chapter="squares-cubes-exponents"]').click()
+    page.locator('[data-grade="8"]').click()
+    page.goto(base_url)
+    expect(page.get_by_text("Pick up where you left off")).to_be_visible()
+    page.get_by_role("link", name="Continue").click()
+    expect(page).to_have_url(f"{base_url}/learn")
+    page.get_by_role("link", name=re.compile("Change")).click()
+    expect(page.get_by_role("heading", name="What would you like to study?")).to_be_visible()
+
+
+def test_home_works_by_keyboard_and_without_hover(page: Page, base_url: str) -> None:
+    page.goto(base_url)
+    page.get_by_role("button", name=re.compile("^Maths")).focus()
+    page.keyboard.press("Enter")
+    expect(page.get_by_role("heading", name="Which chapter?")).to_be_focused()
+    page.locator('[data-chapter="squares-cubes-exponents"]').focus()
+    page.keyboard.press("Space")
+    expect(page.get_by_role("heading", name="Squares, cubes and exponents")).to_be_focused()
+    boxes = page.locator(".choice-card").evaluate_all(
+        "els => els.map(e => e.getBoundingClientRect().height)"
+    )
+    assert all(height >= 44 for height in boxes)  # touch targets
+
+
+def test_home_cards_fit_an_ipad_in_both_directions(
+    playwright_instance: Playwright, base_url: str
+) -> None:
+    browser = playwright_instance.chromium.launch(channel="chrome")
+    for width, height in ((768, 1024), (1024, 768)):
+        page = browser.new_context(viewport={"width": width, "height": height}).new_page()
+        page.goto(base_url)
+        page.get_by_role("button", name=re.compile("^Maths")).click()
+        overflow = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+        assert overflow <= 0, (width, overflow)
+    browser.close()

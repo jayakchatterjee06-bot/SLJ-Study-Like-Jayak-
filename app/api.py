@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from app.config import Settings, get_settings
+from app.features.curriculum.catalog import get_catalog
 from app.features.curriculum.loader import get_square_numbers
 from app.features.curriculum.models import AssessmentItem, Concept, Lesson
 from app.features.interactive_models import long_division as ld
@@ -125,6 +126,13 @@ def long_division_steps(
             for step in result.steps
         ],
     }
+
+
+# ---- catalogue (home page) ---------------------------------------------------------------
+@router.get("/catalog")
+def catalog() -> dict[str, Any]:
+    """Subjects, chapters and grade levels for the home page's three boxes."""
+    return get_catalog().model_dump()
 
 
 # ---- practice -----------------------------------------------------------------------------

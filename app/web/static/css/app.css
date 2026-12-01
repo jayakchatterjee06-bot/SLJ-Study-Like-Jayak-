@@ -402,3 +402,50 @@ span.pair-tile { cursor: default; }
 .remember-card p:last-child { margin-bottom: 0; }
 .remember-card__value { font-family: var(--font-serif); font-size: var(--font-size-h3, 1.25rem); }
 .item-memory:empty, .item-remind:empty { display: none; }
+
+/* Home: subject, chapter and level boxes */
+.home { display: grid; gap: var(--space-5); max-width: 72rem; margin-inline: auto; }
+.steps { display: flex; gap: var(--space-4); list-style: none; padding: 0; margin: 0; flex-wrap: wrap; color: var(--text-muted); font-size: var(--font-size-small); }
+.steps__item { display: inline-flex; align-items: center; gap: var(--space-2); }
+.steps__item[aria-current="step"] { color: var(--text); font-weight: 600; }
+.steps__mark { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 1.5px solid var(--border-control); background: var(--surface); }
+.steps__item[aria-current="step"] .steps__mark { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.steps__item--done .steps__mark { background: var(--primary-soft); border-color: var(--primary); }
+#step-title { outline: none; margin: 0; }
+.choice-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.choice-grid--two { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.choice-card {
+  display: grid; align-content: start; gap: var(--space-2); text-align: left; font: inherit; color: var(--text);
+  min-height: 8rem; padding: var(--space-4); background: var(--surface); border: var(--panel-border-width) solid var(--border);
+  border-radius: var(--radius-card); box-shadow: var(--shadow-raised); cursor: pointer;
+}
+.choice-card:hover { border-color: var(--primary); }
+.choice-card--big { min-height: 11rem; padding: var(--space-5); }
+.choice-card--big .choice-card__title { font-size: var(--font-size-h2); }
+.choice-card--soon { cursor: default; background: var(--surface-muted); box-shadow: none; color: var(--text-muted); }
+.choice-card--soon:hover { border-color: var(--border); }
+.choice-card__title { font-family: var(--font-serif); font-size: 1.125rem; font-weight: var(--font-weight-heading); color: var(--text); }
+.choice-card__text { color: var(--text-muted); font-size: var(--font-size-small); }
+.choice-card__meta { display: flex; gap: var(--space-2); align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: auto; font-size: var(--font-size-small); color: var(--text-muted); }
+.tags { display: inline-flex; gap: var(--space-1); flex-wrap: wrap; }
+.tag { padding: 0 var(--space-2); border: 1px solid var(--border-control); border-radius: 999px; font-size: var(--font-size-small); color: var(--text-muted); background: var(--surface); }
+.status { font-size: var(--font-size-small); color: var(--text-muted); }
+.status--ready { color: var(--correct-text); font-weight: 600; }
+.group h2 { margin: var(--space-3) 0; }
+.resume .row { margin-top: var(--space-3); }
+.chapter-icon { width: 2.75rem; height: 2.75rem; }
+.chapter-icon .ico-line { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.chapter-icon .ico-line--b { stroke: var(--text-muted); }
+.chapter-icon .ico-dash { stroke-dasharray: 3 4; }
+.chapter-icon .ico-fill { stroke: var(--text); stroke-width: 1.5; stroke-linejoin: round; }
+.chapter-icon .ico-dot { fill: var(--text); }
+.chapter-icon .ico-text { font-family: var(--font-serif); font-size: 20px; fill: var(--text); }
+.chapter-icon .ico-text--on { fill: var(--text); }
+.chapter-icon--numbers .ico-fill { fill: var(--diagram-number-fill); }
+.chapter-icon--algebra .ico-fill { fill: var(--diagram-algebra-fill); }
+.chapter-icon--geometry .ico-fill { fill: var(--diagram-geometry-fill); }
+.chapter-icon--measure-data .ico-fill { fill: var(--diagram-data-fill); }
+.chapter-icon .ico-fill--b { fill: var(--diagram-highlight-fill); }
+.choice-card--soon .chapter-icon { opacity: 0.55; }
+.choice-chip { display: inline-flex; align-items: center; min-height: var(--touch-target); padding: 0 var(--space-3); border: 1px solid var(--border-control); border-radius: 999px; color: var(--text); text-decoration: none; font-size: var(--font-size-small); background: var(--surface); }
+.choice-chip small { color: var(--primary); margin-left: var(--space-2); text-decoration: underline; }
