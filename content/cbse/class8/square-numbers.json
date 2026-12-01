@@ -99,6 +99,38 @@
         "summary": "Subtracts to reach the square below when the question asks what to add to reach the next square."
       },
       {
+        "id": "squared_the_last_number",
+        "summary": "Squares the last odd number instead of the number of terms."
+      },
+      {
+        "id": "pattern_sign_slip",
+        "summary": "Adds 1 (or nothing) where a pattern takes 1 away, such as (a − 1)(a + 1) = a² − 1."
+      },
+      {
+        "id": "gave_the_other",
+        "summary": "Gives a different member of the answer (the larger, the middle, the other number) than the one asked for."
+      },
+      {
+        "id": "cube_as_square",
+        "summary": "Treats a cube as a square: 3 × 3 instead of 3 × 3 × 3."
+      },
+      {
+        "id": "cube_as_triple",
+        "summary": "Treats n³ as n × 3 (or n × 2) instead of n × n × n."
+      },
+      {
+        "id": "negative_power_negative",
+        "summary": "Thinks a negative exponent makes the answer negative, instead of turning it into a fraction."
+      },
+      {
+        "id": "exponent_times_base",
+        "summary": "Multiplies the base by the exponent instead of repeating the multiplication or dividing."
+      },
+      {
+        "id": "same_exponent_kept",
+        "summary": "Keeps or combines exponents wrongly when the bases are different, instead of matching the base first."
+      },
+      {
         "id": "picked_wrong_candidate",
         "summary": "Narrows the root to two candidates using the last digit but does not use the size to choose between them."
       },
@@ -2843,6 +2875,1239 @@
             ]
           }
         ]
+      },
+      {
+        "id": "pp-predict",
+        "role": "lesson_predict",
+        "group": "patterns-shortcuts",
+        "type": "multiple_choice",
+        "difficulty": 1,
+        "focus_n": null,
+        "prompt": "What is 1 + 3 + 5 + 7 + 9 + 11 + 13?",
+        "hints": [
+          "These are the first few odd numbers added together. Count how many there are.",
+          "The sum of the first n odd numbers has a pattern with n."
+        ],
+        "idea": "Adding odd numbers from 1 builds a square, one L-shaped layer at a time. So you do not need to add: count the terms.",
+        "intuition": "There are seven odd numbers, and the first seven odd numbers add up to 7² = 49. Check: 1 + 3 = 4, + 5 = 9, + 7 = 16, + 9 = 25, + 11 = 36, + 13 = 49.",
+        "correct_explanation": "Seven odd numbers add up to 7².",
+        "solution": "1 + 3 + 5 + 7 + 9 + 11 + 13 has 7 terms, so the sum is 7² = 49.",
+        "check": [
+          "1+3+5+7+9+11+13==49",
+          "7*7==49",
+          "7*13==91",
+          "13*13==169"
+        ],
+        "options": [
+          {
+            "id": "a",
+            "text": "13",
+            "feedback": "13 is just the last number. The sum of all of them is bigger."
+          },
+          {
+            "id": "b",
+            "text": "49"
+          },
+          {
+            "id": "c",
+            "text": "91",
+            "feedback": "91 = 7 × 13, which multiplies the number of terms by the last term. The pattern uses the number of terms only."
+          },
+          {
+            "id": "d",
+            "text": "169",
+            "misconception_tag": "squared_the_last_number",
+            "feedback": "169 = 13². The square is of the NUMBER OF TERMS (7), not the last number (13)."
+          }
+        ],
+        "correct_option": "b"
+      },
+      {
+        "id": "pp-apply",
+        "role": "lesson_apply",
+        "group": "patterns-shortcuts",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Use (a − 1) × (a + 1) = a² − 1 to find 49 × 51 without a long multiplication.",
+        "hints": [
+          "49 and 51 are on either side of a middle number. What is it?",
+          "Square the middle number, then take away 1."
+        ],
+        "idea": "Two numbers that are the same distance from a middle number multiply to the square of the middle number, minus the square of that distance.",
+        "intuition": "49 × 51 = (50 − 1) × (50 + 1) = 50² − 1 = 2500 − 1 = 2499. The same trick works for 29 × 31 = 30² − 1 = 899.",
+        "correct_explanation": "(50 − 1)(50 + 1) = 50² − 1.",
+        "solution": "50² = 2500, so 49 × 51 = 2500 − 1 = 2499.",
+        "check": [
+          "(50-1)*(50+1)==50*50-1",
+          "49*51==2499",
+          "29*31==899",
+          "30*30-1==899"
+        ],
+        "answer": 2499,
+        "misconceptions": [
+          {
+            "tag": "pattern_sign_slip",
+            "kind": "literal",
+            "feedback": "2500 is 50². The pattern takes 1 away: (a − 1)(a + 1) = a² − 1.",
+            "visual": "none",
+            "values": [
+              2500
+            ]
+          },
+          {
+            "tag": "pattern_sign_slip",
+            "kind": "literal",
+            "feedback": "2501 adds 1, but the pattern takes 1 AWAY: (a − 1)(a + 1) = a² − 1.",
+            "visual": "none",
+            "values": [
+              2501
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pp-q1",
+        "role": "practice",
+        "group": "patterns-shortcuts",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Without adding one by one: what is the sum of the first 15 odd numbers?",
+        "hints": [
+          "The sum of the first n odd numbers is a square. What is n?",
+          "n = 15. Square it."
+        ],
+        "idea": "Each new odd number adds one more L-shaped layer to the square, so the total is the square of how many layers there are.",
+        "intuition": "The sum of the first 15 odd numbers is 15² = 225. The last of them is 2 × 15 − 1 = 29, and 1 + 3 + … + 29 = 225.",
+        "correct_explanation": "15 odd numbers add to 15².",
+        "solution": "15² = 225.",
+        "check": [
+          "15*15==225",
+          "2*15-1==29",
+          "29*29==841",
+          "sum(range(1,30,2))==225"
+        ],
+        "answer": 225,
+        "misconceptions": [
+          {
+            "tag": "squared_the_last_number",
+            "kind": "literal",
+            "feedback": "841 = 29², the square of the last odd number. The pattern squares the NUMBER OF TERMS, 15.",
+            "visual": "none",
+            "values": [
+              841
+            ]
+          },
+          {
+            "tag": "gave_root",
+            "kind": "literal",
+            "feedback": "29 is the last odd number. The question asks for the sum of all fifteen.",
+            "visual": "none",
+            "values": [
+              29
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pp-q2",
+        "role": "practice",
+        "group": "patterns-shortcuts",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "The square of an odd number is the sum of two consecutive whole numbers. Write 15² as that sum. What is the smaller number?",
+        "hints": [
+          "15² = 225. The two numbers are next to each other and add up to 225.",
+          "Take away 1 from 225 and halve it."
+        ],
+        "idea": "For an odd number n, n² = (n² − 1) ÷ 2 + (n² + 1) ÷ 2. The two numbers are on either side of the half of n².",
+        "intuition": "15² = 225, and 225 = 112 + 113, because (225 − 1) ÷ 2 = 112 and (225 + 1) ÷ 2 = 113. The smaller number is 112.",
+        "correct_explanation": "(225 − 1) ÷ 2 = 112.",
+        "solution": "225 = 112 + 113, so the smaller one is 112.",
+        "check": [
+          "112+113==225",
+          "(225-1)//2==112",
+          "(225+1)//2==113",
+          "15*15==225"
+        ],
+        "answer": 112,
+        "misconceptions": [
+          {
+            "tag": "gave_the_other",
+            "kind": "literal",
+            "feedback": "113 is the larger number. The question asks for the smaller.",
+            "visual": "none",
+            "values": [
+              113
+            ]
+          },
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "literal",
+            "feedback": "112.5 is half of 225, which is not a whole number. The two whole numbers are on either side of it.",
+            "visual": "none",
+            "values": [
+              112.5
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pp-q3",
+        "role": "practice",
+        "group": "patterns-shortcuts",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Find 29 × 31 using (a − 1)(a + 1) = a² − 1.",
+        "hints": [
+          "29 and 31 are one less and one more than which number?",
+          "Square that number, then take 1 away."
+        ],
+        "idea": "Look for the middle number: it is the one 29 and 31 are both a step away from.",
+        "intuition": "The middle number is 30. 29 × 31 = (30 − 1)(30 + 1) = 30² − 1 = 900 − 1 = 899. The same trick gives 49 × 51 = 50² − 1 = 2499.",
+        "correct_explanation": "30² − 1.",
+        "solution": "30² = 900, so 29 × 31 = 899.",
+        "check": [
+          "30*30-1==899",
+          "29*31==899"
+        ],
+        "answer": 899,
+        "misconceptions": [
+          {
+            "tag": "pattern_sign_slip",
+            "kind": "literal",
+            "feedback": "900 is 30². The pattern takes 1 away.",
+            "visual": "none",
+            "values": [
+              900
+            ]
+          },
+          {
+            "tag": "pattern_sign_slip",
+            "kind": "literal",
+            "feedback": "901 adds 1, but the pattern takes 1 away.",
+            "visual": "none",
+            "values": [
+              901
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pp-q4",
+        "role": "practice",
+        "group": "patterns-shortcuts",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "A Pythagorean triplet has 8 as its smallest member. What is its largest member? (Use 2m, m² − 1, m² + 1.)",
+        "hints": [
+          "If 8 is the smallest member, it is the 2m part. What is m?",
+          "Then work out m² − 1 and m² + 1 and see which is larger."
+        ],
+        "idea": "The general triplet is 2m, m² − 1, m² + 1. Which part is the smallest depends on m. For 8 to be the smallest, it has to be 2m.",
+        "intuition": "If 8 = 2m then m = 4, and the triplet is 8, 15, 17. Check: 8² + 15² = 64 + 225 = 289 = 17². (If 8 were m² − 1 then m = 3 and the triplet 6, 8, 10 has 6 as the smallest, so that does not fit.) The largest member is 17.",
+        "correct_explanation": "m = 4, so the triplet is 8, 15, 17.",
+        "solution": "2m = 8 gives m = 4, then m² − 1 = 15 and m² + 1 = 17.",
+        "check": [
+          "8*8+15*15==17*17",
+          "4*4-1==15",
+          "4*4+1==17",
+          "6*6+8*8==10*10"
+        ],
+        "answer": 17,
+        "misconceptions": [
+          {
+            "tag": "gave_the_other",
+            "kind": "literal",
+            "feedback": "15 is the middle member, m² − 1. The largest is m² + 1.",
+            "visual": "none",
+            "values": [
+              15
+            ]
+          },
+          {
+            "tag": "gave_the_other",
+            "kind": "literal",
+            "feedback": "10 comes from the triplet 6, 8, 10, in which 8 is not the smallest member.",
+            "visual": "none",
+            "values": [
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cb-predict",
+        "role": "lesson_predict",
+        "group": "cubes",
+        "type": "multiple_choice",
+        "difficulty": 1,
+        "focus_n": null,
+        "prompt": "A cube is built from small unit cubes, with 3 along each edge. How many unit cubes make it?",
+        "hints": [
+          "Think of layers. How many cubes are in one flat layer, and how many layers are there?",
+          "A flat layer of 3 by 3 has 9. How many layers?"
+        ],
+        "idea": "A cube has three equal dimensions: length, width and height. So the number of unit cubes is the number multiplied by itself three times.",
+        "intuition": "One layer is 3 × 3 = 9 cubes, and there are 3 layers, so 9 × 3 = 27 cubes. That is 3 × 3 × 3 = 3³. Numbers like 1, 8, 27, 64 are called cube numbers.",
+        "correct_explanation": "3 × 3 × 3 = 27.",
+        "solution": "3 layers of 9 cubes: 3 × 3 × 3 = 27.",
+        "check": [
+          "3*3==9",
+          "3*3*3==27",
+          "3*3*3*3==81"
+        ],
+        "options": [
+          {
+            "id": "a",
+            "text": "9",
+            "misconception_tag": "cube_as_square",
+            "feedback": "9 = 3 × 3 is only ONE flat layer. A cube has 3 layers."
+          },
+          {
+            "id": "b",
+            "text": "27"
+          },
+          {
+            "id": "c",
+            "text": "6",
+            "misconception_tag": "cube_as_triple",
+            "feedback": "6 = 3 × 2 is not it. A cube number multiplies the edge by itself three times, not by 3 or 2."
+          },
+          {
+            "id": "d",
+            "text": "81",
+            "feedback": "81 = 3 × 3 × 3 × 3 uses four threes. A cube needs three."
+          }
+        ],
+        "correct_option": "b"
+      },
+      {
+        "id": "cb-apply",
+        "role": "lesson_apply",
+        "group": "cubes",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Find the cube root of 3375 using prime factorisation.",
+        "hints": [
+          "Divide 3375 by 3 as long as you can, then by 5.",
+          "Group equal primes in threes. Take one from each group of three."
+        ],
+        "idea": "A cube root takes one prime from each group of THREE equal primes (a square root takes one from each pair).",
+        "intuition": "3375 = 3 × 3 × 3 × 5 × 5 × 5 = 3³ × 5³ = (3 × 5)³. So ∛3375 = 3 × 5 = 15. Check: 15 × 15 × 15 = 3375.",
+        "correct_explanation": "3375 = 3³ × 5³.",
+        "solution": "One from each triple: 3 × 5 = 15.",
+        "check": [
+          "3*3*3*5*5*5==3375",
+          "3*5==15",
+          "15*15*15==3375",
+          "3*3*5*5==225",
+          "3*3*5==45"
+        ],
+        "answer": 15,
+        "misconceptions": [
+          {
+            "tag": "took_too_many_factors",
+            "kind": "literal",
+            "feedback": "225 and 45 use two primes from each triple. Take only ONE from each group of three.",
+            "visual": "none",
+            "values": [
+              225,
+              45
+            ]
+          },
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "1687.5 is half of 3375. Halving does not undo cubing.",
+            "visual": "none",
+            "base": 3375
+          }
+        ]
+      },
+      {
+        "id": "cb-q1",
+        "role": "practice",
+        "group": "cubes",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "What is the units digit of 77³?",
+        "hints": [
+          "The last digit of a cube only depends on the last digit of the number.",
+          "Cube the digit 7 and look at its last digit."
+        ],
+        "idea": "Just like squares, only the last digit of the number matters for the last digit of its cube.",
+        "intuition": "7 × 7 × 7 = 343, which ends in 3, so 77³ ends in 3. The tens digit of 77 only changes the digits to the left of the units place, never the last one. The table of last digits for cubes (0→0, 1→1, 2→8, 3→7, 4→4, 5→5, 6→6, 7→3, 8→2, 9→9) gives the same answer.",
+        "correct_explanation": "7³ = 343.",
+        "solution": "7 × 7 × 7 = 343, so the units digit is 3.",
+        "check": [
+          "7*7*7==343",
+          "77**3%10==3"
+        ],
+        "answer": 3,
+        "misconceptions": [
+          {
+            "tag": "units_digit_of_base",
+            "kind": "literal",
+            "feedback": "7 is the last digit of 77. You need the last digit of its CUBE.",
+            "visual": "none",
+            "values": [
+              7
+            ]
+          },
+          {
+            "tag": "cube_as_square",
+            "kind": "literal",
+            "feedback": "9 is the last digit of 7², a square. A cube multiplies three sevens.",
+            "visual": "none",
+            "values": [
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cb-q2",
+        "role": "practice",
+        "group": "cubes",
+        "type": "multiple_choice",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Which of these is a perfect cube?",
+        "hints": [
+          "Write each number as a product of primes. A cube has every prime in groups of three.",
+          "Only one of the numbers ends in 1. A cube ends in 1 only when the number you cubed ends in 1: try 11 × 11 × 11."
+        ],
+        "idea": "A perfect cube is a number you get by multiplying a whole number by itself three times.",
+        "intuition": "11 × 11 = 121 and 121 × 11 = 1331, so 1331 = 11³. 243 = 3⁵ has a spare pair of 3s, 500 = 2² × 5³ has only two 2s, and 2025 = 3⁴ × 5² has no triples to fix.",
+        "correct_explanation": "11 × 11 × 11 = 1331.",
+        "solution": "1331 = 11³. The others have primes that are not in groups of three.",
+        "check": [
+          "11*11*11==1331",
+          "3*3*3*3*3==243",
+          "2*2*5*5*5==500",
+          "45*45==2025"
+        ],
+        "options": [
+          {
+            "id": "a",
+            "text": "243",
+            "feedback": "243 = 3 × 3 × 3 × 3 × 3: two 3s are left over."
+          },
+          {
+            "id": "b",
+            "text": "500",
+            "feedback": "500 = 2 × 2 × 5 × 5 × 5: only two 2s."
+          },
+          {
+            "id": "c",
+            "text": "1331"
+          },
+          {
+            "id": "d",
+            "text": "2025",
+            "feedback": "2025 = 3⁴ × 5², which fits a square (45²) but not a cube."
+          }
+        ],
+        "correct_option": "c"
+      },
+      {
+        "id": "cb-q3",
+        "role": "practice",
+        "group": "cubes",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "What is the smallest number by which 108 must be multiplied to get a perfect cube?",
+        "hints": [
+          "Write 108 as a product of primes.",
+          "Which prime does not appear in a group of three? How many more of it do you need?"
+        ],
+        "idea": "To make a cube, every prime must appear in groups of three. Count the primes, find the one that is short, and give it the missing copies.",
+        "intuition": "108 = 2 × 2 × 3 × 3 × 3. The 3s make one triple, but there are only two 2s. One more 2 completes a triple: 108 × 2 = 216 = 6³.",
+        "correct_explanation": "108 = 2² × 3³.",
+        "solution": "108 × 2 = 216 = 6³.",
+        "check": [
+          "2*2*3*3*3==108",
+          "108*2==216",
+          "6*6*6==216"
+        ],
+        "answer": 2,
+        "misconceptions": [
+          {
+            "tag": "gave_multiplier_not_square",
+            "kind": "literal",
+            "feedback": "216 is the perfect cube you get. The question asks what to multiply by.",
+            "visual": "none",
+            "values": [
+              216
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cb-q4",
+        "role": "practice",
+        "group": "cubes",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "What is the smallest number by which 1944 must be divided to get a perfect cube?",
+        "hints": [
+          "1944 = 2 × 2 × 2 × 3 × 3 × 3 × 3 × 3. Group the equal primes in threes.",
+          "Which primes are left after making the triples? Divide by exactly those."
+        ],
+        "idea": "Dividing removes primes. Remove only the ones left over after you form groups of three.",
+        "intuition": "The 2s make one triple. The five 3s make one triple and leave two 3s. So divide by 3 × 3 = 9: 1944 ÷ 9 = 216 = 6³.",
+        "correct_explanation": "Two 3s are left over.",
+        "solution": "1944 ÷ 9 = 216 = 6³.",
+        "check": [
+          "2*2*2*3*3*3*3*3==1944",
+          "3*3==9",
+          "1944//9==216",
+          "6*6*6==216"
+        ],
+        "answer": 9,
+        "misconceptions": [
+          {
+            "tag": "gave_multiplier_not_square",
+            "kind": "literal",
+            "feedback": "216 is the perfect cube you get. The question asks what to divide by.",
+            "visual": "none",
+            "values": [
+              216
+            ]
+          },
+          {
+            "tag": "took_too_many_factors",
+            "kind": "literal",
+            "feedback": "3 removes only one of the two spare 3s. Both leftover 3s have to go.",
+            "visual": "none",
+            "values": [
+              3
+            ]
+          }
+        ],
+        "thinking": {
+          "prompt": "Before you solve this, how are you thinking about it?",
+          "best_method": "Factorise, group equal primes in threes, and divide by the primes left over (all of them). Multiply instead if the question asks for a multiplier.",
+          "approaches": [
+            {
+              "id": "triples",
+              "text": "Factorise 1944, make groups of three, and divide by the leftovers",
+              "verdict": "sound",
+              "response": "That is the method. Dividing by the leftovers (all of them) leaves only complete triples."
+            },
+            {
+              "id": "multiply",
+              "text": "Multiply by the missing primes to complete the triples",
+              "verdict": "partial",
+              "response": "That would make a cube too, but this question asks what to DIVIDE by. Read the verb: dividing removes the leftovers."
+            },
+            {
+              "id": "root",
+              "text": "Take the cube root of 1944 and round it",
+              "verdict": "wrong",
+              "response": "1944 is not a perfect cube, so its cube root is not a whole number. Work with the prime factors instead."
+            }
+          ]
+        }
+      },
+      {
+        "id": "cb-q5",
+        "role": "practice",
+        "group": "cubes",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find ∛13824 by prime factorisation.",
+        "hints": [
+          "13824 is even: divide by 2 as many times as you can. You can divide nine times.",
+          "After the 2s you are left with 27."
+        ],
+        "idea": "A prime that appears nine times makes three triples, and the cube root keeps three copies of it.",
+        "intuition": "13824 = 2⁹ × 3³ = (2 × 2 × 2) × (2 × 2 × 2) × (2 × 2 × 2) × (3 × 3 × 3). One from each triple: 2 × 2 × 2 × 3 = 24. Check: 24 × 24 × 24 = 13824.",
+        "correct_explanation": "13824 = 2⁹ × 3³.",
+        "solution": "2 × 2 × 2 × 3 = 24.",
+        "check": [
+          "2**9*3**3==13824",
+          "2*2*2*3==24",
+          "24*24*24==13824"
+        ],
+        "answer": 24,
+        "misconceptions": [
+          {
+            "tag": "halves_instead_of_root",
+            "kind": "half",
+            "feedback": "6912 is half of 13824. Halving does not undo cubing.",
+            "visual": "none",
+            "base": 13824
+          }
+        ]
+      },
+      {
+        "id": "cb-q6",
+        "role": "practice",
+        "group": "cubes",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find ∛17576 by estimation: group the digits in threes.",
+        "hints": [
+          "Group from the right: 17 | 576. The last group ends in 6. Which digits have a cube ending in 6?",
+          "For the first group 17: which two cubes is it between? (2³ = 8 and 3³ = 27.)"
+        ],
+        "idea": "The last group gives the units digit, and the first group gives the tens digit.",
+        "intuition": "576 ends in 6, and only a number ending in 6 has a cube ending in 6, so the units digit is 6. The first group is 17, between 2³ = 8 and 3³ = 27, so the tens digit is the smaller one, 2. So ∛17576 = 26. Check: 26 × 26 × 26 = 17576.",
+        "correct_explanation": "17 | 576 gives 2 and 6.",
+        "solution": "Units digit 6, tens digit 2: 26.",
+        "check": [
+          "26*26*26==17576",
+          "2*2*2==8",
+          "3*3*3==27",
+          "6*6*6==216"
+        ],
+        "answer": 26,
+        "misconceptions": [
+          {
+            "tag": "picked_wrong_candidate",
+            "kind": "literal",
+            "feedback": "36 would be a cube of more than 40000. Use the first group: 17 is between 2³ and 3³, so the tens digit is 2.",
+            "visual": "none",
+            "values": [
+              36
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cb-q7",
+        "role": "practice",
+        "group": "cubes",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "7³ = 343 is the sum of 7 consecutive odd numbers. What is the first of them?",
+        "hints": [
+          "7 numbers add to 343, so the middle one is 343 ÷ 7.",
+          "The odd numbers go up in steps of 2. How many steps back from the middle to the first?"
+        ],
+        "idea": "The cube of n is the sum of n consecutive odd numbers. Because they are evenly spread, the middle one is the cube divided by n.",
+        "intuition": "343 ÷ 7 = 49 is the middle (fourth) number. Going back three steps of 2 gives 49 − 6 = 43. So 43 + 45 + 47 + 49 + 51 + 53 + 55 = 343.",
+        "correct_explanation": "The middle number is 343 ÷ 7.",
+        "solution": "49 is the middle. 49 − 3 × 2 = 43.",
+        "check": [
+          "343//7==49",
+          "49-3*2==43",
+          "43+45+47+49+51+53+55==343"
+        ],
+        "answer": 43,
+        "misconceptions": [
+          {
+            "tag": "gave_the_other",
+            "kind": "literal",
+            "feedback": "49 is the MIDDLE number. The first is three steps of 2 earlier.",
+            "visual": "none",
+            "values": [
+              49
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cb-q8",
+        "role": "practice",
+        "group": "cubes",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "By which smallest number must 100 be multiplied to get a perfect cube?",
+        "hints": [
+          "Write 100 as a product of primes.",
+          "Count each prime. Which ones need more copies to reach a group of three?"
+        ],
+        "idea": "Both primes in 100 are short of a triple, so you need to supply the missing copy of each.",
+        "intuition": "100 = 2 × 2 × 5 × 5. One more 2 and one more 5 complete the triples: multiply by 2 × 5 = 10. 100 × 10 = 1000 = 10³.",
+        "correct_explanation": "100 = 2² × 5².",
+        "solution": "100 × 10 = 1000 = 10³.",
+        "check": [
+          "2*2*5*5==100",
+          "100*10==1000",
+          "10*10*10==1000"
+        ],
+        "answer": 10,
+        "misconceptions": [
+          {
+            "tag": "gave_multiplier_not_square",
+            "kind": "literal",
+            "feedback": "1000 is the perfect cube you get. The question asks what to multiply by.",
+            "visual": "none",
+            "values": [
+              1000
+            ]
+          },
+          {
+            "tag": "took_too_many_factors",
+            "kind": "literal",
+            "feedback": "Multiplying by only one of the missing primes leaves the other short. You need both.",
+            "visual": "none",
+            "values": [
+              2,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ex-predict",
+        "role": "lesson_predict",
+        "group": "exponents",
+        "type": "multiple_choice",
+        "difficulty": 1,
+        "focus_n": null,
+        "prompt": "What is 2⁻³ equal to?",
+        "hints": [
+          "Look at the pattern: 2³ = 8, 2² = 4, 2¹ = 2, 2⁰ = 1. What happens to the value each time the exponent goes down by one?",
+          "Keep going down: 2⁻¹, 2⁻², 2⁻³."
+        ],
+        "idea": "Each step down in the exponent divides by the base. Going below zero keeps dividing: the values become fractions, not negative numbers.",
+        "intuition": "2³ = 8, 2² = 4, 2¹ = 2, 2⁰ = 1: each time you halve. Continuing, 2⁻¹ = 1/2, 2⁻² = 1/4, 2⁻³ = 1/8. In general a⁻ᵐ = 1 ÷ aᵐ, the multiplicative inverse of aᵐ.",
+        "correct_explanation": "2⁻³ = 1 ÷ 2³ = 1/8.",
+        "solution": "2⁻³ = 1 ÷ 2³ = 1 ÷ 8 = 1/8.",
+        "check": [
+          "2**3==8",
+          "2**2==4",
+          "2**1==2",
+          "2**0==1",
+          "2**-3==1/8"
+        ],
+        "options": [
+          {
+            "id": "a",
+            "text": "−8",
+            "misconception_tag": "negative_power_negative",
+            "feedback": "A negative exponent does not make the answer negative. It means 'divide', so the value becomes a fraction."
+          },
+          {
+            "id": "b",
+            "text": "1/8"
+          },
+          {
+            "id": "c",
+            "text": "−6",
+            "misconception_tag": "exponent_times_base",
+            "feedback": "−6 = 2 × (−3). The exponent does not multiply the base: it says how many times to divide by it."
+          },
+          {
+            "id": "d",
+            "text": "1/6",
+            "misconception_tag": "exponent_times_base",
+            "feedback": "1/6 comes from 2 × 3. The power is 2 × 2 × 2, not 2 × 3."
+          }
+        ],
+        "correct_option": "b"
+      },
+      {
+        "id": "ex-apply",
+        "role": "lesson_apply",
+        "group": "exponents",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "2^a = 4³. Find a.",
+        "hints": [
+          "Write 4 as a power of 2.",
+          "Then (2^something)³ = 2^(something × 3). Both sides now have the same base."
+        ],
+        "idea": "When the bases on both sides are the same, the exponents must be equal. So rewrite one side so the bases match.",
+        "intuition": "4 = 2², so 4³ = (2²)³ = 2^(2 × 3) = 2⁶. Now 2^a = 2⁶ and the bases match, so a = 6. Check: 4³ = 64 and 2⁶ = 64.",
+        "correct_explanation": "4 = 2², so 4³ = 2⁶.",
+        "solution": "(2²)³ = 2⁶, so a = 6.",
+        "check": [
+          "4**3==64",
+          "2**6==64",
+          "2*3==6",
+          "(2**2)**3==2**6"
+        ],
+        "answer": 6,
+        "misconceptions": [
+          {
+            "tag": "same_exponent_kept",
+            "kind": "literal",
+            "feedback": "3 is the exponent of 4, but 4 is not 2. Rewrite 4 as 2² first, then multiply the exponents.",
+            "visual": "none",
+            "values": [
+              3
+            ]
+          },
+          {
+            "tag": "same_exponent_kept",
+            "kind": "literal",
+            "feedback": "12 is 4 × 3, which multiplies the BASE by the exponent. Rewrite 4 as 2² and multiply the exponents.",
+            "visual": "none",
+            "values": [
+              12
+            ]
+          },
+          {
+            "tag": "same_exponent_kept",
+            "kind": "literal",
+            "feedback": "5 is 2 + 3. For a power of a power, the exponents multiply, they do not add.",
+            "visual": "none",
+            "values": [
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ex-q1",
+        "role": "practice",
+        "group": "exponents",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "Evaluate 5⁻². You can answer with a fraction or a decimal.",
+        "hints": [
+          "A negative exponent means 'one divided by': a⁻ᵐ = 1 ÷ aᵐ.",
+          "Work out 5² first, then take one over it."
+        ],
+        "idea": "The negative sign in the exponent flips the power to the bottom of a fraction. It does not make the answer negative.",
+        "intuition": "5⁻² = 1 ÷ 5² = 1/25 = 0.04. The negative sign in the exponent does not make the answer negative: it means 'divide by'. You can check it on the ladder: 5² = 25, 5¹ = 5, 5⁰ = 1, then 5⁻¹ = 1/5 and 5⁻² = 1/25.",
+        "correct_explanation": "5⁻² = 1/5².",
+        "solution": "5² = 25, so 5⁻² = 1/25.",
+        "check": [
+          "5**-2==1/25",
+          "1/25==0.04"
+        ],
+        "answer": 0.04,
+        "misconceptions": [
+          {
+            "tag": "negative_power_negative",
+            "kind": "literal",
+            "feedback": "−25 treats the negative exponent as a negative answer. It means 'one over'.",
+            "visual": "none",
+            "values": [
+              -25
+            ]
+          },
+          {
+            "tag": "exponent_times_base",
+            "kind": "literal",
+            "feedback": "−10 is 5 × (−2). The exponent counts how many fives to divide by.",
+            "visual": "none",
+            "values": [
+              -10
+            ]
+          },
+          {
+            "tag": "negative_power_negative",
+            "kind": "literal",
+            "feedback": "25 is 5² and the exponent is negative, so the answer is one over 25.",
+            "visual": "none",
+            "values": [
+              25
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ex-q2",
+        "role": "practice",
+        "group": "exponents",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Evaluate (1/2)⁻⁴.",
+        "hints": [
+          "A negative power of a fraction flips the fraction: (a/b)⁻ᵐ = (b/a)ᵐ.",
+          "So (1/2)⁻⁴ becomes (2/1)⁴. Work that out."
+        ],
+        "idea": "Flipping the fraction turns a negative exponent into a positive one.",
+        "intuition": "(1/2)⁻⁴ = (2/1)⁴ = 2⁴ = 2 × 2 × 2 × 2 = 16. Another way: (1/2)⁴ = 1/16, and a negative exponent takes the inverse, 16.",
+        "correct_explanation": "(1/2)⁻⁴ = 2⁴.",
+        "solution": "Flip: 2⁴ = 16.",
+        "check": [
+          "(1/2)**-4==16",
+          "2**4==16"
+        ],
+        "answer": 16,
+        "misconceptions": [
+          {
+            "tag": "negative_power_negative",
+            "kind": "literal",
+            "feedback": "1/16 is (1/2)⁴ with a POSITIVE exponent. The negative exponent flips it.",
+            "visual": "none",
+            "values": [
+              0.0625
+            ]
+          },
+          {
+            "tag": "exponent_times_base",
+            "kind": "literal",
+            "feedback": "−2 is (1/2) × ... no: a negative exponent flips the fraction, it does not multiply it.",
+            "visual": "none",
+            "values": [
+              -2,
+              -8
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ex-q3",
+        "role": "practice",
+        "group": "exponents",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find m so that 7^m ÷ 7⁻² = 7⁶.",
+        "hints": [
+          "When you divide powers of the same base, subtract the exponents: aᵐ ÷ aⁿ = a^(m − n).",
+          "So m − (−2) = 6. Subtracting a negative is the same as adding."
+        ],
+        "idea": "Dividing by a negative power is the same as multiplying by a positive one, so the exponents add.",
+        "intuition": "7^m ÷ 7⁻² = 7^(m − (−2)) = 7^(m + 2). This equals 7⁶, so m + 2 = 6 and m = 4. Check: 7⁴ ÷ 7⁻² = 7⁴ × 7² = 7⁶.",
+        "correct_explanation": "m + 2 = 6.",
+        "solution": "7^(m + 2) = 7⁶, so m = 4.",
+        "check": [
+          "7**4/7**-2==7**6",
+          "6-2==4"
+        ],
+        "answer": 4,
+        "misconceptions": [
+          {
+            "tag": "same_exponent_kept",
+            "kind": "literal",
+            "feedback": "8 is 6 + 2: you added where you should have subtracted. m + 2 = 6.",
+            "visual": "none",
+            "values": [
+              8
+            ]
+          },
+          {
+            "tag": "same_exponent_kept",
+            "kind": "literal",
+            "feedback": "6 is the exponent on the right. Remember that m − (−2) = 6.",
+            "visual": "none",
+            "values": [
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ex-q4",
+        "role": "practice",
+        "group": "exponents",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Find a so that 3^a = 9⁴.",
+        "hints": [
+          "Write 9 as a power of 3.",
+          "Then use (aᵐ)ⁿ = a^(m × n)."
+        ],
+        "idea": "To compare powers, make the bases the same first.",
+        "intuition": "9 = 3², so 9⁴ = (3²)⁴ = 3^(2 × 4) = 3⁸. So 3^a = 3⁸ and a = 8. Check: 3⁸ = 6561 = 9⁴.",
+        "correct_explanation": "9 = 3², so 9⁴ = 3⁸.",
+        "solution": "(3²)⁴ = 3⁸, so a = 8.",
+        "check": [
+          "3**8==9**4",
+          "(3**2)**4==3**8",
+          "2*4==8",
+          "3**8==6561"
+        ],
+        "answer": 8,
+        "misconceptions": [
+          {
+            "tag": "same_exponent_kept",
+            "kind": "literal",
+            "feedback": "4 is the exponent of 9, but the base is 9, not 3. Rewrite 9 as 3² first.",
+            "visual": "none",
+            "values": [
+              4
+            ]
+          },
+          {
+            "tag": "same_exponent_kept",
+            "kind": "literal",
+            "feedback": "6 is 2 + 4: for a power of a power, the exponents multiply.",
+            "visual": "none",
+            "values": [
+              6
+            ]
+          },
+          {
+            "tag": "same_exponent_kept",
+            "kind": "literal",
+            "feedback": "36 is 9 × 4. The exponent on the left is for the base 3, not 9.",
+            "visual": "none",
+            "values": [
+              36
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ex-q5",
+        "role": "practice",
+        "group": "exponents",
+        "type": "numeric",
+        "difficulty": 2,
+        "focus_n": null,
+        "prompt": "5³ × 5⁻⁶ × 5² = 5^k. Find k.",
+        "hints": [
+          "When you multiply powers of the same base, add the exponents.",
+          "Add 3, −6 and 2."
+        ],
+        "idea": "Multiplying powers of the same base adds the exponents, even when some are negative.",
+        "intuition": "5³ × 5⁻⁶ × 5² = 5^(3 + (−6) + 2) = 5^(−1). So k = −1, which means 1/5. When the base is the same, multiplying powers adds the exponents, and a negative exponent just means a smaller total.",
+        "correct_explanation": "3 + (−6) + 2.",
+        "solution": "3 − 6 + 2 = −1.",
+        "check": [
+          "3+(-6)+2==-1",
+          "5**3*5**-6*5**2==1/5"
+        ],
+        "answer": -1,
+        "misconceptions": [
+          {
+            "tag": "same_exponent_kept",
+            "kind": "literal",
+            "feedback": "1 forgets the sign. 3 − 6 + 2 is below zero.",
+            "visual": "none",
+            "values": [
+              1
+            ]
+          },
+          {
+            "tag": "same_exponent_kept",
+            "kind": "literal",
+            "feedback": "−7 subtracts the 2 instead of adding it. All three exponents are added.",
+            "visual": "none",
+            "values": [
+              -7
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ex-q6",
+        "role": "practice",
+        "group": "exponents",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Write 0.00045 in standard form as 4.5 × 10^k. What is k?",
+        "hints": [
+          "How many places must the decimal point move to the right to turn 0.00045 into 4.5?",
+          "Moving the point right means the number was small, so the power of ten is negative."
+        ],
+        "idea": "Standard form writes a number as a number between 1 and 10 times a power of ten. For small numbers the power of ten is negative.",
+        "intuition": "0.00045 = 4.5 ÷ 10000 = 4.5 × 10⁻⁴, because the decimal point moves 4 places. (Check: 4.5 × 0.0001 = 0.00045.) For large numbers the power is positive: 5,970,000 = 5.97 × 10⁶.",
+        "correct_explanation": "The decimal point moves 4 places.",
+        "solution": "0.00045 = 4.5 × 10⁻⁴, so k = −4.",
+        "check": [
+          "4.5*10**-4==0.00045",
+          "5.97*10**6==5970000"
+        ],
+        "answer": -4,
+        "misconceptions": [
+          {
+            "tag": "negative_power_negative",
+            "kind": "literal",
+            "feedback": "4 has the wrong sign. The number is smaller than 1, so the power of ten is negative.",
+            "visual": "none",
+            "values": [
+              4
+            ]
+          },
+          {
+            "tag": "exponent_times_base",
+            "kind": "literal",
+            "feedback": "−5 counts the digits after the point, but you only move the point until 4.5. Count the moves: 0.00045 → 4.5.",
+            "visual": "none",
+            "values": [
+              -5
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ex-q7",
+        "role": "practice",
+        "group": "exponents",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Write 4⁻³ as a power of 2, as 2^k. What is k?",
+        "hints": [
+          "Write 4 as a power of 2 first.",
+          "Then (2^something)⁻³ = 2^(something × (−3))."
+        ],
+        "idea": "Change the base first, then multiply the exponents. The negative sign carries through.",
+        "intuition": "4 = 2², so 4⁻³ = (2²)⁻³ = 2^(2 × (−3)) = 2⁻⁶. So k = −6. Check: 4⁻³ = 1/64 = 2⁻⁶.",
+        "correct_explanation": "4 = 2², so (2²)⁻³.",
+        "solution": "2 × (−3) = −6.",
+        "check": [
+          "4**-3==2**-6",
+          "2*(-3)==-6",
+          "2**-6==1/64"
+        ],
+        "answer": -6,
+        "misconceptions": [
+          {
+            "tag": "same_exponent_kept",
+            "kind": "literal",
+            "feedback": "−3 keeps the exponent of 4. Change the base to 2 first: 4 = 2².",
+            "visual": "none",
+            "values": [
+              -3
+            ]
+          },
+          {
+            "tag": "same_exponent_kept",
+            "kind": "literal",
+            "feedback": "6 loses the negative sign. The exponent was negative, so the answer is too.",
+            "visual": "none",
+            "values": [
+              6
+            ]
+          },
+          {
+            "tag": "same_exponent_kept",
+            "kind": "literal",
+            "feedback": "−1 adds the exponents (2 + (−3)). For a power of a power, they multiply.",
+            "visual": "none",
+            "values": [
+              -1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ex-q8",
+        "role": "practice",
+        "group": "exponents",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "Evaluate (3⁰ + 4⁻¹) × 2².",
+        "hints": [
+          "Anything (except 0) to the power 0 is 1. And 4⁻¹ is one over 4.",
+          "Add inside the bracket first, then multiply by 2²."
+        ],
+        "idea": "Take the bracket step by step: the zero power, then the negative power, then the sum, then the multiplication.",
+        "intuition": "3⁰ = 1 and 4⁻¹ = 1/4, so the bracket is 1 + 1/4 = 5/4. 2² = 4, and 5/4 × 4 = 5. Work in this order: the powers first, then the bracket, then the multiplication.",
+        "correct_explanation": "3⁰ = 1 and 4⁻¹ = 1/4.",
+        "solution": "(1 + 1/4) × 4 = 5/4 × 4 = 5.",
+        "check": [
+          "(3**0+4**-1)*2**2==5"
+        ],
+        "answer": 5,
+        "misconceptions": [
+          {
+            "tag": "exponent_times_base",
+            "kind": "literal",
+            "feedback": "4 forgets the 1/4: 3⁰ = 1 and 4⁻¹ = 1/4, so the bracket is 5/4.",
+            "visual": "none",
+            "values": [
+              4
+            ]
+          },
+          {
+            "tag": "negative_power_negative",
+            "kind": "literal",
+            "feedback": "3 treats 3⁰ as 0 and 4⁻¹ as negative. 3⁰ = 1 and 4⁻¹ = 1/4.",
+            "visual": "none",
+            "values": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ex-q9",
+        "role": "practice",
+        "group": "exponents",
+        "type": "numeric",
+        "difficulty": 3,
+        "focus_n": null,
+        "prompt": "2^a = 8⁴. Find a.",
+        "hints": [
+          "Write 8 as a power of 2.",
+          "Then raise that power to the 4th power: multiply the exponents."
+        ],
+        "idea": "The base must match before you compare the exponents.",
+        "intuition": "8 = 2³, so 8⁴ = (2³)⁴ = 2^(3 × 4) = 2¹². So a = 12. Check: 8⁴ = 4096 = 2¹². The trick is to make the bases match first, and then the exponents must be equal.",
+        "correct_explanation": "8 = 2³.",
+        "solution": "(2³)⁴ = 2¹², so a = 12.",
+        "check": [
+          "8**4==4096",
+          "2**12==4096",
+          "(2**3)**4==2**12",
+          "3*4==12"
+        ],
+        "answer": 12,
+        "misconceptions": [
+          {
+            "tag": "same_exponent_kept",
+            "kind": "literal",
+            "feedback": "4 is the exponent of 8, but 8 is not 2. Write 8 as 2³ first.",
+            "visual": "none",
+            "values": [
+              4
+            ]
+          },
+          {
+            "tag": "same_exponent_kept",
+            "kind": "literal",
+            "feedback": "7 is 3 + 4: for a power of a power, multiply the exponents.",
+            "visual": "none",
+            "values": [
+              7
+            ]
+          },
+          {
+            "tag": "same_exponent_kept",
+            "kind": "literal",
+            "feedback": "32 is 8 × 4. The base 8 has to become a power of 2, not be multiplied.",
+            "visual": "none",
+            "values": [
+              32
+            ]
+          }
+        ],
+        "thinking": {
+          "prompt": "Before you solve this, how are you thinking about it?",
+          "best_method": "Make the bases the same first: 8 = 2³, so 8⁴ = (2³)⁴ = 2^(3 × 4). Then equate the exponents.",
+          "approaches": [
+            {
+              "id": "same-base",
+              "text": "Write 8 as a power of 2, then multiply the exponents",
+              "verdict": "sound",
+              "response": "That is the neat way. Once the bases match, the exponents tell you the answer."
+            },
+            {
+              "id": "work-out",
+              "text": "Work out 8⁴ = 4096, then find which power of 2 gives 4096",
+              "verdict": "partial",
+              "response": "That works, but it needs a big number and a lot of doubling. Rewriting 8 as 2³ gets there in one step."
+            },
+            {
+              "id": "same-exp",
+              "text": "The exponent is 4, so a = 4",
+              "verdict": "wrong",
+              "response": "The exponent 4 belongs to the base 8, not to 2. The bases are different, so you cannot compare the exponents yet."
+            }
+          ]
+        }
       }
     ],
     "notes": [
@@ -3103,6 +4368,121 @@
         ],
         "text": "Underline what is given and what is asked. Draw a picture. Say in words what the numbers mean. Choose the tool: 'as many as there are' or 'area is given' means a square root; 'side is given' means square it; 'more needed' means go up to the next square; 'left over' means go down to the nearest square; 'round the edge' means 4 × side. Solve, check by squaring, and make sure you answered what was asked.",
         "check": []
+      },
+      {
+        "id": "negative-exponents",
+        "title": "Zero and negative exponents",
+        "keywords": [
+          "negative exponent",
+          "negative power",
+          "power zero",
+          "to the power 0",
+          "to the power of 0",
+          "a^0",
+          "2^-3",
+          "2⁻³",
+          "10^-2",
+          "zero exponent",
+          "exponent zero"
+        ],
+        "text": "Look at the ladder 2³ = 8, 2² = 4, 2¹ = 2: each step down divides by 2. So 2⁰ = 2 ÷ 2 = 1, then 2⁻¹ = 1/2, 2⁻² = 1/4 and 2⁻³ = 1/8. In general a⁰ = 1 and a⁻ᵐ = 1/aᵐ. A negative exponent does not make the answer negative: it makes the value a fraction.",
+        "check": [
+          "2**3==8",
+          "2**2==4",
+          "2**1==2",
+          "2**0==1",
+          "2**-1==1/2",
+          "2**-2==1/4",
+          "2**-3==1/8"
+        ]
+      },
+      {
+        "id": "laws-of-exponents",
+        "title": "The laws of exponents",
+        "keywords": [
+          "laws of exponents",
+          "multiply powers",
+          "add the exponents",
+          "subtract the exponents",
+          "power of a power",
+          "same base",
+          "a^m"
+        ],
+        "text": "With the same base, multiplying powers adds the exponents (aᵐ × aⁿ = a^(m + n)), dividing subtracts them (aᵐ ÷ aⁿ = a^(m − n)), and a power of a power multiplies them ((aᵐ)ⁿ = a^(mn)). For example 2⁵ × 2⁻⁷ = 2⁻² and (2³)⁴ = 2¹². These laws only work when the bases are the same, so make the bases match first.",
+        "check": [
+          "2**5*2**-7==2**-2",
+          "(2**3)**4==2**12"
+        ]
+      },
+      {
+        "id": "same-base-equations",
+        "title": "Solving 2^a = 4³ by matching the base",
+        "keywords": [
+          "2^a",
+          "find a",
+          "same base",
+          "match the base",
+          "equation with powers",
+          "2^a = 4"
+        ],
+        "text": "To solve an equation like 2^a = 4³, write both sides as powers of the same base. 4 = 2², so 4³ = (2²)³ = 2⁶. Then 2^a = 2⁶ and the exponents must match, so a = 6. If the bases are different, you cannot compare the exponents until you have rewritten one of them.",
+        "check": [
+          "4**3==2**6",
+          "(2**2)**3==2**6"
+        ]
+      },
+      {
+        "id": "standard-form",
+        "title": "Standard form",
+        "keywords": [
+          "standard form",
+          "scientific notation",
+          "0.000",
+          "× 10",
+          "x 10",
+          "very small number",
+          "very large number"
+        ],
+        "text": "Standard form is a number between 1 and 10 times a power of 10. Large numbers use positive powers (5,970,000 = 5.97 × 10⁶) and small numbers negative ones (0.00045 = 4.5 × 10⁻⁴, because the decimal point moves 4 places to the right).",
+        "check": [
+          "5.97*10**6==5970000",
+          "4.5*10**-4==0.00045"
+        ]
+      },
+      {
+        "id": "cube-numbers",
+        "title": "Cube numbers and cube roots",
+        "keywords": [
+          "cube",
+          "cubes",
+          "cube root",
+          "perfect cube",
+          "cubed",
+          "∛"
+        ],
+        "text": "A cube number is a whole number multiplied by itself three times: 3³ = 3 × 3 × 3 = 27, like a 3 by 3 by 3 block of unit cubes. A number is a perfect cube when its prime factors come in groups of three, and its cube root takes one prime from each group: 3375 = 3³ × 5³, so ∛3375 = 3 × 5 = 15.",
+        "check": [
+          "3*3*3==27",
+          "3*3*3*5*5*5==3375",
+          "15**3==3375"
+        ]
+      },
+      {
+        "id": "pythagorean-triplets",
+        "title": "Pythagorean triplets",
+        "keywords": [
+          "pythagorean",
+          "triplet",
+          "triplets",
+          "2m",
+          "m² − 1",
+          "m^2"
+        ],
+        "text": "A Pythagorean triplet is three whole numbers a, b, c with a² + b² = c², like 3, 4, 5 (9 + 16 = 25). For any m greater than 1, the numbers 2m, m² − 1 and m² + 1 form one: m = 4 gives 8, 15, 17, and 64 + 225 = 289 = 17². Not every triplet is of this form, but many are.",
+        "check": [
+          "3*3+4*4==5*5",
+          "8*8+15*15==17*17"
+        ]
       },
       {
         "id": "what-is-prime",
@@ -4493,24 +5873,526 @@
           "2*17==34",
           "4*34==136"
         ]
-      }
-    ],
-    "planned_lessons": [
+      },
       {
         "id": "patterns-shortcuts",
-        "title": "Patterns and shortcuts",
-        "summary": "Units digits, gaps between squares, (a + b)² and Pythagorean triplets."
+        "title": "Patterns and shortcuts with squares",
+        "summary": "Odd-number sums, last digits, gaps between squares, quick squaring tricks and Pythagorean triplets.",
+        "prerequisites": [
+          "squares",
+          "square-roots"
+        ],
+        "objectives": [
+          "Use the sum of odd numbers and the gap between squares to answer questions quickly.",
+          "Use last digits, (a + b)² and the 'ending in 5' rule to square and test numbers.",
+          "Build Pythagorean triplets from 2m, m² − 1, m² + 1."
+        ],
+        "interactive": "pattern_lab",
+        "interactive_config": {},
+        "estimated_minutes": 15,
+        "predict_item": "pp-predict",
+        "apply_item": "pp-apply",
+        "stages": [
+          {
+            "id": "explore",
+            "title": "Explore",
+            "instruction": "Switch between the three patterns and play with each one.",
+            "detail": "Odd numbers build squares. Last digits of squares follow a rule. Gaps between squares follow another.",
+            "theory": []
+          },
+          {
+            "id": "predict",
+            "title": "Predict",
+            "instruction": "Before you try more, make a prediction about a sum.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "interact",
+            "title": "Interact",
+            "instruction": "Try all three patterns: change the odd numbers, tap three last digits, and move the gap.",
+            "detail": "Each pattern is a shortcut you will use in the questions.",
+            "theory": []
+          },
+          {
+            "id": "explain",
+            "title": "Explain",
+            "instruction": "Here are the patterns, why they work, and how to use them.",
+            "detail": "",
+            "theory": [
+              {
+                "kind": "text",
+                "title": "Odd numbers build squares",
+                "text": "1 = 1², 1 + 3 = 4 = 2², 1 + 3 + 5 = 9 = 3². Each new odd number is an L-shaped layer of tiles that turns one square into the next. So the sum of the first n odd numbers is n². Count the terms, do not add them: 1 + 3 + 5 + … + 19 has ten terms (the last is 2 × 10 − 1 = 19), so the sum is 10² = 100.",
+                "steps": [],
+                "illustration": {
+                  "type": "odd_sum",
+                  "n": 7,
+                  "caption": "Seven odd numbers make a 7 by 7 square: 49."
+                }
+              },
+              {
+                "kind": "shortcut",
+                "title": "Last digits tell you what a square can be",
+                "text": "A square's last digit depends only on the number's last digit: 0→0, 1→1, 2→4, 3→9, 4→6, 5→5, 6→6, 7→9, 8→4, 9→1. So a perfect square ends in 0, 1, 4, 5, 6 or 9, never 2, 3, 7 or 8. And perfect squares end in an even number of zeros. Careful: the test only proves a number is NOT a square. 14 ends in 4 but is not a square.",
+                "steps": []
+              },
+              {
+                "kind": "example",
+                "title": "Example: the units digit of 2793²",
+                "text": "Only the last digit matters.",
+                "steps": [
+                  "2793 ends in 3.",
+                  "3 × 3 = 9.",
+                  "So 2793² ends in 9."
+                ]
+              },
+              {
+                "kind": "text",
+                "title": "Gaps between squares",
+                "text": "Between n² and (n + 1)² there are 2n whole numbers. (n + 1)² − n² = 2n + 1, and the numbers strictly in between are one fewer. For n = 25 there are 2 × 25 = 50 numbers between 625 and 676, and 676 − 625 = 51.",
+                "steps": [],
+                "illustration": {
+                  "type": "odd_sum",
+                  "n": 6,
+                  "caption": "Layer 7 holds 13 tiles, the gap from 6² to 7²: 12 numbers strictly between 36 and 49."
+                }
+              },
+              {
+                "kind": "example",
+                "title": "Example: squaring with a split",
+                "text": "To find 47² without a calculator, split 47 = 40 + 7.",
+                "steps": [
+                  "(40 + 7)² = 40² + 2 × 40 × 7 + 7²",
+                  "= 1600 + 560 + 49 = 2209.",
+                  "Cheeky version: 47 = 50 − 3, so 47² = 2500 − 300 + 9 = 2209."
+                ]
+              },
+              {
+                "kind": "shortcut",
+                "title": "Squaring a number that ends in 5",
+                "text": "For 'a5', the square is a × (a + 1) hundreds followed by 25. 85² = (8 × 9) = 72 hundreds + 25 = 7225. And 25² = 625, 35² = 1225, 45² = 2025, 95² = 9025.",
+                "steps": []
+              },
+              {
+                "kind": "shortcut",
+                "title": "Quick multiplication: (a − 1)(a + 1) = a² − 1",
+                "text": "When two numbers are the same distance from a middle number, their product is the middle number squared, minus 1 (if the distance is 1). 49 × 51 = 50² − 1 = 2499. 29 × 31 = 30² − 1 = 899. 99 × 101 = 100² − 1 = 9999.",
+                "steps": []
+              },
+              {
+                "kind": "example",
+                "title": "Pythagorean triplets",
+                "text": "Three numbers a, b, c with a² + b² = c² are a Pythagorean triplet, like 3, 4, 5 (9 + 16 = 25). For any m > 1, the numbers 2m, m² − 1 and m² + 1 form one. Try m = 4: 8, 15, 17, and 64 + 225 = 289 = 17².",
+                "steps": [
+                  "m = 2 gives 4, 3, 5.",
+                  "m = 3 gives 6, 8, 10.",
+                  "m = 4 gives 8, 15, 17.",
+                  "m = 7 gives 14, 48, 50."
+                ]
+              },
+              {
+                "kind": "warning",
+                "title": "Easy slips",
+                "text": "Squaring the last number of the odd sum instead of counting the terms. Forgetting the middle term in (a + b)² (it is not a² + b²). Taking 2n + 1 as the number of in-between numbers (it is 2n). Using a triplet in which the given number is not the smallest.",
+                "steps": []
+              }
+            ]
+          },
+          {
+            "id": "apply",
+            "title": "Apply",
+            "instruction": "Use what you learned on a new problem.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "reflect",
+            "title": "Reflect",
+            "instruction": "How sure do you feel about these patterns?",
+            "detail": "There is no right answer here. It helps you decide what to do next. Next: cubes.",
+            "theory": []
+          }
+        ],
+        "check": [
+          "1+3+5+7+9+11+13==49",
+          "7*7==49",
+          "1+3==4",
+          "1+3+5==9",
+          "sum(range(1,20,2))==100",
+          "2*10-1==19",
+          "3*3==9",
+          "26*26-25*25==51",
+          "25*25==625",
+          "26*26==676",
+          "(40+7)**2==40*40+2*40*7+7*7",
+          "47*47==2209",
+          "50*50-2*50*3+3*3==2209",
+          "8*9*100+25==7225",
+          "85*85==7225",
+          "25*25==625",
+          "35*35==1225",
+          "45*45==2025",
+          "95*95==9025",
+          "49*51==50*50-1",
+          "99*101==9999",
+          "4*4+3*3==5*5",
+          "8*8+15*15==17*17",
+          "14*14+48*48==50*50",
+          "2*2*4==16"
+        ]
       },
       {
         "id": "cubes",
         "title": "Cubes and cube roots",
-        "summary": "Cube numbers, cube roots and prime-factor triples."
+        "summary": "Cube numbers, their patterns, and cube roots by prime-factor triples and by estimation.",
+        "prerequisites": [
+          "prime-factors",
+          "perfect-square-fix"
+        ],
+        "objectives": [
+          "Explain a cube number as a cube of small cubes, n × n × n.",
+          "Find a cube root by prime-factor triples and by estimation from groups of three digits.",
+          "Find the smallest multiplier or divisor that makes a perfect cube."
+        ],
+        "interactive": "cube_lab",
+        "interactive_config": {
+          "presets": [
+            216,
+            1728,
+            3375,
+            500
+          ]
+        },
+        "estimated_minutes": 18,
+        "predict_item": "cb-predict",
+        "apply_item": "cb-apply",
+        "stages": [
+          {
+            "id": "explore",
+            "title": "Explore",
+            "instruction": "Build cubes of different sizes and watch how many small cubes it takes.",
+            "detail": "Use the − and + buttons. The text under the picture counts the small cubes.",
+            "theory": []
+          },
+          {
+            "id": "predict",
+            "title": "Predict",
+            "instruction": "Before you try more, make a prediction about a cube.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "interact",
+            "title": "Interact",
+            "instruction": "Build cubes of two different sizes, then find the cube root of two numbers by grouping primes in threes.",
+            "detail": "Use the other tab to group the prime factors of a number in threes.",
+            "theory": []
+          },
+          {
+            "id": "explain",
+            "title": "Explain",
+            "instruction": "Here are the ideas, patterns and methods for cubes.",
+            "detail": "",
+            "theory": [
+              {
+                "kind": "text",
+                "title": "What a cube number is",
+                "text": "A cube made of unit cubes with n along each edge has n × n × n of them. We write that as n³, 'n cubed'. The cube numbers start 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000. There are only ten cubes from 1 to 1000. A square is a flat layer of n × n. A cube stacks n such layers.",
+                "steps": [],
+                "illustration": {
+                  "type": "cube_stack",
+                  "n": 3,
+                  "caption": "A 3 by 3 by 3 cube: 3 layers of 9 small cubes, 27 in all."
+                }
+              },
+              {
+                "kind": "shortcut",
+                "title": "Last digits of cubes",
+                "text": "A cube's last digit depends only on the number's last digit: 0→0, 1→1, 2→8, 3→7, 4→4, 5→5, 6→6, 7→3, 8→2, 9→9. So the cube of an even number is even, the cube of an odd number is odd, and a cube ends in 8 only if the number ends in 2. Zeros at the end of a cube come in threes (1000 = 10³).",
+                "steps": []
+              },
+              {
+                "kind": "text",
+                "title": "Prime factors in triples",
+                "text": "If n = 2 × 3 then n³ = 2³ × 3³: each prime appears three times. So a number is a perfect cube exactly when every prime factor appears in groups of three. 216 = 2 × 2 × 2 × 3 × 3 × 3 = 6³ is a cube. 243 = 3 × 3 × 3 × 3 × 3 is not: two 3s are left over.",
+                "steps": [],
+                "illustration": {
+                  "type": "factor_tree",
+                  "n": 216,
+                  "caption": "216 splits into 2, 2, 2, 3, 3, 3: two triples."
+                }
+              },
+              {
+                "kind": "example",
+                "title": "Making a cube: multiply or divide",
+                "text": "Use triples the way you used pairs for squares.",
+                "steps": [
+                  "392 = 2 × 2 × 2 × 7 × 7. The 7 is short of a triple, so multiply by 7: 392 × 7 = 2744 = 14³.",
+                  "1188 = 2 × 2 × 3 × 3 × 3 × 11. The 2s and the 11 are not in triples, so divide by 2 × 2 × 11 = 44: 1188 ÷ 44 = 27 = 3³."
+                ]
+              },
+              {
+                "kind": "text",
+                "title": "Cube roots",
+                "text": "Finding a cube root is the opposite of cubing. 2³ = 8, so the cube root of 8 is 2, written ∛8 = 2. By prime factors, take one prime from each triple: 3375 = 3³ × 5³, so ∛3375 = 3 × 5 = 15. And 74088 = 2³ × 3³ × 7³, so ∛74088 = 2 × 3 × 7 = 42.",
+                "steps": []
+              },
+              {
+                "kind": "shortcut",
+                "title": "Shortcut: the cube root of a perfect cube in two digits",
+                "text": "Group the digits in threes from the right. The last group gives the units digit (use the table of last digits). The first group tells you the tens digit: find which two cubes it lies between and take the smaller one. For 17576: the groups are 17 | 576. 576 ends in 6, so the units digit is 6. 17 is between 2³ = 8 and 3³ = 27, so the tens digit is 2. ∛17576 = 26. For 857375 the units digit is 5 and 857 is between 9³ = 729 and 10³ = 1000, so ∛857375 = 95.",
+                "steps": []
+              },
+              {
+                "kind": "shortcut",
+                "title": "Shortcut: cubes are sums of odd numbers",
+                "text": "1³ = 1, 2³ = 3 + 5, 3³ = 7 + 9 + 11, 4³ = 13 + 15 + 17 + 19. The cube of n is the sum of n consecutive odd numbers. For 6³: 31 + 33 + 35 + 37 + 39 + 41 = 216.",
+                "steps": []
+              },
+              {
+                "kind": "text",
+                "title": "The taxi number 1729",
+                "text": "Ramanujan noticed that 1729 is the smallest number that is the sum of two cubes in two different ways: 1729 = 12³ + 1³ = 1728 + 1 and 1729 = 10³ + 9³ = 1000 + 729.",
+                "steps": []
+              },
+              {
+                "kind": "warning",
+                "title": "Easy slips",
+                "text": "Using pairs instead of triples. Dividing when the question says multiply, or the other way round. Taking two primes from each triple. Forgetting that a spare prime could appear once, twice or not at all: 1944 = 2³ × 3⁵ has two spare 3s.",
+                "steps": []
+              }
+            ]
+          },
+          {
+            "id": "apply",
+            "title": "Apply",
+            "instruction": "Use what you learned on a new problem.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "reflect",
+            "title": "Reflect",
+            "instruction": "How sure do you feel about cubes?",
+            "detail": "There is no right answer here. It helps you decide what to do next. Next: exponents and powers.",
+            "theory": []
+          }
+        ],
+        "check": [
+          "1*1*1==1",
+          "2*2*2==8",
+          "3*3*3==27",
+          "4*4*4==64",
+          "5*5*5==125",
+          "6*6*6==216",
+          "7*7*7==343",
+          "8*8*8==512",
+          "9*9*9==729",
+          "10*10*10==1000",
+          "2*2*2*3*3*3==216",
+          "3*3*3*3*3==243",
+          "392*7==2744",
+          "14*14*14==2744",
+          "2*2*2*7*7==392",
+          "1188//44==27",
+          "2*2*3*3*3*11==1188",
+          "3*5==15",
+          "15**3==3375",
+          "2*3*7==42",
+          "42**3==74088",
+          "26**3==17576",
+          "95**3==857375",
+          "9**3==729",
+          "13+15+17+19==64",
+          "7+9+11==27",
+          "31+33+35+37+39+41==216",
+          "12**3+1==1729",
+          "10**3+9**3==1729",
+          "2**3*3**5==1944"
+        ]
       },
       {
         "id": "exponents",
         "title": "Exponents and powers",
-        "summary": "Laws of exponents, negative powers and writing small numbers in standard form."
+        "summary": "Zero and negative powers, the laws of exponents, matching bases to solve for an exponent, and standard form.",
+        "prerequisites": [
+          "cubes"
+        ],
+        "objectives": [
+          "Explain a⁰ = 1 and a⁻ᵐ = 1/aᵐ from the pattern of dividing by the base.",
+          "Use the laws of exponents with positive and negative exponents.",
+          "Solve equations like 2^a = 4³ by matching the base, and write numbers in standard form."
+        ],
+        "interactive": "exponent_lab",
+        "interactive_config": {
+          "bases": [
+            2,
+            3,
+            5,
+            10
+          ],
+          "equations": [
+            {
+              "base": 2,
+              "c": 4,
+              "d": 3
+            },
+            {
+              "base": 3,
+              "c": 9,
+              "d": 2
+            },
+            {
+              "base": 5,
+              "c": 25,
+              "d": 3
+            },
+            {
+              "base": 2,
+              "c": 8,
+              "d": 2
+            }
+          ]
+        },
+        "estimated_minutes": 18,
+        "predict_item": "ex-predict",
+        "apply_item": "ex-apply",
+        "stages": [
+          {
+            "id": "explore",
+            "title": "Explore",
+            "instruction": "Step down the power ladder: what happens below the power 0?",
+            "detail": "Every step down divides by the base. Press the button to keep going.",
+            "theory": []
+          },
+          {
+            "id": "predict",
+            "title": "Predict",
+            "instruction": "Before you try more, make a prediction about a negative power.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "interact",
+            "title": "Interact",
+            "instruction": "Go down the ladder to a negative power, then solve three equations by matching the base.",
+            "detail": "Use the other tab to solve equations such as 2^a = 4³.",
+            "theory": []
+          },
+          {
+            "id": "explain",
+            "title": "Explain",
+            "instruction": "Here are the ideas and laws, with worked examples.",
+            "detail": "",
+            "theory": [
+              {
+                "kind": "text",
+                "title": "What a power means",
+                "text": "aᵐ means a multiplied by itself m times: 2⁵ = 2 × 2 × 2 × 2 × 2 = 32. The number a is the base and m is the exponent. Powers of 10 write big numbers shortly: 10⁶ = 1,000,000.",
+                "steps": [],
+                "illustration": {
+                  "type": "power_ladder",
+                  "n": 2,
+                  "caption": "Each step down the ladder divides by 2. Below zero, the values become fractions."
+                }
+              },
+              {
+                "kind": "text",
+                "title": "Zero and negative powers",
+                "text": "Look at the ladder for 10: 10³ = 1000, 10² = 100, 10¹ = 10. Each step down divides by 10. So 10⁰ = 10 ÷ 10 = 1, then 10⁻¹ = 1/10, 10⁻² = 1/100, 10⁻³ = 1/1000. In general a⁰ = 1 and a⁻ᵐ = 1/aᵐ: a negative power is the inverse of the positive one. It is NOT a negative number.",
+                "steps": []
+              },
+              {
+                "kind": "example",
+                "title": "Example: evaluating",
+                "text": "Use the rule a⁻ᵐ = 1/aᵐ.",
+                "steps": [
+                  "2⁻³ = 1 ÷ 2³ = 1/8.",
+                  "5⁻² = 1 ÷ 5² = 1/25 = 0.04. The negative sign in the exponent does not make the answer negative: it means 'divide by'. You can check it on the ladder: 5² = 25, 5¹ = 5, 5⁰ = 1, then 5⁻¹ = 1/5 and 5⁻² = 1/25.",
+                  "(1/2)⁻⁴ = (2/1)⁴ = 16: a negative power flips the fraction.",
+                  "(3⁰ + 4⁻¹) × 2² = (1 + 1/4) × 4 = 5."
+                ]
+              },
+              {
+                "kind": "shortcut",
+                "title": "The laws of exponents",
+                "text": "For a non-zero a and any whole numbers m and n (positive or negative): aᵐ × aⁿ = a^(m + n); aᵐ ÷ aⁿ = a^(m − n); (aᵐ)ⁿ = a^(mn); aᵐ × bᵐ = (ab)ᵐ; (a/b)ᵐ = aᵐ/bᵐ; a⁰ = 1. Example: 2⁵ × 2⁻⁷ = 2^(5 + (−7)) = 2⁻²; 7⁴ ÷ 7⁻² = 7^(4 − (−2)) = 7⁶; (2³)⁴ = 2¹².",
+                "steps": []
+              },
+              {
+                "kind": "example",
+                "title": "Example: same base, equal exponents",
+                "text": "To solve 2^a = 4³, make both sides powers of the same base. Then the exponents must be equal.",
+                "steps": [
+                  "4 = 2², so 4³ = (2²)³ = 2^(2 × 3) = 2⁶.",
+                  "Now 2^a = 2⁶, so a = 6.",
+                  "Check: 4³ = 64 and 2⁶ = 64."
+                ]
+              },
+              {
+                "kind": "example",
+                "title": "Example: find m",
+                "text": "Find m so that (−3)^(m + 1) × (−3)⁵ = (−3)⁷.",
+                "steps": [
+                  "The bases are the same, so add the exponents on the left: (m + 1) + 5 = m + 6.",
+                  "m + 6 = 7, so m = 1.",
+                  "Check: (−3)² × (−3)⁵ = (−3)⁷."
+                ]
+              },
+              {
+                "kind": "text",
+                "title": "Standard form",
+                "text": "A number in standard form is a number between 1 and 10 times a power of 10. Large numbers have positive powers: 5,970,000 = 5.97 × 10⁶, and the mass of the Earth, 5,970,000,000,000,000,000,000,000 kg, is 5.97 × 10²⁴ kg. Small numbers have negative powers: 0.00045 = 4.5 × 10⁻⁴ (the decimal point moves 4 places). Expanded form also uses powers of 10: 1425.36 = 1 × 10³ + 4 × 10² + 2 × 10¹ + 5 × 10⁰ + 3 × 10⁻¹ + 6 × 10⁻².",
+                "steps": []
+              },
+              {
+                "kind": "warning",
+                "title": "Easy slips",
+                "text": "Treating a negative exponent as a negative answer. Multiplying the base by the exponent (2³ is 8, not 6). Adding exponents in a power of a power: (2³)⁴ is 2¹², not 2⁷. Keeping the exponent when the bases differ: 2^a = 4³ does not mean a = 3.",
+                "steps": []
+              }
+            ]
+          },
+          {
+            "id": "apply",
+            "title": "Apply",
+            "instruction": "Use what you learned on a new problem.",
+            "detail": "",
+            "theory": []
+          },
+          {
+            "id": "reflect",
+            "title": "Reflect",
+            "instruction": "How sure do you feel about exponents?",
+            "detail": "There is no right answer here. It helps you decide what to do next.",
+            "theory": []
+          }
+        ],
+        "check": [
+          "2**5==32",
+          "10**6==1000000",
+          "10**3==1000",
+          "10**-3==1/1000",
+          "2**-3==1/8",
+          "5**-2==1/25",
+          "(1/2)**-4==16",
+          "(3**0+4**-1)*2**2==5",
+          "2**5*2**-7==2**-2",
+          "7**4/7**-2==7**6",
+          "(2**3)**4==2**12",
+          "4**3==2**6",
+          "4**3==64",
+          "2**6==64",
+          "(-3)**2*(-3)**5==(-3)**7",
+          "5.97*10**6==5970000",
+          "4.5*10**-4==0.00045",
+          "2**3==8",
+          "2**2==4",
+          "2**1==2"
+        ]
       }
-    ]
+    ],
+    "planned_lessons": []
   }
 }

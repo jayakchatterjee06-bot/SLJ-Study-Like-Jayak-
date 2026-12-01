@@ -357,3 +357,15 @@ span.pair-tile { cursor: default; }
 .story-text { margin: 0; font-family: var(--font-serif); font-size: calc(var(--font-size-body) * 1.2); }
 
 .chip[disabled][aria-pressed="true"] { opacity: 1; background: var(--correct-soft); border-color: var(--correct); color: var(--text); }
+
+/* ---- Pass 3: cubes, ladder, pattern lab ---- */
+.cube-svg { max-width: 18rem; margin: 0 auto; }
+.cube-top { fill: var(--diagram-geometry-fill); stroke: var(--diagram-geometry-outline); stroke-width: 1px; }
+.cube-right { fill: var(--diagram-number-fill); stroke: var(--diagram-number-outline); stroke-width: 1px; }
+.cube-left { fill: var(--diagram-data-fill); stroke: var(--diagram-data-outline); stroke-width: 1px; }
+.ladder-row { fill: var(--surface-muted); stroke: var(--border); }
+.ladder-row--neg { fill: var(--retry-soft); stroke: var(--retry); }
+.pattern-body { display: grid; gap: var(--space-3); justify-items: center; }
+.pattern-body .illus-svg { max-width: 14rem; }
+.pattern-body .pair-board { width: 100%; }
+.pattern-body .ladder, .pattern-body .illus-svg--wide { max-width: 100%; width: 100%; }

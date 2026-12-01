@@ -67,8 +67,22 @@ def test_incomplete_or_inconsistent_content_is_rejected(mutate: Any, message: st
 
 # ---- every arithmetic fact in the authored content is verified by code -----------------------
 def _holds(expression: str) -> bool:
-    assert set(expression) <= set("0123456789+-*/%()=<>! .andor"), expression
-    return bool(eval(expression, {"__builtins__": {}}, {}))  # noqa: S307 - restricted, test only
+    """Evaluate a restricted arithmetic fact. Equalities are compared as numbers, so powers with
+    negative exponents (which use floats in Python) do not trip over rounding."""
+    import math
+
+    plain = expression.replace("sum", "").replace("range", "").replace("and", "").replace("or", "")
+    assert set(plain) <= set("0123456789+-*/%()=<>! .,"), expression
+    for part in expression.split(" and "):
+        if "==" in part:
+            left, _, right = part.partition("==")
+            a = eval(left, {"__builtins__": {}}, {"sum": sum, "range": range})  # noqa: S307
+            b = eval(right, {"__builtins__": {}}, {"sum": sum, "range": range})  # noqa: S307
+            if not math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-12):
+                return False
+        elif not eval(part, {"__builtins__": {}}, {"sum": sum, "range": range}):  # noqa: S307
+            return False
+    return True
 
 
 def test_every_authored_arithmetic_check_is_true() -> None:
@@ -95,7 +109,8 @@ def test_every_item_explains_itself_and_hard_items_ask_how_the_learner_thinks() 
     for item in concept.items:
         assert len(item.idea) > 40 and len(item.intuition) > 80, item.id
     thinking = [i for i in concept.items if i.thinking]
-    assert 3 <= len(thinking) <= 8
+    practice = [i for i in concept.items if i.role == "practice"]
+    assert 3 <= len(thinking) <= 0.2 * len(practice)  # occasional, on hard questions only
     assert all(i.difficulty == 3 for i in thinking)
     for item in thinking:
         assert item.thinking is not None

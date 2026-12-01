@@ -153,7 +153,15 @@ def _numbers_in(text: str) -> set[str]:
 class Illustration(_Strict):
     """A picture drawn by the app from a few numbers (so it can never disagree with the text)."""
 
-    type: Literal["square_tiles", "odd_sum", "factor_tree", "pairs", "number_line"]
+    type: Literal[
+        "square_tiles",
+        "odd_sum",
+        "factor_tree",
+        "pairs",
+        "number_line",
+        "cube_stack",
+        "power_ladder",
+    ]
     n: int = Field(ge=1, le=100000)
     caption: str
 
@@ -185,6 +193,9 @@ InteractiveType = Literal[
     "root_estimator",
     "long_division",
     "story_decoder",
+    "pattern_lab",
+    "cube_lab",
+    "exponent_lab",
 ]
 
 

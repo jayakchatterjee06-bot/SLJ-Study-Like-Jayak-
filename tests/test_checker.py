@@ -1,4 +1,4 @@
-from decimal import Decimal
+from fractions import Fraction
 
 import pytest
 
@@ -16,11 +16,12 @@ def item(item_id: str):  # type: ignore[no-untyped-def]
 
 @pytest.mark.parametrize(
     "text, expected",
-    [("144", Decimal(144)), (" 144 ", Decimal(144)), ("144.0", Decimal(144)),
-     ("1,44", Decimal(144)), ("−5", Decimal(-5)), ("abc", None), ("", None),
-     ("12 squared", None), ("1e3", None), ("9" * 30, None)],
+    [("144", Fraction(144)), (" 144 ", Fraction(144)), ("144.0", Fraction(144)),
+     ("1,44", Fraction(144)), ("−5", Fraction(-5)), ("abc", None), ("", None),
+     ("12 squared", None), ("1/8", Fraction(1, 8)), ("-3/4", Fraction(-3, 4)),
+     ("0.125", Fraction(1, 8)), ("1/0", None), ("1e3", None), ("9" * 30, None)],
 )  # fmt: skip
-def test_parse_number(text: str, expected: Decimal | None) -> None:
+def test_parse_number(text: str, expected: Fraction | None) -> None:
     assert parse_number(text) == expected
 
 
@@ -65,3 +66,13 @@ def test_corner_misconceptions_in_the_transfer_item() -> None:
     assert check_answer(apply_item, "39").status == "correct"
     assert check_answer(apply_item, "40").misconception_tags == ("double_counted_corner",)
     assert check_answer(apply_item, "38").misconception_tags == ("missed_corner",)
+
+
+def test_fractions_and_decimals_are_the_same_answer() -> None:
+    item_ = None
+    for candidate in get_square_numbers().concept.items:
+        if candidate.id == "sq-q14":
+            item_ = candidate
+    assert item_ is not None  # 3.6 = 18/5
+    for spelling in ("3.6", "3.60", "18/5", "36/10"):
+        assert check_answer(item_, spelling).status == "correct", spelling

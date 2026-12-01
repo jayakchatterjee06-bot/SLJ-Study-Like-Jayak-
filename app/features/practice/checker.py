@@ -3,6 +3,7 @@
 import re
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from typing import Literal
 
 from app.features.curriculum.models import AssessmentItem
@@ -19,15 +20,18 @@ class CheckResult:
     visual: str = "none"
 
 
-def parse_number(text: str) -> Decimal | None:
-    """Parse a typed number. Accepts a minus sign, commas and a decimal point."""
-    cleaned = text.strip().replace("−", "-").replace(",", "").replace(" ", "")
-    if not re.fullmatch(r"-?\d{1,12}(\.\d{1,6})?", cleaned):
-        return None
+def parse_number(text: str) -> Fraction | None:
+    """Parse a typed number: whole, decimal or a simple fraction such as 1/8 or -3/4."""
+    cleaned = text.strip().replace("\u2212", "-").replace(",", "").replace(" ", "")
     try:
-        return Decimal(cleaned)
-    except InvalidOperation:
+        if re.fullmatch(r"-?\d{1,12}/\d{1,12}", cleaned):
+            top, bottom = cleaned.split("/")
+            return Fraction(int(top), int(bottom)) if int(bottom) else None
+        if re.fullmatch(r"-?\d{1,12}(\.\d{1,6})?", cleaned):
+            return Fraction(Decimal(cleaned))
+    except (InvalidOperation, ValueError, ZeroDivisionError):
         return None
+    return None
 
 
 def check_answer(item: AssessmentItem, response: str) -> CheckResult:
@@ -35,7 +39,9 @@ def check_answer(item: AssessmentItem, response: str) -> CheckResult:
         return _check_choice(item, response.strip())
     value = parse_number(response)
     if value is None:
-        return CheckResult("invalid", feedback="Please type a number, like 49.")
+        return CheckResult(
+            "invalid", feedback="Please type a number, like 49. Fractions like 1/8 are fine."
+        )
     if value == item.answer:
         return CheckResult("correct")
     matches = [rule for rule in item.misconceptions if value in rule.wrong_answers()]

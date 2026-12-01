@@ -321,3 +321,19 @@ def test_notes_are_not_offered_when_the_scope_check_itself_was_unavailable() -> 
         "what is the boiling point of water", make_ctx(), Scripted(fail=True), CONCEPT.notes
     )
     assert out.degraded and "study notes" not in out.reply
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["2^3 = 8", "2^(-3) = 1/8", "10^-2 = 1/100", "(1/2)^3 = 1/8", "4^(-3) = 2^(-6)", "3³ = 27",
+     "5^(-2) = 1/25", "2^5 × 2^(-7) × 2^4 = 2^2"],
+)  # fmt: skip
+def test_true_power_claims_pass(text: str) -> None:
+    assert facts.wrong_claims(text) == []
+
+
+@pytest.mark.parametrize(
+    "text", ["2^3 = 6", "2^(-3) = -8", "3³ = 9", "10^-2 = 1/10", "4^(-3) = 2^(-5)"]
+)
+def test_false_power_claims_are_caught(text: str) -> None:
+    assert facts.wrong_claims(text)

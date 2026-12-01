@@ -4,6 +4,8 @@ import { h, s } from "./ui.js";
 import { pairUp, primeFactors } from "./math.js";
 import { fullTree, treeSvg } from "./interactives/tree.js";
 
+export function oddSumSvg(n) { return oddSum(n); }
+
 function squareTiles(n) {
   const cell = 22;
   const size = n * cell + 4;
@@ -44,6 +46,59 @@ function pairsPicture(n) {
   return svg;
 }
 
+// Isometric stack of unit cubes: an n by n by n cube drawn from its small cubes.
+export function cubeStackSvg(n) {
+  const u = 24;
+  const c = Math.cos(Math.PI / 6) * u;
+  const sn = Math.sin(Math.PI / 6) * u;
+  const pt = (x, y, z) => [(x - y) * c, (x + y) * sn - z * u];
+  const all = [];
+  for (let x = 0; x < n; x += 1) for (let y = 0; y < n; y += 1) for (let z = 0; z < n; z += 1) all.push([x, y, z]);
+  all.sort((a, b) => a[0] + a[1] + a[2] - (b[0] + b[1] + b[2]));
+  const corners = [pt(0, n, 0), pt(n, 0, 0), pt(0, 0, n), pt(n, n, n), pt(0, 0, 0), pt(n, n, 0)];
+  const xs = corners.map((q) => q[0]);
+  const ys = corners.map((q) => q[1]);
+  const minX = Math.min(...xs) - 4;
+  const minY = Math.min(...ys) - 4;
+  const width = Math.max(...xs) - minX + 4;
+  const height = Math.max(...ys) - minY + 4;
+  const svg = s("svg", { class: "illus-svg cube-svg", viewBox: `${minX} ${minY} ${width} ${height}`, role: "img",
+    "aria-label": `A cube made of ${n} by ${n} by ${n} small cubes: ${n * n * n} in all` });
+  const poly = (cls, pts) => s("polygon", { class: cls, points: pts.map((q) => q.join(",")).join(" ") });
+  for (const [x, y, z] of all) {
+    svg.append(
+      poly("cube-left", [pt(x, y + 1, z), pt(x + 1, y + 1, z), pt(x + 1, y + 1, z + 1), pt(x, y + 1, z + 1)]),
+      poly("cube-right", [pt(x + 1, y, z), pt(x + 1, y + 1, z), pt(x + 1, y + 1, z + 1), pt(x + 1, y, z + 1)]),
+      poly("cube-top", [pt(x, y, z + 1), pt(x + 1, y, z + 1), pt(x + 1, y + 1, z + 1), pt(x, y + 1, z + 1)]));
+  }
+  return svg;
+}
+
+// Powers of a base from 4 down to −3 as a ladder: each step down divides by the base.
+export function powerLadderSvg(base, lowest = -3) {
+  const rows = [];
+  for (let k = 4; k >= lowest; k -= 1) {
+    const value = k >= 0 ? String(base ** k) : `1/${base ** -k}`;
+    rows.push([k, value]);
+  }
+  const h0 = 30;
+  const svg = s("svg", { class: "illus-svg illus-svg--wide ladder", viewBox: `0 0 420 ${rows.length * h0 + 12}`, role: "img",
+    "aria-label": `Powers of ${base}: ${rows.map(([k, v]) => `${base} to the power ${k} is ${v}`).join("; ")}` });
+  rows.forEach(([k, value], i) => {
+    const y = 8 + i * h0;
+    svg.append(s("rect", { x: 6, y, width: 408, height: h0 - 4, rx: 6, class: k < 0 ? "ladder-row ladder-row--neg" : "ladder-row" }),
+      s("text", { x: 20, y: y + 19, class: "pair-text" }, `${base}${superscriptInt(k)}`),
+      s("text", { x: 130, y: y + 19, class: "pair-text" }, `= ${value}`));
+    if (i > 0) svg.append(s("text", { x: 330, y: y + 19, class: "numline-note" }, `÷ ${base}`));
+  });
+  return svg;
+}
+
+function superscriptInt(k) {
+  const map = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹", "-": "⁻" };
+  return String(k).split("").map((d) => map[d]).join("");
+}
+
 // A number line from a² to (a + 1)² with N marked, and the distances to each end.
 export function numberLineSvg(N, a = Math.floor(Math.sqrt(N))) {
   const lo = a * a;
@@ -73,6 +128,8 @@ export function drawIllustration(spec) {
   else if (spec.type === "factor_tree") svg = treeSvg(fullTree(spec.n), { label: `Factor tree of ${spec.n}` });
   else if (spec.type === "pairs") svg = pairsPicture(spec.n);
   else if (spec.type === "number_line") svg = numberLineSvg(spec.n);
+  else if (spec.type === "cube_stack") svg = cubeStackSvg(spec.n);
+  else if (spec.type === "power_ladder") svg = powerLadderSvg(spec.n);
   else svg = s("svg", { viewBox: "0 0 10 10" });
   return h("figure", { class: "illus" }, svg, h("figcaption", { class: "small muted" }, spec.caption));
 }

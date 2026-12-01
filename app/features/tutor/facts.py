@@ -4,10 +4,14 @@ final answer must not appear unless the learner has solved or been shown it."""
 import ast
 import re
 from decimal import Decimal
+from fractions import Fraction
 
-_TERM = r"[-−]?(?:\(\s*[-−]?\d{1,6}\s*\)|\d{1,6})(?:\s*(?:²|\^\s*2))?"
-_EXPR = rf"{_TERM}(?:\s*[+\-−×x*]\s*{_TERM})*"
-_CHAIN = re.compile(rf"(?<![\d.]){_EXPR}(?:\s*(?:=|equals)\s*{_EXPR})+(?![\d.])")
+_TERM = (
+    r"[-−]?(?:\(\s*[-−]?\d{1,6}\s*\)|\d{1,6})"
+    r"(?:\s*(?:²|³|\^\s*\(?\s*[-−]?\d{1,2}\s*\)?))?"
+)
+_EXPR = rf"{_TERM}(?:\s*[+\-−×x*/÷]\s*{_TERM})*"
+_CHAIN = re.compile(rf"(?<![\w)(^/*+×÷.−-]){_EXPR}(?:\s*(?:=|equals)\s*{_EXPR})+(?![\d.])")
 _SQUARED_WORD = re.compile(
     r"(\d{1,6})\s*squared\s*(?:is|equals|makes|gives)\s*(\d{1,12})(?![\d.×x*+])"
 )
@@ -16,39 +20,44 @@ _ROOT = re.compile(
 )
 
 
-def _evaluate(expression: str) -> int | None:
-    cleaned = re.sub(r"\s*\^\s*2|²", "**2", expression)
-    cleaned = cleaned.replace("×", "*").replace("−", "-")
+def _evaluate(expression: str) -> Fraction | None:
+    cleaned = re.sub(r"\s*\^\s*", "**", expression)
+    cleaned = cleaned.replace("²", "**2").replace("³", "**3").replace("×", "*").replace("÷", "/")
+    cleaned = cleaned.replace("−", "-")
     cleaned = re.sub(r"(?<=\d)\s*x\s*(?=\d)", "*", cleaned)
     try:
         tree = ast.parse(cleaned.strip(), mode="eval")
     except SyntaxError:
         return None
 
-    def walk(node: ast.AST) -> int:
+    def walk(node: ast.AST) -> Fraction:
         if isinstance(node, ast.Expression):
             return walk(node.body)
         if isinstance(node, ast.Constant) and isinstance(node.value, int):
-            return node.value
+            return Fraction(node.value)
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
             return -walk(node.operand)
         if isinstance(node, ast.BinOp):
-            if isinstance(node.op, ast.Pow):
-                if isinstance(node.right, ast.Constant) and node.right.value == 2:
-                    return walk(node.left) ** 2
-                raise ValueError("only squares are supported")
             left, right = walk(node.left), walk(node.right)
+            if isinstance(node.op, ast.Pow):
+                if right.denominator != 1 or abs(right) > 12 or abs(left) > 1000:
+                    raise ValueError("power too large")
+                if left == 0 and right < 0:
+                    raise ValueError("zero to a negative power")
+                return left ** int(right)
             if isinstance(node.op, ast.Add):
                 return left + right
             if isinstance(node.op, ast.Sub):
                 return left - right
             if isinstance(node.op, ast.Mult):
                 return left * right
+            if isinstance(node.op, ast.Div) and right != 0:
+                return left / right
         raise ValueError("unsupported expression")
 
     try:
         return walk(tree)
-    except (ValueError, RecursionError):
+    except (ValueError, RecursionError, OverflowError):
         return None
 
 

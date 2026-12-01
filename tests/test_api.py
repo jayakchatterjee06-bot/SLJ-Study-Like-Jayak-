@@ -92,6 +92,9 @@ def test_practice_sets_and_class8_questions() -> None:
         "estimating-roots": 5,
         "long-division": 6,
         "story-sums": 4,
+        "patterns-shortcuts": 10,
+        "cubes": 8,
+        "exponents": 9,
     }
     assert client.get("/api/practice/items?group=nope").status_code == 404
     assert (
@@ -167,9 +170,11 @@ def test_lessons_endpoint_lists_built_and_planned_lessons() -> None:
         "estimating-roots",
         "long-division",
         "story-sums",
+        "patterns-shortcuts",
+        "cubes",
+        "exponents",
     ]
-    assert {p["id"] for p in body["planned"]} == {"patterns-shortcuts", "cubes", "exponents"}
-    assert any(p["questions_waiting"] for p in body["planned"])
+    assert body["planned"] == []  # every lesson in this chapter is built
     assert client.get("/api/lessons/nope").status_code == 404
 
 

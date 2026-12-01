@@ -312,7 +312,8 @@ def test_learning_path_lists_lessons_and_hides_lessons_that_are_not_built(
     expect(
         page.get_by_role("heading", name="Prime numbers and prime factorisation")
     ).to_be_visible()
-    expect(page.get_by_text("Coming in a later update").first).to_be_visible()
+    expect(page.get_by_role("heading", name="Exponents and powers")).to_be_visible()
+    expect(page.locator(".path-item")).to_have_count(11)
     page.get_by_role("link", name="Start").first.click()
     expect(page).to_have_url(f"{base_url}/lesson/squares")
 
@@ -522,3 +523,77 @@ def test_story_sums_lesson_decodes_stories(page: Page, base_url: str) -> None:
         expect(p.get_by_text("1024 − 1000 = 24.")).to_be_visible()
 
     _walk(page, base_url, "story-sums", explore=explore, predict="b", interact=interact, apply="43")
+
+
+def test_patterns_lesson(page: Page, base_url: str) -> None:
+    def explore(p: Page) -> None:
+        p.get_by_role("button", name="number of odd numbers one bigger").click()
+
+    def interact(p: Page) -> None:
+        tabs = p.get_by_role("group", name="Pattern")
+        tabs.get_by_role("button", name="Last digits").click()
+        for digit in ("1", "2", "3"):
+            p.get_by_role("button", name=f"A number ending in {digit}").click()
+        tabs.get_by_role("button", name="Gaps between squares").click()
+        p.get_by_role("button", name="n one bigger").click()
+        expect(p.get_by_text("There are 49 numbers between 25 and 36")).to_be_hidden()
+
+    _walk(
+        page,
+        base_url,
+        "patterns-shortcuts",
+        explore=explore,
+        predict="b",
+        interact=interact,
+        apply="2499",
+    )
+
+
+def test_cubes_lesson(page: Page, base_url: str) -> None:
+    def explore(p: Page) -> None:
+        p.get_by_role("button", name="Make the cube one bigger").click()
+        expect(p.get_by_text("4 × 4 × 4 = 64 small cubes")).to_be_visible()
+
+    def interact(p: Page) -> None:
+        p.get_by_role("button", name="Make the cube one bigger").click()
+        p.get_by_role("group", name="Activity").get_by_role(
+            "button", name="Group in threes"
+        ).click()
+        for number in ("216", "1728"):
+            p.get_by_role("group", name="Number to take the cube root of").get_by_role(
+                "button", name=number
+            ).click()
+            p.get_by_role("button", name="Group them for me").click()
+            p.get_by_role("button", name="Take one from each triple").click()
+        expect(p.get_by_text("∛1728 = 2 × 2 × 3 = 12")).to_be_visible()
+
+    _walk(page, base_url, "cubes", explore=explore, predict="b", interact=interact, apply="15")
+
+
+def test_exponents_lesson(page: Page, base_url: str) -> None:
+    def explore(p: Page) -> None:
+        p.get_by_role("button", name="Go one step down the ladder").click()
+
+    def interact(p: Page) -> None:
+        # The ladder was taken to 2⁻³ when the prediction was revealed.
+        expect(p.get_by_text("2⁻³ = 1/8: every step down divides by 2.")).to_be_visible()
+        p.get_by_role("group", name="Activity").get_by_role("button", name="Same base").click()
+        for label, power_group in (
+            ("2^a = 4^3", "4 is 2 to the power of"),
+            ("3^a = 9^2", "9 is 3 to the power of"),
+            ("5^a = 25^3", "25 is 5 to the power of"),
+        ):
+            p.get_by_role("group", name="Equation").get_by_role("button", name=label).click()
+            p.get_by_role("group", name=power_group).get_by_role(
+                "button", name="2", exact=True
+            ).click()
+        expect(p.get_by_text("So a = 6.")).to_be_visible()
+
+    _walk(page, base_url, "exponents", explore=explore, predict="b", interact=interact, apply="6")
+
+
+def test_a_fraction_is_accepted_as_an_answer(page: Page, base_url: str) -> None:
+    page.goto(f"{base_url}/practice?set=exponents")
+    page.get_by_label("Your answer").fill("1/25")
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Correct.")).to_be_visible()

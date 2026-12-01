@@ -5,6 +5,9 @@ import { createMakeSquare } from "./make-square.js";
 import { createPairingBoard } from "./pairing-board.js";
 import { createRootTiles } from "./root-tiles.js";
 import { createSquareGrid } from "./square-grid.js";
+import { createCubeLab } from "./cube-lab.js";
+import { createExponentLab } from "./exponent-lab.js";
+import { createPatternLab } from "./pattern-lab.js";
 import { createLongDivision } from "./long-division.js";
 import { createRootEstimator } from "./root-estimator.js";
 import { createStoryDecoder } from "./story-decoder.js";
@@ -18,6 +21,9 @@ const REGISTRY = {
   root_estimator: createRootEstimator,
   long_division: createLongDivision,
   story_decoder: createStoryDecoder,
+  pattern_lab: createPatternLab,
+  cube_lab: createCubeLab,
+  exponent_lab: createExponentLab,
 };
 
 export function createInteractive(type, root, config, hooks) {
