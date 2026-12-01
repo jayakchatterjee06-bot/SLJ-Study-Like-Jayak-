@@ -70,6 +70,11 @@ def components(request: Request) -> HTMLResponse:
     return _page(request, "components.html", "")
 
 
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon() -> RedirectResponse:
+    return RedirectResponse("/static/img/favicon.svg")
+
+
 @app.get("/health")
 def health() -> dict[str, object]:
     settings = get_settings()

@@ -127,6 +127,10 @@
         "summary": "Multiplies the base by the exponent instead of repeating the multiplication or dividing."
       },
       {
+        "id": "counted_zeros_not_places",
+        "summary": "Counts the zeros after the decimal point instead of how many places the point moves, when writing a small number in standard form."
+      },
+      {
         "id": "same_exponent_kept",
         "summary": "Keeps or combines exponents wrongly when the bases are different, instead of matching the base first."
       },
@@ -3929,7 +3933,7 @@
             ]
           },
           {
-            "tag": "exponent_times_base",
+            "tag": "counted_zeros_not_places",
             "kind": "literal",
             "feedback": "−5 counts the digits after the point, but you only move the point until 4.5. Count the moves: 0.00045 → 4.5.",
             "visual": "none",
@@ -5005,7 +5009,7 @@
             ]
           },
           {
-            "tag": "exponent_times_base",
+            "tag": "counted_zeros_not_places",
             "kind": "literal",
             "feedback": "−4 counts the zeros after the point. Count how many places the point moves to reach 2.",
             "visual": "none",
@@ -5180,7 +5184,15 @@
           "why pair",
           "in pairs",
           "pair prime factors",
-          "pair the prime factors"
+          "pair the prime factors",
+          "pair up",
+          "pairs up",
+          "paired up",
+          "factors pair",
+          "prime factors pair",
+          "why do prime factors pair",
+          "why pair up",
+          "pairing up"
         ],
         "text": "If n = 2 × 3, then n² = 2 × 2 × 3 × 3. Squaring doubles how many times each prime appears, so a perfect square has every prime factor an even number of times. To find a square root, split the factors into equal pairs and take one from each pair. If one factor has no partner, the number is not a perfect square, and multiplying (or dividing) by that factor fixes it.",
         "check": [

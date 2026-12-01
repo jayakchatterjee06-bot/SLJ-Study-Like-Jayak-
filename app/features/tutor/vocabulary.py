@@ -31,7 +31,7 @@ HELPER_WORDS = frozenset(
     said says told taught guess guessed remember forgot forget imagine picture think
     quick quickly slow slowly fast faster tell explain explained explanation
     here's there's can anyone someone give gave hello hey small big simpler
-    working workings differently
+    working workings differently clue clues example examples miss missing missed wrong
     line lines top bottom stage screen button box boxes click tap
     """.split()
 )

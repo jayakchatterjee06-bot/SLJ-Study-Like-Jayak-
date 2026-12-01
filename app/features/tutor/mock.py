@@ -26,6 +26,13 @@ class MockAdapter:
 
     @staticmethod
     def _grid_question(ctx: TutorContext) -> str:
+        """A guiding question. The square-grid picture is only used for the squares lesson;
+        other lessons get a question about the idea of the lesson itself."""
+        if ctx.item is not None and ctx.item.group != "squares":
+            return (
+                f"Look at what the question asks for. Which idea from {ctx.topic} could you "
+                "use for the first step?"
+            )
         n = ctx.item.focus_n if ctx.item and ctx.item.focus_n else (ctx.current_n or 4)
         return (
             f"Picture a square grid with {n} rows and {n} tiles in each row. "
@@ -69,13 +76,16 @@ class MockAdapter:
                 f"That's okay, a lot of people feel that way at first. {self._grid_question(ctx)}"
             )
         if intent.asks_why:
-            return f"{ctx.mental_model} Where do you see that in the grid?"
+            where = "in the grid" if item is None or item.group == "squares" else "in the question"
+            return f"{ctx.mental_model} Where do you see that {where}?"
         failed = [a for a in ctx.recent_attempts if not a.correct]
         if failed and failed[-1].misconception_tags and item is not None:
-            return (
-                "Looking at your last try, check what the small 2 in a square means. "
-                f"{self._grid_question(ctx)}"
+            check = (
+                "check what the small 2 in a square means"
+                if item.group == "squares"
+                else "go back over each step of your working"
             )
+            return f"Looking at your last try, {check}. {self._grid_question(ctx)}"
         hint = self._next_hint(ctx)
         if hint:
             return f"Let's think about it together. {hint}"

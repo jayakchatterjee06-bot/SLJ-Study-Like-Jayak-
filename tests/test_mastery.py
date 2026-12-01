@@ -255,3 +255,24 @@ def test_a_good_result_on_a_later_day_is_needed_to_become_retained() -> None:
     day1 = good("s1", 6, day=1)
     later_but_wrong = day1 + [attempt("s2", IDS[0], False, day=2, tags=("square_as_double",))]
     assert mastery(later_but_wrong).state == "proficient"  # a later day alone is not enough
+
+
+def test_the_rebuild_reason_only_claims_a_targeted_question_when_there_is_one() -> None:
+    from app.features.mastery.engine import LessonMastery
+
+    items = list(ITEMS.values())
+
+    def developing(lesson: str, tag: str) -> LessonMastery:
+        return LessonMastery(lesson, "developing", 0.6, 6, 8, 2, repeated_tags=(tag,))
+
+    # estimating-roots has one easier question, written for "gave_the_other": a different
+    # mix-up must not be told it is being aimed at.
+    other = plan_practice(
+        items, developing("estimating-roots", "picked_wrong_candidate"), [], "estimating-roots"
+    )
+    assert "aimed at it" not in other.reason and "no easier question written" in other.reason
+    aimed = plan_practice(
+        items, developing("estimating-roots", "gave_the_other"), [], "estimating-roots"
+    )
+    assert "aimed at it" in aimed.reason
+    assert ITEMS[aimed.item_ids[0]].targets == ["gave_the_other"]

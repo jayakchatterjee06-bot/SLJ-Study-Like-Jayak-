@@ -31,7 +31,7 @@ function chart(points) {
   const byLesson = new Map();
   points.forEach((p, i) => { if (!byLesson.has(p.group)) byLesson.set(p.group, []); byLesson.get(p.group).push(i); });
   for (const indexes of byLesson.values()) {
-    if (indexes.length > 1) svg.append(s("polyline", { class: "chart-line", points: indexes.map((i) => `${x(i)},${y(points[i].accuracy)}`).join(" ") }));
+    if (indexes.length > 1) svg.append(s("polyline", { class: "chart-line", points: indexes.map((i) => `${x(i)},${y(points[i].mastery)}`).join(" ") }));
   }
   const every = Math.max(1, Math.ceil(28 / Math.max(step, 1)));
   points.forEach((p, i) => {
@@ -62,7 +62,7 @@ function table(points) {
     h("tbody", {}, points.map((p, i) => h("tr", {},
       h("td", {}, String(i + 1)), h("td", {}, fmt.format(new Date(p.date))), h("td", {}, p.topic),
       h("td", {}, `${Math.round(p.mastery * 100)}% (${STATE_WORD[p.state] ?? p.state})`),
-      h("td", {}, `${p.first_try_correct} of ${p.items} (${Math.round(p.mastery * 100)}%)`), h("td", {}, String(p.hints))))));
+      h("td", {}, `${p.first_try_correct} of ${p.items} (${Math.round((p.first_try_correct / p.items) * 100)}%)`), h("td", {}, String(p.hints))))));
 }
 
 function list(title, lines) {

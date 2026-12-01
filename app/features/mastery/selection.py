@@ -38,22 +38,24 @@ def plan_practice(
         reason = (
             "You are at the start of this lesson, so these questions begin gently and build up."
         )
-        take(
-            [
-                i
-                for i in near
-                if not mastery.repeated_tags or set(i.targets) & set(mastery.repeated_tags) or True
-            ],
-            1,
-        )
+        take(near, 1)
         take([i for i in core if i.difficulty <= 2], size - len(chosen) - 1)
         take([i for i in core if i.difficulty == 3], 1)
     elif mastery.state == "developing":
         strategy, size = "rebuild", 8
-        if mastery.repeated_tags:
-            aimed = [i for i in near if set(i.targets) & set(mastery.repeated_tags)]
+        aimed = [i for i in near if set(i.targets) & set(mastery.repeated_tags)]
+        if aimed:
             take(aimed, 2)
-            reason = "A mix-up came up more than once, so you start with an easier question aimed at it, then build back up."
+            reason = (
+                "A mix-up came up more than once, so you start with an easier question aimed at "
+                "it, then build back up."
+            )
+        elif mastery.repeated_tags:
+            # Say only what is true: no easier question is written for this exact mix-up.
+            reason = (
+                "A mix-up came up more than once. There is no easier question written for that "
+                "exact one yet, so these begin easier and build back up; the lesson explains it."
+            )
         else:
             reason = (
                 "You are getting there, so these begin with an easier question and build back up."

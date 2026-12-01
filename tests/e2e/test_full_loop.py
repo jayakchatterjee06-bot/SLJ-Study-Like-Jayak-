@@ -781,3 +781,38 @@ def test_learning_path_shows_mastery_and_one_next_step(page: Page, base_url: str
     expect(page.locator(".mastery-chip").first).to_be_visible()
     text = page.locator("body").inner_text()
     assert "null" not in text and "undefined" not in text
+
+
+# ---- bug fixes reported after Phase 3 ----------------------------------------------------------
+def test_compare_picture_stays_small_and_correct_for_a_tiny_square(
+    page: Page, base_url: str
+) -> None:
+    _open_stage(page, base_url, "squares", "interact")
+    page.get_by_role("button", name="Compare 12² with 12 × 2").click()
+    page.get_by_label("Side length", exact=True).fill("1")
+    svg = page.locator(".contrast-svg")
+    expect(svg).to_be_visible()
+    labels = svg.locator("text").all_text_contents()
+    assert labels == ["1²", "1 × 2"]  # not 2², and short enough not to overlap
+    box = svg.bounding_box()
+    assert box is not None and box["width"] <= 300  # a small square never gives a huge picture
+    boxes = [t.bounding_box() for t in svg.locator("text").all()]
+    assert boxes[0] and boxes[1] and boxes[0]["x"] + boxes[0]["width"] < boxes[1]["x"]
+
+
+def test_progress_table_shows_first_try_share_not_mastery(page: Page, base_url: str) -> None:
+    attempts = [
+        {"session_id": "s1", "item_id": f"sq-p{i}", "correct": i != 5, "attempt_no": 1,
+         "hints_used": 0, "misconception_tags": [], "ts": f"2026-12-01T10:0{i}:00Z",
+         "source": "practice", "group": "squares"}
+        for i in range(1, 7)
+    ]  # fmt: skip
+    page.goto(f"{base_url}/progress")
+    page.evaluate(
+        "(a) => localStorage.setItem('slj.progress.v1', JSON.stringify("
+        "{version: 3, attempts: a, lessons: {}, practice: {sets: {}}, items: {}}))",
+        attempts,
+    )
+    page.reload()
+    page.get_by_text("View as a table").click()
+    expect(page.locator(".data-table tbody tr").first).to_contain_text("5 of 6 (83%)")

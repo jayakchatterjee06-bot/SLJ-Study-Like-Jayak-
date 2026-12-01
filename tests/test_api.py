@@ -271,3 +271,18 @@ def test_the_tutor_accepts_what_it_needs_to_adjust_its_depth() -> None:
         "/api/tutor", json={"message": "hi", "screen": "practice", "learner": {"state": "genius"}}
     )
     assert bad.status_code == 422
+
+
+def test_demo_tutor_does_not_talk_about_the_square_grid_in_other_lessons() -> None:
+    for item_id in ("cb-q1", "ex-q1"):
+        body = client.post(
+            "/api/tutor",
+            json={"message": "I'm not sure", "screen": "practice", "item_id": item_id},
+        ).json()
+        assert body["scope"] == "in_scope"
+        assert "grid" not in body["reply"].lower() and "tiles" not in body["reply"].lower()
+    for message in ("can you give me a clue", "where did I go wrong"):
+        body = client.post(
+            "/api/tutor", json={"message": message, "screen": "practice", "item_id": "ex-q1"}
+        ).json()
+        assert body["scope"] == "in_scope"

@@ -201,7 +201,7 @@ summary { display: flex; align-items: center; min-height: var(--touch-target); c
 .btn--accent, .btn--accent:hover { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .model-controls input[type="range"] { flex: 1 1 10rem; min-height: var(--touch-target); accent-color: var(--primary); }
 .contrast { margin: var(--space-4) 0 0; }
-.contrast-svg { width: 100%; max-width: 32rem; height: auto; }
+.contrast-svg { width: 100%; max-width: min(var(--w, 32rem), 32rem); height: auto; }
 .contrast figcaption { margin-top: var(--space-2); }
 
 .item-prompt { font-weight: 500; font-size: calc(var(--font-size-body) * 1.1); margin: 0 0 var(--space-3); padding: 0; }
@@ -214,7 +214,7 @@ summary { display: flex; align-items: center; min-height: var(--touch-target); c
 .choice input { width: 1.25rem; height: 1.25rem; accent-color: var(--primary); }
 .choice__letter { color: var(--text-muted); font-size: var(--font-size-small); }
 .feedback-visual { margin-top: var(--space-3); }
-.feedback-visual .contrast-svg { max-width: 24rem; }
+.feedback-visual .contrast-svg { max-width: min(var(--w, 24rem), 24rem); }
 .stage-nav { margin-top: var(--space-5); }
 .nav-row { justify-content: space-between; }
 

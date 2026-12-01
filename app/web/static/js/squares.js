@@ -107,7 +107,7 @@ export function createSquareModel(root, { value = 4, onChange = () => {} } = {})
     clear(contrast);
     contrast.append(
       drawSquareVsDouble(n),
-      h("figcaption", {}, `${n}² = ${n * n} tiles: ${n} rows of ${n}.   ${n} × 2 = ${n * 2} tiles: only 2 rows of ${n}.`),
+      h("figcaption", {}, `${n}² = ${n * n} ${n === 1 ? "tile" : "tiles"}: ${n} ${n === 1 ? "row" : "rows"} of ${n}.   ${n} × 2 = ${n * 2} tiles: only 2 rows of ${n}.`),
     );
   }
 
@@ -153,13 +153,17 @@ export function createSquareModel(root, { value = 4, onChange = () => {} } = {})
 
 // Side-by-side picture used in feedback: n² as a square versus n × 2 as two rows.
 export function drawSquareVsDouble(size) {
-  const n = Math.min(Math.max(size || 4, 2), MAX);
+  const n = Math.min(Math.max(size || 4, 1), MAX);
   const cell = 12;
   const gap = 36;
-  const width = n * cell + gap + n * cell + 20;
-  const height = n * cell + 36;
+  // The picture is never drawn larger than about 1.5 times its natural size, so a small square
+  // gives a small picture and its labels keep the same size.
+  const x2 = Math.max(10 + n * cell + gap, 90);
+  const width = Math.max(x2 + n * cell + 10, x2 + 70);
+  const height = Math.max(n, 2) * cell + 36;
   const svg = s("svg", {
     class: "contrast-svg", viewBox: `0 0 ${width} ${height}`, role: "img",
+    style: `--w: ${Math.round(width * 1.5)}px`,
     "aria-label": `${n} squared is a ${n} by ${n} square of ${n * n} tiles. ${n} times 2 is only two rows of ${n}, ${n * 2} tiles.`,
   });
   for (let r = 0; r < n; r += 1) {
@@ -167,15 +171,14 @@ export function drawSquareVsDouble(size) {
       svg.append(s("rect", { x: 10 + c * cell, y: 24 + r * cell, width: cell - 1.5, height: cell - 1.5, class: "tile" }));
     }
   }
-  const x2 = 10 + n * cell + gap;
   for (let r = 0; r < 2; r += 1) {
     for (let c = 0; c < n; c += 1) {
       svg.append(s("rect", { x: x2 + c * cell, y: 24 + r * cell, width: cell - 1.5, height: cell - 1.5, class: "tile tile--new" }));
     }
   }
   svg.append(
-    s("text", { x: 10, y: 14, class: "model-label" }, `${n}² (${n} rows)`),
-    s("text", { x: x2, y: 14, class: "model-label" }, `${n} × 2 (2 rows)`),
+    s("text", { x: 10, y: 14, class: "model-label" }, `${n}²`),
+    s("text", { x: x2, y: 14, class: "model-label" }, `${n} × 2`),
   );
   return svg;
 }
