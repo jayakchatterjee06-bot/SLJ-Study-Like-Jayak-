@@ -133,7 +133,7 @@ Never use: confetti, fireworks, full-screen celebrations, cheering sounds, anima
 `00 Foundations`, `01 Components`, `02 Landing & Onboarding`, `03 Student Shell`, `04 Curriculum`, `05 Lesson Player`, `06 Practice & Coaching`, `07 AI Tutor`, `08 Progress & Parent`, `09 Responsive & Accessibility`, `10 Prototypes & Interaction Specs`.
 
 ## Frontend code domains
-`src/features/curriculum`, `src/features/lesson-runtime`, `src/features/interactive-models`, `src/features/practice`, `src/features/tutor`, `src/features/mastery`, `src/features/session-memory`, `src/features/reports`, `src/features/identity`. Put shared UI in `src/components/ui`; design tokens in one file consumed by all components; adapters behind named interfaces; keep content authored/versioned outside components. `CLAUDE.md` uses these same names.
+`app/features/curriculum`, `app/features/lesson_runtime`, `app/features/interactive_models`, `app/features/practice`, `app/features/tutor`, `app/features/mastery`, `app/features/session_memory`, `app/features/reports`, `app/features/identity` (the Python stack, with underscores). Pages are in `app/web/templates`; page scripts and the interactive pictures are in `app/web/static/js`; design tokens are in one file, `app/web/static/css/tokens.css`, consumed by all styles; adapters sit behind named interfaces; authored content lives outside the code in `content/`. `CLAUDE.md` uses these same names.
 
 ## Suggested source materials for content quality
 - The CBSE syllabus and NCERT mathematics textbooks for Classes 6–8.

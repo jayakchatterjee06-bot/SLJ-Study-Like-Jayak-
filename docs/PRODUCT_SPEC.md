@@ -22,6 +22,8 @@
 - **Limits of the free tier to design for:** (1) it has usage limits, so when the limit is hit the tutor shows a calm "the tutor is resting, try again in a moment" state and the rest of the lesson keeps working; (2) Google uses free-tier content to improve its products, so MVP1 is tested only by Anish and invited adults, with no real student data and no personal details typed in. Before real students use SLJ, move to a paid tier or another provider where messages are not used that way.
 - **Progress storage in MVP1:** saved on the device, in the browser's local storage. No accounts, no database and no personal data collected. Limits to accept: progress stays on that one device and browser, and is lost if browser data is cleared; the parent sees the dashboard on the same device. A database and sign-in replace this for the full pilot.
 - **Language:** English is assumed for MVP1 (not yet confirmed).
+- **MVP1 scope as built (1 Dec 2026):** the one chapter "Squares, cubes and exponents" for Class 8, as 11 lessons with 69 practice questions, F01 to F04 plus the optional thinking prompt of F06. Phase 2 (accounts, consent, database, hosting) is deferred for MVP1. The subject, grade and chapter pickers come at the end of MVP1.
+- **Stack:** Python and FastAPI, server-rendered pages, plain JavaScript and SVG. This is an implementation choice and does not change any feature.
 - **Full pilot:** all of F01–F10 plus the pilot-readiness work (accounts, consent, safety, hosting, reviewed content) needed before real students use it.
 - **Document order:** this spec wins if files disagree. `CLAUDE.md` holds build rules, `docs/DESIGN_REFERENCES.md` the visual design, `docs/PLAN.md` the phased build plan.
 

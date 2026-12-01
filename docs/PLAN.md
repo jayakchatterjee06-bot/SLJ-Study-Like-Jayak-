@@ -1,10 +1,23 @@
-# SLJ (Study Like Jayak) — phased build plan (v1.4, 1 Dec 2026)
+# SLJ (Study Like Jayak) — phased build plan (v1.5, 1 Dec 2026)
 
 Decided 1 Dec 2026: SLJ is a **new app built from scratch** (no existing code), the launch country is **India** and the curriculum board is **CBSE**. Target devices are **laptops, projector screens and tablets (iPad)**. This is a **prototype (MVP1)**: no sales model and no payments. The MVP1 tutor uses the **free tier of the Google Gemini API**, so testing costs nothing; the Claude or OpenAI API can replace it later. MVP1 saves progress **on the device** (browser local storage) with no sign-in. English is assumed for MVP1.
 
 Planning document only. Source of truth: `PRODUCT_SPEC.md` (v2.4, wins on conflict), `CLAUDE.md` and `DESIGN_REFERENCES.md` (v2.1), all in this folder. This version of the plan was cross-checked against those versions; the conflicts found earlier are now resolved in the files themselves (see "Resolved conflicts" below). Feature IDs (F01 to F10) and priority tiers (P0, P1a, P1b, P2) come from the spec. Phase order follows the build order in `CLAUDE.md`. No time estimates are given: they depend on the open decisions below.
 
 Rules that hold in every phase: Classes 6 to 8 mathematics only; the tutor answers only about the current question and topic; maths correctness is checked by code, never by the AI alone; calm muted palette, minimal celebration, light gamification (no points, XP, leagues, lives, timers or streak pressure); touch, keyboard and reduced-motion support in the same phase as each feature.
+
+## Status (end of 1 Dec 2026)
+
+| Phase | State |
+| --- | --- |
+| 0 Foundations | **Done.** Python 3.11, FastAPI, Jinja2, plain JavaScript with SVG; design tokens in one file; component reference at `/components`; content schema with validation; ruff, mypy, pytest, Playwright. |
+| 1 MVP slice | **Done, and larger than first planned.** One chapter ("Squares, cubes and exponents") as 11 lessons, each with its own interactive picture and the loop Explore, Predict, Interact, Explain, Apply, Reflect; 69 practice questions in one set per lesson; an authored explanation after every answer; the optional "how are you thinking?" prompt on hard questions; a tutor with a scope check before and after, authored study notes, and checks on arithmetic and leaked answers; a learning curve and report per lesson. |
+| 2 Pilot readiness | **Deferred** (decided 1 Dec 2026). No accounts, database, consent or hosting for MVP1. Needed before real students use the app. |
+| 3 Adaptive and coaching | **Next.** F05 not started. F06 is half done: the prompt and authored feedback exist, but nothing adapts to the learner yet. |
+| 4 Deliberate mistakes | Not started. |
+| 5 Memory and insights | Not started. |
+
+Decisions since v1.4: the stack is Python, not Next.js; MVP1 covers one whole chapter, not only square numbers; the subject, grade and chapter pickers come at the end of MVP1; other maths chapters and the four-subject structure come after this chapter is finished and reviewed; progress persists in the browser.
 
 ## At a glance
 
@@ -27,7 +40,7 @@ Phases 3, 4 and 5 must run in this order: the spec and the feedback PDF put adap
 **Goal:** a working skeleton that every later feature plugs into, with the look and feel already right.
 
 **What gets built**
-- Development environment on Anish's computer in VS Code: Node.js (LTS), Git, a new Next.js + TypeScript project, recommended VS Code extensions (ESLint, Prettier, Tailwind or CSS tooling if chosen), and a GitHub repository.
+- Development environment on Anish's computer in VS Code: Python 3.11 with a virtual environment, Git, a FastAPI project with server-rendered Jinja2 pages and plain JavaScript modules, recommended VS Code extensions (Python, Ruff), and a GitHub repository when Anish asks for one. (Changed from Node.js and Next.js at Anish's request.)
 - New repository with `CLAUDE.md` at the root and `PRODUCT_SPEC.md`, `DESIGN_REFERENCES.md` and this plan in `docs/`.
 - Design tokens from `DESIGN_REFERENCES.md` (colour, type, spacing, radius, motion) defined once; base component library (buttons, cards, inputs, feedback banners, hint panel, modal, chart wrapper) with focus states, 44px touch targets and reduced-motion handling.
 - App shell: home, lesson screen, practice screen, dashboard screen, with loading, empty, error, offline and "AI unavailable" states.
@@ -79,7 +92,9 @@ Built in this order (from `CLAUDE.md` build order steps 2 to 5):
 
 ---
 
-## Phase 2 — Pilot readiness (gate before real students)
+## Phase 2 — Pilot readiness (gate before real students) — DEFERRED for MVP1
+
+> Deferred on 1 Dec 2026: MVP1 has no accounts, no database and no hosting, and is tested only by Anish and invited adults with no real student data. Everything below is still required before real students use SLJ.
 
 **Goal:** make the MVP safe and solid enough to put in front of real Class 6 to 8 students and parents.
 

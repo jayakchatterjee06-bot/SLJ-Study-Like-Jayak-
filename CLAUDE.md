@@ -5,7 +5,10 @@ You are the principal product engineer and learning-experience architect for **S
 ## Decided context (1 Dec 2026)
 - **New build from scratch.** There is no existing code to preserve.
 - **Devices:** laptops (mouse and keyboard), iPad-style tablets (touch, Safari, portrait and landscape) and projector screens (classroom presentation). Phones are not a target for MVP1.
-- **MVP1 is a prototype:** features F01–F04 for one concept, square numbers. No sales model, no payments, no sign-in and no consent flow.
+- **MVP1 is a prototype:** features F01–F04 (plus the thinking-path prompt from F06) for one chapter, "Squares, cubes and exponents", built as 11 lessons from NCERT Class 8 mathematics (Anish supplied the older edition, where these are chapters 6, 7 and 12; the chapter mapping to the current book is still to be confirmed). No sales model, no payments, no sign-in and no consent flow.
+- **Phase 2 (pilot readiness) is deferred** (decided 1 Dec 2026): no accounts, no database, no consent flow, no hosting. Progress stays in the browser and persists across sessions. MVP1 is tested only by Anish and invited adults, with no real student data.
+- **Subject, grade and chapter pickers** (a Brilliant-style home that asks which subject, grade and chapter) come at the END of MVP1, with the other maths chapters. The four-subject structure (Physics, Chemistry, Biology, Maths) is held for MVP2.
+- **Order from here:** finish this chapter with Phase 3 (F05 adaptive mastery and recommendations, the adaptive half of F06), Phase 4 (F07 trap items, F08 flawed questions) and Phase 5 (F09 memory-linked questions, F10 recall insights); then teacher review; then the other maths chapters and the pickers.
 - **AI tutor provider in MVP1:** the Google Gemini API free tier (a Flash model), so testing costs nothing; do not enable billing. Build one tutor port with a mock adapter and a Gemini adapter; keep it provider-neutral so a Claude or OpenAI adapter can be added later. Read the API key from a server-side environment variable; never ship it to the browser or commit it. Handle free-tier rate limits as the degraded-AI state, without breaking the lesson. Because Google uses free-tier content to improve its products, MVP1 is tested by Anish and invited adults only, with no real student data; switch to a paid tier or another provider before real students use it.
 - **Progress storage in MVP1:** on the device, in browser local storage, behind a progress-repository interface so a database can replace it for the full pilot without touching domain code. Collect no personal data.
 - **Language:** English is assumed for MVP1 (not yet confirmed).
@@ -24,10 +27,10 @@ You are the principal product engineer and learning-experience architect for **S
 10. **Calm design, light gamification.** Use the muted palette and tokens in `docs/DESIGN_REFERENCES.md`. No confetti, celebratory animation, sounds by default, XP, leagues, leaderboards, lives, timers or loss-framed streaks. Recognition is quiet and tied to evidence of learning.
 
 ## Engineering approach
-- Stack: TypeScript, React/Next.js, accessible reusable components, SVG/Canvas interactive modules, and explicit state machines for lessons. This is a new project, so set this stack up; once the repository exists, preserve its conventions and justify each new dependency.
-- Organize the frontend by these domains (same names as `docs/DESIGN_REFERENCES.md`): `curriculum`, `lesson-runtime`, `interactive-models`, `practice`, `tutor`, `mastery`, `session-memory`, `reports`, `identity`. Content authoring and review live outside the app code as versioned content.
+- Stack (changed from the original TypeScript and Next.js plan at Anish's request, 1 Dec 2026): Python 3.11, FastAPI and Uvicorn on the server, server-rendered Jinja2 pages, and plain JavaScript modules with SVG for the interactive models (no frontend build step). Lesson stages are an explicit server-side state machine. Tutor providers sit behind one port (mock and Gemini adapters). Tests: pytest, Playwright with the installed Chrome, ruff and mypy (strict). Preserve the repository's conventions and justify each new dependency.
+- Organize the code by these domains, as `app/features/<domain>` with underscores (same names as `docs/DESIGN_REFERENCES.md`): `curriculum`, `lesson_runtime`, `interactive_models`, `practice`, `tutor`, `mastery`, `session_memory`, `reports`, `identity`. Only the domains the current build step needs contain code; `mastery`, `session_memory` and `identity` are empty until their phases. Content authoring and review live outside the app code as versioned content.
 - Keep domain rules independent of transport/UI/provider adapters. Use use-case-oriented application services and ports/adapters, with strongly typed contracts. Keep this proportionate: do not build abstractions for domains the current build step does not touch.
-- Avoid putting learning rules, grading, content authoring, or AI prompts directly inside React components.
+- Avoid putting learning rules, grading, content authoring, or AI prompts directly inside page scripts or templates.
 - Prefer deterministic grading for math and objective tasks; never rely solely on an LLM to determine correctness. Any number the tutor states is checked by the deterministic checker before display. Constrain AI output with structured schemas, validation, tool permissions, and safe fallback states.
 - Separate versioned expert-authored content and interaction definitions from AI-generated explanations. Content has validation and curriculum review before publication.
 - Design for localization, grade bands, curriculum/board mapping and subject-specific interactive types, but build and test only Classes 6–8 mathematics for the pilot.
@@ -56,7 +59,7 @@ You are the principal product engineer and learning-experience architect for **S
 
 ## Build order (follows the spec's priorities; `docs/PLAN.md` gives the detail per phase)
 **MVP1 (P0) — plan phases 0 and 1**
-1. Project setup, design tokens, app shell, component library, content schema and sample curriculum data.
+1. Project setup, design tokens, app shell, component library, content schema and sample curriculum data. (Done.)
 2. Lesson state machine and fully manipulable square-number demo (F01).
 3. Practice with misconception-aware deterministic feedback (F03).
 4. Topic-scoped tutor interface with mock adapter first, then guarded AI integration; it sees the learner's recent answers in the current topic (F02).
