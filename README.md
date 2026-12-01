@@ -25,19 +25,24 @@ source .venv/bin/activate
 uvicorn app.main:app --reload --port 8001
 ```
 
-Open http://127.0.0.1:8001 (hello page) or http://127.0.0.1:8001/health.
+Open http://127.0.0.1:8001. Pages: `/` home, `/lesson`, `/practice`, `/progress`, `/components` (component reference), `/health`.
 
 ## Checks
 
 ```bash
 ruff check . && ruff format --check . && mypy app tests && pytest
+python -m app.features.curriculum.validate   # validates everything in content/
 ```
 
 ## Layout
 
 - `app/main.py`, `app/config.py`: app entry point and typed settings
 - `app/features/<domain>/`: curriculum, lesson_runtime, interactive_models, practice, tutor, mastery, session_memory, reports, identity
-- `app/web/templates`, `app/web/static`: pages, CSS (design tokens) and JS/SVG interactives
+- `app/web/templates`, `app/web/static`: pages and shared UI states; `css/tokens.css` is the only file with raw colours; JS/SVG interactives arrive in Phase 1
 - `content/`: versioned authored content, outside app code
 - `tests/`: tests
 - `docs/`: spec, design references, plan (`docs/archive/` holds the older copies that were in this folder)
+
+## Status
+
+Phase 0 (foundations) is built: design tokens, presentation view, base components, app shell with loading, empty, error, offline and AI-unavailable states, content schema with validation and one square-numbers sample (draft, not teacher-reviewed). Lessons, practice, tutor and progress are Phase 1 and are not built.

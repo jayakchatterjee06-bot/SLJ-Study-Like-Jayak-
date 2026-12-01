@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% import "_states.html" as states %}
+{% block title %}Components{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Component library</h1>
+  <p class="muted">Reference page for the shared UI. Every colour comes from the design tokens.</p>
+</div>
+<div class="stack">
+  <section class="card stack" aria-labelledby="c-buttons">
+    <h2 id="c-buttons">Buttons</h2>
+    <div class="row">
+      <button type="button" class="btn btn--primary">Primary</button>
+      <button type="button" class="btn">Secondary</button>
+      <button type="button" class="btn btn--quiet">Quiet</button>
+      <button type="button" class="btn" disabled>Disabled</button>
+      <button type="button" class="btn" aria-pressed="false" id="toggle-demo">Toggle</button>
+    </div>
+  </section>
+
+  <section class="card stack" aria-labelledby="c-inputs">
+    <h2 id="c-inputs">Inputs</h2>
+    <div class="field">
+      <label for="demo-answer">Your answer</label>
+      <input id="demo-answer" type="text" inputmode="numeric" aria-describedby="demo-help">
+      <span class="helper" id="demo-help">Type a number.</span>
+    </div>
+    <div class="field">
+      <label for="demo-bad">With a problem</label>
+      <input id="demo-bad" type="text" aria-invalid="true" aria-describedby="demo-err" value="abc">
+      <span class="error" id="demo-err">Please type a number, like 49.</span>
+    </div>
+  </section>
+
+  <section class="card stack" aria-labelledby="c-feedback">
+    <h2 id="c-feedback">Feedback banners</h2>
+    <div class="banner banner--correct"><span class="banner__icon" aria-hidden="true">✓</span><div><p class="banner__label">Correct.</p><p>7² is 7 rows of 7 tiles, so 7 × 7 = 49.</p></div></div>
+    <div class="banner banner--retry"><span class="banner__icon" aria-hidden="true">↻</span><div><p class="banner__label">Take another look.</p><p>7 × 2 is 7 doubled. Try 7 rows of 7.</p></div></div>
+    <div class="banner banner--info"><span class="banner__icon" aria-hidden="true">i</span><div><p class="banner__label">Note.</p><p>Information that is neither right nor wrong.</p></div></div>
+    <div class="hint-panel"><p><strong>Hint 1.</strong> Picture a square grid with 7 rows and 7 tiles in each row.</p><p class="hint-panel__mark">Hint used</p></div>
+  </section>
+
+  <section class="card stack" aria-labelledby="c-modal">
+    <h2 id="c-modal">Modal</h2>
+    <button type="button" class="btn" id="open-modal">Open modal</button>
+    <dialog class="modal" id="demo-modal" aria-labelledby="modal-title">
+      <h2 id="modal-title">Leave this question?</h2>
+      <p>Your answer so far stays saved on this device.</p>
+      <form method="dialog" class="row">
+        <button class="btn btn--primary" value="stay">Stay here</button>
+        <button class="btn" value="leave">Leave</button>
+      </form>
+    </dialog>
+  </section>
+
+  <section class="card stack" aria-labelledby="c-chart">
+    <h2 id="c-chart">Chart wrapper</h2>
+    <figure class="chart-frame">
+      <svg viewBox="0 0 320 140" role="img" aria-labelledby="chart-title chart-desc">
+        <title id="chart-title">Sample learning curve</title>
+        <desc id="chart-desc">Sample data only: accuracy 40, 60 and 80 percent across three sessions.</desc>
+        <line class="chart-axis" x1="30" y1="120" x2="310" y2="120"/>
+        <line class="chart-axis" x1="30" y1="10" x2="30" y2="120"/>
+        <polyline class="chart-line" points="60,80 170,56 280,32"/>
+        <circle class="chart-point" cx="60" cy="80" r="6"/>
+        <circle class="chart-point" cx="170" cy="56" r="6"/>
+        <circle class="chart-point" cx="280" cy="32" r="6"/>
+        <text class="chart-label" x="52" y="136">Session 1</text>
+        <text class="chart-label" x="162" y="136">2</text>
+        <text class="chart-label" x="272" y="136">3</text>
+      </svg>
+      <figcaption>Sample data, not a real learner. The same numbers are available as a table.</figcaption>
+      <details><summary>View as table</summary>
+        <table class="data-table"><thead><tr><th>Session</th><th>Accuracy</th></tr></thead>
+        <tbody><tr><td>1</td><td>40%</td></tr><tr><td>2</td><td>60%</td></tr><tr><td>3</td><td>80%</td></tr></tbody></table>
+      </details>
+    </figure>
+  </section>
+
+  <section class="card stack" aria-labelledby="c-diagram">
+    <h2 id="c-diagram">Diagram colours</h2>
+    <svg viewBox="0 0 330 60" role="img" aria-label="Sample tiles in the number family colours and a highlighted tile">
+      <rect x="10" y="10" width="40" height="40" style="fill: var(--diagram-number-fill); stroke: var(--diagram-number-outline); stroke-width: var(--diagram-stroke-width)"/>
+      <rect x="60" y="10" width="40" height="40" style="fill: var(--diagram-geometry-fill); stroke: var(--diagram-geometry-outline); stroke-width: var(--diagram-stroke-width)"/>
+      <rect x="110" y="10" width="40" height="40" style="fill: var(--diagram-algebra-fill); stroke: var(--diagram-algebra-outline); stroke-width: var(--diagram-stroke-width)"/>
+      <rect x="160" y="10" width="40" height="40" style="fill: var(--diagram-data-fill); stroke: var(--diagram-data-outline); stroke-width: var(--diagram-stroke-width)"/>
+      <rect x="210" y="10" width="40" height="40" style="fill: var(--diagram-highlight-fill); stroke: var(--diagram-highlight-outline); stroke-width: var(--diagram-stroke-width)"/>
+    </svg>
+    <p class="muted small">Switch on Present to see the projector variant.</p>
+  </section>
+
+  <section class="card stack" aria-labelledby="c-states">
+    <h2 id="c-states">Page states</h2>
+    {{ states.loading("the lesson") }}
+    {% call states.empty("Nothing here yet", "An empty state says what will appear and why it is empty.") %}{% endcall %}
+    {{ states.error() }}
+    {{ states.ai_unavailable() }}
+    {{ states.offline() }}
+  </section>
+</div>
+<script type="module" src="{{ url_for('static', path='js/components-demo.js') }}"></script>
+{% endblock %}

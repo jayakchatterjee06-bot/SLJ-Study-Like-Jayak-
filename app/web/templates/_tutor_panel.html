@@ -1,0 +1,7 @@
+{# Tutor panel shell. The topic is always visible. Chat arrives in Phase 1. #}
+{% macro tutor_panel(topic) %}
+<aside class="tutor-panel" aria-label="Tutor" data-collapsible="true" id="tutor-panel">
+  <p class="tutor-panel__topic">Tutor · helps with: {{ topic }}</p>
+  <p class="muted small">The tutor arrives in Phase 1. It will only answer questions about what you are studying right now.</p>
+</aside>
+{% endmacro %}

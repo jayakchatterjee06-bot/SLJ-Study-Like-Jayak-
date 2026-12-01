@@ -1,0 +1,161 @@
+{
+  "curriculum": {"id": "cbse-in", "region": "IN", "board": "CBSE", "version": "0.1.0"},
+  "grade": {"id": "8", "age_band": "13-14"},
+  "subject": "mathematics",
+  "chapter": "Squares and square numbers",
+  "concept": {
+    "id": "square-numbers",
+    "title": "Square numbers",
+    "objectives": [
+      "Explain n² as n rows of n tiles, which is n × n and not n × 2.",
+      "Work out how many tiles a square gains when its side grows by one (2n + 1).",
+      "Use squares to solve simple area problems, including finding the side of a square from its area."
+    ],
+    "prerequisites": ["Multiplication facts up to 15 × 15", "Idea of area as covering a surface with unit tiles"],
+    "mental_model": "A square number is the number of tiles in a square grid. n² means n rows with n tiles in each row, so n² = n × n.",
+    "interactive_model_id": "square-grid",
+    "misconceptions": [
+      {"id": "square_as_double", "summary": "Treats n² as n × 2."},
+      {"id": "added_row_only", "summary": "Thinks growing a square by one adds only one row."},
+      {"id": "missed_corner", "summary": "Adds a row and a column but forgets the corner tile they share."},
+      {"id": "double_counted_corner", "summary": "Counts the shared corner tile twice when adding a row and a column."},
+      {"id": "adds_instead_of_squares", "summary": "Adds the number to itself or to 2 instead of multiplying it by itself."},
+      {"id": "halves_instead_of_root", "summary": "Halves the area to find the side instead of finding the number that multiplies by itself."}
+    ],
+    "difficulty": 1,
+    "version": "0.1.0",
+    "author_status": "draft",
+    "ncert_reference": "Class 8 mathematics, squares and square roots. Exact NCERT chapter mapping to be confirmed in teacher review.",
+    "stages": [
+      {"id": "explore", "title": "Explore", "instruction": "Make the square bigger and smaller. Watch how the number of tiles changes."},
+      {"id": "predict", "title": "Predict", "instruction": "Before you look, make a prediction about how a square grows."},
+      {"id": "interact", "title": "Interact", "instruction": "Set the side to 12 and compare 12² with 12 × 2."},
+      {"id": "explain", "title": "Explain", "instruction": "See why each new square needs a row, a column and one shared corner."},
+      {"id": "apply", "title": "Apply", "instruction": "Use the pattern on a new problem, without drawing."},
+      {"id": "reflect", "title": "Reflect", "instruction": "How sure do you feel about square numbers?"}
+    ],
+    "items": [
+      {
+        "id": "sq-predict-1", "role": "lesson_predict", "type": "multiple_choice", "difficulty": 1, "focus_n": 12,
+        "prompt": "An 11 × 11 square of tiles grows into a 12 × 12 square. How many new tiles are needed?",
+        "options": [
+          {"id": "a", "text": "12", "misconception_tag": "added_row_only", "feedback": "That is one new row of 12, but the square also needs a new column."},
+          {"id": "b", "text": "22", "misconception_tag": "missed_corner", "feedback": "A new row and a new column, yes, but the corner tile where they meet is still missing."},
+          {"id": "c", "text": "23"},
+          {"id": "d", "text": "24", "misconception_tag": "double_counted_corner", "feedback": "A new row and a new column share one corner tile, so it is counted twice here."}
+        ],
+        "correct_option": "c",
+        "hints": ["Picture the 11 × 11 square. Which sides of it need new tiles to become 12 × 12?", "You need a new row along the bottom and a new column along the right side. They meet at one corner tile."],
+        "correct_explanation": "A new row of 11, a new column of 11 and 1 corner tile gives 11 + 11 + 1 tiles.",
+        "solution": "The new row has 11 tiles, the new column has 11 tiles and they meet at 1 corner tile. So 11 + 11 + 1 = 23 new tiles, and 11² + 23 = 12²."
+      },
+      {
+        "id": "sq-apply-1", "role": "lesson_apply", "type": "numeric", "difficulty": 2, "focus_n": 15,
+        "prompt": "Without drawing: how many new tiles turn a 19 × 19 square into a 20 × 20 square?",
+        "answer": 39,
+        "misconceptions": [
+          {"tag": "double_counted_corner", "kind": "double", "base": 20, "feedback": "20 + 20 counts the corner tile twice. The new row and column share one corner tile.", "visual": "none"},
+          {"tag": "missed_corner", "kind": "double", "base": 19, "feedback": "19 + 19 covers the new row and the new column, but the corner tile where they meet is still missing.", "visual": "none"},
+          {"tag": "added_row_only", "kind": "literal", "values": [19, 20], "feedback": "One row is not enough: the square also needs a new column.", "visual": "none"}
+        ],
+        "hints": ["Think about the 11 × 11 to 12 × 12 case: a new row, a new column and one corner.", "For a 19 × 19 square, how long is the new row? And the new column?", "Add the new row, the new column and the one corner tile they share."],
+        "correct_explanation": "The new row and column have 19 tiles each, plus 1 corner tile: 19 + 19 + 1.",
+        "solution": "A 19 × 19 square grows into 20 × 20 by adding a row of 19, a column of 19 and 1 corner tile: 19 + 19 + 1 = 39. Check: 20² = 400 and 19² = 361, and 400 − 361 = 39."
+      },
+      {
+        "id": "sq-p1", "role": "practice", "type": "numeric", "difficulty": 1, "focus_n": 7,
+        "prompt": "What is 7²?",
+        "answer": 49,
+        "misconceptions": [
+          {"tag": "square_as_double", "kind": "double", "base": 7, "feedback": "7 × 2 is 7 doubled. 7² means 7 × 7: 7 rows with 7 tiles in each row.", "visual": "square_vs_double"}
+        ],
+        "hints": ["Picture a square grid with 7 rows and 7 tiles in each row.", "7² means 7 × 7, which is a different thing from 7 × 2.", "Try 7 × 5 first, then add 7 × 2."],
+        "correct_explanation": "7² is 7 rows of 7 tiles, so 7 × 7.",
+        "solution": "7² = 7 × 7. Seven rows with seven tiles each: 7 × 5 = 35 and 7 × 2 = 14, and 35 + 14 = 49."
+      },
+      {
+        "id": "sq-p2", "role": "practice", "type": "multiple_choice", "difficulty": 1, "focus_n": 9,
+        "prompt": "Which expression means 9²?",
+        "options": [
+          {"id": "a", "text": "9 × 2", "misconception_tag": "square_as_double", "feedback": "9 × 2 is two rows of 9. 9² is 9 rows of 9."},
+          {"id": "b", "text": "9 + 9", "misconception_tag": "adds_instead_of_squares", "feedback": "9 + 9 adds 9 to itself. A square number multiplies 9 by itself."},
+          {"id": "c", "text": "9 × 9"},
+          {"id": "d", "text": "9 + 2", "misconception_tag": "adds_instead_of_squares", "feedback": "The small 2 in 9² is not something to add. It tells you to use 9 as a factor twice."}
+        ],
+        "correct_option": "c",
+        "hints": ["Picture 9 rows. How many tiles are in each row?", "9² is a square, so the number of rows matches the number of tiles in a row."],
+        "correct_explanation": "9² is 9 rows of 9 tiles, which is 9 × 9.",
+        "solution": "9² means 9 × 9: a square grid with 9 rows and 9 tiles in each row."
+      },
+      {
+        "id": "sq-p3", "role": "practice", "type": "numeric", "difficulty": 1, "focus_n": 12,
+        "prompt": "What is 12²?",
+        "answer": 144,
+        "misconceptions": [
+          {"tag": "square_as_double", "kind": "double", "base": 12, "feedback": "12 × 2 is 12 doubled. 12² is 12 rows with 12 tiles in each row.", "visual": "square_vs_double"}
+        ],
+        "hints": ["Picture a square grid with 12 rows and 12 tiles in each row.", "12² means 12 × 12, which is a different thing from 12 × 2.", "Try 12 × 10, then add 12 × 2."],
+        "correct_explanation": "12² is 12 rows of 12 tiles, so 12 × 12.",
+        "solution": "12² = 12 × 12. Ten rows of 12 is 120, and two more rows of 12 is 24. So 120 + 24 = 144."
+      },
+      {
+        "id": "sq-p4", "role": "practice", "type": "numeric", "difficulty": 1, "focus_n": 9,
+        "prompt": "A square floor has 9 tiles along each side. How many tiles cover the whole floor?",
+        "answer": 81,
+        "misconceptions": [
+          {"tag": "square_as_double", "kind": "double", "base": 9, "feedback": "18 is 9 doubled. A square floor has 9 rows, and each row has 9 tiles.", "visual": "square_vs_double"}
+        ],
+        "hints": ["How many rows of tiles are there, and how many tiles are in each row?", "Rows × tiles in each row. Both numbers are 9."],
+        "correct_explanation": "9 rows of 9 tiles is 9 × 9, which is 9².",
+        "solution": "The floor is 9 rows of 9 tiles, so 9 × 9 = 81 tiles. That is 9²."
+      },
+      {
+        "id": "sq-p5", "role": "practice", "type": "multiple_choice", "difficulty": 2, "focus_n": 6,
+        "prompt": "Which of these is a perfect square, so that its tiles can make a square grid exactly?",
+        "options": [
+          {"id": "a", "text": "24", "feedback": "24 = 4 × 6. It can make a rectangle, but not a square."},
+          {"id": "b", "text": "36"},
+          {"id": "c", "text": "48", "feedback": "48 = 6 × 8. It can make a rectangle, but not a square."},
+          {"id": "d", "text": "50", "feedback": "No whole number multiplied by itself gives 50: 7 × 7 is 49 and 8 × 8 is 64."}
+        ],
+        "correct_option": "b",
+        "hints": ["A perfect square is a number that comes from a whole number times itself.", "Try 5 × 5 and 6 × 6 and 7 × 7. Which one is in the list?"],
+        "correct_explanation": "6 × 6 makes a square grid, so 6² is the number in the list.",
+        "solution": "A perfect square is n × n for a whole number n. Of the choices, only one comes from a number times itself: 6 × 6."
+      },
+      {
+        "id": "sq-p6", "role": "practice", "type": "numeric", "difficulty": 2, "focus_n": 8,
+        "prompt": "A square is covered by exactly 64 unit tiles. How many tiles are along one side?",
+        "answer": 8,
+        "misconceptions": [
+          {"tag": "halves_instead_of_root", "kind": "half", "base": 64, "feedback": "Halving 64 would split the tiles into two equal parts. A square grid needs the side length that multiplies by itself to give 64.", "visual": "none"}
+        ],
+        "hints": ["The side length is the same number of rows and of tiles in a row.", "Which number times itself gives 64? Try 6 × 6 and 7 × 7 and 9 × 9."],
+        "correct_explanation": "8 × 8 = 64, so one side has 8 tiles.",
+        "solution": "We need a number that multiplied by itself gives 64. 7 × 7 = 49 is too small and 9 × 9 = 81 is too big. 8 × 8 = 64, so each side has 8 tiles."
+      },
+      {
+        "id": "sq-p7", "role": "practice", "type": "numeric", "difficulty": 2, "focus_n": 15,
+        "prompt": "What is 15²?",
+        "answer": 225,
+        "misconceptions": [
+          {"tag": "square_as_double", "kind": "double", "base": 15, "feedback": "15 × 2 is 15 doubled. 15² is 15 rows with 15 tiles in each row.", "visual": "square_vs_double"}
+        ],
+        "hints": ["15² is 15 rows with 15 tiles in each row.", "Try 15 × 10 first. Then think about 15 × 5."],
+        "correct_explanation": "15² = 15 × 15: 150 and 75 together.",
+        "solution": "15 × 15 is 15 × 10 plus 15 × 5, which is 150 + 75 = 225."
+      },
+      {
+        "id": "sq-p8", "role": "practice", "type": "numeric", "difficulty": 3, "focus_n": 11,
+        "prompt": "The area of a square is 121 square cm. How long is one side, in cm?",
+        "answer": 11,
+        "misconceptions": [
+          {"tag": "halves_instead_of_root", "kind": "half", "base": 121, "feedback": "Halving 121 does not give a side of a square. Look for a number that multiplied by itself gives 121.", "visual": "none"}
+        ],
+        "hints": ["Area of a square is side × side. So which number multiplied by itself gives 121?", "Try 10 × 10 and then the next whole number."],
+        "correct_explanation": "11 × 11 = 121, so the side is 11 cm.",
+        "solution": "Area = side × side. 10 × 10 = 100 is too small. 11 × 11 = 121, so each side is 11 cm long."
+      }
+    ]
+  }
+}

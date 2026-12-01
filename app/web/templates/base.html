@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-present="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SLJ{% endblock %} · Study Like Jayak</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/app.css') }}">
+  <script type="module" src="{{ url_for('static', path='js/shell.js') }}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="offline-banner" class="banner banner--info banner-fixed" role="status" hidden>
+    <span class="banner__icon" aria-hidden="true">i</span>
+    <span><span class="banner__label">Offline.</span> You are not connected. Your work on this device is safe; the tutor needs a connection.</span>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="/">SLJ <small>Study Like Jayak</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        {% for key, label, href in [("home","Home","/"),("lesson","Lesson","/lesson"),("practice","Practice","/practice"),("progress","Progress","/progress")] %}
+        <li><a href="{{ href }}"{% if nav == key %} aria-current="page"{% endif %}>{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <button type="button" class="btn" id="present-toggle" aria-pressed="false">Present</button>
+  </header>
+  <main id="main" class="page" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

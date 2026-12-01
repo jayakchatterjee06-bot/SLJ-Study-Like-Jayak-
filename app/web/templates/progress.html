@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% import "_states.html" as states %}
+{% block title %}Progress{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Progress</h1></div>
+<section aria-label="Learning curve" class="stack">
+  {% call states.empty("Your learning curve will appear here", "After you practise, this shows how your answers change over time, with a short written summary. It arrives in Phase 1.") %}{% endcall %}
+</section>
+{% endblock %}

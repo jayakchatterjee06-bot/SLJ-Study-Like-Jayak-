@@ -1,0 +1,46 @@
+{# Shared UI states. Each macro renders one calm, specific state with a way forward. #}
+{% macro loading(what="this page") %}
+<div class="state panel" role="status" aria-live="polite">
+  <h2>Loading</h2>
+  <p class="muted">Getting {{ what }} ready…</p>
+</div>
+{% endmacro %}
+
+{% macro empty(title, text) %}
+<div class="state panel">
+  <h2>{{ title }}</h2>
+  <p class="muted">{{ text }}</p>
+  {{ caller() if caller else "" }}
+</div>
+{% endmacro %}
+
+{% macro error(title="Something went wrong", text="That did not load. Nothing you did is lost.") %}
+<div class="banner banner--retry" role="alert">
+  <span class="banner__icon" aria-hidden="true">↻</span>
+  <div>
+    <p class="banner__label">{{ title }}</p>
+    <p>{{ text }}</p>
+    <button type="button" class="btn" data-retry>Try again</button>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro ai_unavailable() %}
+<div class="banner banner--info" role="status">
+  <span class="banner__icon" aria-hidden="true">i</span>
+  <div>
+    <p class="banner__label">The tutor is resting.</p>
+    <p>It is not available right now. You can still use the hints and carry on with the lesson.</p>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro offline() %}
+<div class="banner banner--info" role="status">
+  <span class="banner__icon" aria-hidden="true">i</span>
+  <div>
+    <p class="banner__label">You are offline.</p>
+    <p>Your progress on this device is safe. Reconnect to use the tutor.</p>
+  </div>
+</div>
+{% endmacro %}
