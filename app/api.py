@@ -273,6 +273,7 @@ def _tutor_context(request: TutorRequest) -> TutorContext:
     lesson = concept.lesson(request.lesson_id or (item.group if item else ""))
     return TutorContext(
         topic=lesson.title if lesson else concept.title,
+        lesson_id=lesson.id if lesson else "",
         chapter=concept.title,
         objective=lesson.objectives[0] if lesson else concept.objectives[0],
         mental_model=concept.mental_model,

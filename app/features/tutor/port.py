@@ -40,6 +40,7 @@ class TutorContext:
     recent_attempts: tuple[AttemptSummary, ...] = ()
     history: tuple[Turn, ...] = ()
     notes: tuple[Note, ...] = ()  # authored notes matched to the question: the source of truth
+    lesson_id: str = ""  # the lesson on screen, if any
     chapter: str = ""  # the wider chapter; closely related questions from it are in scope
     learner_state: str = (
         ""  # mastery of this lesson: new, exploring, developing, proficient, retained

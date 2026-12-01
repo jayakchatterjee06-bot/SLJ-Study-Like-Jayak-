@@ -1,6 +1,7 @@
 """Phase 4: trap questions (F07) and flawed questions (F08)."""
 
 import json
+import re
 from typing import Any
 
 from fastapi.testclient import TestClient
@@ -207,3 +208,183 @@ def test_the_tutor_answers_is_this_question_wrong_the_same_way_for_every_questio
         assert body["scope"] == "in_scope"
         replies.add(body["reply"])
     assert len(replies) == 1 and "Something's wrong with this question" in replies.pop()
+
+
+# ---- spotting the catch must not be credited for restating or planning the sum -------------
+NAIVE_PLANS = {
+    "sq-f1": [
+        "multiply minus 7 by minus 7",
+        "multiply -7 by -7",
+        "side times side with negative 7",
+        "(-7) x (-7)",
+        "I will square the negative number",
+        "negative seven times negative seven",
+        "find the area using side squared",
+        "7 squared is 49 so area is 49",
+    ],
+    "sr-f1": [
+        "find the number that times itself is negative 16",
+        "take the square root of -16",
+        "area is side times side so I divide",
+        "use the negative area",
+        "root of minus 16",
+    ],
+    "pf-f1": [
+        "list the factors of 21 and add them",
+        "1 + 21 = 22",
+        "factors are 1, 3, 7 and 21",
+        "add 1 and 21 since it is prime",
+    ],
+    "rp-f1": [
+        "break 90 into primes and pair them",
+        "2 x 3 x 3 x 5 then pair the 3s",
+        "take one from each pair",
+        "find the exact whole number root",
+    ],
+    "er-f1": [
+        "estimate both roots and find n",
+        "root 10 is about 3 and root 11 is about 3",
+        "look for a whole number between them",
+    ],
+    "ld-f1": [
+        "find the exact value using long division",
+        "pair the digits and divide both ways",
+        "I want the exact answer",
+        "keep dividing till I get it",
+    ],
+    "ss-f1": [
+        "use both the perimeter and the area",
+        "perimeter divided by 4",
+        "find the side from the area and the perimeter both",
+        "use the exact numbers given",
+    ],
+    "cb-f1": [
+        "factorise 100 and group in threes",
+        "find the cube root of 100 exactly",
+        "guess 5 and check",
+        "prime factors of 100",
+    ],
+    "ex-f1": [
+        "turn it into a fraction",
+        "zero squared first",
+        "0 to the power minus 2",
+        "write it as 1 over 0 squared and work it out",
+    ],
+    "pp-f1": [
+        "put m = 1 in each",
+        "2m is 2, m squared minus 1 is 0, m squared plus 1 is 2",
+        "find the largest of the three numbers",
+        "substitute and compare",
+    ],
+}
+NOTICING_THOUGHTS = {
+    "sq-f1": [
+        "a side can't be negative",
+        "lengths are never negative",
+        "you can't have a negative side",
+        "negative length is not possible",
+    ],
+    "sr-f1": [
+        "area can't be negative",
+        "you can't have a negative area",
+        "squares are never negative",
+    ],
+    "pf-f1": ["21 is not prime", "21 isn't a prime, it's 3 times 7", "21 is divisible by 3"],
+    "rp-f1": [
+        "90 is not a perfect square",
+        "the 2 and 5 have no partner",
+        "there is no whole number root",
+    ],
+    "er-f1": [
+        "there is no whole number between them",
+        "nothing lies between",
+        "they are too close",
+    ],
+    "ld-f1": ["it never ends", "root 2 goes on forever", "it is irrational so no exact value"],
+    "ss-f1": [
+        "the two facts contradict each other",
+        "perimeter and area don't agree",
+        "they give different answers",
+    ],
+    "cb-f1": [
+        "100 is not a perfect cube",
+        "there is no whole number cube root",
+        "it's between 4 and 5",
+    ],
+    "ex-f1": ["you can't divide by zero", "it is undefined", "that would be dividing by 0"],
+    "pp-f1": ["m must be greater than 1", "that gives a side of 0", "it is not a real triplet"],
+    "*": [
+        "something is wrong with this question",
+        "this question is flawed",
+        "it's a trick question",
+    ],
+}
+
+
+def test_restating_or_planning_the_question_is_not_spotting_the_catch() -> None:
+    from app.features.practice.service import notices_flaw
+
+    credited = [
+        (item_id, text)
+        for item_id, plans in NAIVE_PLANS.items()
+        for text in plans
+        if notices_flaw(ITEMS[item_id], text)
+    ]
+    assert credited == []
+
+
+def test_a_thought_that_really_names_the_catch_is_credited() -> None:
+    from app.features.practice.service import notices_flaw
+
+    missed = [
+        (item_id, text)
+        for item_id, texts in NOTICING_THOUGHTS.items()
+        for text in texts
+        for target in ([item_id] if item_id != "*" else ["sq-f1", "ex-f1"])
+        if not notices_flaw(ITEMS[target], text)
+    ]
+    assert missed == []
+
+
+def test_every_flawed_question_has_naive_plans_and_noticing_thoughts_in_this_test() -> None:
+    assert {i.id for i in FLAWED} == set(NAIVE_PLANS) == set(NOTICING_THOUGHTS) - {"*"}
+
+
+# ---- trap feedback names the step without spelling out the answer ---------------------------
+def test_trap_feedback_does_not_spell_out_the_answer() -> None:
+    for item in TRAPS:
+        protected = item.protected_values()
+        for rule in item.misconceptions:
+            assert not protected & set(re.findall(r"\d+(?:\.\d+)?", rule.feedback)), item.id
+    first = ITEMS["sq-tr1"].misconceptions[0].feedback
+    assert "− 1" not in first and "- 1" not in first
+    assert "6 × 6 × 6" not in ITEMS["cb-tr1"].misconceptions[0].feedback
+
+
+# ---- the demo tutor -------------------------------------------------------------------------
+def ask_tutor(message: str, item_id: str, **extra: Any) -> str:
+    body = {"message": message, "screen": "practice", "item_id": item_id, **extra}
+    reply: str = client.post("/api/tutor", json=body).json()["reply"]
+    return reply
+
+
+def test_the_demo_tutor_never_confirms_a_number_before_the_answer_box_does() -> None:
+    for item_id, number in (("sq-f1", "49"), ("sq-p3", "144"), ("cb-q1", "3")):
+        reply = ask_tutor(f"is it {number}?", item_id)
+        assert "matches" not in reply and "right" not in reply.lower().split("press")[0]
+        assert "answer box" in reply and number not in reply
+
+
+def test_the_demo_tutor_keeps_the_square_grid_to_the_squares_lesson() -> None:
+    for item_id in ("cb-q1", "ex-q1", "pp-q1"):
+        for message in ("I'm not sure", "why does this work?", "I'm stuck", "give me a hint"):
+            reply = ask_tutor(message, item_id).lower()
+            assert "grid" not in reply and "tiles" not in reply, (item_id, message, reply)
+
+
+def test_the_demo_tutor_does_not_ask_why_twice() -> None:
+    for state in ("exploring", "developing", "proficient", "retained"):
+        reply = ask_tutor(
+            "I think it is 24", "sq-p3", learner={"state": state, "repeated": [], "hint_rate": 0}
+        )
+        assert reply.lower().count("why") <= 1 and reply.count("?") <= 2, reply

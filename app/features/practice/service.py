@@ -52,18 +52,15 @@ def public_item(item: AssessmentItem) -> dict[str, Any]:
     }
 
 
+# Question-level objections only. Restating the question or planning the sum is not spotting the
+# catch, so single words such as "negative" or "exact" are deliberately NOT enough on their own.
 _NOTICING = [
-    r"something(?:'s| is) (?:wrong|off|odd)",
-    r"wrong with (?:the|this) question",
-    r"can.?t (?:be|exist|happen)",
-    r"cannot (?:be|exist|happen)",
-    r"impossible",
-    r"not possible",
-    r"(?:doesn.?t|does not) (?:make )?sense",
-    r"invalid",
-    r"\bflaw",
+    r"something(?:'s| is)? (?:wrong|off|odd|not right|fishy|strange|weird) (?:with|about|in) "
+    r"(?:the|this|that) (?:question|problem|sum)",
+    r"(?:the|this|that) (?:question|problem|sum) (?:is|looks|seems) (?:wrong|flawed|invalid|"
+    r"impossible|odd|off|fishy|strange|weird|broken|incorrect)",
+    r"(?:trick|flawed|invalid|impossible|bad) question",
     r"mistake in the question",
-    r"trick question",
 ]
 
 

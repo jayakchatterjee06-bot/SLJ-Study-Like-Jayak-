@@ -72,7 +72,8 @@ def ask(message: str, **changes: Any):  # type: ignore[no-untyped-def]
 def test_correct_reasoning_is_acknowledged_without_stating_the_answer() -> None:
     out = ask("I think 12² means 12 × 12, so it is 144")
     assert out.scope == "in_scope"
-    assert "matches" in out.reply
+    # The tutor is not the checker: it never confirms a number, for any question.
+    assert "answer box" in out.reply and "matches" not in out.reply
     assert "144" not in out.reply
 
 

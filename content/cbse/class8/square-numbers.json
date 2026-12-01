@@ -5036,7 +5036,7 @@
             "values": [
               30
             ],
-            "feedback": "15 + 15 = 30 counts the new row and the new column separately. The two meet at one corner tile, so that tile was counted twice. Take it away once: 15 + 15 − 1.",
+            "feedback": "15 + 15 = 30 counts the new row and the new column separately. But the two share one corner tile, so that tile was counted twice. Check how many tiles each of them really adds.",
             "visual": "none"
           },
           {
@@ -5125,7 +5125,7 @@
             "values": [
               2
             ],
-            "feedback": "2 counts only the different primes (2 and 3). The question counts every prime factor, repeats included: 72 = 2 × 2 × 2 × 3 × 3.",
+            "feedback": "2 counts only the different primes. The question counts every prime factor, repeats included, so a prime that appears several times counts each time it appears.",
             "visual": "none"
           }
         ],
@@ -5366,7 +5366,7 @@
             "values": [
               36
             ],
-            "feedback": "6 × 6 = 36 is the area of one face. A volume needs three 6s: 6 × 6 × 6.",
+            "feedback": "6 × 6 = 36 is the area of one face, not the volume. A volume multiplies the side three times, not twice.",
             "visual": "none"
           },
           {
@@ -5375,7 +5375,7 @@
             "values": [
               18
             ],
-            "feedback": "6 × 3 = 18 treats the cube as 'times 3'. 6³ means 6 × 6 × 6.",
+            "feedback": "6 × 3 = 18 treats the cube as 'times 3'. 6³ means the side multiplied by itself, three times in all.",
             "visual": "none"
           }
         ],
@@ -5416,7 +5416,7 @@
               -125,
               -0.008
             ],
-            "feedback": "A negative power does not make the answer negative. 5⁻³ means 1 ÷ 5³: it turns into a fraction.",
+            "feedback": "A negative power does not make the answer negative. It turns the power upside down: one divided by it.",
             "visual": "none"
           },
           {
@@ -5539,11 +5539,12 @@
             "caption": "A square with side 7 cm can be drawn. There is nowhere to draw a side of −7 cm, because you cannot measure a negative length."
           },
           "noticing": [
-            "negative",
-            "minus",
-            "below zero",
-            "less than zero",
-            "can.?t have a side"
+            "(?:side|length)s?\\b.{0,25}\\b(?:can.?t|cannot|can not|never|isn.?t|aren.?t|is not|are not|must not|shouldn.?t|should not|not)\\b.{0,15}\\bnegative",
+            "negative\\b.{0,12}\\b(?:side|length)s?\\b.{0,25}\\b(?:can.?t|cannot|not possible|impossible|isn.?t possible|doesn.?t exist|no such|not allowed)",
+            "(?:can.?t|cannot|can not) have a negative (?:side|length)",
+            "(?:no|not a) (?:such|real|valid) square",
+            "lengths? (?:is|are)? ?(?:always|only) positive",
+            "(?:-|−|minus )7\\b.{0,30}(?:can.?t|cannot|impossible|not possible|isn.?t possible|doesn.?t make sense)"
           ],
           "check": [
             "(-7)*(-7)==49",
@@ -5602,11 +5603,11 @@
             "caption": "A square of side 4 cm covers 16 cm². Covering a negative amount of space is not possible."
           },
           "noticing": [
-            "negative",
-            "minus",
-            "below zero",
-            "less than zero",
-            "area can.?t"
+            "area\\b.{0,25}\\b(?:can.?t|cannot|can not|never|isn.?t|aren.?t|is not|are not|must not|shouldn.?t|should not|not)\\b.{0,15}\\bnegative",
+            "negative area\\b.{0,20}(?:not possible|impossible|can.?t|cannot|doesn.?t exist|no such|isn.?t possible)",
+            "(?:can.?t|cannot|can not) have a negative area",
+            "squares? (?:are|is) never negative",
+            "(?:square|multiplied by itself)\\b.{0,25}\\b(?:never|can.?t|cannot|isn.?t|not)\\b.{0,12}\\b(?:be )?negative"
           ],
           "check": [
             "4*4==16",
@@ -5665,12 +5666,10 @@
             "caption": "21 splits into 3 × 7, so it is not a prime number."
           },
           "noticing": [
-            "not prime",
-            "isn.?t prime",
-            "isn.?t a prime",
-            "3 ?(?:x|×|\\*|times) ?7",
-            "divisible by 3",
-            "21 is not"
+            "21 (?:is not|isn.?t|is no) (?:a )?prime",
+            "(?:is not|isn.?t|not) (?:a )?prime",
+            "21 (?:can be|is) divisible by 3",
+            "prime (?:numbers? )?(?:only )?(?:have|has) (?:only )?(?:exactly )?two factors.{0,40}(?:21|more|four)"
           ],
           "check": [
             "3*7==21",
@@ -5729,15 +5728,11 @@
             "caption": "The 3s pair up. The 2 and the 5 are left on their own, so 90 has no whole-number square root."
           },
           "noticing": [
-            "not a perfect square",
-            "isn.?t a perfect square",
-            "no whole",
-            "no pair",
-            "unpaired",
-            "left over",
-            "leftover",
-            "doesn.?t pair",
-            "odd one"
+            "90 (?:is not|isn.?t) (?:a )?perfect square",
+            "(?:is not|isn.?t|not) (?:a )?perfect square",
+            "no (?:whole|exact|integer)(?: number)? (?:square )?root",
+            "(?:no partner|unpaired|left over|left alone|on (?:its|their) own|lonely|can.?t be paired)",
+            "(?:doesn.?t|does not|won.?t|will not|can.?t|cannot) (?:all )?pair"
           ],
           "check": [
             "2*3*3*5==90",
@@ -5799,13 +5794,12 @@
             "caption": "√10 and √11 both sit just after 3, very close together. There is no whole number in the gap between them."
           },
           "noticing": [
-            "no whole number",
-            "no integer",
-            "nothing between",
-            "no number between",
+            "no (?:whole|integer)(?: number)? (?:between|in between|that fits)",
+            "(?:nothing|no (?:number|integer|whole number)) (?:between|in between|lies between|fits)",
+            "(?:doesn.?t|does not|can.?t|cannot) exist",
+            "no such (?:whole )?number",
             "too close",
-            "doesn.?t exist",
-            "no such"
+            "(?:3|4).{0,20}(?:too (?:small|big|large|low|high)|isn.?t between|not between)"
           ],
           "check": [
             "3*3==9",
@@ -5863,16 +5857,11 @@
           "repair": "A fair question is: find √2 correct to two decimal places. The answer is 1.41.",
           "illustration": null,
           "noticing": [
-            "never ends",
-            "doesn.?t end",
-            "does not end",
-            "goes on",
-            "keeps going",
-            "forever",
-            "infinite",
-            "exact",
-            "irrational",
-            "non.?terminating"
+            "(?:never|doesn.?t|does not|won.?t|will not) (?:end|stop|terminate|repeat)",
+            "(?:goes|go|keeps|keep|carries|carry) on (?:forever|for ever|and on|without end)",
+            "non.?terminating|irrational|infinite",
+            "no exact",
+            "(?:can.?t|cannot|isn.?t|not) (?:be )?(?:found )?exact(?:ly)?"
           ],
           "check": [
             "141*141==19881"
@@ -5926,15 +5915,12 @@
           "repair": "Give only one of the facts: a perimeter of 30 m gives a side of 7.5 m, or an area of 50 m² gives a side of about 7.07 m.",
           "illustration": null,
           "noticing": [
-            "don.?t agree",
-            "do not agree",
-            "both",
-            "too many",
-            "contradict",
-            "doesn.?t match",
-            "does not match",
-            "different answers",
-            "different sides"
+            "(?:contradict|inconsistent|conflict)",
+            "(?:can.?t|cannot) (?:both )?(?:be )?(?:true|hold|work)",
+            "(?:too many|extra) (?:facts|information|conditions|details)",
+            "(?:two|2) (?:different|conflicting) (?:answers|sides)",
+            "(?:perimeter|30).{0,50}(?:and|but).{0,30}(?:area|50).{0,40}(?:don.?t|do not|doesn.?t|does not|can.?t|cannot|aren.?t|not).{0,15}(?:agree|match|fit|work|add up)",
+            "(?:gives?|get|got) (?:a )?different (?:answers?|sides?|results?|lengths?)"
           ],
           "check": [
             "30/4==7.5",
@@ -5993,13 +5979,11 @@
             "caption": "A cube of side 4 is made of 64 small cubes, and a cube of side 5 of 125. There is no cube made of exactly 100."
           },
           "noticing": [
-            "not a perfect cube",
-            "isn.?t a perfect cube",
-            "no whole",
-            "no cube root",
-            "not a cube",
-            "isn.?t a cube",
-            "no groups? of (?:three|3)"
+            "100 (?:is not|isn.?t) (?:a )?(?:perfect )?cube",
+            "(?:is not|isn.?t|not) (?:a )?perfect cube",
+            "no (?:whole|exact|integer)(?: number)? (?:cube )?root",
+            "(?:no|not any) (?:groups?|triplets?|triples?) of (?:three|3)",
+            "(?:between|in between) (?:4|four).{0,20}(?:5|five)"
           ],
           "check": [
             "4*4*4==64",
@@ -6059,16 +6043,9 @@
             "caption": "Each step down the ladder divides by 2. For base 0 the first step down would mean 1 ÷ 0, which has no answer."
           },
           "noticing": [
-            "divide by zero",
-            "divide by 0",
-            "divided by zero",
-            "divided by 0",
-            "undefined",
-            "zero on the bottom",
-            "0 on the bottom",
-            "can.?t divide",
-            "cannot divide",
-            "not possible"
+            "(?:divide|dividing|divided|division) by (?:0|zero)",
+            "undefined|not defined|no value",
+            "(?:can.?t|cannot|not possible|impossible).{0,30}(?:0|zero)\\b"
           ],
           "check": [
             "2*2==4",
@@ -6123,14 +6100,10 @@
           "repair": "With m = 2 the rule gives 4, 3 and 5, and 3² + 4² = 5².",
           "illustration": null,
           "noticing": [
-            "zero",
-            "\\b0\\b",
-            "greater than 1",
-            "bigger than 1",
-            "m must",
-            "not a triangle",
-            "no triangle",
-            "side of 0"
+            "(?:m|it) (?:must|has to|should) be (?:more|greater|bigger|larger) than 1",
+            "(?:0|zero) (?:is not|isn.?t|can.?t be|cannot be) (?:a )?(?:side|length|valid|allowed)",
+            "(?:not|isn.?t|no) (?:a )?(?:real |valid )?(?:triplet|triangle)",
+            "side (?:of|is) (?:0|zero)"
           ],
           "check": [
             "2*1==2",
