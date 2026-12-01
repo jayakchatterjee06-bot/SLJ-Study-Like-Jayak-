@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     tutor_provider: Literal["mock", "gemini"] = "mock"
     # Server-side only. Never sent to the browser, never logged.
     gemini_api_key: SecretStr | None = None
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.8-flash"
 
     @property
     def gemini_key_configured(self) -> bool:
