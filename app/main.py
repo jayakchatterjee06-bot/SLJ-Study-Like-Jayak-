@@ -7,12 +7,14 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
+from app.api import router as api_router
 from app.config import get_settings
 from app.features.curriculum.loader import get_square_numbers
 
 WEB_DIR = Path(__file__).parent / "web"
 
 app = FastAPI(title="SLJ (Study Like Jayak)")
+app.include_router(api_router)
 app.mount("/static", StaticFiles(directory=WEB_DIR / "static"), name="static")
 templates = Jinja2Templates(directory=WEB_DIR / "templates")
 

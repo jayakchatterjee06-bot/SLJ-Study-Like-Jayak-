@@ -1,0 +1,164 @@
+// Interactive square-number model (SVG). Buttons, a range input and drag all change the same
+// value, so nothing depends on dragging or hover.
+import { h, s, clear } from "./ui.js";
+
+const MAX = 15;
+const CELL = 26;
+const PAD = 26;
+const viewFor = (n) => Math.max(n + 1, 6) * CELL + PAD * 2; // zoom so the grid fills the canvas
+let view = viewFor(4);
+
+export function createSquareModel(root, { value = 4, onChange = () => {} } = {}) {
+  let n = value;
+  let showChange = false;
+  let touched = false;
+
+  const tiles = s("g");
+  const labels = s("g", { class: "model-labels", "aria-hidden": "true" });
+  const svg = s("svg", {
+    class: "square-svg", viewBox: `0 0 ${view} ${view}`, role: "img", "aria-labelledby": "model-desc",
+  }, tiles, labels);
+  const description = h("p", { id: "model-desc", class: "visually-hidden" });
+  const readout = h("output", { class: "readout", "aria-live": "polite" });
+  const range = h("input", {
+    id: "side-range", type: "range", min: 1, max: MAX, value: n, "aria-label": "Side length",
+  });
+  const minus = h("button", { type: "button", class: "btn btn--stepper", "aria-label": "Make the side one shorter" }, "−");
+  const plus = h("button", { type: "button", class: "btn btn--stepper btn--accent", "aria-label": "Make the side one longer" }, "+");
+  const sideLabel = h("span", { class: "side-value" });
+  const changeToggle = h("button", { type: "button", class: "btn", "aria-pressed": "false" }, "Show what changed");
+  const contrast = h("figure", { class: "contrast", hidden: true });
+
+  root.append(
+    h("div", { class: "model-head" }, h("p", { class: "eyebrow" }, "Your discovery lab"), readout),
+    h("div", { class: "model-canvas" }, svg, description),
+    h("div", { class: "model-controls" },
+      h("div", { class: "stepper-control" }, minus, h("div", { class: "side-box" }, h("label", { for: "side-range", class: "small muted" }, "Side length"), sideLabel), plus),
+      range,
+      changeToggle),
+    contrast,
+  );
+
+  function setN(next, fromUser = false) {
+    const clamped = Math.min(MAX, Math.max(1, Math.round(next)));
+    const changed = clamped !== n;
+    n = clamped;
+    if (fromUser && changed && !touched) touched = true;
+    render();
+    if (changed || fromUser) onChange({ n, touched, userChange: fromUser && changed });
+  }
+
+  function text(x, y, label, extra = {}) {
+    return s("text", { x, y, class: "model-label", "text-anchor": "middle", ...extra }, label);
+  }
+
+  function render() {
+    view = viewFor(n);
+    svg.setAttribute("viewBox", `0 0 ${view} ${view}`);
+    clear(tiles);
+    clear(labels);
+    for (let row = 1; row <= n; row += 1) {
+      for (let col = 1; col <= n; col += 1) {
+        const isNew = showChange && n > 1 && (row === n || col === n);
+        tiles.append(s("rect", {
+          x: PAD + (col - 1) * CELL + 1, y: PAD + (row - 1) * CELL + 1,
+          width: CELL - 3, height: CELL - 3, rx: 3,
+          class: isNew ? "tile tile--new" : "tile",
+        }));
+      }
+    }
+    if (n < MAX) {
+      const ghost = (row, col) => tiles.append(s("rect", {
+        x: PAD + (col - 1) * CELL + 1, y: PAD + (row - 1) * CELL + 1,
+        width: CELL - 3, height: CELL - 3, rx: 3, class: "tile tile--ghost",
+      }));
+      for (let col = 1; col <= n + 1; col += 1) ghost(n + 1, col);
+      for (let row = 1; row <= n; row += 1) ghost(row, n + 1);
+    }
+    labels.append(
+      text(PAD + (n * CELL) / 2, PAD - 8, `${n} units`),
+      text(10, PAD + (n * CELL) / 2, `${n} units`, { transform: `rotate(-90 10 ${PAD + (n * CELL) / 2})` }),
+    );
+    const total = n * n;
+    readout.textContent = `${n} × ${n} = ${total}`;
+    sideLabel.textContent = `n = ${n}`;
+    description.textContent =
+      `A square grid of tiles, ${n} rows with ${n} tiles in each row. ${total} tiles in all.` +
+      (showChange && n > 1 ? ` The highlighted tiles are the ${2 * n - 1} added to grow a ${n - 1} by ${n - 1} square into this one.` : "");
+    range.value = String(n);
+    minus.disabled = n <= 1;
+    plus.disabled = n >= MAX;
+    changeToggle.setAttribute("aria-pressed", String(showChange));
+    if (!contrast.hidden) renderContrast();
+  }
+
+  function renderContrast() {
+    clear(contrast);
+    contrast.append(
+      drawSquareVsDouble(n),
+      h("figcaption", {}, `${n}² = ${n * n} tiles: ${n} rows of ${n}.   ${n} × 2 = ${n * 2} tiles: only 2 rows of ${n}.`),
+    );
+  }
+
+  function pointToN(event) {
+    const box = svg.getBoundingClientRect();
+    const x = ((event.clientX - box.left) / box.width) * view;
+    const y = ((event.clientY - box.top) / box.height) * view;
+    const col = Math.ceil((x - PAD) / CELL);
+    const row = Math.ceil((y - PAD) / CELL);
+    return Math.max(col, row);
+  }
+  let dragging = false;
+  svg.addEventListener("pointerdown", (event) => {
+    dragging = true;
+    svg.setPointerCapture(event.pointerId);
+    setN(pointToN(event), true);
+  });
+  svg.addEventListener("pointermove", (event) => { if (dragging) setN(pointToN(event), true); });
+  const stop = () => { dragging = false; };
+  svg.addEventListener("pointerup", stop);
+  svg.addEventListener("pointercancel", stop);
+
+  minus.addEventListener("click", () => setN(n - 1, true));
+  plus.addEventListener("click", () => setN(n + 1, true));
+  range.addEventListener("input", () => setN(Number(range.value), true));
+  changeToggle.addEventListener("click", () => { showChange = !showChange; render(); });
+
+  render();
+  return {
+    getN: () => n,
+    setN: (next) => setN(next, false),
+    setShowChange(on) { showChange = on; render(); },
+    setContrast(on) { contrast.hidden = !on; if (on) renderContrast(); },
+    hideControls(hide) { root.classList.toggle("model--controls-hidden", hide); },
+  };
+}
+
+// Side-by-side picture used in feedback: n² as a square versus n × 2 as two rows.
+export function drawSquareVsDouble(size) {
+  const n = Math.min(Math.max(size || 4, 2), MAX);
+  const cell = 12;
+  const gap = 36;
+  const width = n * cell + gap + n * cell + 20;
+  const height = n * cell + 36;
+  const svg = s("svg", {
+    class: "contrast-svg", viewBox: `0 0 ${width} ${height}`, role: "img",
+    "aria-label": `${n} squared is a ${n} by ${n} square of ${n * n} tiles. ${n} times 2 is only two rows of ${n}, ${n * 2} tiles.`,
+  });
+  for (let r = 0; r < n; r += 1) {
+    for (let c = 0; c < n; c += 1) {
+      svg.append(s("rect", { x: 10 + c * cell, y: 24 + r * cell, width: cell - 1.5, height: cell - 1.5, class: "tile" }));
+    }
+  }
+  const x2 = 10 + n * cell + gap;
+  for (let r = 0; r < 2; r += 1) {
+    for (let c = 0; c < n; c += 1) {
+      svg.append(s("rect", { x: x2 + c * cell, y: 24 + r * cell, width: cell - 1.5, height: cell - 1.5, class: "tile tile--new" }));
+    }
+  }
+  svg.append(
+    s("text", { x: 10, y: 14, class: "model-label" }, `${n}² (${n} rows)`),
+    s("text", { x: x2, y: 14, class: "model-label" }, `${n} × 2 (2 rows)`),
+  );
+  return svg;
+}

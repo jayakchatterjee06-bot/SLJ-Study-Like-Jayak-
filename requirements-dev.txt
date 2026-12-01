@@ -4,3 +4,4 @@ pytest
 httpx              # FastAPI TestClient
 ruff               # lint + format
 mypy               # type checking
+playwright       # end-to-end browser tests (uses installed Chrome, no browser download)

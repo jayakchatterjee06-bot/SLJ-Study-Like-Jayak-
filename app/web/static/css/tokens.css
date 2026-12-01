@@ -21,6 +21,8 @@
   --info: #4E6C9A;
   --info-text: #3D5887; /* darker blue for text on info-soft (5.8:1) */
   --info-soft: #E1E8F2;
+  --tutor-soft: #ECE8F2; /* lavender panel behind the tutor */
+  --tutor-line: #6F5680;
 
   /* Diagram colours: fill + outline per concept family */
   --diagram-number-fill: #6F8FBF;
@@ -37,6 +39,7 @@
 
   /* Typography */
   --font-scale: 1;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --font-size-body: calc(1.0625rem * var(--font-scale)); /* 17px */
   --font-size-small: calc(0.9375rem * var(--font-scale));

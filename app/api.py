@@ -1,0 +1,197 @@
+"""HTTP API. Thin layer: validates input, calls the feature services, shapes output."""
+
+from functools import lru_cache
+from typing import Annotated, Any, Literal
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
+
+from app.config import Settings, get_settings
+from app.features.curriculum.loader import get_square_numbers
+from app.features.curriculum.models import AssessmentItem
+from app.features.lesson_runtime import machine
+from app.features.practice import service as practice
+from app.features.reports.curve import Attempt, build_curve, build_report
+from app.features.tutor.port import AttemptSummary, Turn, TutorContext, TutorPort
+from app.features.tutor.service import answer_question, build_adapter
+
+router = APIRouter(prefix="/api")
+
+
+def _item(item_id: str) -> AssessmentItem:
+    item = get_square_numbers().concept.item(item_id)
+    if item is None:
+        raise HTTPException(404, "unknown question")
+    return item
+
+
+# ---- lesson -------------------------------------------------------------------------------
+@router.get("/lesson")
+def get_lesson() -> dict[str, Any]:
+    concept = get_square_numbers().concept
+    items = {i.role: i for i in concept.items}
+    return {
+        "title": concept.title,
+        "mental_model": concept.mental_model,
+        "stages": [s.model_dump() for s in concept.stages],
+        "predict_item": practice.public_item(items["lesson_predict"]),
+        "apply_item": practice.public_item(items["lesson_apply"]),
+        "state": _state_body(machine.LessonState()),
+    }
+
+
+def _state_body(state: machine.LessonState) -> dict[str, Any]:
+    return {
+        "state": state.model_dump(),
+        "can_advance": machine.can_advance(state),
+        "gate_hint": machine.gate_hint(state),
+    }
+
+
+class TransitionRequest(BaseModel):
+    state: machine.LessonState
+    event: machine.Event
+
+
+@router.post("/lesson/transition")
+def lesson_transition(request: TransitionRequest) -> dict[str, Any]:
+    try:
+        new_state = machine.apply_event(request.state, request.event)
+    except machine.InvalidTransition as error:
+        raise HTTPException(409, str(error)) from error
+    return _state_body(new_state)
+
+
+# ---- practice -----------------------------------------------------------------------------
+@router.get("/practice/items")
+def practice_items() -> dict[str, Any]:
+    items = [i for i in get_square_numbers().concept.items if i.role == "practice"]
+    return {"items": [practice.public_item(i) for i in items]}
+
+
+class CheckRequest(BaseModel):
+    item_id: str
+    response: Annotated[str, Field(max_length=40)]
+
+
+@router.post("/practice/check")
+def practice_check(request: CheckRequest) -> dict[str, Any]:
+    return practice.check(_item(request.item_id), request.response)
+
+
+class HintRequest(BaseModel):
+    item_id: str
+    level: Annotated[int, Field(ge=1, le=10)]
+
+
+@router.post("/practice/hint")
+def practice_hint(request: HintRequest) -> dict[str, Any]:
+    body = practice.hint(_item(request.item_id), request.level)
+    if body is None:
+        raise HTTPException(404, "no such hint")
+    return body
+
+
+class SolutionRequest(BaseModel):
+    item_id: str
+
+
+@router.post("/practice/solution")
+def practice_solution(request: SolutionRequest) -> dict[str, str]:
+    return practice.solution(_item(request.item_id))
+
+
+# ---- tutor --------------------------------------------------------------------------------
+class AttemptIn(BaseModel):
+    item_id: Annotated[str, Field(max_length=40)]
+    correct: bool
+    hints_used: Annotated[int, Field(ge=0, le=10)] = 0
+    misconception_tags: Annotated[list[str], Field(max_length=4)] = []
+
+
+class TurnIn(BaseModel):
+    role: Literal["learner", "tutor"]
+    text: Annotated[str, Field(max_length=500)]
+
+
+class TutorRequest(BaseModel):
+    message: Annotated[str, Field(max_length=2000)]  # scope check rejects over-long messages
+    screen: Literal["lesson", "practice"]
+    stage: str | None = None
+    item_id: str | None = None
+    hints_used: Annotated[int, Field(ge=0, le=10)] = 0
+    item_state: Literal["open", "solved", "revealed"] = "open"
+    current_n: Annotated[int, Field(ge=1, le=15)] | None = None
+    recent_attempts: Annotated[list[AttemptIn], Field(max_length=5)] = []
+    history: Annotated[list[TurnIn], Field(max_length=4)] = []
+
+
+@lru_cache
+def _adapter(provider: str, key_present: bool, model: str) -> TutorPort:
+    return build_adapter(get_settings())
+
+
+def get_adapter(settings: Annotated[Settings, Depends(get_settings)]) -> TutorPort:
+    return _adapter(settings.tutor_provider, settings.gemini_key_configured, settings.gemini_model)
+
+
+@router.post("/tutor")
+def tutor(
+    request: TutorRequest, adapter: Annotated[TutorPort, Depends(get_adapter)]
+) -> dict[str, Any]:
+    concept = get_square_numbers().concept
+    item = concept.item(request.item_id) if request.item_id else None
+    ctx = TutorContext(
+        topic=concept.title,
+        objective=concept.objectives[0],
+        mental_model=concept.mental_model,
+        screen=request.screen,
+        stage=request.stage,
+        item=item,
+        hints_used=request.hints_used,
+        answer_allowed=request.item_state in ("solved", "revealed"),
+        current_n=request.current_n,
+        recent_attempts=tuple(
+            AttemptSummary(a.item_id, a.correct, a.hints_used, tuple(a.misconception_tags))
+            for a in request.recent_attempts
+        ),
+        history=tuple(Turn(t.role, t.text) for t in request.history),
+    )
+    outcome = answer_question(request.message, ctx, adapter)
+    return {
+        "reply": outcome.reply,
+        "mode": outcome.mode,
+        "scope": outcome.scope,
+        "refusal_kind": outcome.refusal_kind,
+        "degraded": outcome.degraded,
+    }
+
+
+# ---- report -------------------------------------------------------------------------------
+class ReportAttempt(BaseModel):
+    session_id: Annotated[str, Field(max_length=60)]
+    item_id: Annotated[str, Field(max_length=40)]
+    correct: bool
+    attempt_no: Annotated[int, Field(ge=1, le=50)]
+    hints_used: Annotated[int, Field(ge=0, le=10)] = 0
+    misconception_tags: Annotated[list[str], Field(max_length=4)] = []
+    ts: Annotated[str, Field(max_length=40)]
+    source: Literal["practice", "lesson"] = "practice"
+
+
+class ReportRequest(BaseModel):
+    attempts: Annotated[list[ReportAttempt], Field(max_length=2000)]
+
+
+@router.post("/report")
+def report(request: ReportRequest) -> dict[str, Any]:
+    attempts = [
+        Attempt(
+            a.session_id, a.item_id, a.correct, a.attempt_no, a.hints_used,
+            tuple(a.misconception_tags), a.ts, a.source,
+        )
+        for a in request.attempts
+    ]  # fmt: skip
+    points = build_curve(attempts)
+    labels = {m.id: m.summary for m in get_square_numbers().concept.misconceptions}
+    return {"points": points, "report": build_report(attempts, points, labels)}

@@ -118,6 +118,7 @@ class LessonStage(_Strict):
     id: Literal["explore", "predict", "interact", "explain", "apply", "reflect"]
     title: str
     instruction: str
+    detail: str = ""
 
 
 class Concept(_Strict):

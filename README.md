@@ -45,4 +45,13 @@ python -m app.features.curriculum.validate   # validates everything in content/
 
 ## Status
 
-Phase 0 (foundations) is built: design tokens, presentation view, base components, app shell with loading, empty, error, offline and AI-unavailable states, content schema with validation and one square-numbers sample (draft, not teacher-reviewed). Lessons, practice, tutor and progress are Phase 1 and are not built.
+Phase 0 (foundations) and Phase 1 (square-numbers slice) are built:
+
+- **Lesson** (`/lesson`): Explore, Predict, Interact, Explain, Apply, Reflect, with a manipulable square (buttons, slider, drag, keyboard). Stage rules are a server-side state machine.
+- **Practice** (`/practice`): 8 questions, deterministic checking, misconception-aware feedback (12² vs 12 × 2 shown side by side), staged hints, worked explanation.
+- **Tutor**: topic-scoped. Scope is checked in code before the model is called, and every reply is checked for wrong arithmetic and leaked answers. `TUTOR_PROVIDER=mock` is a labelled demo; `gemini` uses the free tier (default model `gemini-3.1-flash-lite`).
+- **Progress** (`/progress`): learning curve (first-try accuracy per practice set) and a short written report. Saved in this browser only, no sign-in.
+
+Not built yet (later phases): accounts and consent, adaptive mastery, thinking-path coaching, trap and flawed questions, memory-linked questions. Content is a draft and has not been reviewed by a teacher.
+
+Run the browser tests with `pytest tests/e2e` (needs Google Chrome installed).

@@ -1,0 +1,61 @@
+"""Tutor port: the provider-neutral interface. Adapters (mock, Gemini, later Claude/OpenAI)
+implement it; nothing else in the app knows which provider is in use."""
+
+from dataclasses import dataclass, field
+from decimal import Decimal
+from typing import Literal, Protocol
+
+from app.features.curriculum.models import AssessmentItem
+
+
+class TutorUnavailable(Exception):
+    """The provider cannot answer now (rate limit, outage, no key). Not a lesson error."""
+
+
+@dataclass(frozen=True)
+class AttemptSummary:
+    item_id: str
+    correct: bool
+    hints_used: int
+    misconception_tags: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class Turn:
+    role: Literal["learner", "tutor"]
+    text: str
+
+
+@dataclass(frozen=True)
+class TutorContext:
+    topic: str
+    objective: str
+    mental_model: str
+    screen: str
+    stage: str | None
+    item: AssessmentItem | None
+    hints_used: int
+    answer_allowed: bool
+    current_n: int | None
+    recent_attempts: tuple[AttemptSummary, ...] = ()
+    history: tuple[Turn, ...] = ()
+
+
+@dataclass(frozen=True)
+class Intent:
+    wants_answer: bool = False
+    uncertain: bool = False
+    asks_why: bool = False
+    numbers: tuple[Decimal, ...] = field(default_factory=tuple)
+
+
+@dataclass(frozen=True)
+class AdapterReply:
+    text: str
+    in_scope: bool = True  # the model's own scope judgement; checked again by code
+
+
+class TutorPort(Protocol):
+    mode: Literal["demo", "ai"]
+
+    def reply(self, message: str, intent: Intent, ctx: TutorContext) -> AdapterReply: ...

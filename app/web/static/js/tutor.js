@@ -1,0 +1,96 @@
+// Tutor panel: a topic-scoped chat. Replies are checked on the server before they reach us.
+import { api, ApiError } from "./api.js";
+import { banner, clear, h } from "./ui.js";
+
+export async function mountTutor(root, { topic, getContext, onBack }) {
+  let mode = "demo";
+  try {
+    const health = await api("/health");
+    mode = health.tutor_provider === "gemini" ? "ai" : "demo";
+  } catch {
+    // The label is corrected from the first reply.
+  }
+
+  const log = h("div", { class: "tutor-log", role: "log", "aria-live": "polite", "aria-label": "Tutor conversation" });
+  const badge = h("span", { class: "tag" });
+  const note = h("p", { class: "small muted" });
+  const input = h("input", {
+    id: "tutor-input", type: "text", autocomplete: "off", maxlength: 400,
+    placeholder: "Ask about this question…", "aria-label": "Ask your tutor",
+  });
+  const send = h("button", { type: "submit", class: "btn btn--primary" }, "Send");
+  const history = [];
+
+  function setMode(next) {
+    mode = next;
+    badge.textContent = mode === "ai" ? "AI tutor" : "Demo tutor (scripted, not AI)";
+    note.textContent = mode === "ai"
+      ? "You are talking to an AI. It can make mistakes. Please do not type your name or other personal details."
+      : "Demo mode: these replies are scripted, not AI. It still only helps with this question.";
+  }
+  setMode(mode);
+
+  function say(role, text, ...extra) {
+    log.append(h("div", { class: `bubble bubble--${role} fade-in` }, h("p", {}, text), ...extra));
+    log.scrollTop = log.scrollHeight;
+  }
+
+  async function ask(message) {
+    const text = message.trim();
+    if (!text) return;
+    say("learner", text);
+    input.value = "";
+    send.disabled = true;
+    const waiting = h("p", { class: "small muted", role: "status" }, "Thinking…");
+    log.append(waiting);
+    try {
+      const context = getContext();
+      const body = await api("/api/tutor", {
+        message: text, history: history.slice(-4), recent_attempts: [], ...context,
+      });
+      waiting.remove();
+      setMode(body.mode);
+      if (body.degraded) {
+        log.append(banner("info", "The tutor is resting.", body.reply));
+      } else {
+        const back = body.scope === "refused" && onBack
+          ? [h("button", { type: "button", class: "btn btn--quiet", onclick: onBack }, "Back to the question")]
+          : [];
+        say("tutor", body.reply, ...back);
+      }
+      history.push({ role: "learner", text: text.slice(0, 500) }, { role: "tutor", text: body.reply.slice(0, 500) });
+    } catch (failure) {
+      waiting.remove();
+      const offline = failure instanceof ApiError && failure.kind === "offline";
+      log.append(banner("info", offline ? "You are offline." : "The tutor could not be reached.",
+        offline ? "Your progress is safe. Reconnect to ask the tutor." : "You can still use the hints. Try again in a moment."));
+    } finally {
+      send.disabled = false;
+    }
+  }
+
+  const form = h("form", { class: "tutor-form", novalidate: true, onsubmit: (event) => { event.preventDefault(); ask(input.value); } },
+    h("label", { for: "tutor-input", class: "visually-hidden" }, "Ask your tutor"), input, send);
+
+  root.append(
+    h("p", { class: "tutor-panel__topic" }, `Tutor · helps with: ${topic}`),
+    badge, note, log,
+    h("div", { class: "chips" },
+      h("button", { type: "button", class: "chip", onclick: () => ask("Can I have a hint?") }, "Ask for a hint"),
+      h("button", { type: "button", class: "chip", onclick: () => ask("Why does it work like that?") }, "Why?")),
+    form,
+  );
+  say("tutor", "Hi! Ask me about this question and I'll help you think it through. I won't just give the answer.");
+}
+
+// Present view: the tutor is hidden until opened.
+export function wireTutorToggle() {
+  const panel = document.getElementById("tutor-panel");
+  const toggle = document.getElementById("tutor-toggle");
+  if (!panel || !toggle) return;
+  toggle.addEventListener("click", () => {
+    const open = panel.dataset.open !== "true";
+    panel.dataset.open = String(open);
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+}

@@ -79,7 +79,8 @@ def _contrast(foreground: str, background: str) -> float:
         ("correct-text", "correct-soft"), ("retry-text", "retry-soft"),
         ("info-text", "info-soft"), ("primary", "surface"), ("primary", "primary-soft"),
         ("on-primary", "primary"), ("text", "correct-soft"), ("text", "retry-soft"),
-        ("text", "info-soft"), ("text", "primary-soft"),
+        ("text", "info-soft"), ("text", "primary-soft"), ("text", "tutor-soft"),
+        ("text-muted", "tutor-soft"),
     ],
 )  # fmt: skip
 def test_text_pairings_meet_wcag_aa(text: str, background: str) -> None:
