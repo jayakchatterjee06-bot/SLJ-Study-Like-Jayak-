@@ -108,11 +108,14 @@ a { color: var(--primary); text-underline-offset: 3px; }
 .banner__label { font-weight: 600; }
 .banner__icon { font-weight: 700; flex: none; width: 1.5rem; text-align: center; }
 .banner--correct { background: var(--correct-soft); border-color: var(--correct); }
-.banner--correct .banner__icon, .banner--correct .banner__label { color: var(--correct); }
+.banner--correct .banner__icon { color: var(--correct); }
+.banner--correct .banner__label { color: var(--correct-text); }
 .banner--retry { background: var(--retry-soft); border-color: var(--retry); }
-.banner--retry .banner__icon, .banner--retry .banner__label { color: var(--retry); }
+.banner--retry .banner__icon { color: var(--retry); }
+.banner--retry .banner__label { color: var(--retry-text); }
 .banner--info { background: var(--info-soft); border-color: var(--info); }
-.banner--info .banner__icon, .banner--info .banner__label { color: var(--info); }
+.banner--info .banner__icon { color: var(--info); }
+.banner--info .banner__label { color: var(--info-text); }
 [data-present="true"] .banner { border-width: 2px; }
 .banner[hidden] { display: none; }
 .banner-fixed { margin: 0; border-radius: 0; justify-content: center; }

@@ -51,3 +51,36 @@ def test_touch_target_and_reduced_motion_rules_exist_in_the_styles() -> None:
     assert "--touch-target: 44px" in tokens
     assert "prefers-reduced-motion: reduce" in tokens
     assert "min-height: var(--touch-target)" in css
+
+
+def _token(name: str) -> str:
+    tokens = (STATIC / "css" / "tokens.css").read_text(encoding="utf-8")
+    match = re.search(rf"--{name}:\s*(#[0-9A-Fa-f]{{6}})", tokens)
+    assert match, name
+    return match.group(1)
+
+
+def _luminance(hex_colour: str) -> float:
+    channels = [int(hex_colour[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+    linear = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def _contrast(foreground: str, background: str) -> float:
+    lighter, darker = sorted((_luminance(foreground), _luminance(background)), reverse=True)
+    return (lighter + 0.05) / (darker + 0.05)
+
+
+@pytest.mark.parametrize(
+    "text, background",
+    [
+        ("text", "bg"), ("text", "surface"), ("text-muted", "bg"), ("text-muted", "surface"),
+        ("text-muted", "surface-muted"), ("text-muted", "info-soft"),
+        ("correct-text", "correct-soft"), ("retry-text", "retry-soft"),
+        ("info-text", "info-soft"), ("primary", "surface"), ("primary", "primary-soft"),
+        ("on-primary", "primary"), ("text", "correct-soft"), ("text", "retry-soft"),
+        ("text", "info-soft"), ("text", "primary-soft"),
+    ],
+)  # fmt: skip
+def test_text_pairings_meet_wcag_aa(text: str, background: str) -> None:
+    assert _contrast(_token(text), _token(background)) >= 4.5

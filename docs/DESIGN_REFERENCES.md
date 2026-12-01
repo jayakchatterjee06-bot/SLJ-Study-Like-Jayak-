@@ -35,14 +35,17 @@ All text pairings below meet WCAG 2.2 AA (4.5:1) on the page background and on w
 | `primary-soft` | `#DCE9E8` | Selected state, highlights | — |
 | `correct` | `#3E7C5A` | Correct-answer icon, border, label (sage) | 4.7:1 |
 | `correct-soft` | `#E0EEE5` | Correct-answer panel fill | — |
+| `correct-text` | `#2F6347` | Label text on `correct-soft` (darker sage) | 5.9:1 on `correct-soft` |
 | `retry` | `#A55A30` | "Take another look" icon, border, label (terracotta) | 4.8:1 |
 | `retry-soft` | `#F6E7DC` | "Take another look" panel fill | — |
+| `retry-text` | `#8A4721` | Label text on `retry-soft` (darker terracotta) | 5.8:1 on `retry-soft` |
 | `info` | `#4E6C9A` | Hints, tutor accents (dusty blue) | 5.0:1 |
 | `info-soft` | `#E1E8F2` | Hint panel fill | — |
+| `info-text` | `#3D5887` | Label text on `info-soft` (darker dusty blue) | 5.8:1 on `info-soft` |
 
 Rules:
 - No pure red for wrong answers. A wrong answer uses `retry` (terracotta) and the words "take another look", in line with "a wrong answer is evidence, not a penalty".
-- On any `*-soft` fill, body text uses `text` (≥10.7:1). The strong colour is for the icon, border and short label only.
+- On any `*-soft` fill, body text uses `text` (≥10.7:1). The strong colour is for the icon and border only. Short coloured labels on a `*-soft` fill use the darker `*-text` variant below, because the strong colours reach only 4.1 to 4.3:1 on their own soft fill.
 - Never signal state by colour alone: pair it with an icon and a word.
 - No gradients, glows or neon. At most one accent colour per screen besides the diagram.
 - Dark theme is out of scope for the pilot.

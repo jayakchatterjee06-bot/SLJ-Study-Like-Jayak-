@@ -13,10 +13,13 @@
   --primary-soft: #DCE9E8;
   --on-primary: #FFFFFF;
   --correct: #3E7C5A;
+  --correct-text: #2F6347; /* darker sage for text on correct-soft (5.9:1) */
   --correct-soft: #E0EEE5;
   --retry: #A55A30;
+  --retry-text: #8A4721; /* darker terracotta for text on retry-soft (5.8:1) */
   --retry-soft: #F6E7DC;
   --info: #4E6C9A;
+  --info-text: #3D5887; /* darker blue for text on info-soft (5.8:1) */
   --info-soft: #E1E8F2;
 
   /* Diagram colours: fill + outline per concept family */
