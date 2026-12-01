@@ -22,10 +22,10 @@ cp .env.example .env   # then add your Gemini key to .env yourself
 
 ```bash
 source .venv/bin/activate
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload --port 8001
 ```
 
-Open http://127.0.0.1:8000 (hello page) or http://127.0.0.1:8000/health.
+Open http://127.0.0.1:8001 (hello page) or http://127.0.0.1:8001/health.
 
 ## Checks
 
