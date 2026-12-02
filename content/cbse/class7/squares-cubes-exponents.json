@@ -3868,7 +3868,8 @@
           "rules of exponents"
         ],
         "patterns": [
-          "\\(\\s*\\w+\\s*\\^\\s*\\w+\\s*\\)\\s*\\^"
+          "\\(\\s*\\w+\\s*\\^\\s*\\w+\\s*\\)\\s*\\^",
+          "\\d+\\s*(?:\\^\\s*\\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)\\s*(?:x|×|\\*|÷|/)\\s*\\d+\\s*(?:\\^\\s*\\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)"
         ],
         "text": "When the base is the same: aᵐ × aⁿ = aᵐ⁺ⁿ (add the exponents), aᵐ ÷ aⁿ = aᵐ⁻ⁿ (subtract them) and (aᵐ)ⁿ = aᵐⁿ (multiply them). For example 2³ × 2² = 2⁵, 2⁵ ÷ 2² = 2³ and (2³)² = 2⁶. The base stays the same.",
         "check": [

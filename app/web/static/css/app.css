@@ -478,3 +478,24 @@ body[data-page="home"] .site-header { border-bottom-color: transparent; backgrou
 .stepper { align-items: center; }
 .stepper__label { min-width: 8rem; color: var(--text-muted); }
 .stepper__value { min-width: 1.5rem; text-align: center; }
+
+/* A picture beside a tutor explanation */
+.tutor-visual { margin: var(--space-3) 0 0; padding: var(--space-4); background: var(--surface); border: var(--panel-border-width) solid var(--border-control); border-radius: var(--radius-card); display: grid; gap: var(--space-3); }
+.tv-title { font-weight: 600; }
+.tv-stage { display: grid; place-items: center; overflow-x: auto; min-height: 6rem; }
+.tv-svg { width: 100%; max-width: 22rem; height: auto; }
+.tv-cell { stroke: var(--text); stroke-width: 1; }
+.tv-a { fill: var(--diagram-geometry-fill); }
+.tv-b { fill: var(--diagram-highlight-fill); }
+.tv-c { fill: var(--diagram-number-fill); }
+.tv-d { fill: var(--diagram-data-fill); }
+.tv-outline { fill: none; stroke: var(--text); stroke-width: 3; }
+.tv-label { fill: var(--text); font-size: 13px; font-family: var(--font-sans); }
+.tv-step { margin: 0; }
+.tv-controls { align-items: center; }
+.factor-dot--gone { opacity: 0.25; text-decoration: line-through; }
+.factor-col { display: grid; gap: var(--space-2); justify-items: center; }
+.factor-bar { width: 100%; height: 3px; background: var(--text); }
+.factor-left { margin: 0; font-family: var(--font-serif); font-size: var(--font-size-h2); }
+.tutor-visual-slot:empty { display: none; }
+.tutor-visual-slot { margin-bottom: var(--space-3); }

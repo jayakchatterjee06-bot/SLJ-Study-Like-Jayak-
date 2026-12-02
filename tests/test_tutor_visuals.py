@@ -1,0 +1,211 @@
+"""The picture that appears beside a tutor explanation."""
+
+from dataclasses import replace
+from decimal import Decimal
+from typing import Any, Literal
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.features.curriculum.loader import get_pack, get_square_numbers
+from app.features.tutor import visuals
+from app.features.tutor.mock import MockAdapter
+from app.features.tutor.port import AdapterReply, Intent, TutorContext
+from app.features.tutor.service import answer_question
+from app.main import app
+
+client = TestClient(app)
+G8 = get_square_numbers().concept
+_G7 = get_pack("squares-cubes-exponents", "7")
+assert _G7 is not None
+G7 = _G7
+ALL = frozenset(visuals.KINDS)
+
+
+def ctx(
+    item_id: str = "sq-p3", allowed: bool = False, kinds: frozenset[str] = ALL, **more: Any
+) -> TutorContext:
+    base = TutorContext(
+        topic=G8.title, objective=G8.objectives[0], mental_model=G8.mental_model, screen="practice",
+        stage=None, item=G8.item(item_id), hints_used=0, answer_allowed=allowed, current_n=None,
+        visual_kinds=kinds,
+    )  # fmt: skip
+    return replace(base, **more)
+
+
+def ask(message: str, **more: Any) -> dict[str, Any] | None:
+    found: dict[str, Any] | None = answer_question(
+        message, ctx(**more), MockAdapter(), G8.notes
+    ).visual
+    return found
+
+
+def words(picture: dict[str, Any] | None) -> str:
+    assert picture is not None
+    return " ".join([str(picture["title"]), *picture["steps"]])
+
+
+# ---- every picture is built from its numbers ---------------------------------------------------
+@pytest.mark.parametrize("kind", visuals.KINDS)
+def test_every_kind_builds_from_each_of_its_example_numbers(kind: str) -> None:
+    for params in visuals.ALTERNATIVES[kind]:
+        picture = visuals.build(kind, params)
+        assert picture and picture.steps and picture.title, (kind, params)
+
+
+def test_numbers_outside_the_allowed_range_make_no_picture() -> None:
+    assert visuals.build("square_growth", {"n": 99}) is None
+    assert visuals.build("powers_divide", {"base": 2, "m": 3, "k": 5}) is None  # cannot cancel more
+    assert visuals.build("cube_layers", {"n": 2, "x": 1}) is None  # wrong parameters
+    assert visuals.build("nonsense", {"n": 3}) is None
+
+
+def test_the_sentences_agree_with_the_numbers() -> None:
+    growth = visuals.build("square_growth", {"n": 7})
+    assert growth and "7 + 7 + 1 = 15 new tiles" in growth.steps[-1] and "64" in growth.steps[-1]
+    cube = visuals.build("cube_layers", {"n": 4})
+    assert cube and "4 × 4 = 16" in cube.steps[1] and "64" in cube.steps[2]
+    power = visuals.build("powers_multiply", {"base": 2, "m": 3, "k": 2})
+    assert power and "3 + 2 = 5" in power.steps[-1] and "2⁵" in power.steps[-1]
+    zero = visuals.build("powers_divide", {"base": 6, "m": 3, "k": 3})
+    assert zero and "6⁰" in zero.steps[-1]
+
+
+# ---- choosing the picture --------------------------------------------------------------------
+QUESTIONS = [
+    ("why is 12² not 24", "square_vs_double", {"n": 12}),
+    ("why is 7² different from 7 x 2", "square_vs_double", {"n": 7}),
+    ("how many new tiles when a 9 by 9 square grows to 10 by 10", "square_growth", {"n": 9}),
+    ("why is there a corner tile when a square grows", "square_growth", None),
+    ("what is the square root of 49", "root_tiles", {"n": 7}),
+    ("what does √81 mean", "root_tiles", {"n": 9}),
+    ("where is the square root of 50", "number_line", {"n": 50}),
+    ("why do odd numbers add up to squares", "odd_layers", None),
+    ("what is a cube", "cube_layers", None),
+    ("how do I find 4³", "cube_layers", {"n": 4}),
+    ("how do I find the prime factors of 60", "factor_tree", {"n": 60}),
+    ("why is 2³ × 2² = 2⁵", "powers_multiply", {"base": 2, "m": 3, "k": 2}),
+    ("explain 2^5 ÷ 2^2", "powers_divide", {"base": 2, "m": 5, "k": 2}),
+    ("what is a power of a power", "powers_nested", None),
+    ("what is 5⁻²", "power_ladder", {"base": 5}),
+    ("why is anything to the power 0 equal to 1", "powers_divide", None),
+]
+
+
+@pytest.mark.parametrize(("message", "kind", "params"), QUESTIONS)
+def test_the_picture_matches_the_question(
+    message: str, kind: str, params: dict[str, int] | None
+) -> None:
+    numbers = tuple(Decimal(n) for n in __import__("re").findall(r"\d+", message))
+    picture = visuals.rule_based(message, "", numbers, ALL, None)
+    assert picture and picture.kind == kind, message
+    if params:
+        assert {k: picture.params[k] for k in params} == params
+
+
+@pytest.mark.parametrize(
+    "message",
+    ["tell me a joke", "hello", "can I have a hint", "I am confused", "just tell me the answer"],
+)
+def test_a_message_with_nothing_to_draw_gets_no_picture(message: str) -> None:
+    assert ask(message) is None
+
+
+# ---- never the answer to a question that is still open -----------------------------------------
+def test_an_open_question_never_gets_a_picture_that_shows_its_answer() -> None:
+    open_one = ask("why is 12² not 24", item_id="sq-p3")  # sq-p3 asks "What is 12²?" (144)
+    assert open_one and open_one["swapped"] is True
+    text = words(open_one)
+    assert "144" not in text and "12" not in text.replace("12²", "")
+    solved = ask("why is 12² not 24", item_id="sq-p3", allowed=True)
+    assert solved and solved["swapped"] is False and solved["params"] == {"n": 12}
+    assert "144" in words(solved)
+
+
+def test_a_remembered_value_is_not_shown_either() -> None:
+    reuse = ctx("sq-r1", hidden_values=("144",))
+    out = answer_question("why is 12² not 24", reuse, MockAdapter(), G8.notes)
+    assert out.visual and "144" not in words(dict(out.visual))
+
+
+# ---- the pictures a chapter level can show --------------------------------------------------
+def test_grade_7_has_no_factor_tree_or_negative_power_picture() -> None:
+    from app.api import _visual_kinds
+
+    seven, eight = _visual_kinds(G7.concept), _visual_kinds(G8)
+    assert {"factor_tree", "power_ladder"} <= eight and not {"factor_tree", "power_ladder"} & seven
+    assert {"powers_multiply", "cube_layers", "square_growth"} <= seven
+    assert ask("how do I find the prime factors of 60", kinds=seven) is None
+
+
+# ---- a model's own suggestion is checked ----------------------------------------------------
+class Suggesting:
+    mode: Literal["demo", "ai"] = "ai"
+
+    def __init__(
+        self, visual: dict[str, object] | None, text: str = "A cube has three layers of tiles."
+    ) -> None:
+        self.visual, self.text = visual, text
+
+    def reply(self, message: str, intent: Intent, c: TutorContext) -> AdapterReply:
+        return AdapterReply(self.text, True, self.visual)
+
+    def in_scope(self, message: str, c: TutorContext) -> bool:
+        return True
+
+    def evaluate_approach(self, text: str, c: TutorContext) -> None:
+        return None
+
+
+def test_a_valid_model_suggestion_is_used() -> None:
+    out = answer_question(
+        "explain the cube to me",
+        ctx("cb-n1"),
+        Suggesting({"kind": "cube_layers", "n": 5}),
+        G8.notes,
+    )
+    assert out.visual and out.visual["kind"] == "cube_layers" and out.visual["params"] == {"n": 5}
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"kind": "rocket", "n": 3},
+        {"kind": "cube_layers", "n": 99},
+        {"kind": "cube_layers"},
+        {"kind": "cube_layers", "n": "5"},
+        {"kind": "cube_layers", "n": True},
+    ],
+)
+def test_an_invalid_model_suggestion_falls_back_to_the_rules(bad: dict[str, object]) -> None:
+    out = answer_question("explain the cube to me", ctx("cb-n1"), Suggesting(bad), G8.notes)
+    picture: dict[str, Any] = dict(out.visual or {})
+    assert picture["kind"] == "cube_layers" and 2 <= picture["params"]["n"] <= 6
+
+
+def test_a_refusal_or_a_failed_check_carries_no_picture() -> None:
+    assert (
+        answer_question("tell me a joke about cubes", ctx("cb-n1"), MockAdapter(), G8.notes).visual
+        is None
+    )
+
+
+# ---- through the API ------------------------------------------------------------------------
+def test_the_tutor_endpoint_returns_the_picture() -> None:
+    body = client.post(
+        "/api/tutor",
+        json={"message": "why is 7² not 14", "screen": "lesson", "lesson_id": "squares"},
+    ).json()
+    assert body["scope"] == "in_scope" and body["visual"]["kind"] == "square_vs_double"
+    assert body["visual"]["params"] == {"n": 7} and len(body["visual"]["steps"]) == 3
+    off = client.post(
+        "/api/tutor", json={"message": "who won the cricket world cup", "screen": "lesson"}
+    ).json()
+    assert off["scope"] == "refused" and off["visual"] is None
+
+
+def test_the_level_picked_decides_the_pictures() -> None:
+    cookie = {"Cookie": "slj_choice=squares-cubes-exponents:7"}
+    asked = {"message": "how do I find the prime factors of 60", "screen": "lesson"}
+    assert client.post("/api/tutor", json=asked).json()["visual"]["kind"] == "factor_tree"
+    assert client.post("/api/tutor", json=asked, headers=cookie).json()["visual"] is None

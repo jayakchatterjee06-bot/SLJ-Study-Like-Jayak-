@@ -15,6 +15,7 @@ select = ["E", "F", "I", "B", "UP"]
 "app/features/tutor/gemini.py" = ["E501"]  # prompt text
 "app/features/tutor/scope.py" = ["E501"]  # keyword tables
 "app/features/tutor/facts.py" = ["E501"]  # regular expressions
+"app/features/tutor/visuals.py" = ["E501"]  # sentences read aloud to learners
 "tests/e2e/*" = ["E501"]  # embedded browser scripts
 "app/features/mastery/*" = ["E501"]  # messages written for learners
 

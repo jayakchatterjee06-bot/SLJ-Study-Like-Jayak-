@@ -1,8 +1,9 @@
 // Tutor panel: a topic-scoped chat. Replies are checked on the server before they reach us.
 import { api, ApiError } from "./api.js";
+import { renderVisual } from "./tutor-visual.js";
 import { banner, clear, h } from "./ui.js";
 
-export async function mountTutor(root, { topic, getContext, onBack }) {
+export async function mountTutor(root, { topic, getContext, onBack, onVisual }) {
   let mode = "demo";
   try {
     const health = await api("/health");
@@ -12,6 +13,8 @@ export async function mountTutor(root, { topic, getContext, onBack }) {
   }
 
   const log = h("div", { class: "tutor-log", role: "log", "aria-live": "polite", "aria-label": "Tutor conversation" });
+  // The picture for the latest explanation sits above the conversation, always fully in view.
+  const visualSlot = h("div", { class: "tutor-visual-slot" });
   const badge = h("span", { class: "tag" });
   const note = h("p", { class: "small muted" });
   const input = h("input", {
@@ -62,6 +65,12 @@ export async function mountTutor(root, { topic, getContext, onBack }) {
           ? [h("button", { type: "button", class: "btn btn--quiet", onclick: onBack }, "Back to the question")]
           : [];
         say("tutor", body.reply, ...back);
+        if (body.visual) {
+          const card = renderVisual(body.visual, { onClose: () => card.remove() });
+          if (onVisual?.(body.visual)) card.append(h("p", { class: "small muted" }, "The picture on the left now shows the same example."));
+          visualSlot.replaceChildren(card);
+          card.scrollIntoView({ block: "nearest" });
+        }
       }
       history.push({ role: "learner", text: text.slice(0, 500) }, { role: "tutor", text: body.reply.slice(0, 500) });
     } catch (failure) {
@@ -79,7 +88,7 @@ export async function mountTutor(root, { topic, getContext, onBack }) {
 
   root.append(
     topicLine,
-    badge, note, log,
+    badge, note, visualSlot, log,
     h("div", { class: "chips" },
       h("button", { type: "button", class: "chip", onclick: () => ask("Can I have a hint?") }, "Ask for a hint"),
       h("button", { type: "button", class: "chip", onclick: () => ask("Why does it work like that?") }, "Why?")),

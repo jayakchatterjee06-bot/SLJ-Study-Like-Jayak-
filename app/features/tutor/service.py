@@ -3,15 +3,16 @@
 import logging
 import re
 from dataclasses import dataclass, field, replace
+from decimal import Decimal
 from typing import Literal
 
 from app.config import Settings
 from app.features.curriculum.models import Note
-from app.features.tutor import facts
+from app.features.tutor import facts, visuals
 from app.features.tutor.gemini import GeminiAdapter
 from app.features.tutor.mock import MockAdapter
 from app.features.tutor.notes import select_notes
-from app.features.tutor.port import TutorContext, TutorPort, TutorUnavailable
+from app.features.tutor.port import AdapterReply, TutorContext, TutorPort, TutorUnavailable
 from app.features.tutor.scope import (
     Verdict,
     classify,
@@ -54,6 +55,7 @@ class TutorOutcome:
     refusal_kind: str | None = None
     degraded: bool = False
     checks: dict[str, str] = field(default_factory=dict)
+    visual: dict[str, object] | None = None  # a picture that shows what the reply explains
 
 
 def build_adapter(settings: Settings) -> TutorPort:
@@ -136,7 +138,44 @@ def answer_question(
             checks["source"] = "notes"
         else:
             text = MockAdapter().reply(message, intent, ctx).text
-    return TutorOutcome(text, adapter.mode, "in_scope", None, False, checks)
+    picture = pick_visual(message, text, intent.numbers, ctx, draft)
+    return TutorOutcome(text, adapter.mode, "in_scope", None, False, checks, picture)
+
+
+def pick_visual(
+    message: str, reply: str, numbers: tuple[Decimal, ...], ctx: TutorContext, draft: AdapterReply
+) -> dict[str, object] | None:
+    """The picture that goes with a reply: the model's suggestion if it is valid, else one chosen by
+    plain rules. It never shows a number the learner is still working out."""
+    if not ctx.visual_kinds:
+        return None
+    picture = _from_suggestion(draft.visual, ctx.visual_kinds)
+    if picture is None:
+        fallback = ctx.item.focus_n if ctx.item and ctx.item.focus_n else ctx.current_n
+        picture = visuals.rule_based(message, reply, numbers, ctx.visual_kinds, fallback)
+    if picture is None:
+        return None
+    protected = set()
+    if ctx.item and not ctx.answer_allowed:
+        protected = ctx.item.protected_values() | set(ctx.hidden_values)
+    safe = visuals.keep_the_answer_private(picture, protected)
+    return safe.as_dict() if safe else None
+
+
+def _from_suggestion(
+    suggestion: dict[str, object] | None, allowed: frozenset[str]
+) -> visuals.Visual | None:
+    if not suggestion or suggestion.get("kind") not in allowed:
+        return None
+    kind = str(suggestion["kind"])
+    wanted = visuals.RANGES.get(kind, {})
+    params: dict[str, int] = {}
+    for key in wanted:
+        value = suggestion.get(key)
+        if not isinstance(value, int | float) or isinstance(value, bool):
+            return None
+        params[key] = int(value)
+    return visuals.build(kind, params)
 
 
 @dataclass(frozen=True)

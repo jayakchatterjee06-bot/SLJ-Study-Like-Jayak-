@@ -205,6 +205,8 @@ mountTutor(document.getElementById("tutor-root"), {
     ...(activeItem ? activeItem.tutorState() : { item_id: null, hints_used: 0, item_state: "open" }),
   }),
   onBack: () => activeItem?.focus(),
+  // While predicting, the picture is covered so it cannot give the answer away: leave it alone.
+  onVisual: (spec) => (veil.hidden ? Boolean(interactive?.showForTutor?.(spec)) : false),
 });
 wireTutorToggle();
 loadMastery().catch(() => {});

@@ -42,6 +42,7 @@ class TutorContext:
     notes: tuple[Note, ...] = ()  # authored notes matched to the question: the source of truth
     lesson_id: str = ""  # the lesson on screen, if any
     hidden_values: tuple[str, ...] = ()  # remembered values the tutor must not state
+    visual_kinds: frozenset[str] = frozenset()  # pictures this chapter and level can show
     chapter: str = ""  # the wider chapter; closely related questions from it are in scope
     learner_state: str = (
         ""  # mastery of this lesson: new, exploring, developing, proficient, retained
@@ -61,6 +62,9 @@ class Intent:
 class AdapterReply:
     text: str
     in_scope: bool = True  # the model's own scope judgement; checked again by code
+    # The picture the model suggests: {"kind": ..., "n": ..., "base": ..., "m": ..., "k": ...}.
+    # Only a suggestion: code checks the kind and the numbers before anything is shown.
+    visual: dict[str, object] | None = None
 
 
 @dataclass(frozen=True)

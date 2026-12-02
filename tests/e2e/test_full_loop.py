@@ -1214,3 +1214,87 @@ def test_grade_7_cubes_only_builds_cubes(page: Page, base_url: str) -> None:
     expect(page.get_by_role("button", name="Group in threes")).to_have_count(0)
     page.get_by_role("button", name="Make the cube one bigger").click()
     expect(page.get_by_role("button", name="Next step")).to_be_enabled()
+
+
+# ---- a picture beside the tutor's explanation ---------------------------------------------------
+def ask_tutor(page: Page, text: str) -> None:
+    page.get_by_label("Ask your tutor").fill(text)
+    page.get_by_role("button", name="Send").click()
+
+
+def test_a_doubt_in_a_lesson_gets_a_picture_with_steps_beside_the_reply(
+    page: Page, base_url: str
+) -> None:
+    page.goto(f"{base_url}/lesson/squares")
+    ask_tutor(page, "why is 7² not 14")
+    card = page.locator(".tutor-visual")
+    expect(card).to_be_visible()
+    expect(card.locator(".tv-title")).to_have_text("7² and 7 × 2 are different")
+    expect(card.locator(".tv-step")).to_contain_text("7² is 7 rows with 7 tiles in each row")
+    expect(card.get_by_role("button", name="Previous step")).to_be_disabled()
+    card.get_by_role("button", name="Next step").click()
+    expect(card.locator(".tv-step")).to_contain_text("7 × 2 is only 2 rows of 7 tiles")
+    expect(card.locator(".tv-svg rect")).to_have_count(7 * 7 + 2 * 7)
+    card.get_by_role("button", name="Next step").click()
+    expect(card.get_by_role("button", name="Next step")).to_be_disabled()
+    expect(card.locator(".tv-step")).to_contain_text("49 tiles")
+    card.get_by_role("button", name="Close picture").click()
+    expect(page.locator(".tutor-visual")).to_have_count(0)
+
+
+def test_a_picture_for_an_open_practice_question_does_not_give_the_answer(
+    page: Page, base_url: str
+) -> None:
+    page.goto(f"{base_url}/practice?set=squares")
+    prompt = page.locator(".item-prompt").inner_text().strip()
+    answer = answer_for(prompt)
+    number = re.search(r"(\d+)²", prompt)
+    assert number and not answer.startswith("choice:"), prompt  # a plain "What is n²?" question
+    n = int(number.group(1))
+    ask_tutor(page, f"why is {n}² not {2 * n}")
+    card = page.locator(".tutor-visual")
+    expect(card).to_be_visible()
+    assert answer not in card.inner_text()  # the picture uses a different example while it is open
+    expect(card).to_contain_text("does not give away your answer")
+
+
+def test_different_doubts_get_different_pictures(page: Page, base_url: str) -> None:
+    page.goto(f"{base_url}/lesson/squares")
+    ask_tutor(page, "how many new tiles when a 6 by 6 square grows to 7 by 7")
+    expect(page.locator(".tutor-visual .tv-title")).to_have_text("How a 6 × 6 square grows")
+    ask_tutor(page, "what is the square root of 49")
+    expect(page.locator(".tutor-visual .tv-title")).to_have_text("√49 = 7")
+    expect(page.locator(".tutor-visual")).to_have_count(1)  # one picture at a time: the latest
+    ask_tutor(page, "tell me a joke")
+    expect(page.locator(".tutor-visual .tv-title")).to_have_text("√49 = 7")  # a refusal changes nothing
+
+
+def test_grade_7_exponent_doubt_shows_the_factors(page: Page, base_url: str) -> None:
+    choose_level(page, base_url, "7")
+    page.goto(f"{base_url}/lesson/exponents")
+    ask_tutor(page, "why is 2³ × 2² = 2⁵")
+    card = page.locator(".tutor-visual")
+    expect(card.locator(".tv-title")).to_have_text("2³ × 2²")
+    expect(card.locator(".factor-dot")).to_have_count(3)
+    card.get_by_role("button", name="Next step").click()
+    expect(card.locator(".factor-dot")).to_have_count(5)
+    card.get_by_role("button", name="Next step").click()
+    expect(card.locator(".tv-step")).to_contain_text("3 + 2 = 5 factors")
+
+
+def test_the_lessons_own_picture_follows_the_tutor_after_the_prediction(
+    page: Page, base_url: str
+) -> None:
+    page.goto(f"{base_url}/lesson/squares")
+    page.get_by_role("button", name="Make the side one longer").click()
+    page.get_by_role("button", name="Next step").click()
+    # Predicting: the model is covered, so the tutor leaves it alone.
+    ask_tutor(page, "why is 9² not 18")
+    expect(page.locator(".tutor-visual")).to_be_visible()
+    expect(page.get_by_text("The picture on the left now shows")).to_have_count(0)
+    page.locator('input[value="c"]').check()
+    page.get_by_role("button", name="Check my answer").click()
+    expect(page.get_by_text("Why it works")).to_be_visible()
+    ask_tutor(page, "why is 9² not 18")
+    expect(page.get_by_text("The picture on the left now shows the same example.")).to_be_visible()
+    expect(page.locator(".readout")).to_contain_text("9 × 9 = 81")

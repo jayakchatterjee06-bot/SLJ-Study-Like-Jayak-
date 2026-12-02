@@ -26,5 +26,12 @@ export function createSquareGrid(root, config, hooks) {
     },
     afterPredict() { model.setN(12); model.setShowChange(true); },
     tutor: () => ({ current_n: model.getN() }),
+    // The tutor explained something about squares: set this lesson's own picture to match it.
+    showForTutor(spec) {
+      const n = spec.params.n;
+      if (spec.kind === "square_vs_double") { model.setN(n); model.setContrast(true); return true; }
+      if (spec.kind === "square_growth") { model.setN(n); model.setShowChange(true); return true; }
+      return false;
+    },
   };
 }

@@ -304,6 +304,23 @@ def _remembered_values(concept: Concept, item: AssessmentItem | None) -> tuple[s
     return ()
 
 
+def _visual_kinds(concept: Concept) -> frozenset[str]:
+    """The pictures the tutor may show, from what this chapter and level teaches."""
+    shown = {lesson.interactive for lesson in concept.lessons}
+    kinds: set[str] = set()
+    if shown & {"square_grid", "root_tiles"}:
+        kinds |= {"square_vs_double", "square_growth", "odd_layers", "root_tiles", "number_line"}
+    if "cube_lab" in shown:
+        kinds.add("cube_layers")
+    if shown & {"factor_tree", "pairing_board"}:
+        kinds.add("factor_tree")
+    if shown & {"exponent_lab", "powers_lab"}:
+        kinds |= {"powers_multiply", "powers_divide", "powers_nested"}
+    if "exponent_lab" in shown:
+        kinds.add("power_ladder")
+    return frozenset(kinds)
+
+
 def _tutor_context(request: TutorRequest) -> TutorContext:
     concept = current_pack().concept
     item = concept.item(request.item_id) if request.item_id else None
@@ -312,6 +329,7 @@ def _tutor_context(request: TutorRequest) -> TutorContext:
         topic=lesson.title if lesson else concept.title,
         lesson_id=lesson.id if lesson else "",
         hidden_values=_remembered_values(concept, item),
+        visual_kinds=_visual_kinds(concept),
         chapter=concept.title,
         objective=lesson.objectives[0] if lesson else concept.objectives[0],
         mental_model=concept.mental_model,
@@ -347,6 +365,7 @@ def tutor(
         "scope": outcome.scope,
         "refusal_kind": outcome.refusal_kind,
         "degraded": outcome.degraded,
+        "visual": outcome.visual,
     }
 
 
