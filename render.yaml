@@ -1,0 +1,22 @@
+# Render Blueprint for SLJ (MVP1 demo). Free web service; see README "Deploy to Render".
+# Installs only the runtime packages from requirements.txt, pinned to the versions in
+# requirements.lock.txt (the lock also holds dev tools such as pytest and Playwright).
+services:
+  - type: web
+    name: slj
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt -c requirements.lock.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: APP_ENV
+        value: production
+      # "mock" needs no key. Set to "gemini" in the dashboard once GEMINI_API_KEY is added.
+      - key: TUTOR_PROVIDER
+        value: mock
+      # Secret: entered in the Render dashboard, never stored in this file or in git.
+      - key: GEMINI_API_KEY
+        sync: false

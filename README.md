@@ -27,6 +27,17 @@ uvicorn app.main:app --reload --port 8001
 
 Open http://127.0.0.1:8001. Pages: `/` home, `/lesson`, `/practice`, `/progress`, `/components` (component reference), `/health`.
 
+## Deploy to Render
+
+`render.yaml` describes a free Render web service (a demo for invited adults only: no real student data, see `CLAUDE.md`).
+
+1. Push this repository to GitHub.
+2. In Render: New → Blueprint, connect the GitHub repository and apply `render.yaml`.
+3. When asked for `GEMINI_API_KEY`, paste the key (or leave it empty to run the tutor in mock demo mode). It is stored only in Render, never in git.
+4. To use Gemini, set `TUTOR_PROVIDER` to `gemini` in the service's Environment tab.
+
+Every push to the connected branch redeploys. The free plan sleeps after about 15 minutes without visitors, so the first visit after that takes up to a minute. Progress is saved in each browser per address, so it is not shared with a local or forwarded copy.
+
 ## Checks
 
 ```bash
