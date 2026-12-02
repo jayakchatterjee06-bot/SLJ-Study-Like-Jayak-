@@ -79,6 +79,11 @@ P0 = MVP1, the prototype. P1a = adaptive learning and thinking-path coaching. P1
 
 - Decided 2 Dec 2026 (Anish): a flawed question is one that still yields an answer but has a conceptual error in it (for example a square with side −7 cm has "area" 49, but a side cannot be negative). The learner answers first; the reveal then says "nice try, but this was actually a flawed question". Before every flawed question the learner is asked for their thought (the thinking-path prompt, with a choice that notices something odd, or typed words), so they can say whether they have found the error. Choosing it or naming the catch counts as spotting it. Because the thought prompt is always shown on flawed questions and only sometimes on valid ones, it is a mild signal; hard valid questions keep showing it too.
 
+## Tutor extras (decided 2 Dec 2026, Anish)
+- **A picture with every doubt.** When the tutor explains a doubt, a step-by-step picture or small simulation opens beside the reply and shows exactly what is being explained (squares against doubling, how a square grows, roots, cubes, factor trees, powers). It comes from a library of checked pictures with the numbers filled in; the tutor never draws freehand. For a question the learner has not solved yet, it uses a different example so the answer is not given away. In lessons, the lesson's own square picture is also set to the learner's number.
+- **Worked examples.** "Show me a worked example" gives a fully worked, step-by-step example of a similar question, with pictures, from authored content (never the learner's open question).
+- **Harder question on request.** "Give me a harder question" adds the next harder, unseen question under the tutor's reply, without replacing the current one. Only when asked.
+
 ## Memory-linked questions (F09)
 - After a question, the app says "Remember this answer, you'll need it later"; the value returns a few questions later as a value to substitute or as a hint.
 - Earlier answers are hidden during the session, so the learner must recall rather than scroll back.

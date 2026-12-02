@@ -44,7 +44,7 @@ class Visual:
 
 KINDS = (
     "square_vs_double", "square_growth", "odd_layers", "root_tiles", "number_line",
-    "cube_layers", "factor_tree", "powers_multiply", "powers_divide", "powers_nested",
+    "cube_layers", "factor_tree", "prime_pairs", "powers_multiply", "powers_divide", "powers_nested",
     "power_ladder",
 )  # fmt: skip
 # Example numbers to fall back on, in the order to try them, when the first choice would give
@@ -57,6 +57,7 @@ ALTERNATIVES: dict[str, list[dict[str, int]]] = {
     "number_line": [{"n": n} for n in (50, 30, 20, 70, 90)],
     "cube_layers": [{"n": n} for n in (3, 4, 2, 5)],
     "factor_tree": [{"n": n} for n in (36, 60, 48, 90, 84)],
+    "prime_pairs": [{"n": n} for n in (36, 100, 144, 196, 225)],
     "powers_multiply": [{"base": b, "m": m, "k": k} for b, m, k in ((2, 3, 2), (3, 2, 3), (5, 2, 2), (2, 4, 1), (10, 2, 3))],
     "powers_divide": [{"base": b, "m": m, "k": k} for b, m, k in ((2, 5, 2), (3, 4, 2), (5, 4, 1), (2, 4, 3), (10, 5, 2))],
     "powers_nested": [{"base": b, "m": m, "k": k} for b, m, k in ((2, 3, 2), (3, 2, 2), (5, 2, 3), (2, 2, 3))],
@@ -65,10 +66,20 @@ ALTERNATIVES: dict[str, list[dict[str, int]]] = {
 RANGES: dict[str, dict[str, tuple[int, int]]] = {
     "square_vs_double": {"n": (3, 15)}, "square_growth": {"n": (1, 14)}, "odd_layers": {"n": (2, 10)},
     "root_tiles": {"n": (2, 15)}, "number_line": {"n": (2, 400)}, "cube_layers": {"n": (2, 6)},
-    "factor_tree": {"n": (4, 1000)}, "powers_multiply": {"base": (2, 10), "m": (1, 5), "k": (1, 5)},
+    "factor_tree": {"n": (4, 1000)}, "prime_pairs": {"n": (4, 2000)}, "powers_multiply": {"base": (2, 10), "m": (1, 5), "k": (1, 5)},
     "powers_divide": {"base": (2, 10), "m": (1, 6), "k": (0, 6)},
     "powers_nested": {"base": (2, 10), "m": (1, 5), "k": (1, 4)}, "power_ladder": {"base": (2, 10)},
 }  # fmt: skip
+
+
+def prime_factors(n: int) -> list[int]:
+    out, p = [], 2
+    while n > 1 and p * p <= n:
+        while n % p == 0:
+            out.append(p)
+            n //= p
+        p += 1
+    return out + ([n] if n > 1 else [])
 
 
 def build(kind: str, params: dict[str, int]) -> Visual | None:
@@ -121,6 +132,22 @@ def build(kind: str, params: dict[str, int]) -> Visual | None:
     if kind == "factor_tree":
         return Visual(kind, params, f"A factor tree for {n}", [
             f"Split {n} into two smaller numbers that multiply to {n}. Keep splitting until every branch ends in a prime.",
+        ])  # fmt: skip
+    if kind == "prime_pairs":
+        primes = prime_factors(n)
+        pairs = [p for p in sorted(set(primes)) for _ in range(primes.count(p) // 2)]
+        alone = [p for p in sorted(set(primes)) if primes.count(p) % 2]
+        product = " × ".join(str(p) for p in primes)
+        last = (
+            f"Every prime has a partner, so {n} is a square number. One from each pair: {' × '.join(map(str, pairs))} = {isqrt(n)}."
+            if not alone else
+            f"{', '.join(map(str, alone))} {'has' if len(alone) == 1 else 'have'} no partner, so {n} is not a square number."
+        )  # fmt: skip
+        pair_text = ", ".join(f"({p}, {p})" for p in pairs) or "no pairs"
+        return Visual(kind, params, f"Pairing the prime factors of {n}", [
+            f"{n} = {product}.",
+            f"Put equal prime factors in pairs: {pair_text}.",
+            last,
         ])  # fmt: skip
     if kind == "powers_multiply":
         return Visual(kind, params, f"{base}{sup(m)} × {base}{sup(k)}", [

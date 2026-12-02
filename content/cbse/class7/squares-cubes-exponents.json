@@ -3970,6 +3970,324 @@
         "label": "3⁴",
         "reminder": "Earlier you found that 3⁴ = 81."
       }
+    ],
+    "worked_examples": [
+      {
+        "id": "we7-sq-1",
+        "group": "squares",
+        "title": "Squaring a number: 9²",
+        "question": "What is 9²?",
+        "steps": [
+          {
+            "text": "9² means 9 rows with 9 tiles in each row. So it is 9 × 9, not 9 × 2.",
+            "show": {
+              "kind": "square_vs_double",
+              "params": {
+                "n": 9
+              },
+              "at": 0
+            }
+          },
+          {
+            "text": "It is easy to do 9 × 10 first. That is 90."
+          },
+          {
+            "text": "But we only want 9 rows of 9, so take away one row of 9: 90 − 9 = 81."
+          },
+          {
+            "text": "So 9² = 81.",
+            "show": {
+              "kind": "square_vs_double",
+              "params": {
+                "n": 9
+              },
+              "at": 2
+            }
+          }
+        ],
+        "check": [
+          "9*10==90",
+          "90-9==81"
+        ]
+      },
+      {
+        "id": "we7-sq-2",
+        "group": "squares",
+        "title": "How a square grows: 5 × 5 to 6 × 6",
+        "question": "How many new tiles turn a 5 × 5 square into a 6 × 6 square?",
+        "steps": [
+          {
+            "text": "Start with the 5 × 5 square. It has 25 tiles.",
+            "show": {
+              "kind": "square_growth",
+              "params": {
+                "n": 5
+              },
+              "at": 0
+            }
+          },
+          {
+            "text": "Add a new row of 5 tiles.",
+            "show": {
+              "kind": "square_growth",
+              "params": {
+                "n": 5
+              },
+              "at": 1
+            }
+          },
+          {
+            "text": "Add a new column of 5 tiles.",
+            "show": {
+              "kind": "square_growth",
+              "params": {
+                "n": 5
+              },
+              "at": 2
+            }
+          },
+          {
+            "text": "The row and column leave one corner empty. Add 1 corner tile.",
+            "show": {
+              "kind": "square_growth",
+              "params": {
+                "n": 5
+              },
+              "at": 3
+            }
+          },
+          {
+            "text": "5 + 5 + 1 = 11 new tiles. Check: 6 × 6 = 36 and 36 − 25 = 11.",
+            "show": {
+              "kind": "square_growth",
+              "params": {
+                "n": 5
+              },
+              "at": 4
+            }
+          }
+        ],
+        "check": [
+          "5*5==25",
+          "5+5+1==11",
+          "6*6-5*5==11"
+        ]
+      },
+      {
+        "id": "we7-sr-1",
+        "group": "square-roots",
+        "title": "A square root with tiles: √64",
+        "question": "Find √64.",
+        "steps": [
+          {
+            "text": "√64 asks: which number multiplied by itself gives 64? Think of 64 tiles in a square.",
+            "show": {
+              "kind": "root_tiles",
+              "params": {
+                "n": 8
+              },
+              "at": 0
+            }
+          },
+          {
+            "text": "Try 7 × 7 = 49. That is too small. Try 9 × 9 = 81. That is too big."
+          },
+          {
+            "text": "Try 8 × 8 = 64. That is exactly 64.",
+            "show": {
+              "kind": "root_tiles",
+              "params": {
+                "n": 8
+              },
+              "at": 1
+            }
+          },
+          {
+            "text": "So one side has 8 tiles, and √64 = 8.",
+            "show": {
+              "kind": "root_tiles",
+              "params": {
+                "n": 8
+              },
+              "at": 2
+            }
+          }
+        ],
+        "check": [
+          "7*7==49",
+          "9*9==81",
+          "8*8==64"
+        ]
+      },
+      {
+        "id": "we7-sr-2",
+        "group": "square-roots",
+        "title": "Taking away odd numbers: √100",
+        "question": "Find √100 by taking away odd numbers.",
+        "steps": [
+          {
+            "text": "Take away 1, then 3, then 5, then 7, and so on from 100. Stop when you reach 0."
+          },
+          {
+            "text": "The first n odd numbers add up to n×n. So 1 + 3 + 5 + 7 + 9 + 11 + 13 + 15 + 17 + 19 = 100."
+          },
+          {
+            "text": "That is 10 odd numbers, so you take away 10 numbers before you reach 0."
+          },
+          {
+            "text": "So √100 = 10."
+          }
+        ],
+        "check": [
+          "1+3+5+7+9+11+13+15+17+19==100",
+          "10*10==100"
+        ]
+      },
+      {
+        "id": "we7-cb-1",
+        "group": "cubes",
+        "title": "A cube number: 4³",
+        "question": "What is 4³?",
+        "steps": [
+          {
+            "text": "4³ is a cube with 4 small cubes along each edge.",
+            "show": {
+              "kind": "cube_layers",
+              "params": {
+                "n": 4
+              },
+              "at": 0
+            }
+          },
+          {
+            "text": "One flat layer has 4 × 4 = 16 small cubes.",
+            "show": {
+              "kind": "cube_layers",
+              "params": {
+                "n": 4
+              },
+              "at": 1
+            }
+          },
+          {
+            "text": "There are 4 layers, so 16 × 4 = 64. So 4³ = 64.",
+            "show": {
+              "kind": "cube_layers",
+              "params": {
+                "n": 4
+              },
+              "at": 2
+            }
+          }
+        ],
+        "check": [
+          "4*4==16",
+          "16*4==64"
+        ]
+      },
+      {
+        "id": "we7-cb-2",
+        "group": "cubes",
+        "title": "A cube root by trying numbers: ∛216",
+        "question": "Find the cube root of 216.",
+        "steps": [
+          {
+            "text": "∛216 asks: which number multiplied by itself three times gives 216?"
+          },
+          {
+            "text": "Try 5: 5 × 5 × 5 = 125. That is too small. Try 7: 7 × 7 × 7 = 343. That is too big."
+          },
+          {
+            "text": "Try 6: 6 × 6 × 6 = 216. That is exactly 216."
+          },
+          {
+            "text": "So ∛216 = 6."
+          }
+        ],
+        "check": [
+          "5*5*5==125",
+          "7*7*7==343",
+          "6*6*6==216"
+        ]
+      },
+      {
+        "id": "we7-ex-1",
+        "group": "exponents",
+        "title": "Multiplying powers: 2⁴ × 2³",
+        "question": "Write 2⁴ × 2³ as one power.",
+        "steps": [
+          {
+            "text": "2⁴ means 4 factors of 2. 2³ means 3 factors of 2.",
+            "show": {
+              "kind": "powers_multiply",
+              "params": {
+                "base": 2,
+                "m": 4,
+                "k": 3
+              },
+              "at": 0
+            }
+          },
+          {
+            "text": "Put them together: there are 4 + 3 = 7 factors of 2 in all.",
+            "show": {
+              "kind": "powers_multiply",
+              "params": {
+                "base": 2,
+                "m": 4,
+                "k": 3
+              },
+              "at": 2
+            }
+          },
+          {
+            "text": "So 2⁴ × 2³ = 2⁷ = 128. We kept the base 2 and added the exponents."
+          }
+        ],
+        "check": [
+          "4+3==7",
+          "2*2*2*2*2*2*2==128"
+        ]
+      },
+      {
+        "id": "we7-ex-2",
+        "group": "exponents",
+        "title": "A power of a power: (3²)²",
+        "question": "Write (3²)² as one power and find its value.",
+        "steps": [
+          {
+            "text": "(3²)² means 2 groups of 3². Each group has 2 factors of 3.",
+            "show": {
+              "kind": "powers_nested",
+              "params": {
+                "base": 3,
+                "m": 2,
+                "k": 2
+              },
+              "at": 0
+            }
+          },
+          {
+            "text": "2 groups of 2 factors is 2 × 2 = 4 factors of 3.",
+            "show": {
+              "kind": "powers_nested",
+              "params": {
+                "base": 3,
+                "m": 2,
+                "k": 2
+              },
+              "at": 2
+            }
+          },
+          {
+            "text": "So (3²)² = 3⁴ = 81. We kept the base 3 and multiplied the exponents."
+          }
+        ],
+        "check": [
+          "2*2==4",
+          "3*3*3*3==81"
+        ]
+      }
     ]
   }
 }

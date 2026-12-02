@@ -201,11 +201,18 @@ mountTutor(document.getElementById("tutor-root"), {
     stage: body?.state.stage ?? null,
     recent_attempts: repo.recentAttempts(5),
     learner: learnerSummary(lessonId),
+    seen_item_ids: repo.seenItemIds(),
     ...(interactive ? interactive.tutor() : { current_n: null }),
     ...(activeItem ? activeItem.tutorState() : { item_id: null, hints_used: 0, item_state: "open" }),
   }),
   onBack: () => activeItem?.focus(),
   // While predicting, the picture is covered so it cannot give the answer away: leave it alone.
+  onChallenge: (item, holder) => mountItem(holder, item, {
+    source: "practice",
+    getSessionId: () => "lesson-challenge",
+    onAttempt: (attempt) => repo.addAttempt(attempt),
+    onResolved: () => refreshLearner(),
+  }),
   onVisual: (spec) => (veil.hidden ? Boolean(interactive?.showForTutor?.(spec)) : false),
 });
 wireTutorToggle();

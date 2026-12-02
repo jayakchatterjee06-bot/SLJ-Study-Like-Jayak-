@@ -19,7 +19,9 @@ from app.features.practice import service as practice
 from app.features.practice.attempt import Attempt
 from app.features.reports.curve import build_curve, build_report, catches_summary
 from app.features.reports.insights import build_insights
+from app.features.tutor import actions
 from app.features.tutor.port import AttemptSummary, Turn, TutorContext, TutorPort
+from app.features.tutor.scope import Verdict, classify
 from app.features.tutor.service import (
     answer_question,
     build_adapter,
@@ -269,6 +271,8 @@ class TutorRequest(BaseModel):
     recent_attempts: Annotated[list[AttemptIn], Field(max_length=5)] = []
     history: Annotated[list[TurnIn], Field(max_length=4)] = []
     learner: LearnerIn | None = None
+    seen_item_ids: Annotated[list[str], Field(max_length=300)] = []  # questions already met
+    seen_example_ids: Annotated[list[str], Field(max_length=60)] = []  # examples already shown
 
 
 @lru_cache
@@ -356,6 +360,9 @@ def tutor(
     concept = current_pack().concept
     item = concept.item(request.item_id) if request.item_id else None
     lesson_id = request.lesson_id or (item.group if item else None)
+    served = _serve_action(request, concept, item, lesson_id, adapter)
+    if served is not None:
+        return served
     outcome = answer_question(
         request.message, _tutor_context(request), adapter, concept.notes, lesson_id
     )
@@ -366,6 +373,43 @@ def tutor(
         "refusal_kind": outcome.refusal_kind,
         "degraded": outcome.degraded,
         "visual": outcome.visual,
+        "challenge": None,
+        "example": None,
+    }
+
+
+def _serve_action(
+    request: TutorRequest,
+    concept: Concept,
+    item: AssessmentItem | None,
+    lesson_id: str | None,
+    adapter: TutorPort,
+) -> dict[str, Any] | None:
+    """ "Show me a worked example" and "give me a harder question": served from checked content,
+    for a message that is on topic."""
+    action = actions.detect(request.message)
+    if action is None or lesson_id is None or concept.lesson(lesson_id) is None:
+        return None
+    refused = {Verdict.OFF_TOPIC, Verdict.ROLE_CHANGE, Verdict.INAPPROPRIATE, Verdict.SELF_HARM,
+               Verdict.TOO_LONG, Verdict.EMPTY}  # fmt: skip
+    if classify(request.message) in refused:
+        return None
+    base: dict[str, Any] = {
+        "mode": adapter.mode, "scope": "in_scope", "refusal_kind": None, "degraded": False,
+        "visual": None, "challenge": None, "example": None,
+    }  # fmt: skip
+    if action == "harder":
+        return {
+            **base,
+            **actions.harder_question(concept, lesson_id, item, set(request.seen_item_ids)),
+        }
+    open_question = item is not None and request.item_state == "open"
+    protected = (item.protected_values() if open_question and item else set()) | set(
+        _remembered_values(concept, item)
+    )
+    return {
+        **base,
+        **actions.worked_example(concept, lesson_id, protected, set(request.seen_example_ids)),
     }
 
 

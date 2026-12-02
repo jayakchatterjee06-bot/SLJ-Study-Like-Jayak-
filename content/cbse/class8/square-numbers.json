@@ -13441,6 +13441,698 @@
         "label": "m",
         "reminder": "Earlier you found that m = 6."
       }
+    ],
+    "worked_examples": [
+      {
+        "id": "we-sq-1",
+        "group": "squares",
+        "title": "Squaring a number: 15²",
+        "question": "What is 15²?",
+        "steps": [
+          {
+            "text": "15² means 15 rows with 15 tiles in each row. So it is 15 × 15, not 15 × 2.",
+            "show": {
+              "kind": "square_vs_double",
+              "params": {
+                "n": 15
+              },
+              "at": 0
+            }
+          },
+          {
+            "text": "Split 15 × 15 into 15 × 10 and 15 × 5. First 15 × 10 = 150. Then 15 × 5 = 75."
+          },
+          {
+            "text": "Add the two parts: 150 + 75 = 225."
+          },
+          {
+            "text": "So 15² = 225. The easy mistake is 15 × 2 = 30, which is only two rows.",
+            "show": {
+              "kind": "square_vs_double",
+              "params": {
+                "n": 15
+              },
+              "at": 2
+            }
+          }
+        ],
+        "check": [
+          "15*10==150",
+          "15*5==75",
+          "150+75==225",
+          "15*2==30"
+        ]
+      },
+      {
+        "id": "we-sq-2",
+        "group": "squares",
+        "title": "How a square grows: 8 × 8 to 9 × 9",
+        "question": "How many new tiles turn an 8 × 8 square into a 9 × 9 square?",
+        "steps": [
+          {
+            "text": "Start with the 8 × 8 square. It has 8 × 8 = 64 tiles.",
+            "show": {
+              "kind": "square_growth",
+              "params": {
+                "n": 8
+              },
+              "at": 0
+            }
+          },
+          {
+            "text": "Add a new row of 8 tiles along one side.",
+            "show": {
+              "kind": "square_growth",
+              "params": {
+                "n": 8
+              },
+              "at": 1
+            }
+          },
+          {
+            "text": "Add a new column of 8 tiles along the next side.",
+            "show": {
+              "kind": "square_growth",
+              "params": {
+                "n": 8
+              },
+              "at": 2
+            }
+          },
+          {
+            "text": "The row and the column leave one corner empty. Add 1 corner tile.",
+            "show": {
+              "kind": "square_growth",
+              "params": {
+                "n": 8
+              },
+              "at": 3
+            }
+          },
+          {
+            "text": "8 + 8 + 1 = 17 new tiles. Check: 9 × 9 = 81 and 81 − 64 = 17.",
+            "show": {
+              "kind": "square_growth",
+              "params": {
+                "n": 8
+              },
+              "at": 4
+            }
+          }
+        ],
+        "check": [
+          "8*8==64",
+          "8+8+1==17",
+          "9*9-8*8==17"
+        ]
+      },
+      {
+        "id": "we-sr-1",
+        "group": "square-roots",
+        "title": "A square root with tiles: √144",
+        "question": "Find √144.",
+        "steps": [
+          {
+            "text": "√144 asks: which number multiplied by itself gives 144? Think of 144 tiles in a square.",
+            "show": {
+              "kind": "root_tiles",
+              "params": {
+                "n": 12
+              },
+              "at": 0
+            }
+          },
+          {
+            "text": "Try 10 × 10 = 100. That is too small. Try 11 × 11 = 121. Still too small."
+          },
+          {
+            "text": "Try 12 × 12 = 144. That is exactly 144.",
+            "show": {
+              "kind": "root_tiles",
+              "params": {
+                "n": 12
+              },
+              "at": 1
+            }
+          },
+          {
+            "text": "So one side has 12 tiles, and √144 = 12. Always check by squaring: 12 × 12 = 144.",
+            "show": {
+              "kind": "root_tiles",
+              "params": {
+                "n": 12
+              },
+              "at": 2
+            }
+          }
+        ],
+        "check": [
+          "10*10==100",
+          "11*11==121",
+          "12*12==144"
+        ]
+      },
+      {
+        "id": "we-sr-2",
+        "group": "square-roots",
+        "title": "A root with the last digit: √2025",
+        "question": "Find √2025 using the last digit and estimation.",
+        "steps": [
+          {
+            "text": "2025 ends in 5. A number whose square ends in 5 must end in 5. So the root ends in 5."
+          },
+          {
+            "text": "Estimate the size: 40² = 1600 and 50² = 2500. 2025 is between them, so the root is between 40 and 50."
+          },
+          {
+            "text": "The only number between 40 and 50 that ends in 5 is 45."
+          },
+          {
+            "text": "Check: 45 × 45 = 2025. So √2025 = 45."
+          }
+        ],
+        "check": [
+          "40*40==1600",
+          "50*50==2500",
+          "45*45==2025"
+        ]
+      },
+      {
+        "id": "we-pf-1",
+        "group": "prime-factors",
+        "title": "A factor tree: 84",
+        "question": "Write 84 as a product of prime factors.",
+        "steps": [
+          {
+            "text": "Split 84 into two numbers that multiply to 84: 84 = 2 × 42.",
+            "show": {
+              "kind": "factor_tree",
+              "params": {
+                "n": 84
+              },
+              "at": 0
+            }
+          },
+          {
+            "text": "42 is not prime. Split it: 42 = 2 × 21."
+          },
+          {
+            "text": "21 is not prime either. Split it: 21 = 3 × 7."
+          },
+          {
+            "text": "The ends of the branches are 2, 2, 3 and 7, and all of them are prime. So 84 = 2 × 2 × 3 × 7."
+          }
+        ],
+        "check": [
+          "2*42==84",
+          "2*21==42",
+          "3*7==21",
+          "2*2*3*7==84"
+        ]
+      },
+      {
+        "id": "we-pf-2",
+        "group": "prime-factors",
+        "title": "Is 91 a prime number?",
+        "question": "Is 91 a prime number?",
+        "steps": [
+          {
+            "text": "A prime number has no factor except 1 and itself. Test the small primes first: 2, 3 and 5."
+          },
+          {
+            "text": "91 is odd, so 2 does not divide it. 9 + 1 = 10 is not a multiple of 3, so 3 does not divide it. It does not end in 0 or 5, so 5 does not divide it."
+          },
+          {
+            "text": "Try 7: 7 × 13 = 91. So 91 has factors 7 and 13."
+          },
+          {
+            "text": "So 91 is not prime. 91 = 7 × 13."
+          }
+        ],
+        "check": [
+          "7*13==91",
+          "9+1==10"
+        ]
+      },
+      {
+        "id": "we-rp-1",
+        "group": "pairing-roots",
+        "title": "Root by pairing: √324",
+        "question": "Find √324 by pairing prime factors.",
+        "steps": [
+          {
+            "text": "Break 324 into prime factors: 324 = 2 × 2 × 3 × 3 × 3 × 3.",
+            "show": {
+              "kind": "prime_pairs",
+              "params": {
+                "n": 324
+              },
+              "at": 0
+            }
+          },
+          {
+            "text": "Put equal prime factors in pairs: (2, 2), (3, 3) and (3, 3). Every prime has a partner.",
+            "show": {
+              "kind": "prime_pairs",
+              "params": {
+                "n": 324
+              },
+              "at": 1
+            }
+          },
+          {
+            "text": "Take one number from each pair and multiply: 2 × 3 × 3 = 18.",
+            "show": {
+              "kind": "prime_pairs",
+              "params": {
+                "n": 324
+              },
+              "at": 2
+            }
+          },
+          {
+            "text": "Check: 18 × 18 = 324. So √324 = 18."
+          }
+        ],
+        "check": [
+          "2*2*3*3*3*3==324",
+          "2*3*3==18",
+          "18*18==324"
+        ]
+      },
+      {
+        "id": "we-rp-2",
+        "group": "pairing-roots",
+        "title": "Is 180 a square number?",
+        "question": "Is 180 a perfect square?",
+        "steps": [
+          {
+            "text": "Break 180 into prime factors: 180 = 2 × 2 × 3 × 3 × 5.",
+            "show": {
+              "kind": "prime_pairs",
+              "params": {
+                "n": 180
+              },
+              "at": 0
+            }
+          },
+          {
+            "text": "Put equal prime factors in pairs: (2, 2) and (3, 3). The 5 is left alone.",
+            "show": {
+              "kind": "prime_pairs",
+              "params": {
+                "n": 180
+              },
+              "at": 1
+            }
+          },
+          {
+            "text": "A square number needs every prime in a pair. The 5 has no partner, so 180 is not a square number.",
+            "show": {
+              "kind": "prime_pairs",
+              "params": {
+                "n": 180
+              },
+              "at": 2
+            }
+          }
+        ],
+        "check": [
+          "2*2*3*3*5==180"
+        ]
+      },
+      {
+        "id": "we-ps-1",
+        "group": "perfect-square-fix",
+        "title": "Multiply to make a square: 108",
+        "question": "By which smallest number must 108 be multiplied to get a perfect square?",
+        "steps": [
+          {
+            "text": "Break 108 into prime factors: 108 = 2 × 2 × 3 × 3 × 3."
+          },
+          {
+            "text": "Pair them: (2, 2) and (3, 3). One 3 is left alone."
+          },
+          {
+            "text": "Give the lonely 3 a partner by multiplying by 3: 108 × 3 = 324."
+          },
+          {
+            "text": "324 = 18 × 18 is a perfect square. So the smallest number is 3."
+          }
+        ],
+        "check": [
+          "2*2*3*3*3==108",
+          "108*3==324",
+          "18*18==324"
+        ]
+      },
+      {
+        "id": "we-ps-2",
+        "group": "perfect-square-fix",
+        "title": "Divide to make a square: 98",
+        "question": "By which smallest number must 98 be divided to get a perfect square?",
+        "steps": [
+          {
+            "text": "Break 98 into prime factors: 98 = 2 × 7 × 7."
+          },
+          {
+            "text": "Pair them: (7, 7). The 2 is left alone."
+          },
+          {
+            "text": "Dividing by 2 removes the lonely prime: 98 ÷ 2 = 49."
+          },
+          {
+            "text": "49 = 7 × 7 is a perfect square. So the smallest number is 2."
+          }
+        ],
+        "check": [
+          "2*7*7==98",
+          "98/2==49"
+        ]
+      },
+      {
+        "id": "we-er-1",
+        "group": "estimating-roots",
+        "title": "Where does √70 sit?",
+        "question": "Between which two whole numbers does √70 lie?",
+        "steps": [
+          {
+            "text": "Find the squares just below and above 70: 8² = 64 and 9² = 81.",
+            "show": {
+              "kind": "number_line",
+              "params": {
+                "n": 70
+              },
+              "at": 0
+            }
+          },
+          {
+            "text": "70 is between 64 and 81, so √70 is between 8 and 9."
+          },
+          {
+            "text": "70 is closer to 64 than to 81, so √70 is a little more than 8."
+          }
+        ],
+        "check": [
+          "8*8==64",
+          "9*9==81"
+        ]
+      },
+      {
+        "id": "we-er-2",
+        "group": "estimating-roots",
+        "title": "Add to make a square: 150",
+        "question": "What is the least number that must be added to 150 to make a perfect square?",
+        "steps": [
+          {
+            "text": "Find the squares around 150: 12² = 144 and 13² = 169. 150 is between them."
+          },
+          {
+            "text": "Adding makes the number bigger, so aim for the next square above 150, which is 169."
+          },
+          {
+            "text": "169 − 150 = 19."
+          },
+          {
+            "text": "So add 19. (Subtracting 150 − 144 = 6 would also give a square, but the question asks what to add.)"
+          }
+        ],
+        "check": [
+          "12*12==144",
+          "13*13==169",
+          "169-150==19",
+          "150-144==6"
+        ]
+      },
+      {
+        "id": "we-ld-1",
+        "group": "long-division",
+        "title": "Long division: √1369",
+        "question": "Find √1369 using long division.",
+        "steps": [
+          {
+            "text": "Pair the digits from the right: 13 | 69."
+          },
+          {
+            "text": "The largest square not above 13 is 9 = 3 × 3. Write 3 on top and take 9 from 13. The remainder is 4. Bring down 69 to make 469."
+          },
+          {
+            "text": "Double the 3 to get 6. Find a digit d so that (60 + d) × d is not above 469. d = 7 works: 67 × 7 = 469."
+          },
+          {
+            "text": "The remainder is 0, so √1369 = 37. Check: 37 × 37 = 1369."
+          }
+        ],
+        "check": [
+          "3*3==9",
+          "13-9==4",
+          "67*7==469",
+          "37*37==1369"
+        ]
+      },
+      {
+        "id": "we-ld-2",
+        "group": "long-division",
+        "title": "Long division with a decimal: √5.29",
+        "question": "Find √5.29.",
+        "steps": [
+          {
+            "text": "Pair the digits outward from the decimal point: 5 . 29."
+          },
+          {
+            "text": "The largest square not above 5 is 4 = 2 × 2. Write 2 on top. The remainder is 1. Bring down 29 to make 129."
+          },
+          {
+            "text": "Double the 2 to get 4. Find a digit d so that (40 + d) × d is 129. d = 3 works: 43 × 3 = 129."
+          },
+          {
+            "text": "The decimal point goes above the point in the number. So √5.29 = 2.3. Check: 2.3 × 2.3 = 5.29."
+          }
+        ],
+        "check": [
+          "5-4==1",
+          "43*3==129",
+          "23*23==529"
+        ]
+      },
+      {
+        "id": "we-ss-1",
+        "group": "story-sums",
+        "title": "A fence round a square garden",
+        "question": "A square garden has an area of 625 m². How much fence goes once around it?",
+        "steps": [
+          {
+            "text": "First find one side. The area is side × side, so the side is √625 = 25 m, because 25 × 25 = 625."
+          },
+          {
+            "text": "A fence once around is the distance round all 4 sides."
+          },
+          {
+            "text": "4 × 25 = 100. So 100 m of fence is needed."
+          }
+        ],
+        "check": [
+          "25*25==625",
+          "4*25==100"
+        ]
+      },
+      {
+        "id": "we-ss-2",
+        "group": "story-sums",
+        "title": "The biggest square formation",
+        "question": "500 students stand in a square formation, with as many in each row as there are rows. How many are left over when the formation is as big as possible?",
+        "steps": [
+          {
+            "text": "Find the squares around 500: 22² = 484 and 23² = 529. 529 is more than 500, so 23 rows do not fit."
+          },
+          {
+            "text": "The biggest formation is 22 rows of 22. That uses 484 students."
+          },
+          {
+            "text": "500 − 484 = 16. So 16 students are left over."
+          }
+        ],
+        "check": [
+          "22*22==484",
+          "23*23==529",
+          "500-484==16"
+        ]
+      },
+      {
+        "id": "we-pp-1",
+        "group": "patterns-shortcuts",
+        "title": "The shortcut for numbers ending in 5: 65²",
+        "question": "Find 65² with the shortcut for numbers ending in 5.",
+        "steps": [
+          {
+            "text": "65 is '6' and '5', so a = 6."
+          },
+          {
+            "text": "Work out a × (a + 1) = 6 × 7 = 42."
+          },
+          {
+            "text": "Write 25 after it: 4225."
+          },
+          {
+            "text": "Check: 65 × 65 = 4225. So 65² = 4225."
+          }
+        ],
+        "check": [
+          "6*7==42",
+          "65*65==4225"
+        ]
+      },
+      {
+        "id": "we-pp-2",
+        "group": "patterns-shortcuts",
+        "title": "Splitting a number: 53²",
+        "question": "Find 53² by splitting 53 = 50 + 3.",
+        "steps": [
+          {
+            "text": "Cut the 53 by 53 square into a 50 by 50 square, a 3 by 3 square and two 50 by 3 rectangles."
+          },
+          {
+            "text": "50 × 50 = 2500."
+          },
+          {
+            "text": "Two rectangles of 50 × 3 = 150 each give 300."
+          },
+          {
+            "text": "3 × 3 = 9. Add all four parts: 2500 + 300 + 9 = 2809."
+          }
+        ],
+        "check": [
+          "50*50==2500",
+          "2*50*3==300",
+          "2500+300+9==2809",
+          "53*53==2809"
+        ]
+      },
+      {
+        "id": "we-cb-1",
+        "group": "cubes",
+        "title": "A cube number: 5³",
+        "question": "What is 5³?",
+        "steps": [
+          {
+            "text": "5³ is a cube with 5 small cubes along each edge.",
+            "show": {
+              "kind": "cube_layers",
+              "params": {
+                "n": 5
+              },
+              "at": 0
+            }
+          },
+          {
+            "text": "One flat layer has 5 × 5 = 25 small cubes.",
+            "show": {
+              "kind": "cube_layers",
+              "params": {
+                "n": 5
+              },
+              "at": 1
+            }
+          },
+          {
+            "text": "There are 5 layers, so 25 × 5 = 125. So 5³ = 125.",
+            "show": {
+              "kind": "cube_layers",
+              "params": {
+                "n": 5
+              },
+              "at": 2
+            }
+          }
+        ],
+        "check": [
+          "5*5==25",
+          "25*5==125"
+        ]
+      },
+      {
+        "id": "we-cb-2",
+        "group": "cubes",
+        "title": "A cube root by prime factors: ∛1728",
+        "question": "Find ∛1728 by prime factorisation.",
+        "steps": [
+          {
+            "text": "Break 1728 into prime factors: 1728 = 2 × 2 × 2 × 2 × 2 × 2 × 3 × 3 × 3."
+          },
+          {
+            "text": "Group equal primes in threes: (2, 2, 2), (2, 2, 2) and (3, 3, 3)."
+          },
+          {
+            "text": "Take one number from each group: 2 × 2 × 3 = 12."
+          },
+          {
+            "text": "Check: 12 × 12 × 12 = 1728. So ∛1728 = 12."
+          }
+        ],
+        "check": [
+          "2*2*2*2*2*2*3*3*3==1728",
+          "2*2*3==12",
+          "12*12*12==1728"
+        ]
+      },
+      {
+        "id": "we-ex-1",
+        "group": "exponents",
+        "title": "A negative power: 3⁻²",
+        "question": "Evaluate 3⁻².",
+        "steps": [
+          {
+            "text": "A negative power means one divided by the positive power.",
+            "show": {
+              "kind": "power_ladder",
+              "params": {
+                "base": 3
+              },
+              "at": 0
+            }
+          },
+          {
+            "text": "First work out the positive power: 3² = 9."
+          },
+          {
+            "text": "So 3⁻² = 1 ÷ 9 = 1/9. It is a small positive number, not a negative one."
+          }
+        ],
+        "check": [
+          "3*3==9"
+        ]
+      },
+      {
+        "id": "we-ex-2",
+        "group": "exponents",
+        "title": "The laws together: 2⁵ × 2³ ÷ 2⁴",
+        "question": "Simplify 2⁵ × 2³ ÷ 2⁴.",
+        "steps": [
+          {
+            "text": "The base is the same, 2. When you multiply, add the exponents: 5 + 3 = 8.",
+            "show": {
+              "kind": "powers_multiply",
+              "params": {
+                "base": 2,
+                "m": 5,
+                "k": 3
+              },
+              "at": 2
+            }
+          },
+          {
+            "text": "So 2⁵ × 2³ = 2⁸. Now divide by 2⁴: subtract the exponents, 8 − 4 = 4."
+          },
+          {
+            "text": "So the answer is 2⁴ = 16."
+          }
+        ],
+        "check": [
+          "5+3==8",
+          "8-4==4",
+          "2*2*2*2==16"
+        ]
+      }
     ]
   }
 }

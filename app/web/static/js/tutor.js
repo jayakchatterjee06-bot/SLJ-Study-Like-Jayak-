@@ -1,9 +1,9 @@
 // Tutor panel: a topic-scoped chat. Replies are checked on the server before they reach us.
 import { api, ApiError } from "./api.js";
-import { renderVisual } from "./tutor-visual.js";
+import { renderExample, renderVisual } from "./tutor-visual.js";
 import { banner, clear, h } from "./ui.js";
 
-export async function mountTutor(root, { topic, getContext, onBack, onVisual }) {
+export async function mountTutor(root, { topic, getContext, onBack, onVisual, onChallenge }) {
   let mode = "demo";
   try {
     const health = await api("/health");
@@ -23,6 +23,8 @@ export async function mountTutor(root, { topic, getContext, onBack, onVisual }) 
   });
   const send = h("button", { type: "submit", class: "btn btn--primary" }, "Send");
   const history = [];
+  const shownExamples = [];
+  const shownQuestions = []; // harder questions already given in this conversation
   // The header always says what the tutor can help with on this screen.
   const topicLine = h("p", { class: "tutor-panel__topic" }, "Tutor");
   Promise.resolve(typeof topic === "function" ? topic() : topic)
@@ -54,7 +56,8 @@ export async function mountTutor(root, { topic, getContext, onBack, onVisual }) 
     try {
       const context = getContext();
       const body = await api("/api/tutor", {
-        message: text, history: history.slice(-4), recent_attempts: [], ...context,
+        message: text, history: history.slice(-4), recent_attempts: [], seen_example_ids: shownExamples.slice(-60), ...context,
+        seen_item_ids: [...(context.seen_item_ids ?? []), ...shownQuestions].slice(-300),
       });
       waiting.remove();
       setMode(body.mode);
@@ -65,6 +68,19 @@ export async function mountTutor(root, { topic, getContext, onBack, onVisual }) 
           ? [h("button", { type: "button", class: "btn btn--quiet", onclick: onBack }, "Back to the question")]
           : [];
         say("tutor", body.reply, ...back);
+        if (body.example) {
+          shownExamples.push(body.example.id);
+          const card = renderExample(body.example, { onClose: () => card.remove() });
+          visualSlot.replaceChildren(card);
+          card.scrollIntoView({ block: "nearest" });
+        }
+        if (body.challenge && onChallenge) {
+          shownQuestions.push(body.challenge.id);
+          const holder = h("div", { class: "card stack challenge" }, h("p", { class: "eyebrow" }, "A harder question"));
+          log.append(holder);
+          onChallenge(body.challenge, holder);
+          holder.scrollIntoView({ block: "start" });
+        }
         if (body.visual) {
           const card = renderVisual(body.visual, { onClose: () => card.remove() });
           if (onVisual?.(body.visual)) card.append(h("p", { class: "small muted" }, "The picture on the left now shows the same example."));

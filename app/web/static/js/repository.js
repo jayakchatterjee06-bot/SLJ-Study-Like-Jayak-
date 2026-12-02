@@ -70,6 +70,11 @@ class LocalStorageProgressRepository {
     this.save();
   }
 
+  // Questions already met in practice, so a "harder question" is always a new one.
+  seenItemIds() {
+    return [...new Set(this.data.attempts.filter((a) => a.source === "practice").map((a) => a.item_id))].slice(-300);
+  }
+
   recentAttempts(n = 5) {
     return this.data.attempts.slice(-n).map((a) => ({
       item_id: a.item_id,

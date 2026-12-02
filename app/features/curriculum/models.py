@@ -300,6 +300,31 @@ class PlannedLesson(_Strict):
     summary: str
 
 
+class ShowStep(_Strict):
+    """A picture from the tutor's library to show at one step of a worked example."""
+
+    kind: str
+    params: dict[str, int]
+    at: int = Field(default=0, ge=0)  # which step of that picture to draw
+
+
+class WorkedStep(_Strict):
+    text: str
+    show: ShowStep | None = None
+
+
+class WorkedExample(_Strict):
+    """A fully worked solution to a question like the ones in a lesson, shown step by step when
+    the learner asks to see a worked example. It is never the learner's own open question."""
+
+    id: str
+    group: str  # the lesson
+    title: str
+    question: str
+    steps: list[WorkedStep] = Field(min_length=3)
+    check: list[str] = Field(default_factory=list)  # arithmetic facts, verified in tests
+
+
 class MemoryBridge(_Strict):
     """A value to remember from one question and reuse a few questions later (F09)."""
 
@@ -328,6 +353,7 @@ class Concept(_Strict):
     planned_lessons: list[PlannedLesson] = Field(default_factory=list)
     notes: list[Note] = Field(default_factory=list)
     bridges: list[MemoryBridge] = Field(default_factory=list)
+    worked_examples: list[WorkedExample] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _check_concept(self) -> Self:
@@ -379,6 +405,12 @@ class Concept(_Strict):
             if set(note.lessons) - set(lesson_ids):
                 raise ValueError(f"note {note.id!r} names an unknown lesson")
         self._check_bridges(by_id)
+        example_ids = [e.id for e in self.worked_examples]
+        if len(set(example_ids)) != len(example_ids):
+            raise ValueError("worked example ids must be unique")
+        for example in self.worked_examples:
+            if example.group not in lesson_ids:
+                raise ValueError(f"worked example {example.id!r}: unknown lesson")
         declared = {m.id for m in self.misconceptions}
         for item in self.items:
             if set(item.targets) - declared:

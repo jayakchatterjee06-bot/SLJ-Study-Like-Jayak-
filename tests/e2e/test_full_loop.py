@@ -1266,7 +1266,9 @@ def test_different_doubts_get_different_pictures(page: Page, base_url: str) -> N
     expect(page.locator(".tutor-visual .tv-title")).to_have_text("√49 = 7")
     expect(page.locator(".tutor-visual")).to_have_count(1)  # one picture at a time: the latest
     ask_tutor(page, "tell me a joke")
-    expect(page.locator(".tutor-visual .tv-title")).to_have_text("√49 = 7")  # a refusal changes nothing
+    expect(page.locator(".tutor-visual .tv-title")).to_have_text(
+        "√49 = 7"
+    )  # a refusal changes nothing
 
 
 def test_grade_7_exponent_doubt_shows_the_factors(page: Page, base_url: str) -> None:
@@ -1298,3 +1300,52 @@ def test_the_lessons_own_picture_follows_the_tutor_after_the_prediction(
     ask_tutor(page, "why is 9² not 18")
     expect(page.get_by_text("The picture on the left now shows the same example.")).to_be_visible()
     expect(page.locator(".readout")).to_contain_text("9 × 9 = 81")
+
+
+# ---- worked examples and harder questions ------------------------------------------------------
+def test_asking_for_a_worked_example_shows_it_step_by_step_with_pictures(
+    page: Page, base_url: str
+) -> None:
+    page.goto(f"{base_url}/lesson/squares")
+    ask_tutor(page, "show me a worked example")
+    card = page.locator(".tutor-example")
+    expect(card).to_be_visible()
+    expect(card.locator(".tv-question")).to_contain_text("Question:")
+    expect(card.get_by_text("Step 1 of")).to_be_visible()
+    expect(card.get_by_role("button", name="Previous step")).to_be_disabled()
+    seen_pictures = 0
+    for _ in range(8):
+        if card.locator(".tv-svg, .illus").count():
+            seen_pictures += 1
+        if card.get_by_role("button", name="Next step").is_disabled():
+            break
+        card.get_by_role("button", name="Next step").click()
+    assert seen_pictures >= 1
+    expect(card.get_by_text("That is the whole example")).to_be_visible()
+    card.get_by_role("button", name="Close example").click()
+    expect(page.locator(".tutor-example")).to_have_count(0)
+
+
+def test_asking_for_a_harder_question_adds_one_and_keeps_the_current_one(
+    page: Page, base_url: str
+) -> None:
+    page.goto(f"{base_url}/practice?set=squares")
+    first = page.locator(".item-prompt").first.inner_text().strip()
+    ask_tutor(page, "give me a harder question")
+    challenge = page.locator(".challenge")
+    expect(challenge).to_be_visible()
+    expect(challenge.get_by_text("A harder question")).to_be_visible()
+    harder = challenge.locator(".item-prompt").inner_text().strip()
+    assert harder != first
+    assert page.locator(".item-prompt").first.inner_text().strip() == first  # still in place
+    answer = answer_for(harder) if harder in ITEM_BY_PROMPT else None
+    if answer and not answer.startswith("choice:"):
+        challenge.get_by_label("Your answer").fill(answer)
+        challenge.get_by_role("button", name="Check my answer").click()
+        expect(challenge.get_by_text("Correct.")).to_be_visible()
+        attempts = page.evaluate("JSON.parse(localStorage.getItem('slj.progress.v1')).attempts")
+        assert any(a["item_id"] == ITEM_BY_PROMPT[harder]["id"] and a["correct"] for a in attempts)
+    ask_tutor(page, "another harder one")
+    expect(page.locator(".challenge")).to_have_count(2)  # a new one, never the same question twice
+    prompts = page.locator(".challenge .item-prompt").all_inner_texts()
+    assert len(set(prompts)) == 2

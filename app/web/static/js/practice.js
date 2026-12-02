@@ -155,9 +155,18 @@ mountTutor(document.getElementById("tutor-root"), {
     current_n: null,
     recent_attempts: repo.recentAttempts(5),
     learner: learnerSummary(wanted),
+    // Questions already met, and the ones coming up in this set: a harder question is always new.
+    seen_item_ids: [...repo.seenItemIds(), ...items.map((i) => i.id)],
     ...(current ? current.tutorState() : { item_id: null, hints_used: 0, item_state: "open" }),
   }),
   onBack: () => current?.focus(),
+  // "Give me a harder question": it opens under the tutor's reply and the current question stays.
+  onChallenge: (item, holder) => mountItem(holder, item, {
+    source: "practice",
+    getSessionId: () => (setInfo ? saved().sessionId : "challenge"),
+    onAttempt: (attempt) => repo.addAttempt(attempt),
+    onResolved: () => refreshLearner(),
+  }),
 });
 wireTutorToggle();
 loadMastery().catch(() => {});

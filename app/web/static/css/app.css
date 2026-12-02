@@ -499,3 +499,5 @@ body[data-page="home"] .site-header { border-bottom-color: transparent; backgrou
 .factor-left { margin: 0; font-family: var(--font-serif); font-size: var(--font-size-h2); }
 .tutor-visual-slot:empty { display: none; }
 .tutor-visual-slot { margin-bottom: var(--space-3); }
+.tv-question { margin: 0; }
+.challenge { margin-top: var(--space-3); }

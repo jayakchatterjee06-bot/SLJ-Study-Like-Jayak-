@@ -86,7 +86,7 @@ function powersNested({ base, m, k }, step) {
   return row;
 }
 
-function drawStep(spec, step) {
+export function drawStep(spec, step) {
   const p = spec.params;
   switch (spec.kind) {
     case "square_vs_double": return squareVsDouble(p.n, step);
@@ -96,6 +96,7 @@ function drawStep(spec, step) {
     case "number_line": return drawIllustration({ type: "number_line", n: p.n, caption: "" });
     case "cube_layers": return drawIllustration({ type: "cube_stack", n: p.n, caption: "" });
     case "factor_tree": return drawIllustration({ type: "factor_tree", n: p.n, caption: "" });
+    case "prime_pairs": return drawIllustration({ type: "pairs", n: p.n, caption: "" });
     case "power_ladder": return drawIllustration({ type: "power_ladder", n: p.base, caption: "" });
     case "powers_multiply": return powersMultiply(p, step);
     case "powers_divide": return powersDivide(p, step);
@@ -127,6 +128,38 @@ export function renderVisual(spec, { onClose } = {}) {
     h("figcaption", { class: "tv-title" }, spec.title), stage, sentence,
     spec.swapped ? h("p", { class: "small muted" }, "This picture uses a different example, so it does not give away your answer.") : null,
     h("div", { class: "row tv-controls" }, many ? [previous, next] : null, count, close));
+  go(0);
+  return card;
+}
+
+// A worked example: the question, then one step at a time, each with its own picture if it has one.
+export function renderExample(example, { onClose } = {}) {
+  let step = 0;
+  const stage = h("div", { class: "tv-stage" });
+  const sentence = h("p", { class: "tv-step", "aria-live": "polite" });
+  const count = h("span", { class: "small muted" });
+  const previous = h("button", { type: "button", class: "btn", onclick: () => go(step - 1) }, "Previous step");
+  const next = h("button", { type: "button", class: "btn btn--primary", onclick: () => go(step + 1) }, "Next step");
+  const total = example.steps.length;
+
+  function go(to) {
+    step = Math.max(0, Math.min(total - 1, to));
+    const current = example.steps[step];
+    stage.replaceChildren(...(current.show ? [drawStep(current.show, current.show.at)] : []));
+    stage.hidden = !current.show;
+    sentence.textContent = current.text;
+    count.textContent = `Step ${step + 1} of ${total}`;
+    previous.disabled = step === 0;
+    next.disabled = step === total - 1;
+    done.hidden = step !== total - 1;
+  }
+  const done = h("p", { class: "small", hidden: true }, "That is the whole example. Now try your own question the same way.");
+  const card = h("figure", { class: "tutor-visual tutor-example fade-in", "aria-label": `Worked example: ${example.title}` },
+    h("p", { class: "eyebrow" }, "Worked example"),
+    h("figcaption", { class: "tv-title" }, example.title),
+    h("p", { class: "tv-question" }, h("strong", {}, "Question: "), example.question),
+    stage, sentence, done,
+    h("div", { class: "row tv-controls" }, previous, next, count, h("button", { type: "button", class: "btn btn--quiet", onclick: () => onClose?.() }, "Close example")));
   go(0);
   return card;
 }
