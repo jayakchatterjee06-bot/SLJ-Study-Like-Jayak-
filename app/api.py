@@ -314,7 +314,7 @@ def _visual_kinds(concept: Concept) -> frozenset[str]:
     kinds: set[str] = set()
     if shown & {"square_grid", "root_tiles"}:
         kinds |= {"square_vs_double", "square_growth", "odd_layers", "root_tiles", "number_line"}
-        kinds |= {"square_numbers", "peel_layers"}
+        kinds |= {"square_numbers", "peel_layers", "add_squares", "subtract_squares"}
     if "cube_lab" in shown:
         kinds.add("cube_layers")
     if shown & {"factor_tree", "pairing_board"}:

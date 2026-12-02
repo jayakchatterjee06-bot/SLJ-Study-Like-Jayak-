@@ -115,3 +115,12 @@ def test_pages_use_root_relative_urls_behind_a_proxy(path: str) -> None:
 def test_redirects_are_root_relative(path: str, target: str) -> None:
     response = client.get(path, headers={"Host": "example.test"}, follow_redirects=False)
     assert response.headers["location"] == target
+
+
+def test_scripts_are_revalidated_so_an_update_is_never_stale() -> None:
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    reply = TestClient(app).get("/static/js/tutor-visual.js")
+    assert reply.status_code == 200 and reply.headers["cache-control"] == "no-cache"

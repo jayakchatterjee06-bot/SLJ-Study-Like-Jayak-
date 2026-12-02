@@ -42,10 +42,13 @@ class Visual:
         }
 
 
+# Pictures for one specific idea. If the question names the idea, the rules choose the picture.
+NAMED_BY_THE_QUESTION = frozenset({"add_squares", "subtract_squares", "peel_layers"})
 KINDS = (
     "square_vs_double", "square_growth", "odd_layers", "root_tiles", "number_line",
     "cube_layers", "factor_tree", "prime_pairs", "powers_multiply", "powers_divide", "powers_nested",
     "power_ladder", "square_numbers", "power_meaning", "peel_layers",
+    "add_squares", "subtract_squares",
 )  # fmt: skip
 # Example numbers to fall back on, in the order to try them, when the first choice would give
 # the answer away.
@@ -64,6 +67,8 @@ ALTERNATIVES: dict[str, list[dict[str, int]]] = {
     "power_ladder": [{"base": b} for b in (2, 3, 5, 10)],
     "square_numbers": [{"n": n} for n in (5, 6, 4, 7, 3)],
     "peel_layers": [{"n": n} for n in (5, 6, 4, 7, 3, 8)],
+    "add_squares": [{"a": a, "b": b} for a, b in ((2, 3), (1, 2), (2, 4), (3, 3), (2, 5), (3, 4), (3, 6))],
+    "subtract_squares": [{"a": a, "b": b} for a, b in ((5, 3), (4, 3), (6, 2), (7, 4), (5, 2), (8, 3))],
     "power_meaning": [{"base": b, "m": m} for b, m in ((2, 4), (3, 3), (5, 2), (2, 5), (10, 3))],
 }  # fmt: skip
 RANGES: dict[str, dict[str, tuple[int, int]]] = {
@@ -72,7 +77,8 @@ RANGES: dict[str, dict[str, tuple[int, int]]] = {
     "factor_tree": {"n": (4, 1000)}, "prime_pairs": {"n": (4, 2000)}, "powers_multiply": {"base": (2, 10), "m": (1, 5), "k": (1, 5)},
     "powers_divide": {"base": (2, 10), "m": (1, 6), "k": (0, 6)},
     "powers_nested": {"base": (2, 10), "m": (1, 5), "k": (1, 4)}, "power_ladder": {"base": (2, 10)},
-    "square_numbers": {"n": (2, 8)}, "peel_layers": {"n": (2, 15)}, "power_meaning": {"base": (2, 10), "m": (1, 6)},
+    "square_numbers": {"n": (2, 8)}, "peel_layers": {"n": (2, 15)},
+    "add_squares": {"a": (1, 8), "b": (1, 8)}, "subtract_squares": {"a": (2, 10), "b": (1, 9)}, "power_meaning": {"base": (2, 10), "m": (1, 6)},
 }  # fmt: skip
 
 
@@ -205,6 +211,63 @@ def build(kind: str, params: dict[str, int]) -> Visual | None:
             f"One more step down: {base} ÷ {base} = 1, so {base}⁰ = 1.",
             f"The pattern keeps going: 1 ÷ {base} = 1/{base}, so {base}⁻¹ = 1/{base}. Then {base}⁻² = 1/{base ** 2}.",
         ])  # fmt: skip
+    if kind == "add_squares":
+        a, b = params["a"], params["b"]
+        if a > b:
+            return None
+        first, second, total = a * a, b * b, a * a + b * b
+        side = isqrt(total)
+        works = side * side == total
+        if a == b:
+            joined = (
+                f"Put the two squares side by side. Together they make a rectangle, {a} rows with "
+                f"{2 * a} tiles in each row. That is {first} + {second} = {total} tiles, and a rectangle is not a square."
+            )  # fmt: skip
+        else:
+            joined = (
+                "Put the two squares side by side. Together they make an uneven shape, not a "
+                f"square and not even a rectangle. That is {first} + {second} = {total} tiles."
+            )
+        if works:
+            rearranged = (
+                f"Can the {total} tiles be rearranged into one square? Yes: {total} = {side}², so "
+                f"{a}² + {b}² = {side}². Here {a}, {b}, {side} is a Pythagorean triplet."
+            )
+            contrast = "It does not always work. 2² + 3² = 4 + 9 = 13, and 13 is not a square."
+        else:
+            rearranged = (
+                f"Can the {total} tiles be rearranged into one square? A {side} × {side} square "
+                f"uses {side * side} tiles and the next one, {side + 1} × {side + 1}, needs "
+                f"{(side + 1) ** 2}. {total} is in between, so {total - side * side} tiles are left over."
+            )  # fmt: skip
+            contrast = "But it can work. 3² + 4² = 9 + 16 = 25 = 5², so those tiles do make a 5 × 5 square."
+        return Visual(kind, params, f"Adding {a}² and {b}²", [
+            f"{a}² is a {a} × {a} square of {first} tiles. {b}² is a {b} × {b} square of {second} tiles.",
+            joined, rearranged, contrast,
+        ])  # fmt: skip
+    if kind == "subtract_squares":
+        a, b = params["a"], params["b"]
+        if b >= a:
+            return None
+        whole, corner = a * a, b * b
+        left = whole - corner
+        root = isqrt(left)
+        if root * root == left:
+            last = (
+                f"Is {left} a square? Here yes: {left} = {root}². It does not always work: "
+                "4² − 3² = 16 − 9 = 7, and 7 is not a square."
+            )
+        else:
+            last = (
+                f"Is {left} a square? Not here: it is between {root}² = {root * root} and "
+                f"{root + 1}² = {(root + 1) ** 2}. Sometimes it does work: 5² − 3² = 25 − 9 = 16 = 4²."
+            )  # fmt: skip
+        return Visual(kind, params, f"Taking {b}² away from {a}²", [
+            f"Start with a {a} × {a} square: {whole} tiles.",
+            f"Take a {b} × {b} square ({corner} tiles) away from one corner. {whole} − {corner} = {left} tiles are left, in an L shape.",
+            f"Cut the L into two strips and fit them side by side. They make a {a - b} by {a + b} rectangle: {a - b} × {a + b} = {left}. So {a}² − {b}² = ({a} − {b}) × ({a} + {b}).",
+            last,
+        ])  # fmt: skip
     if kind == "peel_layers":
         total = n * n
         steps = [
@@ -297,6 +360,37 @@ def _detect(
     words = bool(
         re.search(r"exponent|same base|power of a|powers of|laws? of|indices|index", asked)
     )
+    squares_of = [int(b) for b, e in pairs if e == 2]
+    same_size = bool(
+        re.search(r"identical|same size|same sized|equal squares|two equal|same square", asked)
+    )
+    if (
+        "root" not in asked
+        and "add up" not in asked
+        and re.search(
+            r"(add|adding|added|sum of|plus|combine|put|putting|place|placing|join|joining|stick|"
+            r"together)\W+(?:\w+\W+){0,4}?squares?\b"
+            r"|squares?\W+(?:\w+\W+){0,3}?side by side|side by side\W+(?:\w+\W+){0,3}?squares?\b"
+            r"|square plus square|\^2\s*\+\s*\d+\s*\^2",
+            asked,
+        )
+    ):
+        if len(squares_of) >= 2:
+            a, b = sorted(squares_of[:2])
+        elif sized := re.search(r"(\d+)\s*(?:by|x)\s*(\d+)\s*squares?", asked):
+            a = b = min(max(int(sized.group(1)), 1), 8)
+        elif same_size:
+            a = b = 3
+        else:
+            a, b = 2, 3
+        return make("add_squares", a=a, b=b)
+    if "root" not in asked and re.search(
+        r"(subtract|subtracting|minus|difference of|take away|take off)\W+(?:(?:two|2|any|the|a)\W+)?squares?\b"
+        r"|\^2\s*-\s*\d+\s*\^2",
+        asked,
+    ):
+        hi, lo = sorted(squares_of[:2], reverse=True) if len(squares_of) >= 2 else (5, 3)
+        return make("subtract_squares", a=hi, b=lo)
     # One small power on its own (12², 3³) is a square or a cube. Real exponent questions use the
     # words, two or more powers, a negative or zero power, or a big exponent.
     if (words or len(pairs) >= 2 or negative or any(e >= 4 for _, e in pairs)) and (

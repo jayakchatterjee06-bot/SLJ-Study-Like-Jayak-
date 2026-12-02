@@ -150,6 +150,70 @@ function peelLayers(n, step) {
   return svg;
 }
 
+// Two squares a² and b²: apart, pushed together (a rectangle if the same size, else uneven), tiles
+// tried in one square (the leftovers shown), and a pair that does or does not work for contrast.
+function addSquares({ a, b }, step) {
+  const total = a * a + b * b;
+  const works = Number.isInteger(Math.sqrt(total));
+  if (step >= 3) return addSquares(works ? { a: 2, b: 3 } : { a: 3, b: 4 }, 2);
+  if (step <= 1) {
+    const gap = step === 0 ? 2 : 0;
+    const cols = a + b + gap;
+    const size = Math.min(22, Math.floor(300 / cols));
+    const svg = svgFor(cols * size + 2, Math.max(a, b) * size + 28, `A ${a} by ${a} square next to a ${b} by ${b} square`);
+    const left = s("g", { transform: `translate(0, ${(Math.max(a, b) - a) * size})` });
+    left.append(grid(a, a, size, "tv-a"));
+    const right = s("g", { transform: `translate(${(a + gap) * size}, ${(Math.max(a, b) - b) * size})` });
+    right.append(grid(b, b, size, "tv-b"));
+    svg.append(left, right);
+    const label = step === 0 ? `${a * a}   and   ${b * b}` : `${a * a} + ${b * b} = ${total}`;
+    svg.append(s("text", { x: (cols * size) / 2, y: Math.max(a, b) * size + 20, "text-anchor": "middle", class: "tv-label" }, label));
+    return svg;
+  }
+  // Step 2: pour the same tiles into the biggest square they can fill.
+  const side = Math.floor(Math.sqrt(total));
+  const left = total - side * side;
+  const extra = Math.ceil(left / side);
+  const size = Math.min(22, Math.floor(300 / (side + extra)));
+  const svg = svgFor((side + extra) * size + 2, side * size + 28, `${total} tiles in a ${side} by ${side} square`);
+  for (let i = 0; i < side * side; i += 1) svg.append(cell(i % side, Math.floor(i / side), size, i < a * a ? "tv-a" : "tv-b"));
+  for (let i = 0; i < left; i += 1) svg.append(cell(side + Math.floor(i / side), i % side, size, "tv-d"));
+  const label = left === 0 ? `${total} = ${side}²` : `${side}² = ${side * side}, ${left} left over`;
+  svg.append(s("text", { x: ((side + extra) * size) / 2, y: side * size + 20, "text-anchor": "middle", class: "tv-label" }, label));
+  return svg;
+}
+
+// a² with a b × b corner taken away; the L that is left cut and fitted into an (a − b) by (a + b) rectangle.
+function subtractSquares({ a, b }, step) {
+  const w = a - b;
+  const cols = step === 2 ? a + b : a;
+  const size = Math.min(22, Math.floor(300 / cols));
+  const svg = svgFor(cols * size + 2, a * size + 28, `${a} squared take away ${b} squared`);
+  if (step === 0) {
+    svg.append(grid(a, a, size, "tv-a"));
+    svg.append(s("text", { x: (a * size) / 2, y: a * size + 20, "text-anchor": "middle", class: "tv-label" }, `${a * a}`));
+    return svg;
+  }
+  if (step === 2 || step === 3) {
+    // The top strip stays; the left strip is turned and put beside it.
+    for (let r = 0; r < w; r += 1) {
+      for (let c = 0; c < a; c += 1) svg.append(cell(c, r, size, "tv-a"));
+      for (let c = 0; c < b; c += 1) svg.append(cell(a + c, r, size, "tv-c"));
+    }
+    svg.append(s("text", { x: ((a + b) * size) / 2, y: w * size + 20, "text-anchor": "middle", class: "tv-label" }, `${w} × ${a + b} = ${a * a - b * b}`));
+    svg.setAttribute("viewBox", `0 0 ${(a + b) * size + 2} ${w * size + 28}`);
+    return svg;
+  }
+  for (let r = 0; r < a; r += 1) {
+    for (let c = 0; c < a; c += 1) {
+      const corner = r >= w && c >= w;
+      svg.append(cell(c, r, size, corner ? "tv-ghost" : "tv-a"));
+    }
+  }
+  svg.append(s("text", { x: (a * size) / 2, y: a * size + 20, "text-anchor": "middle", class: "tv-label" }, `${a * a} − ${b * b} = ${a * a - b * b}`));
+  return svg;
+}
+
 // 1², 2², 3² … side by side; the newest in full colour until the last step shows them all.
 function squareNumbers(n, step) {
   const size = 12;
@@ -170,12 +234,27 @@ function squareNumbers(n, step) {
 
 // `whole` draws the finished picture (a worked example points at a picture, not at one of its steps).
 export function drawStep(spec, step, whole = false) {
+  return widen(drawKind(spec, step, whole));
+}
+
+// A narrow picture is centred in a wider frame so that its labels keep a sensible size.
+function widen(node) {
+  const box = node.getAttribute?.("viewBox")?.split(" ").map(Number);
+  if (node.classList?.contains("tv-svg") && box && box[2] < 240) {
+    node.setAttribute("viewBox", `${box[0] - (240 - box[2]) / 2} ${box[1]} 240 ${box[3]}`);
+  }
+  return node;
+}
+
+function drawKind(spec, step, whole) {
   const p = spec.params;
   switch (spec.kind) {
     case "square_vs_double": return squareVsDouble(p.n, step);
     case "square_growth": return squareGrowth(p.n, step);
     case "root_tiles": return rootTiles(p.n, step);
     case "odd_layers": return oddLayers(p.n, whole ? p.n : step);
+    case "add_squares": return addSquares(p, step);
+    case "subtract_squares": return subtractSquares(p, step);
     case "peel_layers": return peelLayers(p.n, step);
     case "square_numbers": return squareNumbers(p.n, whole ? p.n : step);
     case "number_line": return picture(numberLineSvg(p.n, Math.floor(Math.sqrt(p.n)), whole ? "" : step === 0 ? "ends" : "between"));

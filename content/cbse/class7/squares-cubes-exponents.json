@@ -3919,6 +3919,47 @@
         "check": [
           "10*10*10==1000"
         ]
+      },
+      {
+        "id": "adding-squares",
+        "title": "Adding or subtracting two squares",
+        "keywords": [
+          "add two squares",
+          "adding two squares",
+          "add 2 squares",
+          "adding 2 squares",
+          "add squares",
+          "adding squares",
+          "sum of two squares",
+          "sum of squares",
+          "add two square numbers",
+          "adding two square numbers",
+          "square plus square",
+          "subtract two squares",
+          "subtracting two squares",
+          "difference of two squares",
+          "subtract squares",
+          "identical squares",
+          "two identical squares",
+          "same size squares",
+          "squares side by side",
+          "two squares side by side",
+          "add 2 identical squares",
+          "squares next to each other",
+          "bigger square"
+        ],
+        "patterns": [
+          "\\d+\\s*(\\^2|²)\\s*[+\\-−]\\s*\\d+\\s*(\\^2|²)"
+        ],
+        "lessons": [
+          "squares"
+        ],
+        "text": "Adding two square numbers usually does not give a square. 2² + 3² = 4 + 9 = 13, and 13 is not a square. With tiles, two squares of the same size side by side make a rectangle, not a bigger square. Two squares of different sizes make an uneven shape. Sometimes the tiles do fit into one square: 3² + 4² = 9 + 16 = 25 = 5². Try other pairs and see.",
+        "check": [
+          "2**2+3**2==13",
+          "3**2+4**2==25",
+          "5**2==25"
+        ]
       }
     ],
     "bridges": [

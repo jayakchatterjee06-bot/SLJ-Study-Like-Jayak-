@@ -1,10 +1,11 @@
 """FastAPI entry point. Run with: uvicorn app.main:app --reload --port 8001"""
 
+from collections.abc import Awaitable, Callable
 from pathlib import Path
 from typing import Annotated
 
 from fastapi import Cookie, Depends, FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -22,6 +23,20 @@ async def _select_pack(slj_choice: Annotated[str | None, Cookie()] = None) -> No
 
 app = FastAPI(title="SLJ (Study Like Jayak)", dependencies=[Depends(_select_pack)])
 app.include_router(api_router)
+
+
+@app.middleware("http")
+async def _revalidate_static(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    """Scripts and styles are checked with the server on every load (cheap: an unchanged file
+    answers 304), so an updated picture or page script never stays stale in the browser."""
+    response = await call_next(request)
+    if request.url.path.startswith("/static/"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 app.mount("/static", StaticFiles(directory=WEB_DIR / "static"), name="static")
 templates = Jinja2Templates(directory=WEB_DIR / "templates")
 

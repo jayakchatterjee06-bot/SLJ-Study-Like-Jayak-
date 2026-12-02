@@ -67,6 +67,8 @@ _VISUAL_HELP = {
     "powers_nested": "powers_nested (base, m = inner exponent, k = outer exponent)",
     "power_ladder": "power_ladder (base 2 to 10: the ladder down to negative powers)",
     "peel_layers": "peel_layers (n = the side, 2 to 15: n² tiles with the odd numbers 1, 3, 5, … taken away as L-shaped layers until none are left; use it when the explanation is about subtracting odd numbers)",
+    "add_squares": "add_squares (a and b, 1 to 8, a at most b: two squares side by side, and whether their tiles make one square)",
+    "subtract_squares": "subtract_squares (a, 2 to 10, and b, 1 to 9, b less than a: a b × b square taken from an a × a square, the L left over becomes a rectangle)",
     "square_numbers": "square_numbers (n, 2 to 8: what square numbers are: 1, 4, 9 …)",
     "power_meaning": "power_meaning (base 2 to 10, m = the exponent, 1 to 6: what base and exponent mean)",
     "prime_pairs": "prime_pairs (n, 4 to 2000: prime factors in pairs, to test for a square number)",

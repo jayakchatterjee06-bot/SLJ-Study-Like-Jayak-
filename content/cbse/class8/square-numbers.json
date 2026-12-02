@@ -11454,6 +11454,52 @@
           "8*8*8==512",
           "9*9*9==729"
         ]
+      },
+      {
+        "id": "adding-squares",
+        "title": "Adding or subtracting two squares",
+        "keywords": [
+          "add two squares",
+          "adding two squares",
+          "add 2 squares",
+          "adding 2 squares",
+          "add squares",
+          "adding squares",
+          "sum of two squares",
+          "sum of squares",
+          "add two square numbers",
+          "adding two square numbers",
+          "square plus square",
+          "subtract two squares",
+          "subtracting two squares",
+          "difference of two squares",
+          "subtract squares",
+          "identical squares",
+          "two identical squares",
+          "same size squares",
+          "squares side by side",
+          "two squares side by side",
+          "add 2 identical squares",
+          "squares next to each other",
+          "bigger square"
+        ],
+        "patterns": [
+          "\\d+\\s*(\\^2|²)\\s*[+\\-−]\\s*\\d+\\s*(\\^2|²)"
+        ],
+        "lessons": [
+          "squares",
+          "square-roots",
+          "patterns-shortcuts"
+        ],
+        "text": "Adding two square numbers usually does not give a square. 2² + 3² = 4 + 9 = 13, and 13 is not a square. With tiles: two squares of the same size side by side make a rectangle, and two squares of different sizes make an uneven shape. Neither is a square. Sometimes the tiles do fit into one square: 3² + 4² = 9 + 16 = 25 = 5². Three numbers like 3, 4, 5 are called a Pythagorean triplet. Taking one square away from another can also give a square sometimes: 5² − 3² = 25 − 9 = 16 = 4², but 4² − 3² = 16 − 9 = 7 is not a square.",
+        "check": [
+          "2**2+3**2==13",
+          "3**2+4**2==25",
+          "5**2==25",
+          "5**2-3**2==16",
+          "4**2==16",
+          "4**2-3**2==7"
+        ]
       }
     ],
     "lessons": [

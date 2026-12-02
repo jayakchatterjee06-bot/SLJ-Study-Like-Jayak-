@@ -81,6 +81,21 @@ QUESTIONS = [
     ("what does √81 mean", "root_tiles", {"n": 9}),
     ("where is the square root of 50", "number_line", {"n": 50}),
     ("why do odd numbers add up to squares", "odd_layers", None),
+    ("if we add 2 squares, will we get a square?", "add_squares", None),
+    ("what is 3² + 4²", "add_squares", {"a": 3, "b": 4}),
+    (
+        "what if we add 2 identical squares side by side, do we get a bigger square ?",
+        "add_squares",
+        {"a": 3, "b": 3},
+    ),
+    (
+        "if I put two squares of the same size next to each other what shape is it",
+        "add_squares",
+        None,
+    ),
+    ("what if I put two 4 by 4 squares side by side", "add_squares", {"a": 4, "b": 4}),
+    ("what happens if I subtract two squares", "subtract_squares", None),
+    ("why is 5² − 3² a rectangle", "subtract_squares", {"a": 5, "b": 3}),
     ("how many odd numbers do I take away from 144 to reach 0", "peel_layers", {"n": 12}),
     ("I take away 1, then 3, then 5 from 100. why does it end at zero", "peel_layers", {"n": 10}),
     ("what is a cube", "cube_layers", None),
@@ -260,3 +275,46 @@ def test_taking_odd_layers_away_removes_one_layer_per_step() -> None:
     assert peel and len(peel.steps) == 14
     assert "144 − 1 = 143" in peel.steps[1] and "144 − 144 = 0" in peel.steps[12]
     assert "12 odd numbers" in peel.steps[-1] or "12 layers" in peel.steps[-1]
+
+
+def test_adding_two_squares_shows_both_shapes_and_the_leftover_tiles() -> None:
+    different = visuals.build("add_squares", {"a": 2, "b": 3})
+    assert different and "uneven shape" in different.steps[1] and "13" in different.steps[1]
+    assert "4 tiles are left over" in different.steps[2] and "3² + 4²" in different.steps[3]
+    same = visuals.build("add_squares", {"a": 3, "b": 3})
+    assert same and "rectangle, 3 rows with 6 tiles" in same.steps[1]
+    works = visuals.build("add_squares", {"a": 3, "b": 4})
+    assert works and "25 = 5²" in works.steps[2] and "2² + 3² = 4 + 9 = 13" in works.steps[3]
+    assert visuals.build("add_squares", {"a": 4, "b": 3}) is None
+
+
+def test_taking_one_square_from_another_makes_a_rectangle() -> None:
+    sub = visuals.build("subtract_squares", {"a": 5, "b": 3})
+    assert sub and "2 by 8 rectangle: 2 × 8 = 16" in sub.steps[2] and "16 = 4²" in sub.steps[3]
+    no = visuals.build("subtract_squares", {"a": 4, "b": 3})
+    assert no and "Not here" in no.steps[3]
+
+
+def test_the_tutor_answers_adding_two_squares_from_the_checked_note() -> None:
+    from app.features.tutor.notes import select_notes
+
+    for pack in (G8, G7.concept):
+        found = select_notes("if we add 2 squares, will we get a square?", pack.notes)
+        assert found and found[0].id == "adding-squares"
+    body = client.post(
+        "/api/tutor",
+        json={"message": "if we add 2 squares, will we get a square?", "screen": "lesson"},
+    ).json()
+    assert "13" in body["reply"] and body["visual"]["kind"] == "add_squares"
+
+
+def test_a_question_about_adding_squares_overrides_a_different_model_suggestion() -> None:
+    from app.features.tutor.port import AdapterReply
+    from app.features.tutor.service import pick_visual
+
+    draft = AdapterReply(text="x", visual={"kind": "square_vs_double", "n": 3})
+    picked = pick_visual(
+        "what if we add 2 identical squares side by side, do we get a bigger square?",
+        "Two identical squares make a rectangle.", (Decimal(2),), ctx(), draft,
+    )  # fmt: skip
+    assert picked and picked["kind"] == "add_squares" and picked["params"] == {"a": 3, "b": 3}

@@ -149,18 +149,17 @@ def pick_visual(
     plain rules. It never shows a number the learner is still working out."""
     if not ctx.visual_kinds:
         return None
-    picture = _from_suggestion(draft.visual, ctx.visual_kinds)
-    if picture is None:
-        fallback = ctx.item.focus_n if ctx.item and ctx.item.focus_n else ctx.current_n
-        picture = visuals.rule_based(
-            message,
-            reply,
-            numbers,
-            ctx.visual_kinds,
-            fallback,
-            f"{ctx.topic} {ctx.lesson_id}",
-            ctx.item.prompt if ctx.item else "",
-        )
+    fallback = ctx.item.focus_n if ctx.item and ctx.item.focus_n else ctx.current_n
+    by_rules = visuals.rule_based(
+        message, reply, numbers, ctx.visual_kinds, fallback, f"{ctx.topic} {ctx.lesson_id}",
+        ctx.item.prompt if ctx.item else "",
+    )  # fmt: skip
+    # A question that names one of these ideas is drawn as it asks, whatever the model suggests.
+    picture: visuals.Visual | None
+    if by_rules is not None and by_rules.kind in visuals.NAMED_BY_THE_QUESTION:
+        picture = by_rules
+    else:
+        picture = _from_suggestion(draft.visual, ctx.visual_kinds) or by_rules
     if picture is None:
         return None
     protected = set()
