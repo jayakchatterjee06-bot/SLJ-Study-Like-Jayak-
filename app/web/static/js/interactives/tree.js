@@ -42,7 +42,8 @@ function layout(node, depth, state) {
 }
 
 // onPick(node) makes a composite leaf selectable; selected is the chosen node.
-export function treeSvg(root, { onPick, selected, label } = {}) {
+// maxDepth hides the levels below it (the layout stays put); focusDepth marks the newest level.
+export function treeSvg(root, { onPick, selected, label, maxDepth = Infinity, focusDepth = -1 } = {}) {
   const state = { next: 0, maxDepth: 0 };
   layout(root, 0, state);
   const width = Math.max(1, state.next) * GAP_X + R;
@@ -53,6 +54,7 @@ export function treeSvg(root, { onPick, selected, label } = {}) {
     const y = node.depth * GAP_Y;
     if (node.children) {
       for (const child of node.children) {
+        if (child.depth > maxDepth) continue;
         svg.append(s("line", { class: "tree-line", x1: x, y1: y, x2: child.x, y2: child.depth * GAP_Y }));
         draw(child);
       }
@@ -60,7 +62,7 @@ export function treeSvg(root, { onPick, selected, label } = {}) {
     const prime = isPrime(node.value);
     const leaf = !node.children;
     const pickable = leaf && !prime && onPick;
-    const g = s("g", { class: `tree-node${prime ? " tree-node--prime" : ""}${selected === node ? " tree-node--selected" : ""}${pickable ? " tree-node--pick" : ""}` });
+    const g = s("g", { class: `tree-node${prime ? " tree-node--prime" : ""}${selected === node ? " tree-node--selected" : ""}${pickable ? " tree-node--pick" : ""}${node.depth === focusDepth ? " tree-node--focus" : ""}` });
     g.append(s("circle", { cx: x, cy: y, r: R }), s("text", { x, y: y + 5, "text-anchor": "middle" }, String(node.value)));
     if (pickable) {
       g.addEventListener("click", () => onPick(node));

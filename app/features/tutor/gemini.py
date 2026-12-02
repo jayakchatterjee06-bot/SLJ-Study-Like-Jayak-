@@ -66,6 +66,10 @@ _VISUAL_HELP = {
     "powers_divide": "powers_divide (base, m = top exponent, k = bottom exponent, k at most m)",
     "powers_nested": "powers_nested (base, m = inner exponent, k = outer exponent)",
     "power_ladder": "power_ladder (base 2 to 10: the ladder down to negative powers)",
+    "peel_layers": "peel_layers (n = the side, 2 to 15: n² tiles with the odd numbers 1, 3, 5, … taken away as L-shaped layers until none are left; use it when the explanation is about subtracting odd numbers)",
+    "square_numbers": "square_numbers (n, 2 to 8: what square numbers are: 1, 4, 9 …)",
+    "power_meaning": "power_meaning (base 2 to 10, m = the exponent, 1 to 6: what base and exponent mean)",
+    "prime_pairs": "prime_pairs (n, 4 to 2000: prime factors in pairs, to test for a square number)",
 }
 
 

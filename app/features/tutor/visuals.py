@@ -45,7 +45,7 @@ class Visual:
 KINDS = (
     "square_vs_double", "square_growth", "odd_layers", "root_tiles", "number_line",
     "cube_layers", "factor_tree", "prime_pairs", "powers_multiply", "powers_divide", "powers_nested",
-    "power_ladder",
+    "power_ladder", "square_numbers", "power_meaning", "peel_layers",
 )  # fmt: skip
 # Example numbers to fall back on, in the order to try them, when the first choice would give
 # the answer away.
@@ -62,6 +62,9 @@ ALTERNATIVES: dict[str, list[dict[str, int]]] = {
     "powers_divide": [{"base": b, "m": m, "k": k} for b, m, k in ((2, 5, 2), (3, 4, 2), (5, 4, 1), (2, 4, 3), (10, 5, 2))],
     "powers_nested": [{"base": b, "m": m, "k": k} for b, m, k in ((2, 3, 2), (3, 2, 2), (5, 2, 3), (2, 2, 3))],
     "power_ladder": [{"base": b} for b in (2, 3, 5, 10)],
+    "square_numbers": [{"n": n} for n in (5, 6, 4, 7, 3)],
+    "peel_layers": [{"n": n} for n in (5, 6, 4, 7, 3, 8)],
+    "power_meaning": [{"base": b, "m": m} for b, m in ((2, 4), (3, 3), (5, 2), (2, 5), (10, 3))],
 }  # fmt: skip
 RANGES: dict[str, dict[str, tuple[int, int]]] = {
     "square_vs_double": {"n": (3, 15)}, "square_growth": {"n": (1, 14)}, "odd_layers": {"n": (2, 10)},
@@ -69,6 +72,7 @@ RANGES: dict[str, dict[str, tuple[int, int]]] = {
     "factor_tree": {"n": (4, 1000)}, "prime_pairs": {"n": (4, 2000)}, "powers_multiply": {"base": (2, 10), "m": (1, 5), "k": (1, 5)},
     "powers_divide": {"base": (2, 10), "m": (1, 6), "k": (0, 6)},
     "powers_nested": {"base": (2, 10), "m": (1, 5), "k": (1, 4)}, "power_ladder": {"base": (2, 10)},
+    "square_numbers": {"n": (2, 8)}, "peel_layers": {"n": (2, 15)}, "power_meaning": {"base": (2, 10), "m": (1, 6)},
 }  # fmt: skip
 
 
@@ -107,9 +111,14 @@ def build(kind: str, params: dict[str, int]) -> Visual | None:
         ])  # fmt: skip
     if kind == "odd_layers":
         odds = " + ".join(str(2 * i + 1) for i in range(n))
+        layers = [
+            f"Layer {i + 1} adds {2 * i + 1} tile{'s' if i else ''}"
+            + (". Start here." if i == 0 else f", the next odd number. Now there are {(i + 1) ** 2} tiles, a {i + 1} × {i + 1} square.")
+            for i in range(n)
+        ]  # fmt: skip
         return Visual(kind, params, "Odd numbers make squares", [
-            "Each coloured L-shaped layer is the next odd number of tiles.",
-            f"{odds} = {n * n}, which is {n}².",
+            *layers,
+            f"All the layers together: {odds} = {n * n}, which is {n}².",
         ])  # fmt: skip
     if kind == "root_tiles":
         return Visual(kind, params, f"√{n * n} = {n}", [
@@ -130,9 +139,25 @@ def build(kind: str, params: dict[str, int]) -> Visual | None:
             f"There are {n} layers, so {n * n} × {n} = {n ** 3} small cubes. That is {n}³.",
         ])  # fmt: skip
     if kind == "factor_tree":
-        return Visual(kind, params, f"A factor tree for {n}", [
-            f"Split {n} into two smaller numbers that multiply to {n}. Keep splitting until every branch ends in a prime.",
-        ])  # fmt: skip
+        primes = prime_factors(n)
+        if len(primes) == 1:
+            return Visual(kind, params, f"A factor tree for {n}", [
+                f"{n} is already a prime number. It cannot be split, so its tree is just {n}.",
+            ])  # fmt: skip
+        steps, current = [], n
+        for p in primes[:-1]:
+            rest = current // p
+            tail = (
+                f"{rest} is prime too."
+                if len(prime_factors(rest)) == 1
+                else f"{rest} is not prime yet, so split it again."
+            )
+            steps.append(
+                f"Split {current} into {p} × {rest}. {p} is prime, so that branch stops. {tail}"
+            )
+            current = rest
+        steps.append(f"Every branch now ends in a prime: {n} = {' × '.join(map(str, primes))}.")
+        return Visual(kind, params, f"A factor tree for {n}", steps)
     if kind == "prime_pairs":
         primes = prime_factors(n)
         pairs = [p for p in sorted(set(primes)) for _ in range(primes.count(p) // 2)]
@@ -176,7 +201,42 @@ def build(kind: str, params: dict[str, int]) -> Visual | None:
         ])  # fmt: skip
     if kind == "power_ladder":
         return Visual(kind, params, f"Powers of {base}, going down", [
-            f"Each step down divides by {base}. {base}¹ = {base}, {base}⁰ = 1, and below that come fractions: {base}⁻¹ = 1/{base}.",
+            f"Each step down divides by {base}: {base}⁴ = {base ** 4}, {base}³ = {base ** 3}, {base}² = {base ** 2}, {base}¹ = {base}.",
+            f"One more step down: {base} ÷ {base} = 1, so {base}⁰ = 1.",
+            f"The pattern keeps going: 1 ÷ {base} = 1/{base}, so {base}⁻¹ = 1/{base}. Then {base}⁻² = 1/{base ** 2}.",
+        ])  # fmt: skip
+    if kind == "peel_layers":
+        total = n * n
+        steps = [
+            f"Think of {total} tiles as a {n} × {n} square made of L-shaped layers. "
+            f"Starting from the corner, the layers have 1, 3, 5, 7 and so on tiles."
+        ]
+        for k in range(1, n + 1):
+            left = total - k * k
+            steps.append(
+                f"Take away layer {k}: {2 * k - 1} tile{'s' if k > 1 else ''}. "
+                f"{total} − {k * k} = {left} tiles are left."
+            )
+        steps.append(
+            f"After taking away {n} odd numbers (1 + 3 + 5 + … + {2 * n - 1} = {total}) nothing is left. "
+            f"So {total} = {n}², and {n} layers is the square root."
+        )
+        return Visual(kind, params, f"Taking odd numbers away from {total}", steps)
+    if kind == "square_numbers":
+        steps = [
+            f"{k} × {k} = {k * k}: " + (
+                "one tile." if k == 1 else f"{k} rows with {k} tiles in each row make a square."
+            )
+            for k in range(1, n + 1)
+        ]  # fmt: skip
+        listed = ", ".join(str(k * k) for k in range(1, n + 1))
+        steps.append(f"{listed} are square numbers. Each one is a number multiplied by itself.")
+        return Visual(kind, params, "Square numbers", steps)
+    if kind == "power_meaning":
+        return Visual(kind, params, f"What {base}{sup(m)} means", [
+            f"In {base}{sup(m)}, the {base} is the base and the small {m} is the exponent.",
+            f"The exponent says how many factors of the base to multiply: {times(base, m)}.",
+            f"{times(base, m)} = {base ** m}, so {base}{sup(m)} = {base ** m}.",
         ])  # fmt: skip
     return None
 
@@ -259,7 +319,22 @@ def _detect(
             top = max(m, k, 2)
             low = min(m, k) if same and min(m, k) < top else top - 1
             return make("powers_divide", base=base, m=min(top, 6), k=min(max(low, 1), 6))
+        if (
+            len(pairs) <= 1
+            and "power_meaning" in allowed
+            and not re.search(
+                r"multipl|divid|same base|law|rule|add|subtract|product|quotient|\bx\b", asked
+            )
+        ):
+            return make("power_meaning", base=base, m=min(max(m, 1), 6))
         return make("powers_multiply", base=base, m=min(m, 5), k=min(k, 5) or 2)
+    if ("odd" in asked or re.search(r"1,? (then )?3,? (then )?5", asked)) and re.search(
+        r"take away|taking away|taken away|take out|subtract|remov|peel|reach 0|reach zero|"
+        r"nothing (is )?left|l-?shape",
+        asked,
+    ):
+        side = next((isqrt(v) for v in ints if v >= 4 and isqrt(v) ** 2 == v and v <= 225), None)
+        return make("peel_layers", n=side or _first(ints, 2, 15) or 5)
     if re.search(r"cube root|cube|cubed|\^\s*3\b", asked) and "cube_layers" in allowed:
         n = _first(ints, 2, 6) or (fallback_n if fallback_n and 2 <= fallback_n <= 6 else 4)
         return make("cube_layers", n=n)
@@ -272,6 +347,12 @@ def _detect(
         if big and isqrt(big) ** 2 == big and isqrt(big) <= 15:
             return make("root_tiles", n=isqrt(big))
         return make("root_tiles", n=_first(ints, 2, 15) or 6)
+    if re.search(r"perfect square|square number|is \d+ a square|a square or not", asked):
+        big = _first(ints, 4, 2000)
+        if big and "prime_pairs" in allowed and not re.search(r"what is a|what are", asked):
+            return make("prime_pairs", n=big)
+        if "square_numbers" in allowed:
+            return make("square_numbers", n=5)
     if re.search(
         r"new tiles|more tiles|grow|bigger square|next square|corner|one more row|n \+ n \+ 1|2n",
         text,
@@ -285,16 +366,37 @@ def _detect(
     return None
 
 
-_EXPLAIN = re.compile(
-    r"\bwhy\b|explain|how does|how do|what does|what is|what are|show me|don'?t understand|mean",
-    re.I,
-)
 # Words that name something to draw. A question that uses one has already chosen its topic, so the
 # reply is not asked to choose another (a Grade 7 question about factor trees stays without one).
 _TOPIC_WORDS = re.compile(
     r"square|root|cube|prime|factor|exponent|power|\^|√|tile|odd|corner|grow", re.I
 )
-_HINT = re.compile(r"\bhints?\b|\bclues?\b|\bstuck\b|tell me the answer|the answer", re.I)
+
+
+def _default(
+    allowed: frozenset[str], context: str, numbers: tuple[Decimal, ...], fallback_n: int | None
+) -> Visual | None:  # fmt: skip
+    """A doubt that names nothing still gets the picture of what the learner is studying."""
+    text = _plain(context)
+    ints = _ints(numbers)
+
+    def make(kind: str, **params: int) -> Visual | None:
+        return build(kind, params) if kind in allowed else None
+
+    if re.search(r"cube", text) and "cube_layers" in allowed:
+        return make("cube_layers", n=_first(ints, 2, 6) or 3)
+    if re.search(r"exponent|power|index|indices|\^", text) and "power_meaning" in allowed:
+        return make("power_meaning", base=2, m=_first(ints, 1, 6) or 4)
+    if re.search(r"prime|factor", text) and "factor_tree" in allowed:
+        return make("factor_tree", n=_first(ints, 4, 1000) or 36)
+    if re.search(r"root", text) and "root_tiles" in allowed:
+        return make("root_tiles", n=_first(ints, 2, 15) or fallback_n or 6)
+    return (
+        make("square_growth", n=_first(ints, 1, 14) or fallback_n or 5)
+        or make("cube_layers", n=3)
+        or make("power_meaning", base=2, m=4)
+        or make("factor_tree", n=36)
+    )
 
 
 def rule_based(
@@ -303,13 +405,24 @@ def rule_based(
     numbers: tuple[Decimal, ...],
     allowed: frozenset[str],
     fallback_n: int | None,
+    context: str = "",
+    item_prompt: str = "",
 ) -> Visual | None:
     """Pick a picture for a doubt. The question decides it. If the question names nothing (just
-    "why?") but asks for an explanation, what the reply explains decides it. A request for a
-    hint or the answer gets no picture."""
-    if _HINT.search(message):
-        return None
+    "why?") but asks for an explanation, what the reply explains decides it. If that names
+    nothing either, the picture is the one for the lesson the learner is on, so every doubt
+    gets one. The caller swaps in a different example whenever the first would give away an
+    answer the learner is still working out."""
     found = _detect(message, numbers, allowed, fallback_n)
-    if found is None and _EXPLAIN.search(message) and not _TOPIC_WORDS.search(_plain(message)):
+    if found is None and item_prompt and not _TOPIC_WORDS.search(_plain(message)):
+        # A question about taking odd numbers away from a square is drawn as layers being
+        # taken away, whatever the doubt is called.
+        from_item = _detect(
+            item_prompt, tuple(Decimal(n) for n in re.findall(r"\d+", item_prompt)), allowed, None
+        )
+        found = from_item if from_item and from_item.kind == "peel_layers" else None
+    if found is None and not _TOPIC_WORDS.search(_plain(message)):
         found = _detect(reply, numbers, allowed, fallback_n)
+    if found is None and not _TOPIC_WORDS.search(_plain(message)):
+        found = _default(allowed, context, numbers, fallback_n)
     return found

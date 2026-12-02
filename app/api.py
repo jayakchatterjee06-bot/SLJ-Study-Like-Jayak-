@@ -314,12 +314,13 @@ def _visual_kinds(concept: Concept) -> frozenset[str]:
     kinds: set[str] = set()
     if shown & {"square_grid", "root_tiles"}:
         kinds |= {"square_vs_double", "square_growth", "odd_layers", "root_tiles", "number_line"}
+        kinds |= {"square_numbers", "peel_layers"}
     if "cube_lab" in shown:
         kinds.add("cube_layers")
     if shown & {"factor_tree", "pairing_board"}:
-        kinds.add("factor_tree")
+        kinds |= {"factor_tree", "prime_pairs"}
     if shown & {"exponent_lab", "powers_lab"}:
-        kinds |= {"powers_multiply", "powers_divide", "powers_nested"}
+        kinds |= {"powers_multiply", "powers_divide", "powers_nested", "power_meaning"}
     if "exponent_lab" in shown:
         kinds.add("power_ladder")
     return frozenset(kinds)

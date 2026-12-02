@@ -501,3 +501,14 @@ body[data-page="home"] .site-header { border-bottom-color: transparent; backgrou
 .tutor-visual-slot { margin-bottom: var(--space-3); }
 .tv-question { margin: 0; }
 .challenge { margin-top: var(--space-3); }
+
+/* Tutor pictures: the part the sentence talks about is in full colour, the rest is faint. */
+.tv-dim { opacity: 0.28; }
+.tv-ring { fill: none; stroke: var(--diagram-highlight-outline); stroke-width: 3; }
+.tv-seg { stroke: var(--diagram-highlight-fill); stroke-width: 8; stroke-linecap: round; opacity: 0.8; }
+.tree-node--focus circle { stroke: var(--diagram-highlight-outline); stroke-width: 4; }
+.tv-power { margin: 0; font-family: var(--font-serif); font-size: 3rem; line-height: 1; }
+.pm-base { color: var(--diagram-number-outline); }
+.pm-exp { color: var(--diagram-highlight-outline); font-size: 0.6em; }
+.tutor-visual .illus { margin: 0; }
+.tv-ghost { fill: none; stroke: var(--text-muted); stroke-dasharray: 3 3; opacity: 0.6; }

@@ -152,7 +152,15 @@ def pick_visual(
     picture = _from_suggestion(draft.visual, ctx.visual_kinds)
     if picture is None:
         fallback = ctx.item.focus_n if ctx.item and ctx.item.focus_n else ctx.current_n
-        picture = visuals.rule_based(message, reply, numbers, ctx.visual_kinds, fallback)
+        picture = visuals.rule_based(
+            message,
+            reply,
+            numbers,
+            ctx.visual_kinds,
+            fallback,
+            f"{ctx.topic} {ctx.lesson_id}",
+            ctx.item.prompt if ctx.item else "",
+        )
     if picture is None:
         return None
     protected = set()

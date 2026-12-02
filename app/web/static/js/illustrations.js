@@ -28,18 +28,21 @@ function oddSum(n) {
   return svg;
 }
 
-function pairsPicture(n) {
+// stage 0: just the prime factors; 1: equal ones paired; 2: the result (what is alone, or all paired).
+export function pairsPicture(n, stage = 1) {
   const { pairs, alone } = pairUp(primeFactors(n));
   const w = 44;
-  const items = [...pairs.map((p) => ({ p, lone: false })), ...alone.map((p) => ({ p: [p], lone: true }))];
+  const all = [...pairs.map((p) => ({ p, lone: false })), ...alone.map((p) => ({ p: [p], lone: true }))];
+  const items = stage === 0 ? primeFactors(n).map((p) => ({ p: [p], lone: false, bare: true })) : all;
   const width = items.reduce((sum, it) => sum + it.p.length * w + 18, 0) + 10;
   const svg = s("svg", { class: "illus-svg illus-svg--wide", viewBox: `0 0 ${width} 76`, role: "img", "aria-label": `Prime factors of ${n}: ${pairs.length} pairs${alone.length ? ` and ${alone.length} alone` : ""}` });
   let x = 8;
   for (const it of items) {
     const span = it.p.length * w;
-    svg.append(s("rect", { x: x - 4, y: 6, width: span + 4, height: 54, rx: 14, class: it.lone ? "pair-box pair-box--alone" : "pair-box" }));
+    const dimmed = stage === 2 && alone.length > 0 && !it.lone ? " tv-dim" : "";
+    if (!it.bare) svg.append(s("rect", { x: x - 4, y: 6, width: span + 4, height: 54, rx: 14, class: `${it.lone ? "pair-box pair-box--alone" : "pair-box"}${dimmed}` }));
     it.p.forEach((value, i) => {
-      svg.append(s("circle", { cx: x + 20 + i * w, cy: 33, r: 18, class: "pair-dot" }), s("text", { x: x + 20 + i * w, y: 38, "text-anchor": "middle", class: "pair-text" }, String(value)));
+      svg.append(s("circle", { cx: x + 20 + i * w, cy: 33, r: 18, class: `pair-dot${dimmed}` }), s("text", { x: x + 20 + i * w, y: 38, "text-anchor": "middle", class: `pair-text${dimmed}` }, String(value)));
     });
     x += span + 18;
   }
@@ -47,7 +50,8 @@ function pairsPicture(n) {
 }
 
 // Isometric stack of unit cubes: an n by n by n cube drawn from its small cubes.
-export function cubeStackSvg(n) {
+// lit(x, y, z) says which small cubes are in focus; the others are drawn faint.
+export function cubeStackSvg(n, lit = () => true) {
   const u = 24;
   const c = Math.cos(Math.PI / 6) * u;
   const sn = Math.sin(Math.PI / 6) * u;
@@ -66,16 +70,18 @@ export function cubeStackSvg(n) {
     "aria-label": `A cube made of ${n} by ${n} by ${n} small cubes: ${n * n * n} in all` });
   const poly = (cls, pts) => s("polygon", { class: cls, points: pts.map((q) => q.join(",")).join(" ") });
   for (const [x, y, z] of all) {
+    const faint = lit(x, y, z) ? "" : " tv-dim";
     svg.append(
-      poly("cube-left", [pt(x, y + 1, z), pt(x + 1, y + 1, z), pt(x + 1, y + 1, z + 1), pt(x, y + 1, z + 1)]),
-      poly("cube-right", [pt(x + 1, y, z), pt(x + 1, y + 1, z), pt(x + 1, y + 1, z + 1), pt(x + 1, y, z + 1)]),
-      poly("cube-top", [pt(x, y, z + 1), pt(x + 1, y, z + 1), pt(x + 1, y + 1, z + 1), pt(x, y + 1, z + 1)]));
+      poly(`cube-left${faint}`, [pt(x, y + 1, z), pt(x + 1, y + 1, z), pt(x + 1, y + 1, z + 1), pt(x, y + 1, z + 1)]),
+      poly(`cube-right${faint}`, [pt(x + 1, y, z), pt(x + 1, y + 1, z), pt(x + 1, y + 1, z + 1), pt(x + 1, y, z + 1)]),
+      poly(`cube-top${faint}`, [pt(x, y, z + 1), pt(x + 1, y, z + 1), pt(x + 1, y + 1, z + 1), pt(x, y + 1, z + 1)]));
   }
   return svg;
 }
 
 // Powers of a base from 4 down to −3 as a ladder: each step down divides by the base.
-export function powerLadderSvg(base, lowest = -3) {
+// lit(k) says which exponents are in focus; the other rows are drawn faint.
+export function powerLadderSvg(base, lowest = -3, lit = () => true) {
   const rows = [];
   for (let k = 4; k >= lowest; k -= 1) {
     const value = k >= 0 ? String(base ** k) : `1/${base ** -k}`;
@@ -86,10 +92,12 @@ export function powerLadderSvg(base, lowest = -3) {
     "aria-label": `Powers of ${base}: ${rows.map(([k, v]) => `${base} to the power ${k} is ${v}`).join("; ")}` });
   rows.forEach(([k, value], i) => {
     const y = 8 + i * h0;
-    svg.append(s("rect", { x: 6, y, width: 408, height: h0 - 4, rx: 6, class: k < 0 ? "ladder-row ladder-row--neg" : "ladder-row" }),
+    const row = s("g", { class: lit(k) ? "" : "tv-dim" });
+    row.append(s("rect", { x: 6, y, width: 408, height: h0 - 4, rx: 6, class: k < 0 ? "ladder-row ladder-row--neg" : "ladder-row" }),
       s("text", { x: 20, y: y + 19, class: "pair-text" }, `${base}${superscriptInt(k)}`),
       s("text", { x: 130, y: y + 19, class: "pair-text" }, `= ${value}`));
-    if (i > 0) svg.append(s("text", { x: 330, y: y + 19, class: "numline-note" }, `÷ ${base}`));
+    if (i > 0) row.append(s("text", { x: 330, y: y + 19, class: "numline-note" }, `÷ ${base}`));
+    svg.append(row);
   });
   return svg;
 }
@@ -100,7 +108,8 @@ function superscriptInt(k) {
 }
 
 // A number line from a² to (a + 1)² with N marked, and the distances to each end.
-export function numberLineSvg(N, a = Math.floor(Math.sqrt(N))) {
+// focus "ends" rings the two square numbers; "between" marks the stretch between them.
+export function numberLineSvg(N, a = Math.floor(Math.sqrt(N)), focus = "") {
   const lo = a * a;
   const hi = (a + 1) * (a + 1);
   const W = 640;
@@ -113,6 +122,8 @@ export function numberLineSvg(N, a = Math.floor(Math.sqrt(N))) {
   [[lo, `${a}² = ${lo}`], [hi, `${a + 1}² = ${hi}`]].forEach(([v, label]) => {
     svg.append(s("circle", { class: "pair-dot", cx: x(v), cy: 60, r: 8 }), s("text", { class: "pair-text", x: x(v), y: 92, "text-anchor": "middle" }, label));
   });
+  if (focus === "ends") svg.append(s("circle", { class: "tv-ring", cx: x(lo), cy: 60, r: 14 }), s("circle", { class: "tv-ring", cx: x(hi), cy: 60, r: 14 }));
+  if (focus === "between") svg.append(s("line", { class: "tv-seg", x1: x(lo), x2: x(hi), y1: 60, y2: 60 }));
   svg.append(s("circle", { class: "numline-mark", cx: x(N), cy: 60, r: 10 }), s("text", { class: "pair-text", x: x(N), y: 36, "text-anchor": "middle" }, inside ? String(N) : `${N} (outside)`));
   if (inside) {
     // The two notes sit on their own row, each on its side of the marked number.

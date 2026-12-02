@@ -81,6 +81,8 @@ QUESTIONS = [
     ("what does √81 mean", "root_tiles", {"n": 9}),
     ("where is the square root of 50", "number_line", {"n": 50}),
     ("why do odd numbers add up to squares", "odd_layers", None),
+    ("how many odd numbers do I take away from 144 to reach 0", "peel_layers", {"n": 12}),
+    ("I take away 1, then 3, then 5 from 100. why does it end at zero", "peel_layers", {"n": 10}),
     ("what is a cube", "cube_layers", None),
     ("how do I find 4³", "cube_layers", {"n": 4}),
     ("how do I find the prime factors of 60", "factor_tree", {"n": 60}),
@@ -103,12 +105,54 @@ def test_the_picture_matches_the_question(
         assert {k: picture.params[k] for k in params} == params
 
 
+@pytest.mark.parametrize("message", ["tell me a joke", "hello", "what is the capital of France"])
+def test_an_off_topic_message_gets_no_picture(message: str) -> None:
+    assert ask(message) is None
+
+
 @pytest.mark.parametrize(
     "message",
-    ["tell me a joke", "hello", "can I have a hint", "I am confused", "just tell me the answer"],
+    ["can I have a hint", "I am confused", "just tell me the answer", "why?", "I don't get it"],
 )
-def test_a_message_with_nothing_to_draw_gets_no_picture(message: str) -> None:
-    assert ask(message) is None
+def test_every_doubt_about_the_topic_gets_a_picture(message: str) -> None:
+    picture = ask(message)
+    assert picture and picture["steps"]
+
+
+@pytest.mark.parametrize("message", ["can I have a hint", "just tell me the answer"])
+def test_a_request_for_the_answer_gets_a_picture_that_does_not_show_it(message: str) -> None:
+    picture = ask(message, item_id="sq-p3")  # sq-p3 asks "What is 12²?" (144)
+    assert "144" not in words(picture)
+
+
+@pytest.mark.parametrize(
+    ("message", "kind"),
+    [
+        ("what is a square number", "square_numbers"),
+        ("is 144 a perfect square", "prime_pairs"),
+        ("what is an exponent", "power_meaning"),
+    ],
+)
+def test_the_new_pictures_are_chosen(message: str, kind: str) -> None:
+    numbers = tuple(Decimal(n) for n in __import__("re").findall(r"\d+", message))
+    picture = visuals.rule_based(message, "", numbers, ALL, None)
+    assert picture and picture.kind == kind
+
+
+def test_the_picture_follows_the_lesson_when_the_doubt_names_nothing() -> None:
+    cubes = visuals.rule_based("I don't get it", "", (), ALL, None, "Cubes and cube roots")
+    assert cubes and cubes.kind == "cube_layers"
+    powers = visuals.rule_based("I don't get it", "", (), ALL, None, "Laws of exponents")
+    assert powers and powers.kind == "power_meaning"
+
+
+def test_the_layers_and_splits_get_one_step_each() -> None:
+    layers = visuals.build("odd_layers", {"n": 5})
+    assert layers and len(layers.steps) == 6 and "1 + 3 + 5 + 7 + 9 = 25" in layers.steps[-1]
+    tree = visuals.build("factor_tree", {"n": 60})
+    assert tree and len(tree.steps) == 4 and "60 = 2 × 2 × 3 × 5" in tree.steps[-1]
+    prime = visuals.build("factor_tree", {"n": 13})
+    assert prime and len(prime.steps) == 1
 
 
 # ---- never the answer to a question that is still open -----------------------------------------
@@ -209,3 +253,10 @@ def test_the_level_picked_decides_the_pictures() -> None:
     asked = {"message": "how do I find the prime factors of 60", "screen": "lesson"}
     assert client.post("/api/tutor", json=asked).json()["visual"]["kind"] == "factor_tree"
     assert client.post("/api/tutor", json=asked, headers=cookie).json()["visual"] is None
+
+
+def test_taking_odd_layers_away_removes_one_layer_per_step() -> None:
+    peel = visuals.build("peel_layers", {"n": 12})
+    assert peel and len(peel.steps) == 14
+    assert "144 − 1 = 143" in peel.steps[1] and "144 − 144 = 0" in peel.steps[12]
+    assert "12 odd numbers" in peel.steps[-1] or "12 layers" in peel.steps[-1]

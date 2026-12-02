@@ -1242,6 +1242,26 @@ def test_a_doubt_in_a_lesson_gets_a_picture_with_steps_beside_the_reply(
     expect(page.locator(".tutor-visual")).to_have_count(0)
 
 
+def test_the_picture_lights_up_the_part_the_sentence_is_about(page: Page, base_url: str) -> None:
+    page.goto(f"{base_url}/lesson/squares")
+    ask_tutor(page, "how many new tiles when a 6 by 6 square grows to 7 by 7")
+    card = page.locator(".tutor-visual")
+    expect(card.locator(".tv-step")).to_contain_text("Start with a 6 × 6 square")
+    expect(card.locator(".tv-svg .tv-dim")).to_have_count(0)
+    card.get_by_role("button", name="Next step").click()
+    expect(card.locator(".tv-step")).to_contain_text("new row of 6 tiles")
+    expect(card.locator(".tv-svg .tv-dim")).to_have_count(36)  # the old square fades
+    expect(card.locator(".tv-svg .tv-b:not(.tv-dim)")).to_have_count(6)  # the new row stands out
+
+
+@pytest.mark.parametrize("screen", ["/lesson/squares", "/practice?set=squares"])
+def test_a_vague_doubt_still_gets_a_picture(page: Page, base_url: str, screen: str) -> None:
+    page.goto(f"{base_url}{screen}")
+    ask_tutor(page, "I don't get it")
+    expect(page.locator(".tutor-visual")).to_be_visible()
+    expect(page.locator(".tutor-visual .tv-step")).not_to_be_empty()
+
+
 def test_a_picture_for_an_open_practice_question_does_not_give_the_answer(
     page: Page, base_url: str
 ) -> None:
