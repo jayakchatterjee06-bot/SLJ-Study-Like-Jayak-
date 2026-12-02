@@ -94,3 +94,24 @@ def _contrast(foreground: str, background: str) -> float:
 )  # fmt: skip
 def test_text_pairings_meet_wcag_aa(text: str, background: str) -> None:
     assert _contrast(_token(text), _token(background)) >= 4.5
+
+
+@pytest.mark.parametrize("path", PAGES)
+def test_pages_use_root_relative_urls_behind_a_proxy(path: str) -> None:
+    """A tunnel or proxy may rewrite the Host header (for example to localhost), so pages
+    must never build absolute app or static URLs from it; otherwise styles fail to load."""
+    response = client.get(path, headers={"Host": "example.test"})
+    assert response.status_code == 200
+    html = response.text
+    assert "example.test" not in html
+    assert not re.search(r"""(?:href|src|action)\s*=\s*["']https?://""", html)
+    assert 'href="/static/css/tokens.css"' in html
+    assert 'href="/static/css/app.css"' in html
+
+
+@pytest.mark.parametrize(
+    ("path", "target"), [("/lesson", "/learn"), ("/favicon.ico", "/static/img/favicon.svg")]
+)
+def test_redirects_are_root_relative(path: str, target: str) -> None:
+    response = client.get(path, headers={"Host": "example.test"}, follow_redirects=False)
+    assert response.headers["location"] == target
