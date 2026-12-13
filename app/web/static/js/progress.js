@@ -1,4 +1,5 @@
 // Progress screen: the learning curve and a short report built from it. Nothing else.
+import { currentSession } from "./account-backup.js";
 import { api } from "./api.js";
 import { repo } from "./repository.js";
 import { banner, clear, h, s } from "./ui.js";
@@ -72,7 +73,9 @@ function list(title, lines) {
 function resetControl() {
   const dialog = h("dialog", { class: "modal", "aria-labelledby": "reset-title" },
     h("h2", { id: "reset-title" }, "Clear saved progress?"),
-    h("p", {}, "This removes your lesson position, answers and learning curve from this device. It cannot be undone."),
+    h("p", {}, currentSession()
+      ? "This removes your lesson position, answers and learning curve from this device and from your demo account. It cannot be undone."
+      : "This removes your lesson position, answers and learning curve from this device. It cannot be undone."),
     h("form", { method: "dialog", class: "row" },
       h("button", { class: "btn", value: "cancel" }, "Keep my progress"),
       h("button", { class: "btn btn--primary", value: "clear" }, "Clear it")));
@@ -80,7 +83,7 @@ function resetControl() {
     if (dialog.returnValue === "clear") { repo.reset(); load(); }
   });
   return h("div", {}, dialog,
-    h("button", { type: "button", class: "btn btn--quiet", onclick: () => dialog.showModal() }, "Clear saved progress on this device"));
+    h("button", { type: "button", class: "btn btn--quiet", onclick: () => dialog.showModal() }, currentSession() ? "Clear my saved progress" : "Clear saved progress on this device"));
 }
 
 const SKILL_WORD = { ready: "Ready", needs_practice: "Needs a little practice", not_yet: "Not yet" };
@@ -138,7 +141,7 @@ async function load() {
       resetControl()));
   } catch {
     clear(root);
-    root.append(banner("retry", "Your progress did not load.", "It is still saved on this device.",
+    root.append(banner("retry", "Your progress did not load.", currentSession() ? "It is still saved in your demo account and on this device." : "It is still saved on this device.",
       h("button", { type: "button", class: "btn", onclick: load }, "Try again")));
   }
 }

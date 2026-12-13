@@ -162,7 +162,14 @@ def pick_visual(
     if by_rules is not None and by_rules.kind in visuals.NAMED_BY_THE_QUESTION:
         picture = by_rules
     else:
-        picture = _from_suggestion(draft.visual, ctx.visual_kinds) or by_rules
+        suggested = _from_suggestion(draft.visual, ctx.visual_kinds)
+        asked = visuals.numbers_asked(message)
+        if suggested is not None and asked and not visuals.shown_numbers(suggested) & asked:
+            suggested = None  # the model drew other numbers than the ones the learner asked about
+        picture = suggested or by_rules
+    asked_numbers = visuals.numbers_asked(message)
+    if picture is not None and asked_numbers and not visuals.shown_numbers(picture) & asked_numbers:
+        return None  # words only, rather than a picture about other numbers than the question's
     if picture is None:
         return None
     protected = set()

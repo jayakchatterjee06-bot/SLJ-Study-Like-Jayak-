@@ -2,13 +2,16 @@
 // Subject, then chapter, then grade level.
 import { api } from "./api.js";
 import { chapterIcon } from "./chapter-icons.js";
+import { currentSession } from "./account-backup.js";
 import { clearChoice, getChoice, setChoice } from "./choice.js";
 import { banner, clear, h, s } from "./ui.js";
 
 const root = document.getElementById("home-root");
 const STEPS = ["subject", "chapter", "level"];
 const COPY = {
-  subject: ["What do you want to learn?", "Pick a subject. Your progress stays on this device."],
+  subject: ["What do you want to learn?", currentSession()
+    ? "Pick a subject. Your progress is saved to your demo account, with a copy on this device."
+    : "Pick a subject. Your progress stays on this device."],
   chapter: ["Which chapter?", "Grey chapters are still being written."],
   level: ["What level would you like?", "You choose this before every chapter, and can change it next time."],
 };

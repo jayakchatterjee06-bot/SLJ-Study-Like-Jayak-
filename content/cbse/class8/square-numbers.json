@@ -5599,9 +5599,11 @@
           "noticing": [
             "area\\b.{0,25}\\b(?:can.?t|cannot|can not|never|isn.?t|aren.?t|is not|are not|must not|shouldn.?t|should not|not)\\b.{0,15}\\bnegative",
             "negative area\\b.{0,20}(?:not possible|impossible|can.?t|cannot|doesn.?t exist|no such|isn.?t possible)",
-            "(?:can.?t|cannot|can not) have a negative area",
+            "(?:can.?t|cannot|can not) have (?:a )?negative area",
             "squares? (?:are|is) never negative",
-            "(?:square|multiplied by itself)\\b.{0,25}\\b(?:never|can.?t|cannot|isn.?t|not)\\b.{0,12}\\b(?:be )?negative"
+            "(?:square|multiplied by itself)\\b.{0,25}\\b(?:never|can.?t|cannot|isn.?t|not)\\b.{0,12}\\b(?:be )?negative",
+            "\\bno (?:square|shape)s?\\b.{0,20}\\b(?:has|have|can have|could have)\\b.{0,6}\\b(?:a )?negative areas?",
+            "no such (?:thing as (?:a )?)?negative area"
           ],
           "check": [
             "4*4==16",
@@ -5689,7 +5691,9 @@
             "(?:is not|isn.?t|not) (?:a )?perfect square",
             "no (?:whole|exact|integer)(?: number)? (?:square )?root",
             "(?:no partner|unpaired|left over|left alone|on (?:its|their) own|lonely|can.?t be paired)",
-            "(?:doesn.?t|does not|won.?t|will not|can.?t|cannot) (?:all )?pair"
+            "(?:doesn.?t|does not|don.?t|do not|won.?t|will not|can.?t|cannot) (?:all )?pair",
+            "\\b(?:not|aren.?t|are not|isn.?t|is not) paired",
+            "(?:can.?t|cannot|can not) (?:make|form) (?:a )?pairs?"
           ],
           "check": [
             "2*3*3*5==90",
@@ -5823,7 +5827,8 @@
             "(?:too many|extra) (?:facts|information|conditions|details)",
             "(?:two|2) (?:different|conflicting) (?:answers|sides)",
             "(?:perimeter|30).{0,50}(?:and|but).{0,30}(?:area|50).{0,40}(?:don.?t|do not|doesn.?t|does not|can.?t|cannot|aren.?t|not).{0,15}(?:agree|match|fit|work|add up)",
-            "(?:gives?|get|got) (?:a )?different (?:answers?|sides?|results?|lengths?)"
+            "(?:gives?|get|got) (?:a )?different (?:answers?|sides?|results?|lengths?)",
+            "7\\.5(?:\\s*(?:squared|²|\\^\\s*2|(?:x|×|\\*|times)\\s*7\\.5))?\\b.{0,30}?(?:\\bis not|\\bisn.?t|\\bnot|≠|\\b(?:doesn.?t|does not|don.?t|do not|can.?t|cannot|won.?t) (?:give|make|equal|come to))\\b.{0,20}?\\b50\\b"
           ],
           "check": [
             "30/4==7.5",

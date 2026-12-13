@@ -1,5 +1,6 @@
 """The picture that appears beside a tutor explanation."""
 
+import re
 from dataclasses import replace
 from decimal import Decimal
 from typing import Any, Literal
@@ -318,3 +319,66 @@ def test_a_question_about_adding_squares_overrides_a_different_model_suggestion(
         "Two identical squares make a rectangle.", (Decimal(2),), ctx(), draft,
     )  # fmt: skip
     assert picked and picked["kind"] == "add_squares" and picked["params"] == {"a": 3, "b": 3}
+
+
+# ---- the picture follows the numbers the learner asked about ------------------------------
+@pytest.mark.parametrize(
+    ("message", "kind", "number"),
+    [
+        ("What is 7²?", "square_vs_double", "7"),
+        ("What is 12²?", "square_vs_double", "12"),
+        ("what is the cube of 4", "cube_layers", "4"),
+        ("what is the square root of 49?", "root_tiles", "7"),
+        ("what is 2^5", "power_meaning", "2"),
+    ],
+)
+def test_the_picture_uses_the_numbers_in_the_question(message: str, kind: str, number: str) -> None:
+    picture = ask(message, item_id="cb-n1", allowed=True)
+    assert picture is not None and picture["kind"] == kind, picture
+    assert number in set(re.findall(r"\d+", words(picture)))
+
+
+@pytest.mark.parametrize(
+    ("message", "suggestion"),
+    [
+        ("What is 7²?", {"kind": "add_squares", "a": 2, "b": 3}),
+        ("What is 12²?", {"kind": "square_vs_double", "n": 5}),
+        ("what is the cube of 4", {"kind": "cube_layers", "n": 3}),
+        ("what is the square root of 49?", {"kind": "root_tiles", "n": 5}),
+        ("what is 2^5", {"kind": "power_meaning", "base": 3, "m": 4}),
+    ],
+)
+def test_a_model_picture_for_other_numbers_is_never_shown(
+    message: str, suggestion: dict[str, object]
+) -> None:
+    out = answer_question(message, ctx("cb-n1", allowed=True), Suggesting(suggestion), G8.notes)
+    assert out.visual is not None
+    shown = set(re.findall(r"\d+", words(out.visual)))
+    assert shown & visuals.numbers_asked(message), (message, out.visual)
+    assert out.visual["params"] != {k: v for k, v in suggestion.items() if k != "kind"}
+
+
+def test_the_numbers_asked_ignore_exponents() -> None:
+    assert visuals.numbers_asked("What is 7²?") == {"7"}
+    assert visuals.numbers_asked("what is 2^5") == {"2"}
+    assert visuals.numbers_asked("explain the cube to me") == set()
+
+
+@pytest.mark.parametrize(
+    ("message", "kind", "params"),
+    [
+        ("what happens when we add 2² and 3²", "add_squares", {"a": 2, "b": 3}),
+        ("sum of 3² and 4²", "add_squares", {"a": 3, "b": 4}),
+        ("subtract 3² from 5²", "subtract_squares", {"a": 5, "b": 3}),
+    ],
+)
+def test_adding_or_taking_away_named_squares_draws_those_squares(
+    message: str, kind: str, params: dict[str, int]
+) -> None:
+    picture = ask(message, item_id="cb-n1", allowed=True)
+    assert picture is not None and picture["kind"] == kind and picture["params"] == params
+
+
+def test_powers_of_different_bases_get_words_rather_than_a_wrong_picture() -> None:
+    picture = ask("what is 2^3 x 3^2", item_id="ex-q1", allowed=True)
+    assert picture is None or {"2", "3"} <= set(re.findall(r"\d+", words(picture)))

@@ -333,6 +333,21 @@ def test_the_login_page_says_it_is_a_demo(browser: Browser, site: Site) -> None:
     context.close()
 
 
+def test_home_says_where_progress_is_saved(browser: Browser, site: Site) -> None:
+    context, page = new_page(browser, **LAPTOP)
+    page.goto(f"{site.url}/login")
+    page.get_by_role("button", name="Continue without an account").click()
+    page.wait_for_url(f"{site.url}/")
+    expect(page.get_by_text("Your progress stays on this device.")).to_be_visible()
+    context.close()
+    context, page = new_page(browser, **LAPTOP)
+    sign_up(page, site, "Where Saved", "1234")
+    page.goto(f"{site.url}/")
+    expect(page.get_by_text("saved to your demo account")).to_be_visible()
+    expect(page.get_by_text("Your progress stays on this device.")).to_have_count(0)
+    context.close()
+
+
 def test_present_view_enlarges_the_chat_text(browser: Browser, site: Site) -> None:
     context, page = new_page(browser, **LAPTOP)
     sign_up(page, site, "Present Mode", "1234")

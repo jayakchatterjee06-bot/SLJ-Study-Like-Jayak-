@@ -143,6 +143,12 @@ class LocalStorageProgressRepository {
 
   reset() {
     this.data = fresh();
+    if (account) {
+      // Signed in: save the empty record, so the account's copy is cleared too and an old copy
+      // cannot come back at the next login.
+      this.save();
+      return;
+    }
     try {
       localStorage.removeItem(KEY);
     } catch {

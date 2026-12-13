@@ -1248,6 +1248,19 @@ def test_a_doubt_in_a_lesson_gets_a_picture_with_steps_beside_the_reply(
     expect(page.locator(".tutor-visual")).to_have_count(0)
 
 
+def test_an_old_picture_never_stays_beside_a_new_reply(page: Page, base_url: str) -> None:
+    page.goto(f"{base_url}/lesson/squares")
+    ask_tutor(page, "what happens when we add 2² and 3²")
+    expect(page.locator(".tutor-visual .tv-title")).to_have_text("Adding 2² and 3²")
+    ask_tutor(page, "What is 7²?")
+    expect(page.locator(".tutor-visual")).to_have_count(1)
+    expect(page.locator(".tutor-visual .tv-title")).to_contain_text("7")
+    expect(page.locator(".tutor-visual .tv-title")).not_to_contain_text("Adding")
+    ask_tutor(page, "tell me a joke")  # a refusal carries no picture
+    expect(page.locator(".tutor-log")).to_contain_text("only help")
+    expect(page.locator(".tutor-visual")).to_have_count(0)
+
+
 def test_the_picture_lights_up_the_part_the_sentence_is_about(page: Page, base_url: str) -> None:
     page.goto(f"{base_url}/lesson/squares")
     ask_tutor(page, "how many new tiles when a 6 by 6 square grows to 7 by 7")

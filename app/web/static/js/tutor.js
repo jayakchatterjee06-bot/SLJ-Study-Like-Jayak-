@@ -60,6 +60,8 @@ export async function mountTutor(root, { topic, getContext, onBack, onVisual, on
         seen_item_ids: [...(context.seen_item_ids ?? []), ...shownQuestions].slice(-300),
       });
       waiting.remove();
+      // A picture belongs to the reply it came with: never leave an earlier one beside a new answer.
+      visualSlot.replaceChildren();
       setMode(body.mode);
       if (body.degraded) {
         log.append(banner("info", "The tutor is resting.", body.reply));

@@ -240,6 +240,8 @@ NAIVE_PLANS = {
         "root of minus 16",
         "I don't know how to start",
         "find the side, not the perimeter",
+        "the square has a negative area of 16",
+        "a square with negative area, so the side is -4",
     ],
     "pf-f1": [
         "list the factors of 21 and add them",
@@ -256,6 +258,9 @@ NAIVE_PLANS = {
         "find the exact whole number root",
         "I will pair the prime factors, not the digits",
         "factorise first",
+        "the 3s pair",
+        "pair the 2 and 5 with the 3s",
+        "the 2 and 5 pair up",
     ],
     "er-f1": [
         "estimate both roots and find n",
@@ -279,6 +284,9 @@ NAIVE_PLANS = {
         "use the exact numbers given",
         "I don't know which fact to use",
         "side is perimeter over four",
+        "7.5 squared is 50",
+        "7.5 squared is about 50",
+        "side is 7.5, check 7.5 squared",
     ],
     "cb-f1": [
         "factorise 100 and group in threes",
@@ -324,6 +332,10 @@ NOTICING_THOUGHTS = {
         "minus 16 area is impossible",
         "an area of -16 doesn't make sense",
         "area is never minus",
+        "no square has negative area",
+        "no square can have a negative area",
+        "there's no such thing as a negative area",
+        "a square can't have negative area",
     ],
     "pf-f1": [
         "21 is not prime",
@@ -339,6 +351,10 @@ NOTICING_THOUGHTS = {
         "90 isn't a perfect square",
         "2 and 5 are left over, no pair",
         "it won't pair up fully",
+        "the 2 and 5 don't pair",
+        "2 and 5 do not pair",
+        "the 2 and the 5 are not paired",
+        "2 and 5 can't make pairs",
     ],
     "er-f1": [
         "there is no whole number between them",
@@ -363,6 +379,11 @@ NOTICING_THOUGHTS = {
         "the perimeter and the area don't match",
         "both facts can't be true",
         "too much information and it conflicts",
+        "7.5 squared is not 50",
+        "7.5² isn't 50",
+        "7.5 x 7.5 is 56.25, not 50",
+        "7.5 times 7.5 doesn't give 50",
+        "a side of 7.5 does not make an area of 50",
     ],
     "cb-f1": [
         "100 is not a perfect cube",

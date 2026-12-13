@@ -312,6 +312,11 @@ def shown_numbers(visual: Visual) -> set[str]:
     return _numbers_in(visual.title + " " + " ".join(visual.steps))
 
 
+def numbers_asked(message: str) -> set[str]:
+    """The numbers a question is about, without its exponents: "What is 7²?" is about 7."""
+    return _numbers_in(re.sub(r"\^\s*-?\d+", " ", _plain(message)))
+
+
 def keep_the_answer_private(visual: Visual, protected: set[str]) -> Visual | None:
     """Return the picture, or a picture of the same kind with a different example if the first
     one would show a number the learner is still working out."""
@@ -371,7 +376,8 @@ def _detect(
             r"(add|adding|added|sum of|plus|combine|put|putting|place|placing|join|joining|stick|"
             r"together)\W+(?:\w+\W+){0,4}?squares?\b"
             r"|squares?\W+(?:\w+\W+){0,3}?side by side|side by side\W+(?:\w+\W+){0,3}?squares?\b"
-            r"|square plus square|\^2\s*\+\s*\d+\s*\^2",
+            r"|square plus square|\^2\s*\+\s*\d+\s*\^2"
+            r"|(?:add|adding|added|sum of|plus|combine|join)\W+\d+\s*\^2\W+(?:and|plus)\W+\d+\s*\^2",
             asked,
         )
     ):
@@ -386,7 +392,8 @@ def _detect(
         return make("add_squares", a=a, b=b)
     if "root" not in asked and re.search(
         r"(subtract|subtracting|minus|difference of|take away|take off)\W+(?:(?:two|2|any|the|a)\W+)?squares?\b"
-        r"|\^2\s*-\s*\d+\s*\^2",
+        r"|\^2\s*-\s*\d+\s*\^2"
+        r"|(?:subtract|subtracting|take away|difference of)\W+\d+\s*\^2\W+(?:and|from|minus)\W+\d+\s*\^2",
         asked,
     ):
         hi, lo = sorted(squares_of[:2], reverse=True) if len(squares_of) >= 2 else (5, 3)
@@ -396,6 +403,8 @@ def _detect(
     if (words or len(pairs) >= 2 or negative or any(e >= 4 for _, e in pairs)) and (
         {"powers_multiply", "powers_divide", "powers_nested"} & allowed
     ):
+        if len(pairs) > 1 and pairs[0][0] != pairs[1][0]:
+            return None  # powers of different bases: no picture rather than one for other numbers
         same = len(pairs) > 1 and pairs[0][0] == pairs[1][0]
         base = pairs[0][0] if pairs and 2 <= pairs[0][0] <= 10 else 2
         m = pairs[0][1] if pairs and 1 <= pairs[0][1] <= 6 else 3

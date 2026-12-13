@@ -149,7 +149,7 @@ function render() {
       h("h1", {}, "Welcome to SLJ"),
       h("p", { class: "muted" }, "Sign in to keep your own progress. Or just look around as a guest."),
       tabs, form,
-      h("p", { class: "muted auth__note" }, "Demo login. Use a made-up name, not your real full name. Your data is kept for this demo only."),
+      h("p", { class: "muted auth__note" }, "Demo login. Use a made-up name, not your real full name, and a PIN you don't use anywhere else: a 4-digit PIN is not secure. Your data is kept for this demo only."),
       h("div", { class: "row" },
         h("button", { type: "button", class: "btn btn--quiet", id: "guest", onclick: () => { setGuest(); location.assign("/"); } }, "Continue without an account")),
     ),

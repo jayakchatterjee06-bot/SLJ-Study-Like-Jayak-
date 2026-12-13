@@ -1,6 +1,7 @@
 // Lesson screen for any lesson: Explore, Predict, Interact, Explain, Apply, Reflect.
 // Stage rules live on the server (state machine); this file draws the current stage, shows the
 // teaching blocks, and reports evidence. The picture comes from the lesson's interactive.
+import { currentSession } from "./account-backup.js";
 import { api } from "./api.js";
 import { learnerSummary, loadMastery, refreshLearner } from "./learner.js";
 import { drawIllustration } from "./illustrations.js";
@@ -144,7 +145,9 @@ function explain(info) {
     renderTheory(info.theory),
     h("div", { class: "field" },
       h("label", { for: "own-words" }, "Say it in your own words (optional)"), area,
-      h("span", { class: "helper" }, "Stays on this device. You can skip this.")));
+      h("span", { class: "helper" }, currentSession()
+        ? "Saved with your demo account. You can skip this."
+        : "Stays on this device. You can skip this.")));
 }
 
 function apply() {
