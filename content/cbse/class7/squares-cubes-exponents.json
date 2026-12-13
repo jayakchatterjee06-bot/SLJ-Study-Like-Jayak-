@@ -181,6 +181,22 @@
       {
         "id": "counted_digits_not_zeros",
         "summary": "Counts the digits of a power of 10 instead of its zeros."
+      },
+      {
+        "id": "times_table_slip",
+        "summary": "Slips on a times-table fact, usually one group too many or too few."
+      },
+      {
+        "id": "added_not_multiplied",
+        "summary": "Adds the numbers instead of multiplying them."
+      },
+      {
+        "id": "added_instead_of_repeating",
+        "summary": "Adds the number again instead of multiplying again."
+      },
+      {
+        "id": "stopped_one_short",
+        "summary": "Stops one multiplication too early."
       }
     ],
     "difficulty": 1,
@@ -469,7 +485,8 @@
           "6*6==36",
           "7*7==49",
           "8*8==64"
-        ]
+        ],
+        "placement": true
       },
       {
         "id": "sq-n1",
@@ -1084,7 +1101,8 @@
         "intuition": "We need a number n with n × n = 64. 7 × 7 = 49 is too small and 9 × 9 = 81 is too big. 8 × 8 = 64. So one side has 8 tiles. Finding that number is called finding the square root of 64.",
         "check": [
           "8*8==64"
-        ]
+        ],
+        "placement": true
       },
       {
         "id": "sq-p8",
@@ -2276,7 +2294,8 @@
           "6*6*6==216"
         ],
         "variant": "core",
-        "targets": []
+        "targets": [],
+        "placement": true
       },
       {
         "id": "cb7-x1",
@@ -2612,7 +2631,8 @@
           "6-4==2"
         ],
         "variant": "core",
-        "targets": []
+        "targets": [],
+        "placement": true
       },
       {
         "id": "ex7-q6",
@@ -3116,6 +3136,637 @@
             "groups?"
           ]
         }
+      },
+      {
+        "id": "pre7-mult-c1",
+        "role": "prerequisite",
+        "group": "mult-facts",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "What is 7 × 8?",
+        "answer": 56,
+        "misconceptions": [
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              48
+            ],
+            "feedback": "48 is 6 × 8, one group short. The question has 7 groups of 8."
+          },
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              63
+            ],
+            "feedback": "63 is 7 × 9, one group too many. The question has 8 groups of 7."
+          }
+        ],
+        "hints": [
+          "Split it into two easier facts: 7 × 5 and 7 × 3.",
+          "Check by turning it round: 8 × 7 gives the same number."
+        ],
+        "correct_explanation": "7 × 8 is 8 groups of 7, which makes 56.",
+        "idea": "A times table fact is a short way to add the same number again and again. Picture 8 groups with 7 in each group.",
+        "intuition": "7 × 8 means 8 groups of 7. Split it into easier parts: 7 × 5 = 35 and 7 × 3 = 21. Put the parts together: 35 + 21 = 56. Turning it round, 8 × 7, gives the same number.",
+        "solution": "7 × 8 = 56.",
+        "check": [
+          "7*8==56",
+          "7*5+7*3==56"
+        ],
+        "variant": "core",
+        "targets": []
+      },
+      {
+        "id": "pre7-mult-c2",
+        "role": "prerequisite",
+        "group": "mult-facts",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "What is 9 × 6?",
+        "answer": 54,
+        "misconceptions": [
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              45
+            ],
+            "feedback": "45 is 9 × 5, one group short. The question has 6 groups of 9."
+          },
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              63
+            ],
+            "feedback": "63 is 9 × 7, one group too many. The question has 6 groups of 9."
+          }
+        ],
+        "hints": [
+          "Split it into two easier facts: 9 × 5 and 9 × 1.",
+          "Check by turning it round: 6 × 9 gives the same number."
+        ],
+        "correct_explanation": "9 × 6 is 6 groups of 9, which makes 54.",
+        "idea": "A times table fact is a short way to add the same number again and again. Picture 6 groups with 9 in each group.",
+        "intuition": "9 × 6 means 6 groups of 9. Split it into easier parts: 9 × 5 = 45 and 9 × 1 = 9. Put the parts together: 45 + 9 = 54. Turning it round, 6 × 9, gives the same number.",
+        "solution": "9 × 6 = 54.",
+        "check": [
+          "9*6==54",
+          "9*5+9*1==54"
+        ],
+        "variant": "core",
+        "targets": []
+      },
+      {
+        "id": "pre7-mult-p1",
+        "role": "prerequisite",
+        "group": "mult-facts",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "What is 6 × 7?",
+        "answer": 42,
+        "misconceptions": [
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              36
+            ],
+            "feedback": "36 is 6 × 6, one group short. The question has 7 groups of 6."
+          },
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              48
+            ],
+            "feedback": "48 is 6 × 8, one group too many. The question has 7 groups of 6."
+          }
+        ],
+        "hints": [
+          "Split it into two easier facts: 6 × 5 and 6 × 2.",
+          "Check by turning it round: 7 × 6 gives the same number."
+        ],
+        "correct_explanation": "6 × 7 is 7 groups of 6, which makes 42.",
+        "idea": "A times table fact is a short way to add the same number again and again. Picture 7 groups with 6 in each group.",
+        "intuition": "6 × 7 means 7 groups of 6. Split it into easier parts: 6 × 5 = 30 and 6 × 2 = 12. Put the parts together: 30 + 12 = 42. Turning it round, 7 × 6, gives the same number.",
+        "solution": "6 × 7 = 42.",
+        "check": [
+          "6*7==42",
+          "6*5+6*2==42"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre7-mult-p2",
+        "role": "prerequisite",
+        "group": "mult-facts",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "What is 8 × 9?",
+        "answer": 72,
+        "misconceptions": [
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              63
+            ],
+            "feedback": "63 is 7 × 9, one group short. The question has 8 groups of 9."
+          },
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              81
+            ],
+            "feedback": "81 is 9 × 9, one group too many. The question has 8 groups of 9."
+          }
+        ],
+        "hints": [
+          "Split it into two easier facts: 8 × 5 and 8 × 4.",
+          "Check by turning it round: 9 × 8 gives the same number."
+        ],
+        "correct_explanation": "8 × 9 is 9 groups of 8, which makes 72.",
+        "idea": "A times table fact is a short way to add the same number again and again. Picture 9 groups with 8 in each group.",
+        "intuition": "8 × 9 means 9 groups of 8. Split it into easier parts: 8 × 5 = 40 and 8 × 4 = 32. Put the parts together: 40 + 32 = 72. Turning it round, 9 × 8, gives the same number.",
+        "solution": "8 × 9 = 72.",
+        "check": [
+          "8*9==72",
+          "8*5+8*4==72"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre7-mult-p3",
+        "role": "prerequisite",
+        "group": "mult-facts",
+        "type": "numeric",
+        "difficulty": 2,
+        "prompt": "What is 12 × 7?",
+        "answer": 84,
+        "misconceptions": [
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              72
+            ],
+            "feedback": "72 is 12 × 6, one group short. The question has 7 groups of 12."
+          },
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              96
+            ],
+            "feedback": "96 is 12 × 8, one group too many. The question has 7 groups of 12."
+          }
+        ],
+        "hints": [
+          "Split it into two easier facts: 12 × 5 and 12 × 2.",
+          "Check by turning it round: 7 × 12 gives the same number."
+        ],
+        "correct_explanation": "12 × 7 is 7 groups of 12, which makes 84.",
+        "idea": "A times table fact is a short way to add the same number again and again. Picture 7 groups with 12 in each group.",
+        "intuition": "12 × 7 means 7 groups of 12. Split it into easier parts: 12 × 5 = 60 and 12 × 2 = 24. Put the parts together: 60 + 24 = 84. Turning it round, 7 × 12, gives the same number.",
+        "solution": "12 × 7 = 84.",
+        "check": [
+          "12*7==84",
+          "12*5+12*2==84"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre7-mult-p4",
+        "role": "prerequisite",
+        "group": "mult-facts",
+        "type": "numeric",
+        "difficulty": 2,
+        "prompt": "A box holds 9 pencils. How many pencils are in 7 boxes?",
+        "answer": 63,
+        "misconceptions": [
+          {
+            "tag": "added_not_multiplied",
+            "kind": "literal",
+            "values": [
+              16
+            ],
+            "feedback": "9 + 7 = 16 adds the two numbers once. The 9 pencils are in each of the 7 boxes, so multiply."
+          },
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              56,
+              72
+            ],
+            "feedback": "That is a neighbour of 7 × 9 in the times table: one group of 7 short or one too many."
+          }
+        ],
+        "hints": [
+          "Each box holds the same number of pencils. 7 boxes means 7 groups of 9.",
+          "Is it a times-table fact? Try 9 × 5 first, then add 9 × 2."
+        ],
+        "correct_explanation": "7 boxes of 9 pencils is 7 × 9 = 63.",
+        "idea": "When every group has the same number of things, the total is a times table fact: the groups times the size of one group.",
+        "intuition": "7 boxes with 9 pencils in each box is 7 × 9. Split it: 9 × 5 = 45 and 9 × 2 = 18, and 45 + 18 = 63. Adding 9 + 7 would not work, because that only joins two numbers once.",
+        "solution": "7 × 9 = 63 pencils.",
+        "check": [
+          "7*9==63",
+          "9*5+9*2==63"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre7-area-c1",
+        "role": "prerequisite",
+        "group": "area-tiles",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "A rectangle of tiles has 3 rows with 4 tiles in each row. How many tiles cover it?",
+        "answer": 12,
+        "misconceptions": [
+          {
+            "tag": "added_not_multiplied",
+            "kind": "literal",
+            "values": [
+              7
+            ],
+            "feedback": "3 + 4 = 7 adds the two sides. The tiles fill 3 rows with 4 tiles in each row, so the rows are added again and again: multiply."
+          }
+        ],
+        "hints": [
+          "Count the tiles in one row. Then think about how many rows there are.",
+          "Every row has the same number of tiles, so you can add the row again and again, or multiply."
+        ],
+        "correct_explanation": "3 rows of 4 tiles is 3 × 4 = 12 tiles.",
+        "idea": "A rectangle of tiles is made of equal rows. Count the tiles in one row, then think about how many rows you need.",
+        "intuition": "There are 3 rows and each row has 4 tiles. Adding 4 again 3 times, or multiplying 3 × 4, gives 12 tiles. Adding the two sides, 3 + 4, would only count the tiles along the edges.",
+        "solution": "3 × 4 = 12 tiles.",
+        "check": [
+          "3*4==12"
+        ],
+        "variant": "core",
+        "targets": []
+      },
+      {
+        "id": "pre7-area-c2",
+        "role": "prerequisite",
+        "group": "area-tiles",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "A rectangle of tiles is 6 tiles wide and 3 tiles high. How many tiles cover it?",
+        "answer": 18,
+        "misconceptions": [
+          {
+            "tag": "added_not_multiplied",
+            "kind": "literal",
+            "values": [
+              9
+            ],
+            "feedback": "3 + 6 = 9 adds the two sides. The tiles fill 3 rows with 6 tiles in each row, so the rows are added again and again: multiply."
+          }
+        ],
+        "hints": [
+          "Count the tiles in one row. Then think about how many rows there are.",
+          "Every row has the same number of tiles, so you can add the row again and again, or multiply."
+        ],
+        "correct_explanation": "3 rows of 6 tiles is 3 × 6 = 18 tiles.",
+        "idea": "A rectangle of tiles is made of equal rows. Count the tiles in one row, then think about how many rows you need.",
+        "intuition": "There are 3 rows and each row has 6 tiles. Adding 6 again 3 times, or multiplying 3 × 6, gives 18 tiles. Adding the two sides, 3 + 6, would only count the tiles along the edges.",
+        "solution": "3 × 6 = 18 tiles.",
+        "check": [
+          "3*6==18"
+        ],
+        "variant": "core",
+        "targets": []
+      },
+      {
+        "id": "pre7-area-p1",
+        "role": "prerequisite",
+        "group": "area-tiles",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "A rectangle of tiles has 2 rows with 5 tiles in each row. How many tiles are there in all?",
+        "answer": 10,
+        "misconceptions": [
+          {
+            "tag": "added_not_multiplied",
+            "kind": "literal",
+            "values": [
+              7
+            ],
+            "feedback": "2 + 5 = 7 adds the two sides. The tiles fill 2 rows with 5 tiles in each row, so the rows are added again and again: multiply."
+          }
+        ],
+        "hints": [
+          "Count the tiles in one row. Then think about how many rows there are.",
+          "Every row has the same number of tiles, so you can add the row again and again, or multiply."
+        ],
+        "correct_explanation": "2 rows of 5 tiles is 2 × 5 = 10 tiles.",
+        "idea": "A rectangle of tiles is made of equal rows. Count the tiles in one row, then think about how many rows you need.",
+        "intuition": "There are 2 rows and each row has 5 tiles. Adding 5 again 2 times, or multiplying 2 × 5, gives 10 tiles. Adding the two sides, 2 + 5, would only count the tiles along the edges.",
+        "solution": "2 × 5 = 10 tiles.",
+        "check": [
+          "2*5==10"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre7-area-p2",
+        "role": "prerequisite",
+        "group": "area-tiles",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "A floor has 4 rows of tiles with 6 tiles in each row. How many tiles is that?",
+        "answer": 24,
+        "misconceptions": [
+          {
+            "tag": "added_not_multiplied",
+            "kind": "literal",
+            "values": [
+              10
+            ],
+            "feedback": "4 + 6 = 10 adds the two sides. The tiles fill 4 rows with 6 tiles in each row, so the rows are added again and again: multiply."
+          }
+        ],
+        "hints": [
+          "Count the tiles in one row. Then think about how many rows there are.",
+          "Every row has the same number of tiles, so you can add the row again and again, or multiply."
+        ],
+        "correct_explanation": "4 rows of 6 tiles is 4 × 6 = 24 tiles.",
+        "idea": "A rectangle of tiles is made of equal rows. Count the tiles in one row, then think about how many rows you need.",
+        "intuition": "There are 4 rows and each row has 6 tiles. Adding 6 again 4 times, or multiplying 4 × 6, gives 24 tiles. Adding the two sides, 4 + 6, would only count the tiles along the edges.",
+        "solution": "4 × 6 = 24 tiles.",
+        "check": [
+          "4*6==24"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre7-area-p3",
+        "role": "prerequisite",
+        "group": "area-tiles",
+        "type": "numeric",
+        "difficulty": 2,
+        "prompt": "A rectangle is 7 tiles long and 3 tiles wide. How many tiles cover it?",
+        "answer": 21,
+        "misconceptions": [
+          {
+            "tag": "added_not_multiplied",
+            "kind": "literal",
+            "values": [
+              10
+            ],
+            "feedback": "3 + 7 = 10 adds the two sides. The tiles fill 3 rows with 7 tiles in each row, so the rows are added again and again: multiply."
+          }
+        ],
+        "hints": [
+          "Count the tiles in one row. Then think about how many rows there are.",
+          "Every row has the same number of tiles, so you can add the row again and again, or multiply."
+        ],
+        "correct_explanation": "3 rows of 7 tiles is 3 × 7 = 21 tiles.",
+        "idea": "A rectangle of tiles is made of equal rows. Count the tiles in one row, then think about how many rows you need.",
+        "intuition": "There are 3 rows and each row has 7 tiles. Adding 7 again 3 times, or multiplying 3 × 7, gives 21 tiles. Adding the two sides, 3 + 7, would only count the tiles along the edges.",
+        "solution": "3 × 7 = 21 tiles.",
+        "check": [
+          "3*7==21"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre7-area-p4",
+        "role": "prerequisite",
+        "group": "area-tiles",
+        "type": "numeric",
+        "difficulty": 2,
+        "prompt": "A tiled wall is 8 tiles wide and 5 tiles high. How many tiles are on the wall?",
+        "answer": 40,
+        "misconceptions": [
+          {
+            "tag": "added_not_multiplied",
+            "kind": "literal",
+            "values": [
+              13
+            ],
+            "feedback": "5 + 8 = 13 adds the two sides. The tiles fill 5 rows with 8 tiles in each row, so the rows are added again and again: multiply."
+          }
+        ],
+        "hints": [
+          "Count the tiles in one row. Then think about how many rows there are.",
+          "Every row has the same number of tiles, so you can add the row again and again, or multiply."
+        ],
+        "correct_explanation": "5 rows of 8 tiles is 5 × 8 = 40 tiles.",
+        "idea": "A rectangle of tiles is made of equal rows. Count the tiles in one row, then think about how many rows you need.",
+        "intuition": "There are 5 rows and each row has 8 tiles. Adding 8 again 5 times, or multiplying 5 × 8, gives 40 tiles. Adding the two sides, 5 + 8, would only count the tiles along the edges.",
+        "solution": "5 × 8 = 40 tiles.",
+        "check": [
+          "5*8==40"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre7-rep-c1",
+        "role": "prerequisite",
+        "group": "repeated-mult",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "What is 2 × 2 × 2?",
+        "answer": 8,
+        "misconceptions": [
+          {
+            "tag": "added_instead_of_repeating",
+            "kind": "literal",
+            "values": [
+              6
+            ],
+            "feedback": "2 + 2 + 2 = 6 adds the 2s. Multiplying again means 2 × 2 × 2."
+          },
+          {
+            "tag": "stopped_one_short",
+            "kind": "literal",
+            "values": [
+              4
+            ],
+            "feedback": "4 uses only 2 of the 3 numbers. Multiply by 2 once more."
+          }
+        ],
+        "hints": [
+          "Multiply the first two numbers. Then multiply the result by the next 2.",
+          "There are 3 copies of 2. Do not stop until each one has been used."
+        ],
+        "correct_explanation": "2 multiplied 3 times is 8.",
+        "idea": "Multiplying a number by itself again means writing it 3 times with × between, and working from left to right.",
+        "intuition": "Work from left to right: 2 × 2 = 4, then 4 × 2 = 8. All 3 numbers are used. Adding the 2s instead would give a smaller number.",
+        "solution": "2 × 2 × 2 = 8.",
+        "check": [
+          "2*2*2==8"
+        ],
+        "variant": "core",
+        "targets": []
+      },
+      {
+        "id": "pre7-rep-p1",
+        "role": "prerequisite",
+        "group": "repeated-mult",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "What is 3 × 3 × 3?",
+        "answer": 27,
+        "misconceptions": [
+          {
+            "tag": "stopped_one_short",
+            "kind": "literal",
+            "values": [
+              9
+            ],
+            "feedback": "9 comes from using only two of the 3 numbers (or from adding them). Multiply by 3 once more."
+          }
+        ],
+        "hints": [
+          "Multiply the first two numbers. Then multiply the result by the next 3.",
+          "There are 3 copies of 3. Do not stop until each one has been used."
+        ],
+        "correct_explanation": "3 multiplied 3 times is 27.",
+        "idea": "Multiplying a number by itself again means writing it 3 times with × between, and working from left to right.",
+        "intuition": "Work from left to right: 3 × 3 = 9, then 9 × 3 = 27. All 3 numbers are used. Adding the 3s instead would give a smaller number.",
+        "solution": "3 × 3 × 3 = 27.",
+        "check": [
+          "3*3*3==27"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre7-rep-p2",
+        "role": "prerequisite",
+        "group": "repeated-mult",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "What is 10 × 10 × 10?",
+        "answer": 1000,
+        "misconceptions": [
+          {
+            "tag": "added_instead_of_repeating",
+            "kind": "literal",
+            "values": [
+              30
+            ],
+            "feedback": "10 + 10 + 10 = 30 adds the 10s. Multiplying again means 10 × 10 × 10."
+          },
+          {
+            "tag": "stopped_one_short",
+            "kind": "literal",
+            "values": [
+              100
+            ],
+            "feedback": "100 uses only 2 of the 3 numbers. Multiply by 10 once more."
+          }
+        ],
+        "hints": [
+          "Multiply the first two numbers. Then multiply the result by the next 10.",
+          "There are 3 copies of 10. Do not stop until each one has been used."
+        ],
+        "correct_explanation": "10 multiplied 3 times is 1000.",
+        "idea": "Multiplying a number by itself again means writing it 3 times with × between, and working from left to right.",
+        "intuition": "Work from left to right: 10 × 10 = 100, then 100 × 10 = 1000. All 3 numbers are used. Adding the 10s instead would give a smaller number.",
+        "solution": "10 × 10 × 10 = 1000.",
+        "check": [
+          "10*10*10==1000"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre7-rep-p3",
+        "role": "prerequisite",
+        "group": "repeated-mult",
+        "type": "numeric",
+        "difficulty": 2,
+        "prompt": "What is 5 × 5 × 5?",
+        "answer": 125,
+        "misconceptions": [
+          {
+            "tag": "added_instead_of_repeating",
+            "kind": "literal",
+            "values": [
+              15
+            ],
+            "feedback": "5 + 5 + 5 = 15 adds the 5s. Multiplying again means 5 × 5 × 5."
+          },
+          {
+            "tag": "stopped_one_short",
+            "kind": "literal",
+            "values": [
+              25
+            ],
+            "feedback": "25 uses only 2 of the 3 numbers. Multiply by 5 once more."
+          }
+        ],
+        "hints": [
+          "Multiply the first two numbers. Then multiply the result by the next 5.",
+          "There are 3 copies of 5. Do not stop until each one has been used."
+        ],
+        "correct_explanation": "5 multiplied 3 times is 125.",
+        "idea": "Multiplying a number by itself again means writing it 3 times with × between, and working from left to right.",
+        "intuition": "Work from left to right: 5 × 5 = 25, then 25 × 5 = 125. All 3 numbers are used. Adding the 5s instead would give a smaller number.",
+        "solution": "5 × 5 × 5 = 125.",
+        "check": [
+          "5*5*5==125"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre7-rep-p4",
+        "role": "prerequisite",
+        "group": "repeated-mult",
+        "type": "numeric",
+        "difficulty": 2,
+        "prompt": "What is 2 × 2 × 2 × 2 × 2?",
+        "answer": 32,
+        "misconceptions": [
+          {
+            "tag": "added_instead_of_repeating",
+            "kind": "literal",
+            "values": [
+              10
+            ],
+            "feedback": "2 + 2 + 2 + 2 + 2 = 10 adds the 2s. Multiplying again means 2 × 2 × 2 × 2 × 2."
+          },
+          {
+            "tag": "stopped_one_short",
+            "kind": "literal",
+            "values": [
+              16
+            ],
+            "feedback": "16 uses only 4 of the 5 numbers. Multiply by 2 once more."
+          }
+        ],
+        "hints": [
+          "Multiply the first two numbers. Then multiply the result by the next 2.",
+          "There are 5 copies of 2. Do not stop until each one has been used."
+        ],
+        "correct_explanation": "2 multiplied 5 times is 32.",
+        "idea": "Multiplying a number by itself again means writing it 5 times with × between, and working from left to right.",
+        "intuition": "Work from left to right: 2 × 2 = 4, then 4 × 2 = 8, then 8 × 2 = 16, then 16 × 2 = 32. All 5 numbers are used. Adding the 2s instead would give a smaller number.",
+        "solution": "2 × 2 × 2 × 2 × 2 = 32.",
+        "check": [
+          "2*2*2*2*2==32"
+        ],
+        "variant": "near",
+        "targets": []
       }
     ],
     "lessons": [
@@ -4327,6 +4978,34 @@
         "check": [
           "2*2==4",
           "3*3*3*3==81"
+        ]
+      }
+    ],
+    "prerequisite_skills": [
+      {
+        "id": "mult-facts",
+        "title": "Times tables",
+        "plain_text": "Knowing your times tables quickly, so squares and roots feel easy.",
+        "needed_by": [
+          "squares",
+          "square-roots"
+        ]
+      },
+      {
+        "id": "area-tiles",
+        "title": "Area as unit tiles",
+        "plain_text": "Counting how many small square tiles cover a rectangle.",
+        "needed_by": [
+          "squares"
+        ]
+      },
+      {
+        "id": "repeated-mult",
+        "title": "Multiplying a number by itself again",
+        "plain_text": "Multiplying the same number again and again, like 2 × 2 × 2.",
+        "needed_by": [
+          "cubes",
+          "exponents"
         ]
       }
     ]

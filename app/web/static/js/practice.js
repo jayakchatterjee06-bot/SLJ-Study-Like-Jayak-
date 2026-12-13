@@ -7,6 +7,7 @@ import { repo } from "./repository.js";
 import { banner, clear, h, newId } from "./ui.js";
 
 const wanted = new URLSearchParams(location.search).get("set");
+const START = "my-start"; // the personal set made from the starting-point check
 const stage = document.getElementById("practice-stage");
 const barHolder = document.getElementById("practice-bar");
 let items = [];
@@ -61,6 +62,8 @@ function renderQuestion() {
   current.focus();
 }
 
+const isStart = wanted === START;
+
 function renderDone() {
   const first = new Map();
   for (const a of sessionAttempts()) if (!first.has(a.item_id)) first.set(a.item_id, a);
@@ -72,8 +75,10 @@ function renderDone() {
     h("p", {}, `${right} of ${first.size} were right on the first try. Mistakes along the way are part of learning, and your curve shows the trend over time.`),
     h("div", { class: "row" },
       h("a", { class: "btn btn--primary", href: "/progress" }, "See my learning curve"),
-      h("a", { class: "btn", href: "/practice" }, "Pick another set"),
-      h("button", { type: "button", class: "btn", onclick: startNew }, "Practise this set again"))));
+      isStart
+        ? h("a", { class: "btn", href: saved().startLesson ? `/lesson/${saved().startLesson}` : "/learn" }, "Go to the recommended lesson")
+        : h("a", { class: "btn", href: "/practice" }, "Pick another set"),
+      isStart ? h("a", { class: "btn btn--quiet", href: "/practice" }, "All sets") : h("button", { type: "button", class: "btn", onclick: startNew }, "Practise this set again"))));
   current = null;
 }
 
@@ -100,7 +105,9 @@ async function showSets() {
   setBar("");
   loading("Getting the question sets ready…");
   try {
-    const { sets } = await api("/api/practice/sets");
+    const { sets: lessonSets } = await api("/api/practice/sets");
+    const mine = repo.practiceSet(START);
+    const sets = mine ? [{ id: START, title: "My problems", description: mine.reason || "Questions picked from your starting-point check.", count: mine.itemIds.length }, ...lessonSets] : lessonSets;
     clear(stage);
     stage.append(h("div", { class: "grid-cards" }, sets.map((s) => {
       const state = repo.practiceSet(s.id);
@@ -114,7 +121,27 @@ async function showSets() {
   }
 }
 
+async function openStart() {
+  const state = repo.practiceSet(START);
+  if (!state) {
+    clear(stage);
+    stage.append(h("div", { class: "state panel stack" }, h("h2", {}, "No personal problems yet"),
+      h("p", { class: "muted" }, "A short check finds the best place to start and picks problems for you."),
+      h("a", { class: "btn btn--primary", href: "/check" }, "Start the check")));
+    return;
+  }
+  loading("Getting your problems ready…");
+  setInfo = { id: START, title: "My problems" };
+  try {
+    items = (await api(`/api/practice/items?ids=${state.itemIds.join(",")}&think=${(state.think ?? []).join(",")}`)).items;
+  } catch {
+    return failed(openStart);
+  }
+  renderQuestion();
+}
+
 async function openSet(id) {
+  if (id === START) return openStart();
   loading("Choosing your questions…");
   let state = repo.practiceSet(id);
   try {

@@ -1,0 +1,84 @@
+# Onboarding questions for maths review
+Generated from the content files. Please check each question and answer. Ids with `-c` are used in the check, ids with `-p` in My problems.
+
+## Class 7
+- **pre7-mult-c1** (difficulty 1): What is 7 × 8? 
+  - Answer: **56**
+- **pre7-mult-c2** (difficulty 1): What is 9 × 6? 
+  - Answer: **54**
+- **pre7-mult-p1** (difficulty 1): What is 6 × 7? 
+  - Answer: **42**
+- **pre7-mult-p2** (difficulty 1): What is 8 × 9? 
+  - Answer: **72**
+- **pre7-mult-p3** (difficulty 2): What is 12 × 7? 
+  - Answer: **84**
+- **pre7-mult-p4** (difficulty 2): A box holds 9 pencils. How many pencils are in 7 boxes? 
+  - Answer: **63**
+- **pre7-area-c1** (difficulty 1): A rectangle of tiles has 3 rows with 4 tiles in each row. How many tiles cover it? 
+  - Answer: **12**
+- **pre7-area-c2** (difficulty 1): A rectangle of tiles is 6 tiles wide and 3 tiles high. How many tiles cover it? 
+  - Answer: **18**
+- **pre7-area-p1** (difficulty 1): A rectangle of tiles has 2 rows with 5 tiles in each row. How many tiles are there in all? 
+  - Answer: **10**
+- **pre7-area-p2** (difficulty 1): A floor has 4 rows of tiles with 6 tiles in each row. How many tiles is that? 
+  - Answer: **24**
+- **pre7-area-p3** (difficulty 2): A rectangle is 7 tiles long and 3 tiles wide. How many tiles cover it? 
+  - Answer: **21**
+- **pre7-area-p4** (difficulty 2): A tiled wall is 8 tiles wide and 5 tiles high. How many tiles are on the wall? 
+  - Answer: **40**
+- **pre7-rep-c1** (difficulty 1): What is 2 × 2 × 2? 
+  - Answer: **8**
+- **pre7-rep-p1** (difficulty 1): What is 3 × 3 × 3? 
+  - Answer: **27**
+- **pre7-rep-p2** (difficulty 1): What is 10 × 10 × 10? 
+  - Answer: **1000**
+- **pre7-rep-p3** (difficulty 2): What is 5 × 5 × 5? 
+  - Answer: **125**
+- **pre7-rep-p4** (difficulty 2): What is 2 × 2 × 2 × 2 × 2? 
+  - Answer: **32**
+
+## Class 8
+- **pre8-mult-c1** (difficulty 1): What is 12 × 11? 
+  - Answer: **132**
+- **pre8-mult-c2** (difficulty 1): What is 13 × 5? 
+  - Answer: **65**
+- **pre8-mult-p1** (difficulty 1): What is 12 × 9? 
+  - Answer: **108**
+- **pre8-mult-p2** (difficulty 1): What is 14 × 5? 
+  - Answer: **70**
+- **pre8-mult-p3** (difficulty 2): What is 13 × 7? 
+  - Answer: **91**
+- **pre8-mult-p4** (difficulty 2): What is 15 × 8? 
+  - Answer: **120**
+- **pre8-area-c1** (difficulty 1): A rectangle of tiles has 5 rows with 6 tiles in each row. How many tiles cover it? 
+  - Answer: **30**
+- **pre8-area-p1** (difficulty 1): A rectangle of tiles has 6 rows with 7 tiles in each row. How many tiles are there in all? 
+  - Answer: **42**
+- **pre8-area-p2** (difficulty 1): A courtyard is covered with tiles, 9 tiles long and 4 tiles wide. How many tiles is that? 
+  - Answer: **36**
+- **pre8-area-p3** (difficulty 2): A wall is 12 tiles wide and 5 tiles high. How many tiles cover it? 
+  - Answer: **60**
+- **pre8-area-p4** (difficulty 2): A square of tiles has 8 rows with 8 tiles in each row. How many tiles is that? 
+  - Answer: **64**
+- **pre8-rep-c1** (difficulty 1): What is 3 × 3 × 3? 
+  - Answer: **27**
+- **pre8-rep-p1** (difficulty 1): What is 4 × 4 × 4? 
+  - Answer: **64**
+- **pre8-rep-p2** (difficulty 1): What is 2 × 2 × 2 × 2 × 2? 
+  - Answer: **32**
+- **pre8-rep-p3** (difficulty 1): What is 10 × 10 × 10? 
+  - Answer: **1000**
+- **pre8-rep-p4** (difficulty 2): What is 5 × 5 × 5? 
+  - Answer: **125**
+- **pre8-fac-c1** (difficulty 1): Which of these numbers can 45 be divided by exactly, with nothing left over? a) 2; b) 4; c) 5; d) 7
+  - Answer: **c**
+- **pre8-fac-c2** (difficulty 1): Which of these numbers is a factor of 12? a) 5; b) 24; c) 4; d) 7
+  - Answer: **c**
+- **pre8-fac-p1** (difficulty 1): Which of these numbers is a factor of 20? a) 3; b) 4; c) 6; d) 40
+  - Answer: **b**
+- **pre8-fac-p2** (difficulty 1): Which of these numbers is divisible by 3? a) 14; b) 21; c) 25; d) 32
+  - Answer: **b**
+- **pre8-fac-p3** (difficulty 2): What is the greatest factor of 18 that is smaller than 18? 
+  - Answer: **9**
+- **pre8-fac-p4** (difficulty 2): Which number is a factor of both 12 and 18? a) 4; b) 5; c) 6; d) 9
+  - Answer: **c**

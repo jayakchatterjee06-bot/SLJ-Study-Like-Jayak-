@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<div class="chat" id="chat-root">
+  <noscript><p>This page needs JavaScript. You can still <a href="/learn">open the lessons</a>.</p></noscript>
+</div>
+<script type="module" src="{{ url_for('static', path='js/welcome.js').path }}"></script>
+{% endblock %}

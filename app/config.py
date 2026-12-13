@@ -25,6 +25,10 @@ class Settings(BaseSettings):
     # Tried once if the main model is busy (overloaded, 5xx or a rate limit).
     anthropic_fallback_model: str = "claude-sonnet-5"
 
+    # Demo accounts (nickname + PIN). A SQLite file; the free Render plan wipes it on every restart,
+    # and the browser keeps a backup copy that restores the account.
+    slj_db_path: str = "data/slj-demo.sqlite3"
+
     @property
     def claude_key_configured(self) -> bool:
         return bool(self.anthropic_api_key and self.anthropic_api_key.get_secret_value().strip())

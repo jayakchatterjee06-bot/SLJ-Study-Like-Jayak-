@@ -9,7 +9,9 @@ from app.features.curriculum.loader import CONTENT_DIR, load_pack
 
 
 def main(argv: list[str]) -> int:
-    paths = [Path(a) for a in argv] or sorted(CONTENT_DIR.rglob("*.json"))
+    paths = [Path(a) for a in argv] or sorted(
+        p for p in CONTENT_DIR.rglob("*.json") if p.name != "catalog.json"
+    )
     failed = False
     for path in paths:
         try:

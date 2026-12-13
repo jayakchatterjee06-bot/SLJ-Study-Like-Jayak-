@@ -10,6 +10,10 @@ client = TestClient(app)
 STATIC = Path(__file__).resolve().parents[1] / "app" / "web" / "static"
 PAGES = [
     "/",
+    "/login",
+    "/welcome",
+    "/check",
+    "/check/result",
     "/learn",
     "/lesson/squares",
     "/lesson/prime-factors",

@@ -41,6 +41,11 @@ def build_curve(
         first = [min(v, key=lambda a: (a.ts, a.attempt_no)) for v in per_item.values()]
         if len(first) < MIN_ITEMS_PER_SESSION:
             continue
+        # A session may mix in warm-up questions on a skill (My problems). Its lesson is the first
+        # question that belongs to one; a session with none is not drawn on a lesson's curve.
+        in_lessons = [a for a in first if not titles or not a.group or a.group in titles]
+        if not in_lessons:
+            continue
         points.append(
             {
                 "session_id": session_id,
@@ -50,8 +55,8 @@ def build_curve(
                 "accuracy": round(sum(1 for a in first if a.correct) / len(first), 3),
                 # Hints used on each question, counting hints taken after a wrong first try.
                 "hints": sum(max(a.hints_used for a in v) for v in per_item.values()),
-                "group": first[0].group,
-                "topic": titles.get(first[0].group, first[0].group or "Practice"),
+                "group": in_lessons[0].group,
+                "topic": titles.get(in_lessons[0].group, in_lessons[0].group or "Practice"),
             }
         )
     points.sort(key=lambda p: str(p["date"]))

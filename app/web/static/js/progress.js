@@ -83,12 +83,31 @@ function resetControl() {
     h("button", { type: "button", class: "btn btn--quiet", onclick: () => dialog.showModal() }, "Clear saved progress on this device"));
 }
 
+const SKILL_WORD = { ready: "Ready", needs_practice: "Needs a little practice", not_yet: "Not yet" };
+const LESSON_WORD = { familiar: "Looks familiar", new: "New for you" };
+
+// What the starting-point check found, with a way to take it again. Only for a signed-in learner
+// who has taken it.
+function startingPoint(result) {
+  return h("section", { class: "card stack", "aria-labelledby": "start-card-title" },
+    h("h2", { id: "start-card-title" }, "Starting point"),
+    h("p", { class: "small muted" }, `Checked on ${fmt.format(new Date(result.created_at))}. Start here: ${result.start.title}.`),
+    h("ul", { class: "result__list" },
+      result.skills.map((s) => h("li", {}, s.title, h("span", { class: "status-tag" }, SKILL_WORD[s.status] ?? s.status))),
+      result.lessons.map((l) => h("li", {}, l.title, h("span", { class: "status-tag" }, LESSON_WORD[l.status] ?? l.status)))),
+    h("div", { class: "row" },
+      h("a", { class: "btn", href: "/check/result" }, "See my starting point"),
+      h("a", { class: "btn btn--quiet", href: "/check?again=1" }, "Check my starting point again")));
+}
+
 async function load() {
   clear(root);
   root.append(h("div", { class: "state panel", role: "status" }, h("h2", {}, "Loading"), h("p", { class: "muted" }, "Drawing your curve…")));
   try {
     const attempts = repo.data.attempts.filter((a) => ["practice", "flawed", "spot"].includes(a.source)).map(({ response, ...rest }) => rest);
-    const { points, report, catches, insights } = await api("/api/report", { attempts });
+    const start = repo.data.startingPoint ?? null;
+    const starting_point = start ? { start_lesson: start.start.lesson_id, skills: Object.fromEntries(start.skills.map((s) => [s.id, s.status])) } : undefined;
+    const { points, report, catches, insights } = await api("/api/report", { attempts, starting_point });
     clear(root);
     root.append(h("div", { class: "stack" },
       repo.persistent ? null : banner("info", "Progress will not be kept.", "This browser is blocking storage, so progress is only kept until you close the page."),
@@ -101,7 +120,9 @@ async function load() {
             h("a", { class: "btn btn--primary", href: "/practice" }, "Start practising")),
       h("section", { class: "card stack", "aria-labelledby": "report-title" },
         h("h2", { id: "report-title" }, report.headline),
+        report.started ? h("p", {}, report.started) : null,
         list("What improved", report.improved), list("Flat or dropping", report.flat_or_dropping), list("Next steps", report.next_steps)),
+      start ? startingPoint(start) : null,
       insights && (insights.recall.lines.length || insights.reasoning.lines.length)
         ? h("section", { class: "card stack", "aria-labelledby": "insights-title" },
             h("h2", { id: "insights-title" }, "Recall and reasoning"),

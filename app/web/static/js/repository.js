@@ -4,13 +4,20 @@
 // recentAttempts(n), lessonData(id), itemState(key), saveItemState(key, state), practiceSet(id), reset(),
 // persistent.
 import { getChoice } from "./choice.js";
+import { progressKey, scheduleSync } from "./account-backup.js";
+import { newId } from "./ui.js";
 
-// Progress is kept separately for each chapter and grade level. The first chapter at Grade 8 keeps
-// the original key, so progress saved before levels existed is still there.
+// Progress is kept separately for each chapter and grade level. A guest's first chapter at Grade 8
+// keeps the original key, so progress saved before levels existed is still there. A signed-in demo
+// account keeps its own copy (see account-backup.js) and syncs it to the server.
 const choice = getChoice();
-const KEY = !choice || (choice.chapter === "squares-cubes-exponents" && choice.grade === "8")
-  ? "slj.progress.v1"
-  : `slj.progress.v1.${choice.chapter}.${choice.grade}`;
+const account = progressKey();
+
+function guestKey() {
+  const original = !choice || (choice.chapter === "squares-cubes-exponents" && choice.grade === "8");
+  return original ? "slj.progress.v1" : `slj.progress.v1.${choice.chapter}.${choice.grade}`;
+}
+const KEY = account ? account.key : guestKey();
 
 function fresh() {
   return {
@@ -19,6 +26,7 @@ function fresh() {
     lessons: {}, // per lesson: state, explanation, reflection
     practice: { sets: {} },
     items: {}, // per question: attempts, hints, resolution (survives a reload mid-question)
+    startingPoint: null, // the latest starting-point check result (see useStartingPoint)
   };
 }
 
@@ -59,7 +67,9 @@ class LocalStorageProgressRepository {
   save() {
     if (!this.persistent) return;
     try {
+      if (account) this.data.updated_at = new Date().toISOString();
       localStorage.setItem(KEY, JSON.stringify(this.data));
+      if (account) scheduleSync(account.chapter, account.grade, () => this.data);
     } catch {
       this.persistent = false;
     }
@@ -111,6 +121,20 @@ class LocalStorageProgressRepository {
   lessonData(id) {
     if (!this.data.lessons[id]) this.data.lessons[id] = { state: null, explanation: "", reflection: null };
     return this.data.lessons[id];
+  }
+
+  // Keeps the starting-point result and makes sure "My problems" (the personal set) exists. A new
+  // check replaces the set; the same check on another device keeps the progress already made.
+  useStartingPoint(result) {
+    this.data.startingPoint = result;
+    const set = this.data.practice.sets["my-start"];
+    if (!set || set.resultAt !== result.created_at) {
+      this.data.practice.sets["my-start"] = {
+        sessionId: newId(), index: 0, done: false, itemIds: result.problem_ids, reason: result.message,
+        strategy: "starting-point", startLesson: result.start.lesson_id, resultAt: result.created_at,
+      };
+    }
+    this.save();
   }
 
   practiceSet(id) {

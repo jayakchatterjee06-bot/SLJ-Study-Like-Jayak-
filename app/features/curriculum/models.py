@@ -15,7 +15,9 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 LOOP_STAGES = ("explore", "predict", "interact", "explain", "apply", "reflect")
 
-ItemRole = Literal["lesson_predict", "lesson_apply", "practice"]
+# "prerequisite" items belong to a skill (see PrerequisiteSkill), not to a lesson: they check, and
+# then practise, what a lesson takes for granted. Regular practice sets never include them.
+ItemRole = Literal["lesson_predict", "lesson_apply", "practice", "prerequisite"]
 
 
 class _Strict(BaseModel):
@@ -140,7 +142,8 @@ class Flaw(_Strict):
 class AssessmentItem(_Strict):
     id: str
     role: ItemRole
-    group: str  # id of the lesson that teaches this item (built or planned)
+    # The lesson that teaches this item (built or planned). For a "prerequisite" item: its skill id.
+    group: str
     # core: the main questions. near: an easier variant of the same idea (for a learner who is
     # struggling). transfer: the idea in a new setting (for a learner who is doing well).
     # trap: built around one tempting mix-up. flawed: an invalid question with a hidden catch.
@@ -165,10 +168,16 @@ class AssessmentItem(_Strict):
     intuition: str = ""  # full explanation; shown once the question is resolved
     solution: str = ""
     thinking: Thinking | None = None
+    # Chosen by the author as the one question of its lesson in the starting-point check.
+    placement: bool = False
     check: list[str] = Field(default_factory=list)  # arithmetic facts, verified in tests
 
     @model_validator(mode="after")
     def _check_shape(self) -> Self:
+        if self.placement and (
+            self.role != "practice" or self.variant != "core" or self.difficulty != 2
+        ):
+            raise ValueError(f"item {self.id!r}: a placement item is a core practice item, level 2")
         if self.type == "numeric":
             if self.answer is None:
                 raise ValueError(f"item {self.id!r}: numeric item needs an answer")
@@ -336,6 +345,15 @@ class MemoryBridge(_Strict):
     reminder: str  # shown (at a small cost) if the learner cannot recall it
 
 
+class PrerequisiteSkill(_Strict):
+    """A skill a lesson takes for granted, checked at the start so the learner can warm up first."""
+
+    id: str
+    title: str
+    plain_text: str  # one short sentence on what the skill is
+    needed_by: list[str] = Field(min_length=1)  # ids of the lessons that need it
+
+
 class Concept(_Strict):
     id: str
     title: str
@@ -354,6 +372,7 @@ class Concept(_Strict):
     notes: list[Note] = Field(default_factory=list)
     bridges: list[MemoryBridge] = Field(default_factory=list)
     worked_examples: list[WorkedExample] = Field(default_factory=list)
+    prerequisite_skills: list[PrerequisiteSkill] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _check_concept(self) -> Self:
@@ -393,7 +412,13 @@ class Concept(_Strict):
                     raise ValueError(f"lesson {lesson.id!r} has no practice questions")
         known = set(lesson_ids) | set(planned_ids)
         practice_per_lesson = {i.group for i in self.items if i.role == "practice"}
+        self._check_prerequisites(lesson_ids)
+        skill_ids = {s.id for s in self.prerequisite_skills}
         for item in self.items:
+            if item.role == "prerequisite":
+                if item.group not in skill_ids:
+                    raise ValueError(f"item {item.id!r} belongs to unknown skill {item.group!r}")
+                continue
             if item.group not in known:
                 raise ValueError(f"item {item.id!r} belongs to unknown lesson {item.group!r}")
             if item.role != "practice" and item.group not in lesson_ids:
@@ -425,6 +450,39 @@ class Concept(_Strict):
             if unknown:
                 raise ValueError(f"item {item.id!r} uses undeclared misconceptions {unknown}")
         return self
+
+    def _check_prerequisites(self, lesson_ids: list[str]) -> None:
+        skills = self.prerequisite_skills
+        ids = [s.id for s in skills]
+        if len(set(ids)) != len(ids):
+            raise ValueError("prerequisite skill ids must be unique")
+        if set(ids) & set(lesson_ids):
+            raise ValueError("a skill id must not be the id of a lesson")
+        for skill in skills:
+            if set(skill.needed_by) - set(lesson_ids):
+                raise ValueError(f"skill {skill.id!r} is needed by an unknown lesson")
+            own = [i for i in self.items if i.role == "prerequisite" and i.group == skill.id]
+            check = [i for i in own if i.variant == "core"]
+            practice = [i for i in own if i.variant == "near"]
+            if len(check) + len(practice) != len(own):
+                raise ValueError(f"skill {skill.id!r}: questions are core (check) or near")
+            if not 1 <= len(check) <= 2 or any(i.difficulty != 1 for i in check):
+                raise ValueError(f"skill {skill.id!r}: needs 1 or 2 easy (level 1) check questions")
+            if len(practice) < 4 or any(i.difficulty > 2 for i in practice):
+                raise ValueError(
+                    f"skill {skill.id!r}: needs at least 4 practice questions, level 1-2"
+                )
+        if not skills:
+            if any(i.role == "prerequisite" or i.placement for i in self.items):
+                raise ValueError("prerequisite or placement questions need prerequisite_skills")
+            return
+        placed = [i for i in self.items if i.placement]
+        if len({i.group for i in placed}) != len(placed):
+            raise ValueError("a lesson has at most one placement question")
+        if any(i.group not in lesson_ids for i in placed):
+            raise ValueError("a placement question must belong to a built lesson")
+        if any(i.flaw or i.variant in ("trap", "flawed") or i.thinking for i in placed):
+            raise ValueError("a placement question is plain: no trap, flaw or thinking prompt")
 
     def _check_bridges(self, by_id: dict[str, AssessmentItem]) -> None:
         ids = [b.id for b in self.bridges]
@@ -484,6 +542,12 @@ class Concept(_Strict):
         return next((lesson for lesson in self.lessons if lesson.id == lesson_id), None)
 
 
+# How many easy prerequisite questions the starting-point check asks, per grade (Anish's choice).
+CHECK_PREREQUISITES = {"7": 5, "8": 6}
+# And how many placement questions (one per core lesson): 9 questions in all for Class 7, 12 for 8.
+CHECK_PLACEMENT = {"7": 4, "8": 6}
+
+
 class ContentPack(_Strict):
     """One curriculum slice: board, grade, subject, chapter and a concept."""
 
@@ -492,3 +556,18 @@ class ContentPack(_Strict):
     subject: str
     chapter: str
     concept: Concept
+
+    @model_validator(mode="after")
+    def _check_starting_point(self) -> Self:
+        concept = self.concept
+        if not concept.prerequisite_skills:
+            return self
+        asked = sum(1 for i in concept.items if i.role == "prerequisite" and i.variant == "core")
+        expected = CHECK_PREREQUISITES.get(self.grade.get("id", ""))
+        if expected is not None and asked != expected:
+            raise ValueError(f"the check needs {expected} easy prerequisite questions, not {asked}")
+        placed = sum(1 for i in concept.items if i.placement)
+        wanted = CHECK_PLACEMENT.get(self.grade.get("id", ""))
+        if wanted is not None and placed != wanted:
+            raise ValueError(f"the check needs {wanted} placement questions, not {placed}")
+        return self

@@ -51,7 +51,8 @@ def observations(
 ) -> list[Observation]:
     grouped: dict[tuple[str, str], list[Attempt]] = defaultdict(list)
     for a in attempts:
-        if a.source == "practice" and a.group == lesson_id:
+        # A starting-point check answer counts like a first-try practice answer.
+        if a.source in ("practice", "assessment") and a.group == lesson_id:
             grouped[(a.session_id, a.item_id)].append(a)
     result = []
     for (session_id, item_id), tries in grouped.items():

@@ -12,6 +12,7 @@ from app.features.curriculum.models import AssessmentItem, Concept, Lesson
 from app.features.curriculum.selection import current_pack
 from app.features.interactive_models import long_division as ld
 from app.features.lesson_runtime import machine
+from app.features.mastery import placement
 from app.features.mastery.engine import LessonMastery, lesson_mastery
 from app.features.mastery.recommend import Recommendation, next_step, recommend_for
 from app.features.mastery.selection import plan_practice
@@ -147,7 +148,7 @@ def practice_sets() -> dict[str, Any]:
 def practice_items(group: str = "squares", ids: str = "", think: str = "") -> dict[str, Any]:
     if ids:  # a plan saved on the device: the same questions, in the same order
         found = [current_pack().concept.item(i) for i in ids.split(",")[:20] if i]
-        if not found or any(x is None or x.role != "practice" for x in found):
+        if not found or any(x is None or x.role not in ("practice", "prerequisite") for x in found):
             raise HTTPException(404, "unknown questions")
         asks = set(think.split(","))
         return {"items": [practice.public_item(x, x.id in asks) for x in found if x is not None]}
@@ -477,15 +478,26 @@ class ReportAttempt(BaseModel):
     hints_used: Annotated[int, Field(ge=0, le=10)] = 0
     misconception_tags: Annotated[list[str], Field(max_length=4)] = []
     ts: Annotated[str, Field(max_length=40)]
-    source: Literal["practice", "lesson", "flawed", "spot"] = "practice"
+    source: Literal["practice", "lesson", "flawed", "spot", "assessment"] = "practice"
     group: Annotated[str, Field(max_length=40)] = ""
     response: Annotated[str, Field(max_length=40)] = ""
     approach: Annotated[str, Field(max_length=20)] = ""
     time_ms: Annotated[int, Field(ge=0, le=3_600_000)] = 0
 
 
+class StartingPoint(BaseModel):
+    """What the starting-point check found: only ids, which the server turns into words."""
+
+    start_lesson: Annotated[str, Field(max_length=40)]
+    skills: Annotated[
+        dict[Annotated[str, Field(max_length=40)], Annotated[str, Field(max_length=20)]],
+        Field(max_length=10),
+    ] = {}
+
+
 class ReportRequest(BaseModel):
     attempts: Annotated[list[ReportAttempt], Field(max_length=2000)]
+    starting_point: StartingPoint | None = None
 
 
 def _attempts(records: list[ReportAttempt]) -> list[Attempt]:
@@ -505,9 +517,16 @@ def report(request: ReportRequest) -> dict[str, Any]:
     order = [(lesson.id, lesson.title) for lesson in concept.lessons]
     points = build_curve(attempts, dict(order), {i.id: i for i in concept.items})
     labels = {m.id: m.summary for m in concept.misconceptions}
+    started = (
+        placement.report_line(
+            concept, request.starting_point.start_lesson, request.starting_point.skills
+        )
+        if request.starting_point
+        else None
+    )
     return {
         "points": points,
-        "report": build_report(attempts, points, labels, order),
+        "report": {**build_report(attempts, points, labels, order), "started": started},
         "catches": catches_summary(attempts),
         "insights": build_insights(attempts, concept),
     }

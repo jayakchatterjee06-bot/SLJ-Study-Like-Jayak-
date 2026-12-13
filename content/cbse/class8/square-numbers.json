@@ -153,6 +153,30 @@
       {
         "id": "one_pair_per_prime",
         "summary": "Takes one number for each different prime instead of one from every pair."
+      },
+      {
+        "id": "times_table_slip",
+        "summary": "Slips on a times-table fact, usually one group too many or too few."
+      },
+      {
+        "id": "added_not_multiplied",
+        "summary": "Adds the numbers instead of multiplying them."
+      },
+      {
+        "id": "added_instead_of_repeating",
+        "summary": "Adds the number again instead of multiplying again."
+      },
+      {
+        "id": "stopped_one_short",
+        "summary": "Stops one multiplication too early."
+      },
+      {
+        "id": "divisibility_slip",
+        "summary": "Thinks a number divides exactly when it leaves something over."
+      },
+      {
+        "id": "multiple_for_factor",
+        "summary": "Mixes up a factor with a multiple."
       }
     ],
     "difficulty": 1,
@@ -495,7 +519,8 @@
         "check": [
           "15*10+15*5==225",
           "1*2*100+25==225"
-        ]
+        ],
+        "placement": true
       },
       {
         "id": "sq-p8",
@@ -808,7 +833,8 @@
           "13*13==169",
           "12*12==144",
           "(-13)*(-13)==169"
-        ]
+        ],
+        "placement": true
       },
       {
         "id": "sq-q8",
@@ -1560,7 +1586,8 @@
             "feedback": "14 is not prime: 14 = 2 × 7. Keep splitting."
           }
         ],
-        "correct_option": "b"
+        "correct_option": "b",
+        "placement": true
       },
       {
         "id": "pf-q2",
@@ -2256,7 +2283,8 @@
             "visual": "none",
             "base": 750
           }
-        ]
+        ],
+        "placement": true
       },
       {
         "id": "er-q3",
@@ -3323,7 +3351,8 @@
             "feedback": "2025 = 3⁴ × 5², which fits a square (45²) but not a cube."
           }
         ],
-        "correct_option": "c"
+        "correct_option": "c",
+        "placement": true
       },
       {
         "id": "cb-q3",
@@ -3903,7 +3932,8 @@
               -7
             ]
           }
-        ]
+        ],
+        "placement": true
       },
       {
         "id": "ex-q6",
@@ -10720,6 +10750,893 @@
         ],
         "variant": "reuse",
         "targets": []
+      },
+      {
+        "id": "pre8-mult-c1",
+        "role": "prerequisite",
+        "group": "mult-facts",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "What is 12 × 11?",
+        "answer": 132,
+        "misconceptions": [
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              121
+            ],
+            "feedback": "121 is 11 × 11, one group short. The question has 12 groups of 11."
+          },
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              144
+            ],
+            "feedback": "144 is 12 × 12, one group too many. The question has 11 groups of 12."
+          }
+        ],
+        "hints": [
+          "Split it into two easier facts: 12 × 5 and 12 × 6.",
+          "Check by turning it round: 11 × 12 gives the same number."
+        ],
+        "correct_explanation": "12 × 11 is 11 groups of 12, which makes 132.",
+        "idea": "A times table fact is a short way to add the same number again and again. Picture 11 groups with 12 in each group.",
+        "intuition": "12 × 11 means 11 groups of 12. Split it into easier parts: 12 × 5 = 60 and 12 × 6 = 72. Put the parts together: 60 + 72 = 132. Turning it round, 11 × 12, gives the same number.",
+        "solution": "12 × 11 = 132.",
+        "check": [
+          "12*11==132",
+          "12*5+12*6==132"
+        ],
+        "variant": "core",
+        "targets": []
+      },
+      {
+        "id": "pre8-mult-c2",
+        "role": "prerequisite",
+        "group": "mult-facts",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "What is 13 × 5?",
+        "answer": 65,
+        "misconceptions": [
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              60
+            ],
+            "feedback": "60 is 12 × 5, one group short. The question has 13 groups of 5."
+          },
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              70
+            ],
+            "feedback": "70 is 14 × 5, one group too many. The question has 13 groups of 5."
+          }
+        ],
+        "hints": [
+          "Split it into two easier facts: 13 × 1 and 13 × 4.",
+          "Check by turning it round: 5 × 13 gives the same number."
+        ],
+        "correct_explanation": "13 × 5 is 5 groups of 13, which makes 65.",
+        "idea": "A times table fact is a short way to add the same number again and again. Picture 5 groups with 13 in each group.",
+        "intuition": "13 × 5 means 5 groups of 13. Split it into easier parts: 13 × 1 = 13 and 13 × 4 = 52. Put the parts together: 13 + 52 = 65. Turning it round, 5 × 13, gives the same number.",
+        "solution": "13 × 5 = 65.",
+        "check": [
+          "13*5==65",
+          "13*1+13*4==65"
+        ],
+        "variant": "core",
+        "targets": []
+      },
+      {
+        "id": "pre8-mult-p1",
+        "role": "prerequisite",
+        "group": "mult-facts",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "What is 12 × 9?",
+        "answer": 108,
+        "misconceptions": [
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              96
+            ],
+            "feedback": "96 is 12 × 8, one group short. The question has 9 groups of 12."
+          },
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              120
+            ],
+            "feedback": "120 is 12 × 10, one group too many. The question has 9 groups of 12."
+          }
+        ],
+        "hints": [
+          "Split it into two easier facts: 12 × 5 and 12 × 4.",
+          "Check by turning it round: 9 × 12 gives the same number."
+        ],
+        "correct_explanation": "12 × 9 is 9 groups of 12, which makes 108.",
+        "idea": "A times table fact is a short way to add the same number again and again. Picture 9 groups with 12 in each group.",
+        "intuition": "12 × 9 means 9 groups of 12. Split it into easier parts: 12 × 5 = 60 and 12 × 4 = 48. Put the parts together: 60 + 48 = 108. Turning it round, 9 × 12, gives the same number.",
+        "solution": "12 × 9 = 108.",
+        "check": [
+          "12*9==108",
+          "12*5+12*4==108"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre8-mult-p2",
+        "role": "prerequisite",
+        "group": "mult-facts",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "What is 14 × 5?",
+        "answer": 70,
+        "misconceptions": [
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              65
+            ],
+            "feedback": "65 is 13 × 5, one group short. The question has 14 groups of 5."
+          },
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              75
+            ],
+            "feedback": "75 is 15 × 5, one group too many. The question has 14 groups of 5."
+          }
+        ],
+        "hints": [
+          "Split it into two easier facts: 14 × 1 and 14 × 4.",
+          "Check by turning it round: 5 × 14 gives the same number."
+        ],
+        "correct_explanation": "14 × 5 is 5 groups of 14, which makes 70.",
+        "idea": "A times table fact is a short way to add the same number again and again. Picture 5 groups with 14 in each group.",
+        "intuition": "14 × 5 means 5 groups of 14. Split it into easier parts: 14 × 1 = 14 and 14 × 4 = 56. Put the parts together: 14 + 56 = 70. Turning it round, 5 × 14, gives the same number.",
+        "solution": "14 × 5 = 70.",
+        "check": [
+          "14*5==70",
+          "14*1+14*4==70"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre8-mult-p3",
+        "role": "prerequisite",
+        "group": "mult-facts",
+        "type": "numeric",
+        "difficulty": 2,
+        "prompt": "What is 13 × 7?",
+        "answer": 91,
+        "misconceptions": [
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              84
+            ],
+            "feedback": "84 is 12 × 7, one group short. The question has 13 groups of 7."
+          },
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              98
+            ],
+            "feedback": "98 is 14 × 7, one group too many. The question has 13 groups of 7."
+          }
+        ],
+        "hints": [
+          "Split it into two easier facts: 13 × 5 and 13 × 2.",
+          "Check by turning it round: 7 × 13 gives the same number."
+        ],
+        "correct_explanation": "13 × 7 is 7 groups of 13, which makes 91.",
+        "idea": "A times table fact is a short way to add the same number again and again. Picture 7 groups with 13 in each group.",
+        "intuition": "13 × 7 means 7 groups of 13. Split it into easier parts: 13 × 5 = 65 and 13 × 2 = 26. Put the parts together: 65 + 26 = 91. Turning it round, 7 × 13, gives the same number.",
+        "solution": "13 × 7 = 91.",
+        "check": [
+          "13*7==91",
+          "13*5+13*2==91"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre8-mult-p4",
+        "role": "prerequisite",
+        "group": "mult-facts",
+        "type": "numeric",
+        "difficulty": 2,
+        "prompt": "What is 15 × 8?",
+        "answer": 120,
+        "misconceptions": [
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              105
+            ],
+            "feedback": "105 is 15 × 7, one group short. The question has 8 groups of 15."
+          },
+          {
+            "tag": "times_table_slip",
+            "kind": "literal",
+            "values": [
+              112
+            ],
+            "feedback": "112 is 14 × 8, one group short. The question has 15 groups of 8."
+          }
+        ],
+        "hints": [
+          "Split it into two easier facts: 15 × 5 and 15 × 3.",
+          "Check by turning it round: 8 × 15 gives the same number."
+        ],
+        "correct_explanation": "15 × 8 is 8 groups of 15, which makes 120.",
+        "idea": "A times table fact is a short way to add the same number again and again. Picture 8 groups with 15 in each group.",
+        "intuition": "15 × 8 means 8 groups of 15. Split it into easier parts: 15 × 5 = 75 and 15 × 3 = 45. Put the parts together: 75 + 45 = 120. Turning it round, 8 × 15, gives the same number.",
+        "solution": "15 × 8 = 120.",
+        "check": [
+          "15*8==120",
+          "15*5+15*3==120"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre8-area-c1",
+        "role": "prerequisite",
+        "group": "area-tiles",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "A rectangle of tiles has 5 rows with 6 tiles in each row. How many tiles cover it?",
+        "answer": 30,
+        "misconceptions": [
+          {
+            "tag": "added_not_multiplied",
+            "kind": "literal",
+            "values": [
+              11
+            ],
+            "feedback": "5 + 6 = 11 adds the two sides. The tiles fill 5 rows with 6 tiles in each row, so the rows are added again and again: multiply."
+          }
+        ],
+        "hints": [
+          "Count the tiles in one row. Then think about how many rows there are.",
+          "Every row has the same number of tiles, so you can add the row again and again, or multiply."
+        ],
+        "correct_explanation": "5 rows of 6 tiles is 5 × 6 = 30 tiles.",
+        "idea": "A rectangle of tiles is made of equal rows. Count the tiles in one row, then think about how many rows you need.",
+        "intuition": "There are 5 rows and each row has 6 tiles. Adding 6 again 5 times, or multiplying 5 × 6, gives 30 tiles. Adding the two sides, 5 + 6, would only count the tiles along the edges.",
+        "solution": "5 × 6 = 30 tiles.",
+        "check": [
+          "5*6==30"
+        ],
+        "variant": "core",
+        "targets": []
+      },
+      {
+        "id": "pre8-area-p1",
+        "role": "prerequisite",
+        "group": "area-tiles",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "A rectangle of tiles has 6 rows with 7 tiles in each row. How many tiles are there in all?",
+        "answer": 42,
+        "misconceptions": [
+          {
+            "tag": "added_not_multiplied",
+            "kind": "literal",
+            "values": [
+              13
+            ],
+            "feedback": "6 + 7 = 13 adds the two sides. The tiles fill 6 rows with 7 tiles in each row, so the rows are added again and again: multiply."
+          }
+        ],
+        "hints": [
+          "Count the tiles in one row. Then think about how many rows there are.",
+          "Every row has the same number of tiles, so you can add the row again and again, or multiply."
+        ],
+        "correct_explanation": "6 rows of 7 tiles is 6 × 7 = 42 tiles.",
+        "idea": "A rectangle of tiles is made of equal rows. Count the tiles in one row, then think about how many rows you need.",
+        "intuition": "There are 6 rows and each row has 7 tiles. Adding 7 again 6 times, or multiplying 6 × 7, gives 42 tiles. Adding the two sides, 6 + 7, would only count the tiles along the edges.",
+        "solution": "6 × 7 = 42 tiles.",
+        "check": [
+          "6*7==42"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre8-area-p2",
+        "role": "prerequisite",
+        "group": "area-tiles",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "A courtyard is covered with tiles, 9 tiles long and 4 tiles wide. How many tiles is that?",
+        "answer": 36,
+        "misconceptions": [
+          {
+            "tag": "added_not_multiplied",
+            "kind": "literal",
+            "values": [
+              13
+            ],
+            "feedback": "4 + 9 = 13 adds the two sides. The tiles fill 4 rows with 9 tiles in each row, so the rows are added again and again: multiply."
+          }
+        ],
+        "hints": [
+          "Count the tiles in one row. Then think about how many rows there are.",
+          "Every row has the same number of tiles, so you can add the row again and again, or multiply."
+        ],
+        "correct_explanation": "4 rows of 9 tiles is 4 × 9 = 36 tiles.",
+        "idea": "A rectangle of tiles is made of equal rows. Count the tiles in one row, then think about how many rows you need.",
+        "intuition": "There are 4 rows and each row has 9 tiles. Adding 9 again 4 times, or multiplying 4 × 9, gives 36 tiles. Adding the two sides, 4 + 9, would only count the tiles along the edges.",
+        "solution": "4 × 9 = 36 tiles.",
+        "check": [
+          "4*9==36"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre8-area-p3",
+        "role": "prerequisite",
+        "group": "area-tiles",
+        "type": "numeric",
+        "difficulty": 2,
+        "prompt": "A wall is 12 tiles wide and 5 tiles high. How many tiles cover it?",
+        "answer": 60,
+        "misconceptions": [
+          {
+            "tag": "added_not_multiplied",
+            "kind": "literal",
+            "values": [
+              17
+            ],
+            "feedback": "5 + 12 = 17 adds the two sides. The tiles fill 5 rows with 12 tiles in each row, so the rows are added again and again: multiply."
+          }
+        ],
+        "hints": [
+          "Count the tiles in one row. Then think about how many rows there are.",
+          "Every row has the same number of tiles, so you can add the row again and again, or multiply."
+        ],
+        "correct_explanation": "5 rows of 12 tiles is 5 × 12 = 60 tiles.",
+        "idea": "A rectangle of tiles is made of equal rows. Count the tiles in one row, then think about how many rows you need.",
+        "intuition": "There are 5 rows and each row has 12 tiles. Adding 12 again 5 times, or multiplying 5 × 12, gives 60 tiles. Adding the two sides, 5 + 12, would only count the tiles along the edges.",
+        "solution": "5 × 12 = 60 tiles.",
+        "check": [
+          "5*12==60"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre8-area-p4",
+        "role": "prerequisite",
+        "group": "area-tiles",
+        "type": "numeric",
+        "difficulty": 2,
+        "prompt": "A square of tiles has 8 rows with 8 tiles in each row. How many tiles is that?",
+        "answer": 64,
+        "misconceptions": [
+          {
+            "tag": "added_not_multiplied",
+            "kind": "literal",
+            "values": [
+              16
+            ],
+            "feedback": "8 + 8 = 16 adds the two sides. The tiles fill 8 rows with 8 tiles in each row, so the rows are added again and again: multiply."
+          }
+        ],
+        "hints": [
+          "Count the tiles in one row. Then think about how many rows there are.",
+          "Every row has the same number of tiles, so you can add the row again and again, or multiply."
+        ],
+        "correct_explanation": "8 rows of 8 tiles is 8 × 8 = 64 tiles.",
+        "idea": "A rectangle of tiles is made of equal rows. Count the tiles in one row, then think about how many rows you need.",
+        "intuition": "There are 8 rows and each row has 8 tiles. Adding 8 again 8 times, or multiplying 8 × 8, gives 64 tiles. Adding the two sides, 8 + 8, would only count the tiles along the edges.",
+        "solution": "8 × 8 = 64 tiles.",
+        "check": [
+          "8*8==64"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre8-rep-c1",
+        "role": "prerequisite",
+        "group": "repeated-mult",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "What is 3 × 3 × 3?",
+        "answer": 27,
+        "misconceptions": [
+          {
+            "tag": "stopped_one_short",
+            "kind": "literal",
+            "values": [
+              9
+            ],
+            "feedback": "9 comes from using only two of the 3 numbers (or from adding them). Multiply by 3 once more."
+          }
+        ],
+        "hints": [
+          "Multiply the first two numbers. Then multiply the result by the next 3.",
+          "There are 3 copies of 3. Do not stop until each one has been used."
+        ],
+        "correct_explanation": "3 multiplied 3 times is 27.",
+        "idea": "Multiplying a number by itself again means writing it 3 times with × between, and working from left to right.",
+        "intuition": "Work from left to right: 3 × 3 = 9, then 9 × 3 = 27. All 3 numbers are used. Adding the 3s instead would give a smaller number.",
+        "solution": "3 × 3 × 3 = 27.",
+        "check": [
+          "3*3*3==27"
+        ],
+        "variant": "core",
+        "targets": []
+      },
+      {
+        "id": "pre8-rep-p1",
+        "role": "prerequisite",
+        "group": "repeated-mult",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "What is 4 × 4 × 4?",
+        "answer": 64,
+        "misconceptions": [
+          {
+            "tag": "added_instead_of_repeating",
+            "kind": "literal",
+            "values": [
+              12
+            ],
+            "feedback": "4 + 4 + 4 = 12 adds the 4s. Multiplying again means 4 × 4 × 4."
+          },
+          {
+            "tag": "stopped_one_short",
+            "kind": "literal",
+            "values": [
+              16
+            ],
+            "feedback": "16 uses only 2 of the 3 numbers. Multiply by 4 once more."
+          }
+        ],
+        "hints": [
+          "Multiply the first two numbers. Then multiply the result by the next 4.",
+          "There are 3 copies of 4. Do not stop until each one has been used."
+        ],
+        "correct_explanation": "4 multiplied 3 times is 64.",
+        "idea": "Multiplying a number by itself again means writing it 3 times with × between, and working from left to right.",
+        "intuition": "Work from left to right: 4 × 4 = 16, then 16 × 4 = 64. All 3 numbers are used. Adding the 4s instead would give a smaller number.",
+        "solution": "4 × 4 × 4 = 64.",
+        "check": [
+          "4*4*4==64"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre8-rep-p2",
+        "role": "prerequisite",
+        "group": "repeated-mult",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "What is 2 × 2 × 2 × 2 × 2?",
+        "answer": 32,
+        "misconceptions": [
+          {
+            "tag": "added_instead_of_repeating",
+            "kind": "literal",
+            "values": [
+              10
+            ],
+            "feedback": "2 + 2 + 2 + 2 + 2 = 10 adds the 2s. Multiplying again means 2 × 2 × 2 × 2 × 2."
+          },
+          {
+            "tag": "stopped_one_short",
+            "kind": "literal",
+            "values": [
+              16
+            ],
+            "feedback": "16 uses only 4 of the 5 numbers. Multiply by 2 once more."
+          }
+        ],
+        "hints": [
+          "Multiply the first two numbers. Then multiply the result by the next 2.",
+          "There are 5 copies of 2. Do not stop until each one has been used."
+        ],
+        "correct_explanation": "2 multiplied 5 times is 32.",
+        "idea": "Multiplying a number by itself again means writing it 5 times with × between, and working from left to right.",
+        "intuition": "Work from left to right: 2 × 2 = 4, then 4 × 2 = 8, then 8 × 2 = 16, then 16 × 2 = 32. All 5 numbers are used. Adding the 2s instead would give a smaller number.",
+        "solution": "2 × 2 × 2 × 2 × 2 = 32.",
+        "check": [
+          "2*2*2*2*2==32"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre8-rep-p3",
+        "role": "prerequisite",
+        "group": "repeated-mult",
+        "type": "numeric",
+        "difficulty": 1,
+        "prompt": "What is 10 × 10 × 10?",
+        "answer": 1000,
+        "misconceptions": [
+          {
+            "tag": "added_instead_of_repeating",
+            "kind": "literal",
+            "values": [
+              30
+            ],
+            "feedback": "10 + 10 + 10 = 30 adds the 10s. Multiplying again means 10 × 10 × 10."
+          },
+          {
+            "tag": "stopped_one_short",
+            "kind": "literal",
+            "values": [
+              100
+            ],
+            "feedback": "100 uses only 2 of the 3 numbers. Multiply by 10 once more."
+          }
+        ],
+        "hints": [
+          "Multiply the first two numbers. Then multiply the result by the next 10.",
+          "There are 3 copies of 10. Do not stop until each one has been used."
+        ],
+        "correct_explanation": "10 multiplied 3 times is 1000.",
+        "idea": "Multiplying a number by itself again means writing it 3 times with × between, and working from left to right.",
+        "intuition": "Work from left to right: 10 × 10 = 100, then 100 × 10 = 1000. All 3 numbers are used. Adding the 10s instead would give a smaller number.",
+        "solution": "10 × 10 × 10 = 1000.",
+        "check": [
+          "10*10*10==1000"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre8-rep-p4",
+        "role": "prerequisite",
+        "group": "repeated-mult",
+        "type": "numeric",
+        "difficulty": 2,
+        "prompt": "What is 5 × 5 × 5?",
+        "answer": 125,
+        "misconceptions": [
+          {
+            "tag": "added_instead_of_repeating",
+            "kind": "literal",
+            "values": [
+              15
+            ],
+            "feedback": "5 + 5 + 5 = 15 adds the 5s. Multiplying again means 5 × 5 × 5."
+          },
+          {
+            "tag": "stopped_one_short",
+            "kind": "literal",
+            "values": [
+              25
+            ],
+            "feedback": "25 uses only 2 of the 3 numbers. Multiply by 5 once more."
+          }
+        ],
+        "hints": [
+          "Multiply the first two numbers. Then multiply the result by the next 5.",
+          "There are 3 copies of 5. Do not stop until each one has been used."
+        ],
+        "correct_explanation": "5 multiplied 3 times is 125.",
+        "idea": "Multiplying a number by itself again means writing it 3 times with × between, and working from left to right.",
+        "intuition": "Work from left to right: 5 × 5 = 25, then 25 × 5 = 125. All 3 numbers are used. Adding the 5s instead would give a smaller number.",
+        "solution": "5 × 5 × 5 = 125.",
+        "check": [
+          "5*5*5==125"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre8-fac-c1",
+        "role": "prerequisite",
+        "group": "factors",
+        "type": "multiple_choice",
+        "difficulty": 1,
+        "prompt": "Which of these numbers can 45 be divided by exactly, with nothing left over?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2",
+            "misconception_tag": "divisibility_slip",
+            "feedback": "45 is an odd number, so groups of 2 always leave one tile over."
+          },
+          {
+            "id": "b",
+            "text": "4",
+            "misconception_tag": "divisibility_slip",
+            "feedback": "Groups of 4 make 44 and leave 1 over. Look for a number with nothing left over."
+          },
+          {
+            "id": "c",
+            "text": "5"
+          },
+          {
+            "id": "d",
+            "text": "7",
+            "misconception_tag": "divisibility_slip",
+            "feedback": "Groups of 7 make 42 and then 49, so 45 is left in between with 3 over."
+          }
+        ],
+        "correct_option": "c",
+        "hints": [
+          "Divide 45 by each option. Which one leaves nothing over?",
+          "Count in steps of each number and see whether you land exactly on 45."
+        ],
+        "correct_explanation": "45 = 5 × 9, so 45 can be divided by 5 exactly.",
+        "idea": "A number divides 45 exactly when you can make equal groups with none left over. Check the options one at a time.",
+        "intuition": "Counting in steps of 5 goes 5, 10, 15, 20, 25, 30, 35, 40, 45, so it lands exactly on 45. Steps of 2, 4 or 7 jump past 45 without landing on it.",
+        "solution": "45 ÷ 5 = 9 with nothing left over.",
+        "check": [
+          "5*9==45",
+          "45%2==1",
+          "45%4==1",
+          "45%7==3"
+        ],
+        "variant": "core",
+        "targets": []
+      },
+      {
+        "id": "pre8-fac-c2",
+        "role": "prerequisite",
+        "group": "factors",
+        "type": "multiple_choice",
+        "difficulty": 1,
+        "prompt": "Which of these numbers is a factor of 12?",
+        "options": [
+          {
+            "id": "a",
+            "text": "5",
+            "misconception_tag": "divisibility_slip",
+            "feedback": "12 ÷ 5 leaves 2 over, so 5 does not divide 12 exactly."
+          },
+          {
+            "id": "b",
+            "text": "24",
+            "misconception_tag": "multiple_for_factor",
+            "feedback": "24 is a multiple of 12 (12 × 2). A factor of 12 divides 12 exactly, so it is never bigger than 12."
+          },
+          {
+            "id": "c",
+            "text": "4"
+          },
+          {
+            "id": "d",
+            "text": "7",
+            "misconception_tag": "divisibility_slip",
+            "feedback": "12 ÷ 7 leaves 5 over, so 7 does not divide 12 exactly."
+          }
+        ],
+        "correct_option": "c",
+        "hints": [
+          "A factor of 12 divides 12 exactly. Try dividing 12 by each option.",
+          "A factor is never bigger than the number itself."
+        ],
+        "correct_explanation": "4 × 3 = 12, so 4 is a factor of 12.",
+        "idea": "A factor of a number divides it exactly. Equal groups of that size use up every tile with none left over.",
+        "intuition": "12 = 3 × 4, so 12 can be shared into equal groups of 4 with nothing left over. Groups of 5 or 7 leave tiles over, and 24 is bigger than 12.",
+        "solution": "12 ÷ 4 = 3 with nothing left over.",
+        "check": [
+          "4*3==12",
+          "12%5==2",
+          "12%7==5",
+          "12*2==24"
+        ],
+        "variant": "core",
+        "targets": []
+      },
+      {
+        "id": "pre8-fac-p1",
+        "role": "prerequisite",
+        "group": "factors",
+        "type": "multiple_choice",
+        "difficulty": 1,
+        "prompt": "Which of these numbers is a factor of 20?",
+        "options": [
+          {
+            "id": "a",
+            "text": "3",
+            "misconception_tag": "divisibility_slip",
+            "feedback": "20 ÷ 3 leaves 2 over, so 3 does not divide 20 exactly."
+          },
+          {
+            "id": "b",
+            "text": "4"
+          },
+          {
+            "id": "c",
+            "text": "6",
+            "misconception_tag": "divisibility_slip",
+            "feedback": "20 ÷ 6 leaves 2 over, so 6 does not divide 20 exactly."
+          },
+          {
+            "id": "d",
+            "text": "40",
+            "misconception_tag": "multiple_for_factor",
+            "feedback": "40 is a multiple of 20 (20 × 2), not a factor. A factor divides 20 and is never bigger than 20."
+          }
+        ],
+        "correct_option": "b",
+        "hints": [
+          "Try dividing 20 by each option. A factor leaves nothing left over.",
+          "Does 3 go into 20 exactly? Check the others the same way."
+        ],
+        "correct_explanation": "4 × 5 = 20, so 4 is a factor of 20.",
+        "idea": "A factor of 20 divides 20 exactly, with nothing left over.",
+        "intuition": "20 = 4 × 5, so 20 can be shared into equal groups of 4 with nothing left over. 3 and 6 leave 2 over, and 40 is bigger than 20.",
+        "solution": "20 ÷ 4 = 5 with nothing left over.",
+        "check": [
+          "4*5==20",
+          "20%3==2",
+          "20%6==2",
+          "20*2==40"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre8-fac-p2",
+        "role": "prerequisite",
+        "group": "factors",
+        "type": "multiple_choice",
+        "difficulty": 1,
+        "prompt": "Which of these numbers is divisible by 3?",
+        "options": [
+          {
+            "id": "a",
+            "text": "14",
+            "misconception_tag": "divisibility_slip",
+            "feedback": "14 is 12 + 2, so groups of 3 leave 2 over."
+          },
+          {
+            "id": "b",
+            "text": "21"
+          },
+          {
+            "id": "c",
+            "text": "25",
+            "misconception_tag": "divisibility_slip",
+            "feedback": "25 is 24 + 1, so groups of 3 leave 1 over."
+          },
+          {
+            "id": "d",
+            "text": "32",
+            "misconception_tag": "divisibility_slip",
+            "feedback": "32 is 30 + 2, so groups of 3 leave 2 over."
+          }
+        ],
+        "correct_option": "b",
+        "hints": [
+          "Count in threes: 3, 6, 9, 12 and so on. Which option do you land on exactly?",
+          "Divisible by 3 means it can be split into equal groups of 3 with none left over."
+        ],
+        "correct_explanation": "21 ÷ 3 = 7 with nothing left over, so 21 is divisible by 3.",
+        "idea": "A number is divisible by 3 if it can be split into equal groups of 3 with nothing left over. Counting in threes finds out.",
+        "intuition": "Counting in threes goes 3, 6, 9, 12, 15, 18, 21, so 21 is landed on exactly. 14, 25 and 32 are all passed without landing.",
+        "solution": "21 = 3 × 7.",
+        "check": [
+          "3*7==21",
+          "14%3==2",
+          "25%3==1",
+          "32%3==2"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre8-fac-p3",
+        "role": "prerequisite",
+        "group": "factors",
+        "type": "numeric",
+        "difficulty": 2,
+        "prompt": "What is the greatest factor of 18 that is smaller than 18?",
+        "answer": 9,
+        "misconceptions": [
+          {
+            "tag": "multiple_for_factor",
+            "kind": "literal",
+            "values": [
+              18
+            ],
+            "feedback": "18 is the number itself. The question asks for the greatest factor that is smaller than 18."
+          },
+          {
+            "tag": "divisibility_slip",
+            "kind": "literal",
+            "values": [
+              12,
+              10
+            ],
+            "feedback": "That number does not divide 18 exactly: groups of that size leave tiles over."
+          }
+        ],
+        "hints": [
+          "List the pairs that multiply to 18, such as 1 × 18 and 2 × something.",
+          "Ignore 18 itself. Which of the other factors is biggest?"
+        ],
+        "correct_explanation": "The factors of 18 are 1, 2, 3, 6, 9 and 18. The greatest one smaller than 18 is 9.",
+        "idea": "Factors come in pairs that multiply to the number. The biggest factor smaller than the number is the partner of its smallest factor above 1.",
+        "intuition": "The factors of 18 are 1, 2, 3, 6, 9 and 18. Leaving out 18 itself, the biggest is 9. It is the partner of 2, because 2 × 9 = 18.",
+        "solution": "2 × 9 = 18, so the answer is 9.",
+        "check": [
+          "2*9==18",
+          "18%9==0",
+          "18%12==6",
+          "18%10==8"
+        ],
+        "variant": "near",
+        "targets": []
+      },
+      {
+        "id": "pre8-fac-p4",
+        "role": "prerequisite",
+        "group": "factors",
+        "type": "multiple_choice",
+        "difficulty": 2,
+        "prompt": "Which number is a factor of both 12 and 18?",
+        "options": [
+          {
+            "id": "a",
+            "text": "4",
+            "misconception_tag": "divisibility_slip",
+            "feedback": "4 divides 12 exactly, but 18 ÷ 4 leaves 2 over."
+          },
+          {
+            "id": "b",
+            "text": "5",
+            "misconception_tag": "divisibility_slip",
+            "feedback": "5 divides neither 12 nor 18 exactly."
+          },
+          {
+            "id": "c",
+            "text": "6"
+          },
+          {
+            "id": "d",
+            "text": "9",
+            "misconception_tag": "divisibility_slip",
+            "feedback": "9 divides 18 exactly, but 12 ÷ 9 leaves 3 over."
+          }
+        ],
+        "correct_option": "c",
+        "hints": [
+          "Test each option on both numbers. It must leave nothing over every time.",
+          "Write down the factors of 12 first. Which of them also divide 18?"
+        ],
+        "correct_explanation": "6 divides 12 and 18 exactly, so it is a factor of both.",
+        "idea": "A common factor divides both numbers exactly. Test each option on both numbers.",
+        "intuition": "12 = 2 × 6 and 18 = 3 × 6, so both numbers are divisible by 6. Each of the other options divides only one of them, or neither.",
+        "solution": "12 ÷ 6 = 2 and 18 ÷ 6 = 3, both with nothing left over.",
+        "check": [
+          "2*6==12",
+          "3*6==18",
+          "18%4==2",
+          "12%9==3"
+        ],
+        "variant": "near",
+        "targets": []
       }
     ],
     "notes": [
@@ -14177,6 +15094,43 @@
           "5+3==8",
           "8-4==4",
           "2*2*2*2==16"
+        ]
+      }
+    ],
+    "prerequisite_skills": [
+      {
+        "id": "mult-facts",
+        "title": "Times tables",
+        "plain_text": "Knowing your times tables quickly, so squares and roots feel easy.",
+        "needed_by": [
+          "squares",
+          "square-roots"
+        ]
+      },
+      {
+        "id": "area-tiles",
+        "title": "Area as unit tiles",
+        "plain_text": "Counting how many small square tiles cover a rectangle.",
+        "needed_by": [
+          "squares"
+        ]
+      },
+      {
+        "id": "repeated-mult",
+        "title": "Multiplying a number by itself again",
+        "plain_text": "Multiplying the same number again and again, like 3 × 3 × 3.",
+        "needed_by": [
+          "cubes",
+          "exponents"
+        ]
+      },
+      {
+        "id": "factors",
+        "title": "Factors and divisibility",
+        "plain_text": "Knowing which numbers divide another number exactly, with nothing left over.",
+        "needed_by": [
+          "prime-factors",
+          "pairing-roots"
         ]
       }
     ]

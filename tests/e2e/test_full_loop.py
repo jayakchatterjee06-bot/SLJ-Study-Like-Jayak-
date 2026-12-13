@@ -82,6 +82,8 @@ def playwright_instance() -> Iterator[Playwright]:
 def page(playwright_instance: Playwright, base_url: str) -> Iterator[Page]:
     browser = playwright_instance.chromium.launch(channel="chrome")
     context = browser.new_context(viewport={"width": 1280, "height": 900})
+    # These tests cover the learning loop as a guest; the sign-in flow has its own tests.
+    context.add_init_script("localStorage.setItem('slj.guest.v1', '1')")
     page = context.new_page()
     page.on("pageerror", lambda error: pytest.fail(f"page error: {error}"))
     yield page
@@ -242,7 +244,9 @@ def test_model_works_by_keyboard_only(page: Page, base_url: str) -> None:
 
 def test_reduced_motion_removes_animation(playwright_instance: Playwright, base_url: str) -> None:
     browser = playwright_instance.chromium.launch(channel="chrome")
-    page = browser.new_context(reduced_motion="reduce").new_page()
+    context = browser.new_context(reduced_motion="reduce")
+    context.add_init_script("localStorage.setItem('slj.guest.v1', '1')")
+    page = context.new_page()
     page.goto(f"{base_url}/lesson/squares")
     page.get_by_role("button", name="Show what changed").click()
     duration = page.locator(".tile--new").first.evaluate(
@@ -1128,7 +1132,9 @@ def test_home_cards_fit_an_ipad_in_both_directions(
 ) -> None:
     browser = playwright_instance.chromium.launch(channel="chrome")
     for width, height in ((768, 1024), (1024, 768)):
-        page = browser.new_context(viewport={"width": width, "height": height}).new_page()
+        context = browser.new_context(viewport={"width": width, "height": height})
+        context.add_init_script("localStorage.setItem('slj.guest.v1', '1')")
+        page = context.new_page()
         page.goto(base_url)
         pick(page, "maths")
         press_continue(page)

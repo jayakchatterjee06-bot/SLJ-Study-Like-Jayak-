@@ -138,7 +138,10 @@ def test_every_lesson_teaches_before_it_asks() -> None:
         assert any(b.illustration for b in explain.theory), f"{lesson.id} needs a picture"
         assert any(b.kind == "shortcut" for b in explain.theory), f"{lesson.id} needs a shortcut"
     for item in concept.items:
-        assert item.group in built | planned
+        if item.role == "prerequisite":  # these belong to a skill, not to a lesson
+            assert item.group in {s.id for s in concept.prerequisite_skills}
+        else:
+            assert item.group in built | planned
     # Questions from lessons that are not built yet are never offered.
     from app.features.practice.service import set_list
 

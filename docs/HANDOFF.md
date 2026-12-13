@@ -7,7 +7,7 @@ anywhere without asking: the repo has **no remote yet** (he will make a private 
 
 ## What the app is
 SLJ (Study Like Jayak): an AI-assisted, visual, adaptive maths learning web app for India
-(CBSE, Classes 7 and 8). Prototype (MVP1): no sign-in, no database, progress in the browser.
+(CBSE, Classes 7 and 8). Prototype (MVP1): demo-only login (nickname + 4-digit PIN, SQLite on the server, browser backup for restore; guest path available), progress in the browser and copied to the demo account. No real accounts or consent flow.
 
 ## How to run and test
 ```bash
@@ -48,6 +48,18 @@ Tests force the demo tutor (`tests/conftest.py`). `*.pdf` is git-ignored (textbo
   `worked_examples`), a **harder question** on request (`actions.py`). Requests are routed in
   `app/api.py` `_serve_action`.
 
+- **Onboarding (built 13 Dec 2026, spec `docs/specs/ONBOARDING_SPEC.md`)**: `/login` (demo account or guest) →
+  `/welcome` (scripted "about you" chat, no AI) → `/check` (9 questions Class 7, 12 Class 8: easy
+  prerequisite skills + placement items, no hints, "I don't know yet") → `/check/result` (ready skills,
+  revise first, where you stand, "Start here") → "My problems" (`/practice?set=my-start`, 8 questions,
+  5 if the plan is 10 minutes or less). Rules are deterministic in `app/features/mastery/placement.py`;
+  identity code in `app/features/identity` and `app/api_identity.py`. The DB path is `SLJ_DB_PATH`
+  (default `data/slj-demo.sqlite3`, git-ignored). Render's free plan wipes it on restart; the browser
+  backup (`slj.accounts.v1`) restores the account when the PIN is re-entered. The 39 new questions are
+  listed for maths review in `docs/specs/ONBOARDING_QUESTIONS_FOR_REVIEW.md`. Note: the "earliest new
+  prerequisite" rule can never change the result with today's content (prerequisites always come
+  earlier), it is kept for later chapters.
+
 ## Where things live
 `app/features/<domain>`: curriculum (models, catalog, loader, selection), lesson_runtime, practice,
 tutor, mastery, session_memory (recall scheduling), reports (curve, insights). `app/api.py` is the
@@ -70,7 +82,7 @@ written in short, plain sentences (no "factor", "perfect square", "units digit")
   strong by adding features. Priority list he gave: (1) picture beside tutor explanations (done),
   (2) worked examples (done), (3) harder question on request (done). Content review, real devices,
   live-tutor testing, progress backup and polish are explicitly **later**.
-- Skipped on purpose: accounts, consent, database, hosting (Phase 2), the four-subject
+- Skipped on purpose: real accounts, consent, production database, hosting (Phase 2); the demo login is only a prototype aid, the four-subject
   structure beyond the Coming soon cards.
 
 ## Open items

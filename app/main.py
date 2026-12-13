@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from app.api import router as api_router
+from app.api_identity import router as identity_router
 from app.config import get_settings
 from app.features.curriculum.selection import current_pack, select_from_cookie
 
@@ -23,6 +24,7 @@ async def _select_pack(slj_choice: Annotated[str | None, Cookie()] = None) -> No
 
 app = FastAPI(title="SLJ (Study Like Jayak)", dependencies=[Depends(_select_pack)])
 app.include_router(api_router)
+app.include_router(identity_router)
 
 
 @app.middleware("http")
@@ -58,6 +60,26 @@ def _page(
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request) -> HTMLResponse:
     return _page(request, "home.html", "home")
+
+
+@app.get("/login", response_class=HTMLResponse)
+def login_page(request: Request) -> HTMLResponse:
+    return _page(request, "login.html", "")
+
+
+@app.get("/welcome", response_class=HTMLResponse)
+def welcome_page(request: Request) -> HTMLResponse:
+    return _page(request, "welcome.html", "")
+
+
+@app.get("/check", response_class=HTMLResponse)
+def check_page(request: Request) -> HTMLResponse:
+    return _page(request, "check.html", "")
+
+
+@app.get("/check/result", response_class=HTMLResponse)
+def check_result_page(request: Request) -> HTMLResponse:
+    return _page(request, "check_result.html", "")
 
 
 @app.get("/learn", response_class=HTMLResponse)
