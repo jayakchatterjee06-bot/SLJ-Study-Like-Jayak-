@@ -12,12 +12,22 @@ class Settings(BaseSettings):
 
     app_env: Literal["development", "test", "production"] = "development"
     # Which tutor adapter to use. "mock" needs no key and is labelled demo mode in the UI.
-    tutor_provider: Literal["mock", "gemini"] = "mock"
+    tutor_provider: Literal["mock", "gemini", "claude"] = "mock"
     # Server-side only. Never sent to the browser, never logged.
     gemini_api_key: SecretStr | None = None
     gemini_model: str = "gemini-3.1-flash-lite"
     # Tried once if the main model is busy (503, 504 or a rate limit).
     gemini_fallback_model: str = "gemini-3.5-flash-lite"
+
+    # Claude (Anthropic API). Server-side only. Never sent to the browser, never logged.
+    anthropic_api_key: SecretStr | None = None
+    anthropic_model: str = "claude-sonnet-5-5"
+    # Tried once if the main model is busy (overloaded, 5xx or a rate limit).
+    anthropic_fallback_model: str = "claude-sonnet-5"
+
+    @property
+    def claude_key_configured(self) -> bool:
+        return bool(self.anthropic_api_key and self.anthropic_api_key.get_secret_value().strip())
 
     @property
     def gemini_key_configured(self) -> bool:

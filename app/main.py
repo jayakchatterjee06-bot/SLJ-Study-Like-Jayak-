@@ -106,4 +106,5 @@ def health() -> dict[str, object]:
         "tutor_provider": settings.tutor_provider,
         # Reports only whether a key exists, never the key itself.
         "gemini_key_configured": settings.gemini_key_configured,
+        "claude_key_configured": settings.claude_key_configured,
     }

@@ -281,6 +281,8 @@ def _adapter(provider: str, key_present: bool, model: str) -> TutorPort:
 
 
 def get_adapter(settings: Annotated[Settings, Depends(get_settings)]) -> TutorPort:
+    if settings.tutor_provider == "claude":
+        return _adapter("claude", settings.claude_key_configured, settings.anthropic_model)
     return _adapter(settings.tutor_provider, settings.gemini_key_configured, settings.gemini_model)
 
 

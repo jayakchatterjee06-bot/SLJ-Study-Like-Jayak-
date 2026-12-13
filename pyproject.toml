@@ -13,6 +13,8 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
 "app/features/tutor/gemini.py" = ["E501"]  # prompt text
+"app/features/tutor/prompts.py" = ["E501"]  # prompt text
+"app/features/tutor/claude.py" = ["E501"]  # prompt text
 "app/features/tutor/scope.py" = ["E501"]  # keyword tables
 "app/features/tutor/facts.py" = ["E501"]  # regular expressions
 "app/features/tutor/visuals.py" = ["E501"]  # sentences read aloud to learners

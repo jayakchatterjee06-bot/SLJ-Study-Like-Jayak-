@@ -7,7 +7,7 @@ export async function mountTutor(root, { topic, getContext, onBack, onVisual, on
   let mode = "demo";
   try {
     const health = await api("/health");
-    mode = health.tutor_provider === "gemini" ? "ai" : "demo";
+    mode = health.tutor_provider === "mock" ? "demo" : "ai";
   } catch {
     // The label is corrected from the first reply.
   }
