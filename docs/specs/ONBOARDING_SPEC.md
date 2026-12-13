@@ -1,6 +1,7 @@
 # Mini spec: demo login, "about you" chat, starting-point check and recommended start
 
 Status: approved by Anish on 13 Dec 2026 for a demo the next day. Build it in a separate session.
+Everything listed in section 1a exists in the code base today; every other file named here is new.
 Read `CLAUDE.md`, `docs/HANDOFF.md`, `docs/PRODUCT_SPEC.md` and `docs/DESIGN_REFERENCES.md` first;
 every rule there still holds. Where this spec changes an earlier decision, it says so.
 
@@ -12,8 +13,28 @@ Give SLJ a new way in for the demo:
 the prerequisites and of where the learner stands in the chapter → a recommended place to start
 plus a short set of problems chosen from the check → the existing app (Learn, Practice, Progress).**
 
-Everything is calm, tap-first, works on laptop, iPad and projector, and needs no AI. If Gemini is
+Everything is calm, tap-first, works on laptop, iPad and projector, and needs no AI. Whatever tutor
+provider is set (`TUTOR_PROVIDER` = mock, gemini or claude in `app/config.py`), and even if it is
 down, none of this flow is affected.
+
+## 1a. Where this plugs into the existing code (read before building)
+
+The spec is written against the current code base (main at 8f61239 plus the uncommitted Claude
+tutor adapter in the working tree). Reuse these; do not duplicate them:
+
+| Need | Existing code |
+|---|---|
+| Settings from env | `app/config.py` `Settings` (pydantic-settings). Add `slj_db_path: str = "data/slj-demo.sqlite3"` (env `SLJ_DB_PATH`). |
+| Pages | `app/main.py` `_page(request, template, nav, extra)` + `templates.TemplateResponse`; templates extend `app/web/templates/base.html` (nav list, `data-page`). |
+| HTTP API | `app/api.py` (`router`, prefix `/api`). Add the new routes in a sibling `app/api_identity.py` router, included in `app/main.py` next to `app.include_router(api_router)`. Domain logic goes in `app/features/identity/` (now used) and `app/features/mastery/placement.py`. |
+| Current chapter and grade | `app/features/curriculum/selection.py` (`current_pack()`, `current_choice()`, cookie `slj_choice` set by `select_from_cookie`); browser side `app/web/static/js/choice.js` (`getChoice`, `setChoice`, `syncCookie`). |
+| Content and items | `app/features/curriculum/models.py`: `AssessmentItem` (`role`, `group`, `variant`, `difficulty`, `answer`/`options`, `hints`, `misconceptions`, `check`), `Lesson.prerequisites` (lesson ids), `Concept.prerequisites` (text). Validator: `python -m app.features.curriculum.validate`. Content JSON: `content/cbse/class7/squares-cubes-exponents.json`, `content/cbse/class8/square-numbers.json`. |
+| Grading | `app/features/practice/checker.py` `check_answer(item, response)`; `app/features/practice/service.py` `check`, `public_item`, `is_regular` (role "practice" and variant core/near/transfer). |
+| Mastery | `app/features/mastery/engine.py` (`observations`, `lesson_mastery`), `rules.py` (`MasteryConfig`), `recommend.py` (`Recommendation`, `recommend_for`, `next_step`), `selection.py` (`plan_practice`, `_order`); HTTP shapes `ReportAttempt` and `MasteryRequest` in `app/api.py`, link helper `_href`. |
+| Practice screen | `app/web/static/js/practice.js`: reads `?set=`, stores each set in `repo.data.practice.sets[id] = {sessionId, index, done, itemIds, reason, …}` and reloads it via `/api/practice/items?ids=…` (max 20 ids, role "practice" only today). |
+| Progress storage | `app/web/static/js/repository.js` `LocalStorageProgressRepository` (`KEY`, `save()`, `addAttempt()`, `progressPayload()`). |
+| Design tokens | `app/web/static/css/tokens.css`; components in `app.css` and `ui.js` (`h()`); `tests/test_app.py` forbids raw colours outside tokens and absolute asset URLs. |
+
 
 ## 2. Scope
 
@@ -66,8 +87,9 @@ a permanent database) is still deferred. The empty `identity` domain is now used
 
 ### 5.1 Server (SQLite, Python standard library `sqlite3`, no new dependency)
 
-Path from env `SLJ_DB_PATH`, default `data/slj-demo.sqlite3` (add `data/*.sqlite3` to
-`.gitignore`). Create tables on startup if missing. Tests use a temp path.
+Path from `Settings.slj_db_path` (env `SLJ_DB_PATH`), default `data/slj-demo.sqlite3` (add
+`data/*.sqlite3` to `.gitignore`; also add `SLJ_DB_PATH=` with a comment to `.env.example`).
+Code: `app/features/identity/db.py` (connection per request, `PRAGMA foreign_keys=ON`). Create tables on startup if missing. Tests use a temp path.
 
 ```
 users(id INTEGER PK, nickname TEXT, nickname_key TEXT UNIQUE,   -- key = lower-cased, trimmed
@@ -108,7 +130,7 @@ profile, last plan and last assessment, starts a session and returns `201`. The 
 local progress up. The user sees only "Welcome back". If there is no backup: "We couldn't find that
 nickname. Create a demo account?"
 
-## 6. API (all JSON; new router `app/features/identity/api.py`, included from `app/api.py`)
+## 6. API (all JSON; routes in `app/api_identity.py`, prefix `/api`, logic in `app/features/identity/`)
 
 | Method | Path | Body | Result |
 |---|---|---|---|
@@ -134,7 +156,8 @@ Rules:
   Wait a few minutes."
 - Never log PINs, hashes, tokens or typed chat notes. Never send nickname or notes to the AI tutor.
 - Grading in `/api/check/submit` uses the existing deterministic checker
-  (`app/features/practice/checker.py`), never the AI.
+  (`practice.service.check` / `checker.check_answer`), never the AI. `/api/check` returns items
+  through `practice.service.public_item`, which already hides answers.
 
 ## 7. The chat (scripted, no AI)
 
@@ -233,8 +256,14 @@ My problems (about 8, deterministic, no repeats, chosen in `placement.py`):
 - for rule 2: 8 items of difficulty 3 from the later lessons
 - shorten to 5 when the plan says 10 minutes
 
-Served via the existing `/api/practice/items?ids=…`; allow role `"prerequisite"` there. Practice
-attempts record `group` so mastery works as now.
+Stored on the device as a practice set with the fixed id `my-start`
+(`repo.data.practice.sets["my-start"] = {sessionId, index: 0, done: false, itemIds: problem_ids,
+reason: result.message, strategy: "starting-point"}`) and opened with `/practice?set=my-start`.
+`practice.js` must accept that id (title "My problems") without asking `/api/practice/plan` for a
+new plan, and load it via the existing `/api/practice/items?ids=…` (allow role `"prerequisite"`
+there; keep the 20-id limit). Practice attempts record `group` (the lesson or skill id) so mastery
+works as now; for picking items, reuse `mastery/selection.py` `_order` so recently seen items go
+last.
 
 `result` JSON returned by `/api/check/submit` and saved:
 ```
@@ -248,8 +277,9 @@ attempts record `group` so mastery works as now.
 ```
 
 Mastery and Progress:
-- Record each check answer as an attempt with `source: "assessment"` (add to the `Literal` in
-  `ReportAttempt`) and `hints_used: 0`. Placement answers count as lesson evidence like a first-try
+- Record each check answer in the browser repository (`repo.addAttempt`) as an attempt with
+  `source: "assessment"` (add it to the `source` `Literal` in `ReportAttempt` in `app/api.py`, and
+  make `engine.observations` treat it like a first-try practice answer) and `hints_used: 0`. Placement answers count as lesson evidence like a first-try
   practice answer; the existing rules already stop one answer from changing a state. Prerequisite
   answers are kept but don't count towards any lesson's mastery.
 - Progress page: a "Starting point" card (date, skills with status, start lesson) and a "Check my
@@ -311,7 +341,8 @@ Checks: `ruff check .`, `mypy app tests` (strict), `pytest -q`.
 - After the server sleeps or redeploys, logging in on the same device restores the account and its
   progress.
 - Two accounts on one device keep separate progress.
-- Nothing in the flow needs Gemini; the tutor still works as before inside lessons and practice.
+- Nothing in the flow needs an AI provider; the tutor (mock, Gemini or Claude) still works as before
+  inside lessons and practice.
 - No PIN, token or chat note is ever logged or sent to the AI; the page says "Demo login".
 - All checks pass; the docs are updated (CLAUDE.md decision, HANDOFF.md, README "Run" pages list).
 
