@@ -68,9 +68,9 @@ a permanent database) is still deferred. The empty `identity` domain is now used
    Note under the form: "Demo login. Use a made-up name, not your real full name. Your data is kept
    for this demo only." Link: "Continue without an account" (guest).
 3. After sign-up (or the first login of the day) → `/welcome`, the chat (section 7).
-4. Chat ends with "Shall we do a quick check to find the best place to start? It takes about
-   5 minutes." Buttons: **Start the check** / **Skip for now** (skip → Home).
-5. `/check`: one question per screen, a calm progress line ("Question 3 of 10", no timer). Each
+4. Chat ends with "Shall we do a quick check to find the best place to start?" (9 short questions
+   for Class 7, about 5 minutes; 12 for Class 8, about 6 minutes). Buttons: **Start the check** / **Skip for now** (skip → Home).
+5. `/check`: one question per screen, a calm progress line ("Question 3 of 9", no timer). Each
    question has an **"I don't know yet"** button. No hints and no right/wrong feedback during the
    check: after answering, it just moves on ("Thanks, next one").
 6. `/check/result`: "Here's your starting point" (section 9). Buttons: **Start my problems** (primary),
@@ -179,7 +179,8 @@ I've noted that." The text is stored only as `notes` (max 200 chars).
    [Very sure]
 6. "How much time do you have?" → [10 minutes] [20 minutes] [30 minutes]
 7. Summary: "Great, {name}: you'd like to {goal} for {minutes} minutes. Shall we do a quick check to
-   find the best place to start? About 5 minutes." → [Start the check] [Skip for now]
+   find the best place to start? It's {9 or 12} short questions, about {5 or 6} minutes." →
+   [Start the check] [Skip for now]
 
 Returning user: step 0 "Welcome back, {name}. Last time: {goal}, {minutes} minutes, {lesson they were
 on}. Same plan today?" → [Yes, same plan] (go to step 7) / [Something else] (step 3).
@@ -192,22 +193,32 @@ chapter/grade choice (`choice.js`, cookie `slj_choice`) so the server picks the 
 ### 8.1 New content: prerequisite skills (add to both chapter JSON files)
 
 Add `prerequisite_skills` to the concept, and a new item role `"prerequisite"` whose `group` is the
-skill id. Each skill has **2 check questions** (`variant: "core"`) and **4 practice questions**
-(`variant: "near"`, used in "My problems"). Every item needs hints (at least 2), misconception rules
-where a common wrong answer exists, an explanation and `check` arithmetic facts, as the validator
-already requires.
+skill id. **All prerequisite check questions are easy** (`difficulty: 1`, one step, short plain
+wording, small numbers). Decided by Anish: **5 easy prerequisite questions for Class 7, and 6 for
+Class 8** (inside his 5–7 range: Class 8 has one extra skill, factors).
 
-| Skill id | Title | Needed by (lesson ids) | Grade 7 | Grade 8 |
+Each skill has 1 or 2 check questions (`variant: "core"`, difficulty 1) and **4 practice questions**
+(`variant: "near"`, difficulty 1–2, used in "My problems"). Every item needs hints (at least 2),
+misconception rules where a common wrong answer exists, an explanation and `check` arithmetic facts,
+as the validator already requires.
+
+| Skill id | Title | Needed by (lesson ids) | Class 7 check questions | Class 8 check questions |
 |---|---|---|---|---|
-| `mult-facts` | Times tables | squares, square-roots | up to 12 × 12 | up to 15 × 15 |
-| `area-tiles` | Area as unit tiles | squares | count tiles in a rectangle | same, larger |
-| `repeated-mult` | Multiplying a number by itself again | cubes, exponents | 2 × 2 × 2, 3 × 3 × 3 | include 4 × 4 × 4, 5³ in words |
-| `factors` (Grade 8 only) | Factors and divisibility | prime-factors, pairing-roots | – | divisible by 2, 3, 5; list factors |
+| `mult-facts` | Times tables | squares, square-roots | **2** (easy facts up to 12 × 12, e.g. 7 × 8) | **2** (easy facts up to 15 × 15, e.g. 12 × 11) |
+| `area-tiles` | Area as unit tiles | squares | **2** (count the tiles in a small drawn rectangle; a 3 × 4 rectangle) | **1** (tiles in a 5 × 6 rectangle) |
+| `repeated-mult` | Multiplying a number by itself again | cubes, exponents | **1** (2 × 2 × 2) | **1** (3 × 3 × 3) |
+| `factors` (Class 8 only) | Factors and divisibility | prime-factors, pairing-roots | – | **2** (is 45 divisible by 5? which number is a factor of 12?) |
+| **Total** | | | **5** | **6** |
+
+New questions Anish (or a teacher) must maths-check before the demo: Class 7: 5 check + 12 practice
+= **17**; Class 8: 6 check + 16 practice = **22**; **39 in total**. The `check` facts on each item are
+also verified by the tests, but the wording and the "easy" level need a human look.
 
 Model changes (`app/features/curriculum/models.py`): `ItemRole` adds `"prerequisite"`; new
 `PrerequisiteSkill(id, title, plain_text, needed_by: list[str])`;
 `Concept.prerequisite_skills: list[PrerequisiteSkill] = []`. The validator checks that `needed_by`
-names real lessons and that each skill has 2 core and at least 4 near items. Regular practice sets must
+names real lessons, that each skill has 1 or 2 core items with difficulty 1 and at least 4 near items,
+and that the core items per grade total 5 (Class 7) or 6 (Class 8). Regular practice sets must
 not include `"prerequisite"` items (`practice.is_regular` filters them).
 
 ### 8.2 Topic part: one placement question per core lesson
@@ -221,16 +232,30 @@ A placement question is then excluded from that learner's "My problems" set.
 
 ### 8.3 Check order and length
 
-Prerequisite questions first (2 per skill), then placement questions in lesson order.
-Grade 7: 6 + 4 = 10 questions. Grade 8: 8 + 6 = 14. If Grade 8 feels long in testing, cut to the
-first core question per skill and ask the second only when the first is wrong or "I don't know yet".
+Prerequisite questions first (in skill order: times tables, area, repeated multiplication, factors),
+then placement questions in lesson order. Every learner gets all of them (no skipping logic).
+
+| | Easy prerequisite questions | Placement questions (unchanged) | Total | Time, at about 30 s each |
+|---|---|---|---|---|
+| Class 7 | 5 | 4 | **9** | about 4–5 minutes |
+| Class 8 | 6 | 6 | **12** | about 6 minutes |
+
+"I don't know yet": available on every question; it counts as not correct, is recorded with
+`dont_know: true`, shows no message beyond "That's fine, let's keep going", and is treated in the
+rules below exactly like a wrong answer (no extra penalty).
 
 ## 9. Results and recommendation (deterministic, `app/features/mastery/placement.py`)
 
-Skill status (prerequisites):
-- 2 of 2 correct → **Ready**
-- 1 of 2 → **Needs a little practice**
-- 0 of 2, or "I don't know yet" on both → **Not yet**
+Skill status (prerequisites). A skill has 1 or 2 easy questions; one answer alone never gives
+"Not yet" (CLAUDE.md rule 8: never judge from a single wrong answer):
+
+| Questions for the skill | All correct | Some correct | None correct (wrong or "I don't know yet") |
+|---|---|---|---|
+| 2 | **Ready** (2 of 2) | **Needs a little practice** (1 of 2) | **Not yet** (0 of 2) |
+| 1 | **Ready** | – | **Needs a little practice** (never "Not yet") |
+
+So "Not yet" is possible only for skills with 2 questions: Class 7 times tables and area; Class 8
+times tables and factors.
 
 Lesson status (one question each, so the wording never judges): correct → **Looks familiar**; wrong
 or "I don't know yet" → **New for you**.
@@ -314,9 +339,13 @@ targets at least 44 px; nothing on hover or drag; reduced motion respected; pres
 Unit:
 - PIN hashing and verification; nickname and PIN validation; sessions expire.
 - Signup, login (wrong PIN, unknown user, rate limit), logout, restore (good PIN, bad PIN, no backup).
-- Placement: skill status table; every recommendation rule, including the lesson-prerequisite step
+- Placement: the skill status table for 2-question skills (2, 1, 0 correct) and 1-question skills
+  (right → Ready, wrong or "I don't know yet" → Needs a little practice, never Not yet); "I don't know
+  yet" scores exactly like wrong; every recommendation rule, including the lesson-prerequisite step
   and the 10-minute shortening; the problem set has no repeats and excludes placement items.
-- Content: the validator accepts the new skills and items; every new item's `check` facts are true;
+- Content: the validator accepts the new skills and items; the check has exactly 5 easy
+  (difficulty 1) prerequisite questions for Class 7 and 6 for Class 8, giving totals of 9 and 12 with
+  the placement questions; every skill has 4 practice items; every new item's `check` facts are true;
   regular practice sets contain no prerequisite items.
 - Progress sync: the newer copy wins; the size limit holds.
 
@@ -351,13 +380,13 @@ Checks: `ruff check .`, `mypy app tests` (strict), `pytest -q`.
 1. Storage and auth: `identity` domain (db, hashing, sessions), API, tests. (1.5 h)
 2. Login page, header, guest path, per-user progress keys, sync, browser backup and restore. (1.5 h)
 3. Chat: script data, API, page. (1 h)
-4. Content: prerequisite skills and items for both grades; mark placement items; model and validator.
-   (1.5 h)
+4. Content: prerequisite skills and the 39 new easy items for both grades (Class 7: 17, Class 8:
+   22); mark placement items; model and validator. (1.5 h)
 5. Check and results: API, `placement.py` rules, pages, mastery attempts, Progress card. (1.5 h)
 6. End-to-end tests, accessibility pass, docs, commit. Anish pushes; check the Render link. (1 h)
 
 If time runs short, cut in this order: typed answers in the chat, the second-device sync (keep the
-same-device restore), the Grade 8 adaptive shortening.
+same-device restore).
 
 ## 14. Demo tips (for Anish)
 
