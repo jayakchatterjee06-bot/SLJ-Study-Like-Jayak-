@@ -1,0 +1,57 @@
+id: co_quadrant
+parent: co_read
+title: Which quadrant?
+short: Find the quadrant
+widget: coord_grid
+kind: number
+brief: A point ({x}, {y}). Ask which quadrant (1, 2, 3 or 4) it is in.
+plan:
+- Is x positive (right) or negative (left)?
+- Is y positive (up) or negative (down)?
+- 'Match the signs to the quadrant: I (+,+), II (−,+), III (−,−), IV (+,−).'
+templates:
+- story: A treasure is buried at ({x}, {y}) on the map of {where}.
+  question: Which quadrant is it in? Type its number.
+  label: a treasure map
+- story: A drone {place} hovers at ({x}, {y}) on the control screen.
+  question: Which quadrant is the drone in? Type its number.
+  label: a drone
+- story: '{people} hide a flag at ({x}, {y}) on the map of {where}.'
+  question: In which quadrant is the flag? Type its number.
+  label: a hidden flag
+hints:
+- Look at the signs of x and y.
+- x = {x} is {xs}; y = {y} is {ys}.
+- Signs ({x}, {y}) → quadrant {answer}.
+steps:
+- 'x = {x}: **{xs}**'
+- 'y = {y}: **{ys}**'
+- So it is in quadrant **{answer}**
+misconceptions:
+  swapped: 'Careful: x comes first (across), then y (up/down).'
+  sign_x: 'Check x: is it left or right of the y-axis?'
+think:
+  analytical: Two signs decide the quadrant.
+  logical: 'If x < 0 and y > 0, it''s top-left: quadrant 2.'
+  reflective: The quadrants go round anticlockwise from the top right.
+  creative: Picture the map split into four rooms.
+explain:
+  simple: 'The axes split the grid into four quadrants, numbered anticlockwise from the top right: I (+, +), II (−, +), III (−, −), IV (+, −).'
+  analogy: 'Like four rooms in a house: top-right is room 1, top-left room 2, bottom-left room 3, bottom-right room 4.'
+  picture_it: Draw the axes, label the four corners I, II, III, IV going anticlockwise.
+  watch_out: Points ON an axis are in no quadrant. And x is first!
+  tiny_steps:
+    example: (−2, 3)
+    steps:
+    - 'x = −2: left.'
+    - 'y = 3: up.'
+    - 'Top-left: quadrant 2.'
+    answer: '2'
+  check:
+    q: Which quadrant is (3, −5) in?
+    options:
+    - '4'
+    - '2'
+    - '3'
+    correct: 0
+    why: 'x is positive (right), y is negative (down): bottom-right, quadrant 4.'

@@ -1,0 +1,59 @@
+id: co_end
+parent: co_mid
+title: Finding the other end
+short: The other end
+widget: coord_grid
+kind: point
+brief: "A is ({x1}, {y1}) and M ({mx}, {my}) is the midpoint of AB. Ask for B. Take the same step again from M. Use all four numbers."
+real_life: "Real life: if the halfway stop is known, the far end is the same distance again."
+plan:
+- The step from A to M is (mx − x1, my − y1).
+- Take the same step again from M.
+- That lands on B.
+templates:
+- story: "A zip line {place} starts at A ({x1}, {y1}). The halfway platform is at M ({mx}, {my})."
+  question: Where is the other end, B? Give the coordinates.
+  label: a zip line
+- story: "On the map of {where}, a bridge starts at ({x1}, {y1}) and its middle is at ({mx}, {my})."
+  question: Where does the bridge end? Give the coordinates.
+  label: a bridge on a map
+- story: "{people} walk from ({x1}, {y1}) and reach halfway at ({mx}, {my})."
+  question: Where will they finish? Give the coordinates.
+  label: halfway on a walk
+hints:
+- 'How do you get from A to M? Across {stx}, up {sty}.'
+- 'Do the same again from M.'
+- 'B = ({x}, {y}).'
+steps:
+- 'Step A → M: (**{stx}**, **{sty}**)'
+- 'Same step from M: ({mx} + {stx}, {my} + {sty})'
+- 'B = **({x}, {y})**'
+misconceptions:
+  added: "Adding A and M doesn't give B. Take the step from A to M, then the same step again."
+  the_step: "That's the step from A to M. Add it on to M to reach B."
+  the_midpoint: "That's M, the middle. B is just as far again past M."
+think:
+  analytical: Work out the step A → M first.
+  logical: M is halfway, so B is the same step past M.
+  reflective: Why is B = 2M − A?
+  creative: Count the squares on the grid.
+explain:
+  simple: "The midpoint is halfway. Find the step from A to M, then take the same step again from M."
+  analogy: "If you're halfway home after 3 stops, there are 3 more stops."
+  picture_it: "A (1, 2), M (3, 3): step (+2, +1), so B = (5, 4)."
+  watch_out: "Watch negatives: a step of −3 means 3 to the left."
+  tiny_steps:
+    example: A (0, 0), M (2, 1)
+    steps:
+    - Step (2, 1).
+    - Again from M.
+    - B (4, 2).
+    answer: '(4, 2)'
+  check:
+    q: "A is (1, −1) and the midpoint is (3, 2). Where is B?"
+    options:
+    - '(5, 5)'
+    - '(4, 1)'
+    - '(2, 3)'
+    correct: 0
+    why: "From A to M is (+2, +3); the same again from M gives (5, 5)."

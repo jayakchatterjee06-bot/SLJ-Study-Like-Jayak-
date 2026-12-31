@@ -1,0 +1,72 @@
+id: int_missing
+parent: int_add
+title: The missing number
+short: Missing number
+widget: number_line
+brief: A value starts at {a} (negative) and ends at {c} after going up by an unknown amount. Ask how much it went up. Mention only {a} and {c}.
+plan:
+- Start at the first number.
+- Count the steps up to 0, then from 0 to the end.
+- The total steps is the missing number.
+templates:
+- story: At dawn {place} it was {a}°C. By lunch it was {c}°C.
+  question: By how many degrees did it warm up?
+  label: a warming day
+  emoji: 🌡️
+  item: thermometer
+  axis:
+  - colder (negative)
+  - warmer (positive)
+- story: '{people} were on {a} points in a game {place}. After one round they have {c} points.'
+  question: How many points did they win in that round?
+  label: a game score
+  emoji: ⭐
+  item: star
+  axis:
+  - lower score (negative)
+  - higher score (positive)
+- story: A lift {place} starts at floor {a}. It stops at floor {c}.
+  question: How many floors did it go up?
+  label: a lift ride
+  emoji: 🛗
+  item: lift
+  axis:
+  - below ground (negative)
+  - above ground (positive)
+hints:
+- '{a} + ? = {c}. Count the steps on the number line from {a} to {c}.'
+- From {a} to 0 is {to_zero} steps. Then from 0 to {c}?
+- '{a} + {answer} = {c}, so it went up {answer}.'
+steps:
+- '{a} + **?** = {c}: count the steps from {a} to {c}'
+- '{a} to 0: **{to_zero}** steps; then 0 to {c}'
+- 'Missing number: **{answer}** (check: {a} + {answer} = {c})'
+misconceptions:
+  wrong_way: 'Check it: does {a} + that number really give {c}? Count the steps on the line.'
+  sign_flip: It went UP, so the amount is positive.
+  the_total: That's where it ended, not how far it moved. Count the steps from {a}.
+think:
+  analytical: Count steps from start to finish.
+  logical: If {a} + ? = {c}, then ? = {c} − ({a}).
+  reflective: Going up past 0 means counting both sides of 0.
+  creative: Ride the lift and count the floors.
+explain:
+  simple: A missing number in a sum is the distance between the start and the end. Count the steps on the number line.
+  analogy: 'If it''s -3°C at night and 5°C at noon, it warmed up 3 to reach 0, then 5 more: 8 degrees.'
+  picture_it: Mark both numbers on the number line and count the jumps between them.
+  watch_out: Count the steps on both sides of 0, and remember the answer is how far it moved, not where it ended.
+  tiny_steps:
+    example: -2 + ? = 3
+    steps:
+    - From -2 to 0 is 2 steps.
+    - From 0 to 3 is 3 steps.
+    - 'So ? = 5 (check: -2 + 5 = 3).'
+    answer: '5'
+  check:
+    q: -4 + ? = 2. What is the missing number?
+    options:
+    - '6'
+    - '-2'
+    - '2'
+    correct: 0
+    why: '-4 to 0 is 4 steps, 0 to 2 is 2 more: 6. -2 subtracts the sizes instead of counting across 0.'

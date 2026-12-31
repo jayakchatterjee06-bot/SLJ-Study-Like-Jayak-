@@ -10,9 +10,9 @@ from app.config import Settings
 from app.features.curriculum.models import Note
 from app.features.tutor import facts, visuals
 from app.features.tutor.claude import ClaudeAdapter
-from app.features.tutor.gemini import GeminiAdapter
 from app.features.tutor.mock import MockAdapter
 from app.features.tutor.notes import select_notes
+from app.features.tutor.openai_compatible import groq_adapter, openai_adapter
 from app.features.tutor.port import AdapterReply, TutorContext, TutorPort, TutorUnavailable
 from app.features.tutor.scope import (
     Verdict,
@@ -60,10 +60,12 @@ class TutorOutcome:
 
 
 def build_adapter(settings: Settings) -> TutorPort:
-    if settings.tutor_provider == "gemini":
-        return GeminiAdapter(settings)
     if settings.tutor_provider == "claude":
         return ClaudeAdapter(settings)
+    if settings.tutor_provider == "openai":
+        return openai_adapter(settings)
+    if settings.tutor_provider == "groq":
+        return groq_adapter(settings)
     return MockAdapter()
 
 

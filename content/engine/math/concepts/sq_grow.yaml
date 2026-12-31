@@ -1,0 +1,74 @@
+id: sq_grow
+title: Growing squares
+widget: square_tiles
+brief: "A square of 'n' by 'n' is made bigger to 'n1' by 'n1' (n1 = n + 1). Ask how many more items are needed."
+real_life: "Real life: this is how image sizes and game maps grow, one ring at a time."
+templates:
+  - story: "{people} built a {n} by {n} square of tiles {place}. Now they want a bigger {n1} by {n1} square."
+    question: "How many more tiles do they need?"
+    label: "a tiled square"
+    unit: "tiles"
+    unit_one: "tile"
+  - story: "A square garden {place} has {n} rows of {n} plants. {people} want to grow it to {n1} rows of {n1} plants."
+    question: "How many more plants do they need?"
+    label: "a square garden"
+    unit: "plants"
+    unit_one: "plant"
+  - story: "Chairs {place} are set out as a {n} by {n} square. More guests are coming, so it must become a {n1} by {n1} square."
+    question: "How many more chairs are needed?"
+    label: "rows of chairs"
+    unit: "chairs"
+    unit_one: "chair"
+hints:
+  - "The new {unit} make an L-shape along two sides. Count them!"
+  - "One side of the L has {n} {unit}, the other side has {n}, plus 1 corner {unit_one}."
+  - "{n} + {n} + 1 = {answer}. (Check: {n1}² − {n}² = {big} − {small} = {answer}.)"
+steps:
+  - "Old square: {n}² = **{small}** {unit}"
+  - "New square: {n1}² = **{big}** {unit}"
+  - "Extra: {big} − {small} = **{answer}** (that's {n} + {n} + 1)"
+misconceptions:
+  no_corner: "So close! You got both sides of the L, but don't forget the corner {unit_one}."
+  total: "That's the whole new square. How many **extra** {unit} are needed?"
+think:
+  analytical: "The extra {unit} form an L: two arms and a corner."
+  logical: "If the big square has {n1}² and the small has {n}², then the extra is the difference."
+  reflective: "Each new square adds an odd number of {unit}. Can you see why?"
+  creative: "Picture the new {unit} wrapping around the square like a hug."
+textbook:
+  definition: When a square grows from side $n$ to side $n + 1$, it gains an L-shaped border of new tiles.
+  rule: $(n+1)^2 - n^2 = 2n + 1$, always an odd number. That is why $1 + 3 + 5 + \dots$ gives the perfect squares.
+  remember: 'Don''t forget the corner tile: $n + n + 1$.'
+video_rules:
+  direction: ''
+  idea: 'Growing a square by one: the new tiles make an L-shape, one new row, one new column and one corner tile.'
+  show: a perfect square of tiles with one new row sliding in along one side, one new column along the next side, and a single corner tile completing the L
+  avoid: adding tiles on all four sides, leaving the corner empty
+  caption: 'From n × n to (n + 1) × (n + 1): add n + n + 1 tiles.'
+explain:
+  simple: To grow an n×n square into an (n+1)×(n+1) square, you add an L-shape of tiles. The L has one strip of n tiles, another strip of n tiles, and 1 corner tile. So you add 2n + 1 tiles.
+  analogy: Your room floor has a 3×3 block of tiles. To make it 4×4, the mistri lays 3 tiles along one side, 3 along the other side, and 1 in the corner. That is 7 new tiles.
+  picture_it: Draw an n×n square. Colour a new column on the right and a new row on top, so they meet at one corner tile.
+  watch_out: Do not forget the corner tile. The extra tiles are always n + n + 1 = 2n + 1, which is an odd number.
+  tiny_steps:
+    example: Going from 3×3 to 4×4
+    steps:
+    - Add a strip of 3 tiles on the right side.
+    - 'Add a strip of 3 tiles on top, plus 1 corner tile: 3 + 3 + 1 = 7.'
+    - 'Check: 4×4 − 3×3 = 16 − 9 = 7.'
+    answer: 7 tiles
+  check:
+    q: How many tiles do you add to go from a 5×5 square to a 6×6 square?
+    options:
+    - '1'
+    - '11'
+    - '10'
+    correct: 1
+    why: '2 × 5 + 1 = 11. Check: 36 − 25 = 11. The answer 10 forgets the corner tile.'
+picture_scenes:
+- picture: Top-down view of a sunny school courtyard with a perfect small square of identical grey stone tiles.
+  say: Here's a perfect square of tiles in the school courtyard.
+- picture: 'Same courtyard from above: a new row of terracotta tiles along the right side and a new column along the top side of the grey square, with the top-right corner still empty.'
+  say: To make it one bigger, we add a row along one side and a column along the next.
+- picture: 'Same courtyard from above: the single top-right corner tile placed, completing a bigger perfect square; the new tiles form a clear L-shape.'
+  say: 'One corner tile finishes it. The new tiles make an L: n, plus n, plus one.'

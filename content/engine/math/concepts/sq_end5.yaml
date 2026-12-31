@@ -1,0 +1,58 @@
+id: sq_end5
+parent: sq_area
+title: Squaring numbers that end in 5
+short: Ends in 5
+widget: square_tiles
+brief: "Square a number that ends in 5 (like 35 or 85) with the shortcut: the digits before the 5 times the next number up, then write 25. Mention only 'n'."
+real_life: "Real life: a quick mental trick shopkeepers and quiz champions use: 25 × 25, 45 × 45, 65 × 65 in your head."
+plan:
+- Take the digits before the 5. Call it t.
+- Work out t × (t + 1).
+- Write 25 after it.
+templates:
+- story: "A square garden {place} has {n} plants along each side."
+  question: How many plants are there in the whole garden?
+  label: a square garden
+- story: "{people} build a square mosaic {place}, {n} tiles long on each side."
+  question: How many tiles does the mosaic use?
+  label: a square mosaic
+- story: "In a mental-maths race {place}, {people} must say {n} × {n} first."
+  question: What is the answer?
+  label: a mental-maths race
+hints:
+- '{n} ends in 5. The digits before the 5 make **{t}**.'
+- 'Work out {t} × {t1}. That is the start of the answer.'
+- '{t} × {t1} = {tt1}. Write 25 after it: {answer}.'
+steps:
+- 'The digits before the 5: **{t}**'
+- '{t} × {t1} = **{tt1}**'
+- 'Write 25 after it: {n}² = **{answer}**'
+misconceptions:
+  forgot_25: "That's {t} × {t1}, the first part. Now write **25** after it."
+  t_squared: "That's {t} × {t}, then 25. The shortcut is {t} × **{t1}** (the next number up), then 25."
+  doubled: "That's {n} × 2. Squaring means {n} × {n}."
+think:
+  analytical: Split the number into the part before the 5, and the 5.
+  logical: Every number ending in 5 squares to something ending in 25.
+  reflective: Why does t × (t + 1) appear? Try it with 15² = 225.
+  creative: 'Make a list: 15² = 225, 25² = 625, 35² = 1225… what do you notice?'
+explain:
+  simple: For a number ending in 5, multiply the digits before the 5 by the next number up, then write 25 at the end.
+  analogy: "Like a secret handshake every '5' number knows: (before-the-5) × (one more), then 25."
+  picture_it: "A square of side 10t + 5 splits into a big part 10t × 10(t+1) and a little 5 × 5 = 25 corner."
+  watch_out: "It's t × (t + 1), not t × t. And don't forget the 25."
+  tiny_steps:
+    example: 25²
+    steps:
+    - The digits before the 5 make 2.
+    - 2 × 3 = 6.
+    - Write 25 after it, so 25² = 625.
+    answer: '625'
+  check:
+    q: "Which is 65²?"
+    options:
+    - '4225'
+    - '3625'
+    - '4230'
+    correct: 0
+    why: "6 × 7 = 42, then 25: 4225. (3625 would be 6 × 6 then 25; and a square of a number ending in 5 always ends in 25.)"

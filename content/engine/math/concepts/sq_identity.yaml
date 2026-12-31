@@ -1,0 +1,58 @@
+id: sq_identity
+parent: sq_area
+title: Squaring by splitting the number
+short: Split and square
+widget: square_tiles
+brief: "Square a 2-digit number by splitting it into tens and ones: (T + b)² = T² + 2 × T × b + b². Mention only 'n'."
+real_life: "Real life: the way mental-maths experts square any 2-digit number: split it, square the parts, add the two middle pieces."
+plan:
+- Split the number into tens and ones.
+- Square each part.
+- Add TWO middle pieces of tens × ones.
+templates:
+- story: "A square courtyard {place} is {n} tiles long on each side."
+  question: How many tiles cover the courtyard?
+  label: a square courtyard
+- story: "{people} arrange chairs {place} in a square: {n} rows of {n} chairs."
+  question: How many chairs is that?
+  label: a square of chairs
+- story: "A square quilt {place} has {n} patches along each side."
+  question: How many patches are in the quilt?
+  label: a patchwork quilt
+hints:
+- 'Split {n} into {T} + {b}. The big square is {T} × {T}.'
+- 'There are TWO middle pieces, each {T} × {b} = {Tb}, and a small corner {b} × {b}.'
+- '{T2} + {Tb} + {Tb} + {b2} = {answer}.'
+steps:
+- 'Big square: {T} × {T} = **{T2}**'
+- 'Two middle pieces: 2 × {T} × {b} = **{Tb2}**'
+- 'Small corner: {b} × {b} = **{b2}**'
+- '{T2} + {Tb2} + {b2} = **{answer}**'
+misconceptions:
+  no_middle: "You squared {T} and {b} only. The square also has **two middle pieces** of {T} × {b} each."
+  half_middle: "There are **two** middle pieces of {T} × {b}, not one."
+think:
+  analytical: Break the square into four pieces and add them.
+  logical: A square of side T + b always has a T², a b² and two T × b strips.
+  reflective: Why are there two middle pieces?
+  creative: Draw the big square and colour the four pieces.
+explain:
+  simple: "Split the number into tens and ones. Square both, then add two middle pieces of tens × ones."
+  analogy: "Like cutting a square cake into a big square, a small square and two equal strips."
+  picture_it: "(30 + 4)²: a 30 × 30 block, a 4 × 4 corner, and two 30 × 4 strips."
+  watch_out: "(30 + 4)² is NOT 30² + 4². Don't forget the two middle strips."
+  tiny_steps:
+    example: 23²
+    steps:
+    - 20 × 20 = 400.
+    - Two middle pieces, 2 × 20 × 3 = 120.
+    - 3 × 3 = 9, so 23² = 400 + 120 + 9 = 529.
+    answer: '529'
+  check:
+    q: "Which is the same as (40 + 2)²?"
+    options:
+    - '1600 + 160 + 4'
+    - '1600 + 4'
+    - '1600 + 80 + 4'
+    correct: 0
+    why: "40² = 1600, two middle pieces 2 × 40 × 2 = 160, and 2² = 4. Just 1600 + 4 misses the middle pieces."

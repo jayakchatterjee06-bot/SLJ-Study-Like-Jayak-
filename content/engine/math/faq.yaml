@@ -1,0 +1,41 @@
+# Offline answers for the companion chat (used when there is no AI key or the
+# AI reply fails a check). First match wins. `topics` limits an entry to concept
+# ids starting with those prefixes.
+- match: "\\b(hi|hello|hey|namaste)\\b"
+  say: "Hi! 👋 Ask me anything about this problem. You can also say **give me a hint** or **make it about cricket**."
+- match: "\\b(who are you|your name|are you (a )?(robot|ai|real))\\b"
+  say: "I'm your quest companion, a computer helper that loves maths. I'm here to explain things whenever you get stuck!"
+- match: "\\b(negative|minus|below zero|integer)s?\\b"
+  topics: [int]
+  say: "Negative numbers are numbers **below zero**. Think of a thermometer on a freezing day: −3°C is 3 steps below 0. The further left on the number line, the smaller the number."
+- match: "\\bnumber line\\b"
+  topics: [int]
+  say: "A number line is like a ruler with 0 in the middle. Right (or up) is bigger, left (or down) is smaller. Adding a positive number moves you right; taking away moves you left."
+- match: "\\b(why|how come)\\b.*(right|up|bigger|positive)"
+  topics: [int]
+  say: "Going **up** (warmer, higher) means moving right on the number line, so the number gets bigger, even when you start below zero."
+- match: "\\b(difference|gap|warmer|how far)\\b"
+  topics: [int]
+  say: "The gap between two numbers is how many steps apart they are. When one is below zero and one is above, count the steps down to 0, then the steps up from 0, and add them."
+- match: "\\b(square root|root)\\b"
+  topics: [sq]
+  say: "The square root asks: **which number times itself** makes this? It's the length of one side of a square. For example, √25 = 5 because 5 × 5 = 25."
+- match: "\\b(squared|square number|perfect square|what is a square)\\b"
+  topics: [sq]
+  say: "Squaring a number means multiplying it by itself, like 6 × 6 = 36. It's called squaring because 36 tiles make a perfect 6 by 6 square! Perfect squares are 1, 4, 9, 16, 25, 36…"
+- match: "\\b(odd|l.?shape|corner|extra)\\b"
+  topics: [sq_grow]
+  say: "When a square grows by one, the new tiles wrap around two sides like an **L**, plus one corner tile. That's why the extra is always an odd number!"
+- match: "\\b(coordinate|x.?axis|y.?axis|origin|which first|x or y|order)\\b"
+  topics: [co]
+  say: "A point's coordinates are its address: **(x, y)**. x comes first: how far across (left is negative). Then y: how far up or down (down is negative). The centre is (0, 0), called the origin."
+- match: "\\bquadrant"
+  topics: [co]
+  say: "The two axes cut the map into 4 quadrants. Top-right has (+, +), top-left (−, +), bottom-left (−, −), bottom-right (+, −)."
+- match: "\\b(midpoint|halfway|middle|average)\\b"
+  topics: [co]
+  say: "The midpoint is exactly halfway. Find the middle of the x's and the middle of the y's separately: add the two values and divide by 2."
+- match: "\\b(what is the use|what'?s the use|real life|where.*(use|need)|why (do|should|must) (we|i) (learn|study|do))\\b"
+  say: "Great question! This maths is everywhere: weather reports, lifts, game maps, building floors and cricket stats. Want a hint for this one?"
+- match: "\\b(bored|boring|tired)\\b"
+  say: "Fair enough! Want me to make it about something you love? Try **make it about football** or **make it about space**."

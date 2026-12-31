@@ -1,0 +1,79 @@
+id: sq_area
+title: Squaring a number
+widget: square_tiles
+brief: "A square made of tiles (or seats, or blocks) with 'n' along each side. Ask how many in total."
+real_life: "Real life: tilers, game designers and phone screens (pixels!) all count in squares."
+templates:
+  - story: "{people} are tiling a square stage {place}. Each side is {n} tiles long."
+    question: "How many tiles cover the whole square?"
+    label: "a tiled stage"
+    unit: "tiles"
+    unit_one: "tile"
+  - story: "{people} plant a square garden {place}. There are {n} plants in every row and {n} rows."
+    question: "How many plants are there in all?"
+    label: "a square garden"
+    unit: "plants"
+    unit_one: "plant"
+  - story: "A square photo wall {place} has {n} photos along each side, in neat rows."
+    question: "How many photos are on the wall?"
+    label: "a photo wall"
+    unit: "photos"
+    unit_one: "photo"
+  - story: "{people} set out chairs {place} in a perfect square, {n} rows of {n} chairs."
+    question: "How many chairs are there?"
+    label: "rows of chairs"
+    unit: "chairs"
+    unit_one: "chair"
+hints:
+  - "A square has the same number of rows and columns. How many rows? How many in each row?"
+  - "There are {n} rows, and each row has {n} {unit}."
+  - "{n} × {n} = {n}² = {answer}."
+steps:
+  - "Rows: **{n}**"
+  - "Tiles in each row: **{n}**"
+  - "{n} × {n} = **{answer}**, so {n} squared is {answer}"
+misconceptions:
+  perimeter: "That counts only the {unit} around the edge. A square floor is filled in, so count every row!"
+  doubled: "That's {n} + {n}. Squaring means {n} rows of {n}: multiply!"
+think:
+  analytical: "Count one row, then count how many rows."
+  logical: "If every row has {n} and there are {n} rows, then the total is {n} × {n}."
+  reflective: "That's why we call it 'squaring': the number makes a real square."
+  creative: "Imagine the {unit} falling into place row by row like a game."
+textbook:
+  definition: The **square** of a number $n$ is $n \times n$, written $n^2$. It is the number of unit squares in an $n$ by $n$ square.
+  rule: $n^2 = n \times n$. It is NOT $2 \times n$ (that is doubling).
+  remember: 'Perfect squares: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, …'
+video_rules:
+  direction: ''
+  idea: 'The square of a number n is n rows of n: a perfect square grid.'
+  show: a perfect square made of equal tiles, with the same number of rows as columns, filling in row by row
+  avoid: rectangles that are not square, uneven or overlapping tiles, filling only the border
+  caption: n² means n rows of n. Count every tile, not just the edge.
+explain:
+  simple: n² (“n squared”) means n × n. Picture a square of tiles with n rows and n tiles in each row. Count every tile and you have n².
+  analogy: A chessboard has 8 rows with 8 squares in each row. So it has 8 × 8 = 64 squares, which is 8².
+  picture_it: Draw a grid with n rows and n columns, like square floor tiles. Then count all the tiles.
+  watch_out: Squaring is not doubling. n² means n × n, not n × 2. For example 5² = 25, not 10.
+  tiny_steps:
+    example: 4²
+    steps:
+    - Make 4 rows of tiles.
+    - Put 4 tiles in each row.
+    - 'Count them: 4 + 4 + 4 + 4 = 16.'
+    answer: '16'
+  check:
+    q: What is 6²?
+    options:
+    - '12'
+    - '36'
+    - '62'
+    correct: 1
+    why: 6² = 6 × 6 = 36. The answer 12 comes from doing 6 × 2 by mistake.
+picture_scenes:
+- picture: Top-down view of a bright school courtyard with an empty square area marked out for tiles.
+  say: We want to cover a square area with tiles.
+- picture: 'Top-down view: workers laying identical square tiles in neat rows, the first rows filled.'
+  say: We fill it row by row, with the same number of tiles in every row.
+- picture: 'Top-down view: the square area fully covered by identical tiles in a perfect grid.'
+  say: 'Rows times tiles in each row: that''s the square of the number.'

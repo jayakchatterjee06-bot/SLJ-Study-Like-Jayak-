@@ -1,0 +1,57 @@
+id: sq_gap
+parent: sq_grow
+title: Numbers between two squares
+short: Between squares
+widget: square_tiles
+brief: "Ask how many whole numbers lie strictly between n² and (n+1)² (not counting either). The answer is 2n. Use both square numbers."
+real_life: "Real life: counting the page numbers, seat numbers or floors between two marked ones."
+plan:
+- The gap from n² to (n+1)² is 2n + 1.
+- Numbers strictly between leave out both ends.
+- So there are 2n numbers between.
+templates:
+- story: "In a book {place}, pages {n2} and {n12} have a picture. Every page in between is only words."
+  question: How many pages lie between them (not counting either)?
+  label: pages in a book
+- story: "Seats {n2} and {n12} at a show {place} are both square numbers."
+  question: How many seats are there between them (not counting either)?
+  label: seats at a show
+- story: "{people} mark tiles {n2} and {n12} on a long path {place}."
+  question: How many tiles are between the two marked tiles?
+  label: tiles on a path
+hints:
+- '{n2} = {n}² and {n12} = {n1}². How far apart are they?'
+- '{n12} − {n2} = {diff}. Between them, leave out both ends.'
+- '{diff} − 1 = {answer}, which is 2 × {n}.'
+steps:
+- '{n12} − {n2} = **{diff}**'
+- 'Leave out the end: {diff} − 1 = **{answer}**'
+- 'Pattern: 2 × {n} = **{answer}**'
+misconceptions:
+  the_difference: "{diff} is how far apart they are. The numbers BETWEEN them are one fewer: {answer}."
+  one_short: "Count again: from {n2} + 1 up to {n12} − 1 is {answer} numbers."
+think:
+  analytical: Work out the gap, then leave out the end.
+  logical: Between n² and (n+1)² there are always 2n numbers.
+  reflective: Why is it always an even number?
+  creative: Try it with small squares, like 4 and 9.
+explain:
+  simple: "From n² to (n+1)² is 2n + 1 steps. The numbers strictly between are one fewer: 2n."
+  analogy: "Like fence posts: the gaps and the posts in between are not the same count."
+  picture_it: "Between 16 and 25: 17, 18, …, 24. That's 8 numbers = 2 × 4."
+  watch_out: "25 − 16 = 9 is the gap, but only 8 numbers sit between them."
+  tiny_steps:
+    example: between 9 and 16
+    steps:
+    - 16 − 9 = 7.
+    - Leave out 16, so 7 − 1 = 6.
+    - That's 2 × 3 = 6.
+    answer: '6'
+  check:
+    q: "How many whole numbers are there between 36 and 49?"
+    options:
+    - '12'
+    - '13'
+    - '11'
+    correct: 0
+    why: "49 − 36 = 13, and one fewer sit strictly between: 12 = 2 × 6."

@@ -1,5 +1,7 @@
 # SLJ (Study Like Jayak) — phased build plan (v1.5, 1 Dec 2026)
 
+> **30 Dec 2026:** this plan covers the build up to the onboarding work. What comes next is in `docs/MERGE_PLAN.md` (the merge with Quest Companion). One decision below has changed since: the AI provider is now Claude, OpenAI or Groq, and Gemini is removed.
+
 Decided 1 Dec 2026: SLJ is a **new app built from scratch** (no existing code), the launch country is **India** and the curriculum board is **CBSE**. Target devices are **laptops, projector screens and tablets (iPad)**. This is a **prototype (MVP1)**: no sales model and no payments. The MVP1 tutor uses the **free tier of the Google Gemini API**, so testing costs nothing; the Claude or OpenAI API can replace it later. MVP1 saves progress **on the device** (browser local storage) with no sign-in. English is assumed for MVP1.
 
 Planning document only. Source of truth: `PRODUCT_SPEC.md` (v2.4, wins on conflict), `CLAUDE.md` and `DESIGN_REFERENCES.md` (v2.1), all in this folder. This version of the plan was cross-checked against those versions; the conflicts found earlier are now resolved in the files themselves (see "Resolved conflicts" below). Feature IDs (F01 to F10) and priority tiers (P0, P1a, P1b, P2) come from the spec. Phase order follows the build order in `CLAUDE.md`. No time estimates are given: they depend on the open decisions below.

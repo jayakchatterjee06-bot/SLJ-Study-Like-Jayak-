@@ -1,0 +1,58 @@
+id: co_axisdist
+parent: co_read
+title: How far from an axis
+short: Distance to an axis
+widget: coord_grid
+brief: "How far is the point ({x}, {y}) from the {axis}-axis? Distance from the x-axis is |y|; from the y-axis it is |x|. Use x and y."
+real_life: "Real life: how far a ship is from the coastline, or a kite from the ground."
+plan:
+- "The x-axis is flat: distance to it is how far up or down, |y|."
+- "The y-axis is upright: distance to it is how far left or right, |x|."
+- A distance is never negative.
+templates:
+- story: "On the map of {where}, the {axis}-axis is a long straight road. A shop is at ({x}, {y})."
+  question: How many units is the shop from the road?
+  label: a shop and a road
+- story: "In a game set in {where}, a wall runs along the {axis}-axis. A treasure is at ({x}, {y})."
+  question: How far is the treasure from the wall?
+  label: treasure and a wall
+- story: "{people} stand at ({x}, {y}). A river runs along the {axis}-axis."
+  question: How many units away is the river?
+  label: a river
+hints:
+- 'The {axis}-axis: you move {dir} to reach it.'
+- 'So it is the {use}-number that counts. And a distance is never negative.'
+- 'Distance = {answer} (never negative).'
+steps:
+- 'To the {axis}-axis you move {dir}'
+- 'Use {use} = {val}'
+- 'Distance: **{answer}**'
+misconceptions:
+  other: "To reach the {axis}-axis you move {dir}, so it's the {use}-number that matters, not the {skip}-number."
+  signed: "A distance is never negative. {val} is {answer} units away."
+  added: "Only one direction counts: straight to the axis."
+think:
+  analytical: Which way do you move to reach that axis?
+  logical: The x-axis is flat, so only up/down matters.
+  reflective: Why is the distance to the x-axis the y-number?
+  creative: Drop a line straight to the axis and count squares.
+explain:
+  simple: "Distance from the x-axis = the size of y. Distance from the y-axis = the size of x."
+  analogy: "Your height above the floor is about up-and-down only, not how far along the room you are."
+  picture_it: "(−3, 5) is 5 units from the x-axis and 3 units from the y-axis."
+  watch_out: "Distance from the x-axis uses y, not x (it's the opposite of what it sounds like)."
+  tiny_steps:
+    example: (4, −2) from the x-axis
+    steps:
+    - Reach the x-axis by moving up.
+    - Use y = −2.
+    - Distance 2.
+    answer: '2'
+  check:
+    q: "How far is (−6, 1) from the y-axis?"
+    options:
+    - '6'
+    - '1'
+    - '−6'
+    correct: 0
+    why: "To reach the y-axis you move left or right, so use x = −6: the distance is 6."

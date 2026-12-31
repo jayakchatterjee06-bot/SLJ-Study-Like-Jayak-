@@ -1,0 +1,59 @@
+id: sq_oddsum
+parent: sq_grow
+title: Adding odd numbers
+short: Odd number sum
+widget: square_tiles
+brief: Ask for the sum 1 + 3 + 5 + ... + {last} (all the odd numbers up to {last}). Write the sum with 1, 3, 5 and {last} as digits.
+plan:
+- Count how many odd numbers are being added.
+- Adding the first n odd numbers builds an n by n square.
+- So the sum is n × n.
+templates:
+- story: '{people} stack tiles {place} in L-shapes: 1 tile, then 3, then 5, and so on, up to {last}.'
+  question: How many tiles do they use in all? (1 + 3 + 5 + … + {last})
+  label: L-shapes of tiles
+- story: 'A puzzle card {place} says: add 1 + 3 + 5 + … + {last}, every odd number up to {last}.'
+  question: What is the total?
+  label: a puzzle card
+- story: 'Each day {people} add the next odd number of stickers: 1, then 3, then 5… The last day they add {last}.'
+  question: How many stickers in all?
+  label: a sticker chart
+  unit: stickers
+  unit_one: sticker
+hints:
+- How many odd numbers are there from 1 to {last}?
+- There are {k} of them. Each one adds an L-shape to a square.
+- '{k} odd numbers make a {k} by {k} square: {k} × {k} = {answer}.'
+steps:
+- 'Odd numbers from 1 to {last}: there are **{k}** of them'
+- '1, 1 + 3, 1 + 3 + 5… make 1, 4, 9: squares! Each adds an L-shape'
+- So the sum is {k} × {k} = **{answer}**
+misconceptions:
+  last_term: That's the last number, not the total. How many odd numbers are being added?
+  doubled: That's 2 × {k}. The odd numbers build a {k} by {k} square, so it's {k} × {k}.
+  used_last: That squares the last number. Square how MANY odd numbers there are ({k}).
+think:
+  analytical: 'Count the terms first: how many odd numbers?'
+  logical: If 1 + 3 = 4 and 1 + 3 + 5 = 9, what comes next?
+  reflective: Why does each odd number make a new L-shape?
+  creative: Picture the square growing one L at a time.
+explain:
+  simple: 'Adding the first few odd numbers always makes a square number: 1 = 1, 1 + 3 = 4, 1 + 3 + 5 = 9. With n odd numbers, the total is n × n.'
+  analogy: 'Like wrapping a gift box: each new layer of paper (an odd number of tiles) makes a bigger square.'
+  picture_it: Draw a 1 by 1 square, then add an L of 3 to make 2 by 2, then an L of 5 to make 3 by 3.
+  watch_out: Count how many odd numbers there are, don't square the last one.
+  tiny_steps:
+    example: 1 + 3 + 5 + 7
+    steps:
+    - There are 4 odd numbers.
+    - 4 odd numbers build a 4 by 4 square.
+    - So 1 + 3 + 5 + 7 = 16.
+    answer: '16'
+  check:
+    q: What is 1 + 3 + 5 + 7 + 9?
+    options:
+    - '25'
+    - '81'
+    - '10'
+    correct: 0
+    why: There are 5 odd numbers, so the total is 5 × 5 = 25. 81 is 9 × 9, squaring the last number by mistake.

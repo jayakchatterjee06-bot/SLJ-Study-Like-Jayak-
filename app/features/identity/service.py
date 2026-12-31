@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
+from app.features.engine.safety import mask_pii
 from app.features.identity import security
 from app.features.identity.db import connect
 
@@ -260,7 +261,7 @@ class IdentityService:
             "INSERT INTO day_plans(user_id, created_at, goal, confidence, minutes, notes)"
             " VALUES(?,?,?,?,?,?)",
             (user_id, when, plan["goal"], plan["confidence"], int(plan["minutes"]),
-             str(plan.get("notes") or "")[:200]),
+             mask_pii(str(plan.get("notes") or ""))[0][:200]),
         )  # fmt: skip
 
     def save_assessment(
@@ -292,7 +293,7 @@ class IdentityService:
     ) -> dict[str, Any]:
         if _slug(chapter) is None or _grade(grade) is None:
             raise IdentityError("invalid", 422)
-        raw = json.dumps(data, separators=(",", ":"))
+        raw = json.dumps(_mask_typed_text(data), separators=(",", ":"))
         if len(raw.encode()) > MAX_PROGRESS_BYTES:
             raise IdentityError("too_large", 413)
         with connect(self.db_path) as db:
@@ -304,6 +305,20 @@ class IdentityService:
                 (user.id, chapter, grade, raw, updated_at),
             )
         return self.get_progress(user, chapter, grade)  # the newer copy wins
+
+
+def _mask_typed_text(data: dict[str, Any]) -> dict[str, Any]:
+    """The progress copy with the learner's own-words explanations masked: the only text typed
+    freely in it (answers are left alone, so large numbers in them stay as they were)."""
+    lessons = data.get("lessons")
+    if not isinstance(lessons, dict):
+        return data
+    masked: dict[str, Any] = {}
+    for lesson_id, lesson in lessons.items():
+        if isinstance(lesson, dict) and isinstance(lesson.get("explanation"), str):
+            lesson = {**lesson, "explanation": mask_pii(lesson["explanation"])[0]}
+        masked[lesson_id] = lesson
+    return {**data, "lessons": masked}
 
 
 def _grade(value: object) -> str | None:

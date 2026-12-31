@@ -1,0 +1,62 @@
+id: sq_perfect
+parent: sq_area
+title: Spot the perfect square
+short: Spot the square
+widget: square_tiles
+brief: Three numbers {a}, {b} and {c}; exactly one is a perfect square. Ask which one can be arranged into a perfect square.
+plan:
+- 'For each number, think of the nearest square: 7 × 7, 8 × 8…'
+- A perfect square uses every tile, none left over.
+- Type the number that works.
+templates:
+- story: '{people} have three piles of tiles {place}: {a}, {b} and {c} tiles. Only one pile makes a perfect square with none left over.'
+  question: Which pile is it? Type its number.
+  label: three piles of tiles
+  unit: tiles
+  unit_one: tile
+- story: Three teams {place} have {a}, {b} and {c} players. One team can stand in a perfect square drill.
+  question: Which number of players makes a perfect square?
+  label: three teams
+  unit: players
+  unit_one: player
+- story: A shop {place} sells chocolate boxes of {a}, {b} and {c} pieces. One box packs as a perfect square.
+  question: Which box is it? Type the number of pieces.
+  label: chocolate boxes
+  unit: pieces
+  unit_one: piece
+hints:
+- Which squares are near these numbers? Try {r1} × {r1}, {r} × {r}, {r2} × {r2}.
+- Work out {r1} × {r1}, {r} × {r} and {r2} × {r2}. Does one of them match a pile?
+- '{r} × {r} = {sq}, so {sq} is the perfect square.'
+steps:
+- 'Squares near them: {r1}² = {lo2}, {r}² = **{sq}**, {r2}² = {hi2}'
+- Only one of the three numbers is in that list
+- '**{answer}** = {r} × {r}: a perfect square'
+misconceptions:
+  near_0: 'Close, but that one isn''t a square: it sits between two squares. Which number is exactly n × n?'
+  near_1: 'Close, but that one isn''t a square: it sits between two squares. Which number is exactly n × n?'
+think:
+  analytical: Check each one against the list of squares.
+  logical: If it's a square, some whole number times itself makes it.
+  reflective: Why can't a number between two squares be a square?
+  creative: 'Imagine each pile trying to become a square: which one fits exactly?'
+explain:
+  simple: A perfect square is a number you get by multiplying a whole number by itself, like 49 = 7 × 7. To test a number, find the squares just below and above it.
+  analogy: 'Like trying to seat a class in a perfect square: 36 students fit as 6 by 6, but 38 always leaves 2 standing.'
+  picture_it: Make a list of squares (1, 4, 9, 16, 25, 36, 49, 64, 81, 100) and see if the number is on it.
+  watch_out: Even numbers aren't all squares, and numbers ending in 2, 3, 7 or 8 are NEVER squares.
+  tiny_steps:
+    example: which of 50, 64, 70 is a square
+    steps:
+    - 7² = 49, 8² = 64, 9² = 81.
+    - 50 and 70 are between squares.
+    - 64 = 8 × 8 is the perfect square.
+    answer: '64'
+  check:
+    q: Which of these is NOT a perfect square?
+    options:
+    - '48'
+    - '49'
+    - '16'
+    correct: 0
+    why: 49 = 7 × 7 and 16 = 4 × 4. 48 sits between 36 and 49, so it is not a square.

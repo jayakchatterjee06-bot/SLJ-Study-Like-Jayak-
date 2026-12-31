@@ -1,0 +1,11 @@
+# Story worlds. The live generator uses these as the setting; the offline
+# fallback fills them into the concept templates.
+cricket: {place: "at the cricket stadium", where: "the cricket stadium", people: "the players", items: [["🏏", "cricket bat"], ["🏆", "trophy"], ["🧢", "cap"]]}
+movies:  {place: "at the film studio", where: "the film studio", people: "the film crew", items: [["🎬", "clapperboard"], ["🎥", "camera"], ["🍿", "popcorn stand"]]}
+music:   {place: "at the music festival", where: "the music festival", people: "the band", items: [["🎸", "guitar"], ["🥁", "drum kit"], ["🎤", "microphone"]]}
+space:   {place: "on the space station", where: "the space station", people: "the astronauts", items: [["🚀", "rocket"], ["🛰️", "satellite"], ["🪐", "planet"]]}
+cooking: {place: "in the restaurant kitchen", where: "the restaurant kitchen", people: "the chefs", items: [["🧁", "cupcake"], ["🍕", "pizza"], ["🍳", "frying pan"]]}
+gaming:  {place: "in the game world", where: "the game world", people: "the players", items: [["💎", "gem"], ["🪙", "coin"], ["🗝️", "golden key"]]}
+art:     {place: "at the art gallery", where: "the art gallery", people: "the artists", items: [["🎨", "palette"], ["🖼️", "painting"], ["🖌️", "brush"]]}
+animals: {place: "at the wildlife park", where: "the wildlife park", people: "the rangers", items: [["🐯", "tiger"], ["🐘", "elephant"], ["🦜", "parrot"]]}
+football: {place: "at the football stadium", where: "the football stadium", people: "the players", items: [["⚽", "football"], ["🥅", "goal"], ["🏆", "trophy"]]}

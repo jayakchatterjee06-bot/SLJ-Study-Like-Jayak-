@@ -1,0 +1,23 @@
+subject: math
+name: Math Quest
+# One easy, visual topic per class, present in both CBSE (new NCERT Ganita Prakash) and ICSE.
+# The quest order and rules are fixed by teachers; each problem is generated live.
+classes:
+  7:
+    topic: Integers
+    refs:
+      CBSE: "NCERT Ganita Prakash 7, Part 2, Ch 2: Operations with Integers (recap, token model, multiplication)"
+      ICSE: "ICSE Class 7: Integers"
+    quest: [int_add, int_sub, int_mul]
+  8:
+    topic: Squares and square roots
+    refs:
+      CBSE: "NCERT Ganita Prakash 8, Part 1, Ch 1: A Square and a Cube (locker puzzle, odd-number pattern, roots)"
+      ICSE: "ICSE Class 8: Squares and Square Roots"
+    quest: [sq_area, sq_root, sq_grow]
+  9:
+    topic: Coordinates
+    refs:
+      CBSE: "NCERT Ganita Manjari (Class 9, 2026-27), Ch 1: Orienting Yourself, The Use of Coordinates"
+      ICSE: "ICSE Class 9: Co-ordinate Geometry"
+    quest: [co_read, co_plot, co_mid]

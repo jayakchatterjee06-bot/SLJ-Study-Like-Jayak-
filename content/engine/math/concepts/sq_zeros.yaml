@@ -1,0 +1,57 @@
+id: sq_zeros
+parent: sq_area
+title: Squaring tens and hundreds
+short: Count the zeros
+widget: square_tiles
+brief: "Square a round number like 30, 400 or 6000. Square the front digit, then write TWICE as many zeros. Mention only 'n'."
+real_life: "Real life: a square plot 300 m long on each side covers 90 000 m²: estimating big areas fast."
+plan:
+- Square the digit at the front.
+- Count the zeros in the number.
+- Write twice as many zeros after the square.
+templates:
+- story: "A square field {place} is {n} metres long on each side."
+  question: What is its area in square metres?
+  label: a square field
+- story: "A huge square banner {place} is {n} cm wide and {n} cm tall."
+  question: How many square centimetres is it?
+  label: a giant banner
+- story: "{people} plan a square stage {place}, {n} small tiles along each side."
+  question: How many tiles do they need altogether?
+  label: a big stage
+hints:
+- 'Square the front digit: what is {d} × {d}?'
+- '{n} has {z} zero(s). A square has twice as many: {zz}.'
+- '{d} × {d} = {dd}, then {zz} zeros: {answer}.'
+steps:
+- 'Front digit: {d} × {d} = **{dd}**'
+- 'Zeros in {n}: {z}, so the square has **{zz}** zeros'
+- '{n}² = **{answer}**'
+misconceptions:
+  same_zeros: "You kept the same number of zeros. {n} × {n} means the zeros multiply too: {z} + {z} = **{zz}** zeros."
+  doubled: "That's {n} × 2. Squaring means {n} × {n}."
+think:
+  analytical: Split each number into a digit and a power of ten.
+  logical: "10 × 10 = 100: each 10 brings its own zero."
+  reflective: Why do the zeros double?
+  creative: 'Try 20², 200², 2000²: what is the pattern?'
+explain:
+  simple: Square the front digit, then write twice as many zeros as the number has.
+  analogy: "Zeros are like passengers: when two numbers multiply, both sets of passengers get on."
+  picture_it: "300 × 300 is (3 × 3) × (100 × 100) = 9 × 10 000."
+  watch_out: "Count the zeros twice, once for each number you multiply."
+  tiny_steps:
+    example: 40²
+    steps:
+    - 4 × 4 = 16.
+    - 40 has one zero, so the square has two.
+    - 40² = 1600.
+    answer: '1600'
+  check:
+    q: "Which is 500²?"
+    options:
+    - '250 000'
+    - '25 000'
+    - '2500'
+    correct: 0
+    why: "5 × 5 = 25, and 500 has 2 zeros, so the square has 4: 250 000."

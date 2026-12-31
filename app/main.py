@@ -127,6 +127,7 @@ def health() -> dict[str, object]:
         "env": settings.app_env,
         "tutor_provider": settings.tutor_provider,
         # Reports only whether a key exists, never the key itself.
-        "gemini_key_configured": settings.gemini_key_configured,
         "claude_key_configured": settings.claude_key_configured,
+        "openai_key_configured": settings.openai_key_configured,
+        "groq_key_configured": settings.groq_key_configured,
     }

@@ -230,7 +230,8 @@ export function mountItem(container, item, { source, getSessionId, onAttempt, on
         }
         const verdict = body.verdict;
         result.append(banner(VERDICT_KIND[verdict] ?? "info", VERDICT_LABEL[verdict] ?? "Thanks for sharing.", body.response,
-          body.best_method && verdict !== "unclear" ? h("p", { class: "small" }, h("strong", {}, "A good way to think about it: "), body.best_method) : null));
+          body.best_method && verdict !== "unclear" ? h("p", { class: "small" }, h("strong", {}, "A good way to think about it: "), body.best_method) : null,
+          body.masked ? h("p", { class: "small muted" }, "No need to share personal details here. I've left that part out.") : null));
       } catch (failure) {
         clear(result);
         result.append(banner("info", "Could not look at your plan.", networkMessage(failure)));

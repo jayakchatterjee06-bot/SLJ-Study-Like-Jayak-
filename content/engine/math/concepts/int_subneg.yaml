@@ -1,0 +1,57 @@
+id: int_subneg
+parent: int_sub
+title: Taking away a negative
+short: Minus a minus
+widget: number_line
+brief: "Start at a, then take away -b (a negative). Ask for a − (−b). Taking away a negative is the same as adding b. Use a and b."
+real_life: "Real life: cancelling a penalty raises a score; clearing a debt raises your money."
+plan:
+- Taking away a negative is the same as adding.
+- So a − (−b) = a + b.
+- "Add on the number line: move right."
+templates:
+- story: "In a quiz {place}, {people} have {a} points. The judge cancels a penalty of −{b} points (takes it away)."
+  question: What is their score now?
+  label: a penalty cancelled
+- story: "{people} have a balance of {a} rupees {place}. A debt worth −{b} rupees is taken off their list."
+  question: What is their balance now, in rupees?
+  label: a debt taken away
+- story: "A recipe {place} is at {a}°C. A cooling pack worth −{b}°C is removed."
+  question: What is the temperature now, in °C?
+  label: a cooling pack removed
+hints:
+- 'Taking away a negative is the same as adding.'
+- '{a} − (−{b}) = {a} + {b}'
+- '{a} + {b} = {answer}'
+steps:
+- 'Taking away −{b} is adding {b}'
+- '{a} − (−{b}) = {a} + {b}'
+- 'Answer: **{answer}**'
+misconceptions:
+  took_away: "You took away {b}. But the thing removed was NEGATIVE, so removing it makes the total go UP."
+  sign_flip: "Check the sign: {a} + {b} = {ab}."
+think:
+  analytical: Rewrite − (−) as +, then add.
+  logical: Removing something bad leaves you better off.
+  reflective: Why does removing a penalty raise the score?
+  creative: Use tokens - taking away reds leaves more greens.
+explain:
+  simple: "Taking away a negative is the same as adding. So 5 − (−3) = 5 + 3 = 8."
+  analogy: "If a teacher removes a penalty of −3 from your score, your score goes up by 3."
+  picture_it: "On the number line, 5 − (−3): start at 5 and move 3 to the RIGHT, landing on 8."
+  watch_out: "Two minus signs side by side: − (−3) becomes + 3."
+  tiny_steps:
+    example: 2 − (−4)
+    steps:
+    - − (−4) means + 4.
+    - 2 + 4.
+    - '= 6.'
+    answer: '6'
+  check:
+    q: "What is 3 − (−5)?"
+    options:
+    - '8'
+    - '−2'
+    - '−8'
+    correct: 0
+    why: "Taking away −5 is the same as adding 5: 3 + 5 = 8."

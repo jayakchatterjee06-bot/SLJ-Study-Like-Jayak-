@@ -1,0 +1,58 @@
+id: co_translate
+parent: co_plot
+title: Moving a point
+short: Move the point
+widget: coord_grid
+kind: point
+brief: A point starts at ({x0}, {y0}), moves {dx} squares {xdir} and {dy} squares {ydir}. Ask for where it ends.
+plan:
+- 'Across first: right adds, left takes away.'
+- 'Then up or down: up adds, down takes away.'
+- Write (new x, new y).
+templates:
+- story: A game character at ({x0}, {y0}) on the map of {where} moves {dx} squares {xdir} and then {dy} squares {ydir}.
+  question: Where does it end? Give the coordinates.
+  label: a game character
+- story: A delivery robot {place} starts at ({x0}, {y0}), drives {dx} squares {xdir}, then {dy} squares {ydir}.
+  question: Where is it now? Give the coordinates.
+  label: a delivery robot
+- story: '{people} start at ({x0}, {y0}) on the map of {where}. They walk {dx} squares {xdir} and {dy} squares {ydir}.'
+  question: Where do they end up? Give the coordinates.
+  label: a map walk
+hints:
+- 'Do x first: {xdir} {dx} changes x. Then y: {ydir} {dy} changes y.'
+- 'x: {x0} {xop} {dx}; y: {y0} {yop} {dy}.'
+- They end at ({x}, {y}).
+steps:
+- 'x: {x0} {xop} {dx} = **{x}**'
+- 'y: {y0} {yop} {dy} = **{y}**'
+- 'New point: **({x}, {y})**'
+misconceptions:
+  swapped: The {dx} squares go across (x) and the {dy} go up/down (y). Don't mix them up.
+  sign_x: 'Check the direction: right adds to x, left takes away.'
+  sign_y: 'Check the direction: up adds to y, down takes away.'
+think:
+  analytical: 'Two small moves: across, then up or down.'
+  logical: If it moves right, x gets bigger; if down, y gets smaller.
+  reflective: A move never changes both numbers at once.
+  creative: Walk it on the grid with your finger.
+explain:
+  simple: Moving right or left changes x (right +, left −). Moving up or down changes y (up +, down −).
+  analogy: 'Like moving a chess piece: across the rows, then up the columns.'
+  picture_it: Put your finger on the start, slide across, then up or down.
+  watch_out: Left and down mean take away, and keep x and y moves separate.
+  tiny_steps:
+    example: (1, 2), 3 left and 4 down
+    steps:
+    - 'x: 1 − 3 = -2.'
+    - 'y: 2 − 4 = -2.'
+    - New point (-2, -2).
+    answer: (-2, -2)
+  check:
+    q: (0, 0) moves 2 left and 3 up. Where is it?
+    options:
+    - (-2, 3)
+    - (3, -2)
+    - (2, 3)
+    correct: 0
+    why: 'Left 2 makes x = -2, up 3 makes y = 3: (-2, 3). (3, -2) mixes up x and y.'

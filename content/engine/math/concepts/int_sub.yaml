@@ -1,0 +1,84 @@
+id: int_sub
+title: Going below zero
+widget: number_line
+brief: "Something starts at a positive level 'a' (a floor, a height, a score) and goes DOWN by 'b', ending below zero. Ground level or zero must be mentioned."
+real_life: "Real life: lifts, parking basements and bank balances all go below zero."
+templates:
+  - story: "{people} get into a lift on floor {a}. It goes down {b} floors to the underground parking. The ground floor is 0, and floors below it are negative."
+    question: "Which floor do they reach?"
+    label: "a lift ride"
+    emoji: "🛗"
+    item: "lift"
+    axis: ["below ground (negative)", "above ground (positive)"]
+  - story: "It's {a}°C {place} at sunset. By midnight the temperature drops by {b}°C."
+    question: "What is the temperature at midnight?"
+    label: "a thermometer"
+    emoji: "🌡️"
+    item: "thermometer"
+    axis: ["colder (negative)", "warmer (positive)"]
+  - story: "{people} have {a} points in a quiz game {place}. A tricky round costs them {b} points."
+    question: "What is their score now?"
+    label: "a quiz game score"
+    emoji: "⭐"
+    item: "star"
+    axis: ["lower score (negative)", "higher score (positive)"]
+  - story: "A little robot {place} stands at {a} on a number track. It hops {b} steps backward."
+    question: "Where does it land?"
+    label: "a robot on a number track"
+    emoji: "🤖"
+    item: "robot"
+    axis: ["back (negative)", "forward (positive)"]
+hints:
+  - "Start at {a} and move {b} steps to the left (down)."
+  - "It takes {a} steps to reach 0. How many of the {b} steps are left to go below 0?"
+  - "{a} − {b} = {answer}."
+steps:
+  - "Start at **{a}**"
+  - "Go down **{a}** steps to reach 0"
+  - "Go down **{past_zero}** more: {a} − {b} = **{answer}**"
+misconceptions:
+  no_sign: "So close! You went below zero, so the answer needs a minus sign."
+  added: "That's adding. Going down makes the number smaller."
+think:
+  analytical: "Break the trip into two parts: down to 0, then below 0."
+  logical: "If you go down more than {a}, then you must end up below zero."
+  reflective: "Below zero is still a place, like a basement under the ground floor."
+  creative: "Imagine diving underwater: the surface is 0 and you go below it."
+textbook:
+  definition: Subtracting a positive number means moving left (down) on the number line. If you take away more than you have, you go below zero.
+  rule: 'When $b > a$: $a - b = -(b - a)$. For example, $3 - 5 = -2$.'
+  remember: Zero is just a point you pass through. The number line keeps going below it.
+video_rules:
+  action: travelling steadily downwards, from above ground level, past it, to below it
+  direction: down
+  idea: 'Subtracting more than you have: you start above zero and move DOWN, through zero, to below zero.'
+  show: one steady downward movement that starts above a clear zero level (ground floor or sea level) and ends below it
+  avoid: moving up, stopping at the zero level
+  caption: Taking away more than you have takes you below 0.
+explain:
+  simple: Subtracting means moving left on the number line. If you take away more than you have, you pass zero and go into the negatives. The answer is how far below zero you end up.
+  analogy: You have ₹3 in your wallet and buy a ₹7 samosa. You pay ₹3 and still owe the shopkeeper ₹4. Your balance is −4.
+  picture_it: Draw 3 positive tokens. To take away 7, first add 4 zero pairs (+ and −). Remove 7 positives. 4 negative tokens are left.
+  watch_out: Do not swap the numbers and write 7 − 3 = 4. The order matters. 3 − 7 goes below zero, so the answer is −4, not 4.
+  tiny_steps:
+    example: 2 − 5
+    steps:
+    - Start at 2 on the number line.
+    - Move 2 steps left to reach 0. You still have 3 steps to go.
+    - Move 3 more steps left from 0. You land on −3.
+    answer: −3
+  check:
+    q: What is 4 − 9?
+    options:
+    - '5'
+    - −5
+    - −13
+    correct: 1
+    why: Take 4 steps left from 4 to reach 0, then 5 more steps, so you land on −5.
+picture_scenes:
+- picture: A modern glass lift inside a shopping mall, seen from outside, stopped on an upper floor above the bright ground-floor lobby.
+  say: The lift starts on an upper floor, above the ground floor.
+- picture: The same glass lift moving down, now level with the bright ground-floor lobby.
+  say: It goes down and reaches the ground floor, our zero.
+- picture: The same glass lift further down, inside a dim underground basement car park below the lobby, with cars parked around.
+  say: It keeps going down, below the ground floor, into the basement. Taking away more than you have goes below zero.

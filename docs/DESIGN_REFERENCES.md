@@ -65,7 +65,7 @@ Muted fills with a darker outline of the same hue. Fills alone are below 3:1 on 
 - One humanist sans-serif for interface and body (suggested: Inter); a math renderer (suggested: KaTeX) for expressions; tabular numerals in tables and scores.
 - Body 16–18px, line height 1.5, maximum line length about 65 characters. Headings are medium weight, not heavy.
 - Corner radius 8px for controls, 12px for cards. Shadows are minimal: one soft level for raised cards, none for flat panels.
-- Illustration style: flat, geometric, thin consistent outlines, no mascots and no decorative characters in the pilot.
+- Illustration style: flat, geometric, thin consistent outlines. One named guide character is allowed (decided 30 Dec 2026): flat, still, in the same outline style, shown beside the tutor's words. No other mascots or decorative characters, and the guide never reacts with animation.
 - Layout: the interactive model takes the largest area; one question or instruction is visible at a time; generous whitespace.
 - Touch targets ≥44px on every device. Nothing depends on hover.
 

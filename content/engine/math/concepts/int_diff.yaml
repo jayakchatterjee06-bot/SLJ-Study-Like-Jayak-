@@ -1,0 +1,84 @@
+id: int_diff
+title: The gap between two integers
+widget: number_line
+brief: "Compare two values: a cold one 'a' (negative, write it like -6) and a warm one 'b' (positive). Ask how much warmer/higher 'b' is than 'a'."
+real_life: "Real life: pilots and travel apps compare temperatures between cities all the time."
+templates:
+  - story: "It's {a}°C in Leh and {b}°C in Chennai today. {people} are flying from Leh to Chennai."
+    question: "How many degrees warmer is Chennai?"
+    label: "two cities"
+    emoji: "✈️"
+    item: "plane"
+    axis: ["colder (negative)", "warmer (positive)"]
+  - story: "A freezer {place} is at {a}°C. The room around it is at {b}°C."
+    question: "How many degrees warmer is the room than the freezer?"
+    label: "a freezer and a room"
+    emoji: "🌡️"
+    item: "thermometer"
+    axis: ["colder (negative)", "warmer (positive)"]
+  - story: "In a tower {place}, the lowest parking level is floor {a} and the top floor is floor {b}."
+    question: "How many floors apart are they?"
+    label: "a tall building"
+    emoji: "🏢"
+    item: "tower"
+    axis: ["below ground (negative)", "above ground (positive)"]
+  - story: "In a quiz {place}, the red team has {b} points and the blue team has {a} points."
+    question: "How many points ahead is the red team?"
+    label: "a game scoreboard"
+    emoji: "⭐"
+    item: "star"
+    axis: ["lower score (negative)", "higher score (positive)"]
+hints:
+  - "Count the steps from {a} up to {b} on the number line."
+  - "From {a} to 0 is {to_zero} steps. From 0 to {b} is {b} steps. Add them."
+  - "{b} − ({a}) = {b} + {to_zero} = {answer}."
+steps:
+  - "From **{a}** up to 0: **{to_zero}** steps"
+  - "From 0 up to **{b}**: **{b}** steps"
+  - "Total gap: {to_zero} + {b} = **{answer}**"
+misconceptions:
+  subtracted_sizes: "You took the smaller size from the bigger one. But {a} is below zero, so the gap is bigger: count down to 0 and back up!"
+  wrong_order: "The gap is a distance, so it's positive. How many steps from {a} up to {b}?"
+think:
+  analytical: "Measure the gap in two pieces: below zero and above zero."
+  logical: "If one number is below zero and the other is above, then the gap crosses 0."
+  reflective: "The difference is how far apart two numbers are on the line."
+  creative: "Imagine a ladder from the freezer to the sunshine. How many rungs?"
+textbook:
+  definition: The **difference** between two integers is the distance between them on the number line.
+  rule: 'Difference = larger − smaller. Subtracting a negative is adding: $b - (-a) = b + a$.'
+  remember: A distance is never negative. Count the steps up to 0, then from 0 to the other number.
+video_rules:
+  action: travelling steadily upwards, from a cold place below a clear zero level to a warm place well above it
+  direction: up
+  idea: 'The difference between a negative and a positive number is the whole distance between them: the part below zero plus the part above zero.'
+  show: a journey that starts in a cold place below a clear zero level and ends in a warm place above it, so the full distance across the zero line is visible
+  avoid: starting at the zero level, moving down
+  caption: Gap from a negative to a positive = steps up to 0 + steps from 0.
+explain:
+  simple: The difference is the gap between two numbers on the number line. When one number is negative and the other is positive, count the steps up to zero, then the steps after zero. Add the two counts.
+  analogy: On a winter morning in Leh it is −6°C. By afternoon it is 4°C. The temperature rose 6 degrees to reach 0, then 4 more, so 10 degrees in all.
+  picture_it: Draw a thermometer. Shade from the negative number up to 0, then from 0 up to the positive number. Count all the shaded marks.
+  watch_out: 'Do not ignore the minus sign and do 4 − 6 = −2. A gap is never negative. Use bigger − smaller: 4 − (−6) = 4 + 6 = 10.'
+  tiny_steps:
+    example: Gap from −3 to 2
+    steps:
+    - From −3 up to 0 is 3 steps.
+    - From 0 up to 2 is 2 steps.
+    - 'Add them: 3 + 2 = 5. This matches 2 − (−3) = 5.'
+    answer: '5'
+  check:
+    q: What is the gap between −4 and 5?
+    options:
+    - '1'
+    - '9'
+    - −9
+    correct: 1
+    why: From −4 to 0 is 4 steps and from 0 to 5 is 5 steps, so the gap is 4 + 5 = 9.
+picture_scenes:
+- picture: A snowy mountain village at dawn, frost everywhere, a cold blue sky; a thermometer on a wall shows red liquid below a bold freezing line.
+  say: In the morning it's below zero, very cold.
+- picture: The same village warming up; snow melting; the thermometer's red liquid has climbed to the freezing line.
+  say: First the temperature climbs all the way up to zero.
+- picture: The same village on a warm sunny afternoon; the thermometer's red liquid is well above the freezing line.
+  say: Then it climbs even more above zero. The whole rise is the gap between the two temperatures.

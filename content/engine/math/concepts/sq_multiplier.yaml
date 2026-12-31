@@ -1,0 +1,59 @@
+id: sq_multiplier
+parent: sq_root
+title: Make it a perfect square
+short: Smallest multiplier
+widget: square_tiles
+brief: Ask for the smallest whole number {N} must be multiplied by to make a perfect square.
+plan:
+- Break the number into prime factors.
+- Pair up equal factors.
+- Multiply by the lonely factors to give each a partner.
+templates:
+- story: A jar {place} holds {N} beads. {people} want to multiply the number of beads by the smallest whole number so they can be laid out as a perfect square.
+  question: What should they multiply by?
+  label: a jar of beads
+  unit: beads
+  unit_one: bead
+- story: A code machine {place} turns {N} into a perfect square by multiplying it by the smallest whole number it can.
+  question: What number does it multiply by?
+  label: a code machine
+- story: 'In a maths quiz {place}, the question is: multiply {N} by the smallest whole number to get a perfect square.'
+  question: What is that number?
+  label: a maths quiz
+hints:
+- Break {N} into prime factors.
+- Write {N} as prime factors and ring each pair of equal factors. Which factor has no partner?
+- 'The lonely factors are {lonely}, so multiply by {answer}: {N} × {answer} = {result} = {root}².'
+steps:
+- 'Prime factors: {N} = **{factors}**'
+- 'Pair them up. Left alone: **{lonely}**'
+- 'Multiply by **{answer}**: {N} × {answer} = {result} = {root} × {root}'
+misconceptions:
+  one_factor: That partners one lonely factor, but another factor ({lonely}) still has no partner.
+  the_square: Too big! Each lonely factor needs ONE partner, not to be squared.
+  the_number: Multiplying by itself works, but it's not the smallest. Only the lonely factors need partners.
+think:
+  analytical: Prime factors first, then pairs.
+  logical: If every factor has a partner, the number is a square.
+  reflective: Why does a square need its factors in pairs?
+  creative: 'Factors are dancers: give every lonely dancer a partner.'
+explain:
+  simple: A perfect square's prime factors always come in pairs (36 = 2 × 2 × 3 × 3). If a factor has no partner, multiply by it.
+  analogy: 'Like pairing socks: 2, 2, 3, 3 pair up, but a single 5 needs another 5.'
+  picture_it: Write the prime factors as coloured chips and draw a ring round each pair.
+  watch_out: 'Don''t square the lonely factor and don''t multiply by the whole number: only give each lonely factor ONE partner.'
+  tiny_steps:
+    example: make 12 a square
+    steps:
+    - 12 = 2 × 2 × 3.
+    - 2 and 2 pair up; 3 is lonely.
+    - 'Multiply by 3: 12 × 3 = 36 = 6 × 6.'
+    answer: '3'
+  check:
+    q: What is the smallest number to multiply 18 by to make a perfect square?
+    options:
+    - '2'
+    - '3'
+    - '18'
+    correct: 0
+    why: 18 = 2 × 3 × 3. The 2 is lonely, so × 2 gives 36 = 6 × 6. × 18 works too, but it isn't the smallest.

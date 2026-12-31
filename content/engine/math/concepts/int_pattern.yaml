@@ -1,0 +1,71 @@
+id: int_pattern
+parent: int_sub
+title: Number patterns
+short: Next in the pattern
+widget: number_line
+brief: A pattern {t1}, {t2}, {t3}, {t4} goes up or down by the same amount each time, crossing zero. Ask for the next number.
+plan:
+- Find the step between neighbours.
+- Is it going up or down?
+- Take one more step from the last number.
+templates:
+- story: A thermometer {place} read {t1}, {t2}, {t3} and {t4} degrees at each hour.
+  question: If the pattern continues, what will it read next hour?
+  label: an hourly thermometer
+  emoji: 🌡️
+  item: thermometer
+  axis:
+  - colder (negative)
+  - warmer (positive)
+- story: A robot {place} lands on {t1}, {t2}, {t3}, {t4} on a number track.
+  question: Where does it land next?
+  label: a robot pattern
+  emoji: 🤖
+  item: robot
+  axis:
+  - back (negative)
+  - forward (positive)
+- story: A lift {place} stops at floors {t1}, {t2}, {t3}, {t4}.
+  question: Following the pattern, which floor is next?
+  label: a lift pattern
+  emoji: 🛗
+  item: lift
+  axis:
+  - below ground (negative)
+  - above ground (positive)
+hints:
+- What do you add or take away to go from {t1} to {t2}?
+- The step stays the same each time. Is the pattern going up or down?
+- '{t4} {step} = {answer}.'
+steps:
+- From {t1} to {t2} the step is **{step}**
+- 'Same step every time: it goes {dir} by {dabs}'
+- 'Next: {t4} {step} = **{answer}**'
+misconceptions:
+  sign_flip: Careful with the sign as the pattern crosses 0.
+  wrong_way: That steps the wrong way. Is the pattern going up or down?
+think:
+  analytical: Find the step, then repeat it.
+  logical: If it changes by {step} each time, then next = {t4} {step}.
+  reflective: 'Patterns don''t stop at 0: they keep going.'
+  creative: Hop along the number line like the robot.
+explain:
+  simple: A number pattern changes by the same step each time. Find the step, then take it again, even if it crosses zero.
+  analogy: 'Like a lift that goes down 3 floors at every stop: 4, 1, -2, -5…'
+  picture_it: Put the numbers on a number line and draw the equal hops.
+  watch_out: Watch the sign when the pattern crosses 0, and check whether it goes up or down.
+  tiny_steps:
+    example: 5, 2, -1, …
+    steps:
+    - The step is −3.
+    - It goes down by 3.
+    - 'Next: -1 − 3 = -4.'
+    answer: '-4'
+  check:
+    q: 'What comes next: -7, -4, -1, 2, …?'
+    options:
+    - '5'
+    - '-5'
+    - '1'
+    correct: 0
+    why: The step is +3, so 2 + 3 = 5. -5 flips the sign; 1 steps the wrong way.

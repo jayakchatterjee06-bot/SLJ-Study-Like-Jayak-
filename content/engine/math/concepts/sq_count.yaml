@@ -1,0 +1,61 @@
+id: sq_count
+parent: sq_root
+title: Counting square numbers
+short: Count the squares
+widget: square_tiles
+brief: Ask how many square numbers there are from {a} to {b} (including both).
+plan:
+- Find the first square at or after the start.
+- Find the last square at or before the end.
+- Count the sides from the first to the last.
+templates:
+- story: '{people} play a game {place} with number cards from {a} to {b}. A card scores a point if its number is a perfect square.'
+  question: How many cards score a point?
+  label: number cards
+  unit: cards
+  unit_one: card
+- story: Lockers {place} are numbered {a} to {b}. Every locker with a square number gets a gold sticker.
+  question: How many lockers get a gold sticker?
+  label: lockers
+  unit: lockers
+  unit_one: locker
+- story: On a number walk {place} from {a} to {b}, {people} clap on every square number.
+  question: How many claps are there?
+  label: a number walk
+hints:
+- Which is the first square number from {a}? And the last one up to {b}?
+- Find the first square from {a} and the last square up to {b}. Then count their sides, including both ends.
+- 'Sides {first} to {last}: that''s {answer} squares ({list}).'
+steps:
+- 'First square from {a}: {first} × {first} = **{first2}**'
+- 'Last square up to {b}: {last} × {last} = **{last2}**'
+- 'Sides {first}, …, {last}: **{answer}** squares ({list})'
+misconceptions:
+  missed_one: 'So close! Count both ends: from side {first} to side {last}, including both.'
+  extra_one: 'One too many: check the first and last squares are really inside {a} to {b}.'
+  just_root: That's √ of the biggest square. But the count starts at {first2}, not at 1.
+think:
+  analytical: 'Count sides, not squares: 3², 4², …'
+  logical: If the last square is {last}², and the first is {first}², how many sides is that?
+  reflective: Why are squares spread out more and more?
+  creative: Picture lockers lighting up only on squares.
+explain:
+  simple: Square numbers are 1, 4, 9, 16, 25… To count them in a range, find the first and last square in it, then count their sides.
+  analogy: 'The famous locker puzzle: only lockers with square numbers stay open. From 1 to 100, that''s 10 lockers.'
+  picture_it: Write the squares in a row and circle the ones inside the range.
+  watch_out: Count both ends, and don't count 1 if the range starts later.
+  tiny_steps:
+    example: squares from 1 to 50
+    steps:
+    - 'Squares: 1, 4, 9, 16, 25, 36, 49.'
+    - The next one, 64, is too big.
+    - That's 7 squares (sides 1 to 7).
+    answer: '7'
+  check:
+    q: How many square numbers are there from 1 to 100?
+    options:
+    - '10'
+    - '50'
+    - '9'
+    correct: 0
+    why: '1, 4, 9, …, 100: sides 1 to 10, so 10 squares. 9 forgets to count 100 itself.'

@@ -1,0 +1,72 @@
+id: co_rect
+title: "Puzzle: the missing corner"
+challenge: true
+widget: coord_grid
+kind: point
+brief: "Three corners of a rectangle (sides along the grid lines) are A({x1}, {y1}), B({x2}, {y1}) and C({x2}, {y2}). Ask for the fourth corner D."
+real_life: "Real life: surveyors and game designers find missing corners of plots and rooms from the corners they know."
+plan:
+  - "In a rectangle, sides go straight across or straight up and down."
+  - "The missing corner lines up with one corner across and another one up or down."
+  - "Take its x from one, and its y from the other."
+templates:
+  - story: "Three corners of a rectangular garden on the map of {where} are at A({x1}, {y1}), B({x2}, {y1}) and C({x2}, {y2})."
+    question: "Where is the fourth corner D? Give the coordinates."
+    label: "a rectangular garden"
+  - story: "A rectangular stage on the plan of {where} has corners at A({x1}, {y1}), B({x2}, {y1}) and C({x2}, {y2}). The fourth corner is missing."
+    question: "Where is corner D? Give the coordinates."
+    label: "a stage plan"
+  - story: "{people} mark a rectangular play area on the map of {where}. Three flags are at A({x1}, {y1}), B({x2}, {y1}) and C({x2}, {y2})."
+    question: "Where should the fourth flag D go? Give the coordinates."
+    label: "flags for a play area"
+hints:
+  - "Sides of this rectangle go straight across or straight up and down. Which corner is straight across from D?"
+  - "D is straight above or below A, so it has A's x ({x1}). D is level with C, so it has C's y ({y2})."
+  - "D = ({x1}, {y2})."
+steps:
+  - "D is straight above or below A, so its x is **{x1}**"
+  - "D is level with C, so its y is **{y2}**"
+  - "So D is **({x1}, {y2})**"
+misconceptions:
+  swapped: "Close! Remember: across (x) first, then up or down (y)."
+  opposite: "That's corner B again. Look for the corner nobody has marked yet."
+  sign_x: "Check the side: is D left or right of the up-down axis?"
+think:
+  analytical: "D shares its x with one corner and its y with another. Find both."
+  logical: "If the sides are straight, then D lines up with A one way and with C the other."
+  reflective: "Every corner of a rectangle shares numbers with its neighbours."
+  creative: "Walk from C straight across until you are right above (or below) A."
+textbook:
+  definition: In a rectangle drawn along the grid lines, corners **next to each other** share either their x (same up-down line) or their y (same across line).
+  rule: "If A = $(x_1, y_1)$, B = $(x_2, y_1)$ and C = $(x_2, y_2)$, then D = $(x_1, y_2)$."
+  remember: Take x from the corner straight above or below, and y from the corner straight across.
+video_rules:
+  direction: ''
+  idea: Three flags mark corners of a rectangle on a grid; dotted lines from two of them meet at the fourth corner.
+  show: a grid with three marked corners, a dotted line going straight across from one and straight up from another, meeting at the empty corner
+  avoid: slanted sides, numbers on screen
+  caption: "D lines up with A one way and with C the other."
+explain:
+  simple: The sides of this rectangle go straight across or straight up. So the missing corner has the same x as the corner above or below it, and the same y as the corner beside it.
+  analogy: On a chessboard-like school ground, three cones mark a rectangle. Walk straight across from one cone, and straight up from another. Where your paths cross is the last cone.
+  picture_it: Draw a dotted line straight across from C and straight up or down from A. They cross at D.
+  watch_out: Write x first, then y. And don't repeat a corner you already have.
+  tiny_steps:
+    example: A(1, 1), B(4, 1), C(4, 3)
+    steps:
+      - "D is straight above A, so x = 1."
+      - "D is level with C, so y = 3."
+      - "D = (1, 3)."
+    answer: (1, 3)
+  check:
+    q: A rectangle has corners (0, 0), (5, 0) and (5, 2). Where is the fourth corner?
+    options: ['(0, 2)', '(2, 0)', '(5, 5)']
+    correct: 0
+    why: "The missing corner is above (0, 0), so x = 0, and level with (5, 2), so y = 2: (0, 2). (2, 0) swaps x and y."
+picture_scenes:
+  - picture: A grassy school field seen from above with three orange cones in an L shape.
+    say: Three cones mark corners of a rectangle.
+  - picture: The same field with chalk lines drawn straight across from one cone and straight up from another.
+    say: Draw straight lines from the corners you know.
+  - picture: The lines meet, and a fourth cone stands at the crossing point.
+    say: Where they cross is the missing corner.

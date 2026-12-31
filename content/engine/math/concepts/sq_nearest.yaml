@@ -1,0 +1,77 @@
+id: sq_nearest
+title: "Puzzle: the next perfect square"
+challenge: true
+widget: square_tiles
+brief: "Someone has exactly N tiles (N is NOT a perfect square). They want the smallest perfect square that uses all of them, adding tiles. Mention only 'N'. Ask for the fewest tiles to add."
+real_life: "Real life: event planners round seats up to the next square block so every guest fits."
+plan:
+  - "Find the perfect squares just below and just above the number."
+  - "The square must hold all the tiles, so pick the one above."
+  - "Subtract to find the tiles to add."
+templates:
+  - story: "{people} have {N} tiles {place}. They want to make the smallest perfect square that uses all of them, buying extra tiles if needed."
+    question: "What is the fewest number of tiles they must add?"
+    label: "a pile of tiles"
+    unit: "tiles"
+    unit_one: "tile"
+  - story: "{N} students {place} are lining up for a drill. The coach wants a perfect square, with extra helpers filling any gaps."
+    question: "What is the fewest number of helpers needed?"
+    label: "a square drill"
+    unit: "people"
+    unit_one: "person"
+  - story: "{people} have {N} photos {place} for a square photo wall. They will add their own drawings to fill the smallest perfect square."
+    question: "How many drawings do they need, at the fewest?"
+    label: "a photo wall"
+    unit: "photos"
+    unit_one: "photo"
+hints:
+  - "Which perfect squares are just below and just above {N}?"
+  - "{lo} × {lo} = {lo2} and {hi} × {hi} = {hi2}. Which one can hold all {N}?"
+  - "{hi2} − {N} = {answer}."
+steps:
+  - "Squares near {N}: {lo} × {lo} = **{lo2}** (too small), {hi} × {hi} = **{hi2}**"
+  - "The smallest square that fits all {N} is **{hi2}**"
+  - "Add {hi2} − {N} = **{answer}**"
+misconceptions:
+  removed: "That's how many you'd **take away** to reach {lo2}. The puzzle keeps all {N} and **adds** some."
+  the_square: "That's the whole new square. How many **extra** are needed?"
+  the_side: "That's the side of the new square. How many must be **added**?"
+think:
+  analytical: "List the squares: 1, 4, 9, 16, 25… Which two is {N} between?"
+  logical: "If the square must hold {N}, then it's the first square bigger than {N}."
+  reflective: "A number that isn't a perfect square sits between two that are."
+  creative: "Imagine pouring the {unit} into square boxes. Which box is the first big enough?"
+textbook:
+  definition: A **perfect square** is a number like 1, 4, 9, 16, 25 (a whole number times itself). Every other number sits between two perfect squares.
+  rule: "If $a^2 < N < (a+1)^2$, the fewest to add is $(a+1)^2 - N$, and the fewest to remove is $N - a^2$."
+  remember: Adding goes up to the next square; removing goes down to the one before.
+video_rules:
+  direction: ''
+  idea: A pile of tiles tries to make a square; one size is too small, the next one up has a few empty spots to fill.
+  show: tiles forming a square with some left over, then a bigger square outline with a few empty dotted spots that get filled
+  avoid: rectangles, removing tiles
+  caption: "Next perfect square − tiles you have = tiles to add."
+explain:
+  simple: Find the two perfect squares on either side of your number. The one just above is the smallest square that can hold all your tiles. The gap to it is what you add.
+  analogy: You have 20 laddoos to put on a square tray. 4 × 4 = 16 is too small, 5 × 5 = 25 fits. You need 5 more laddoos.
+  picture_it: Make the biggest square you can; some tiles are left over. Now grow to the next square and count the empty spots.
+  watch_out: Adding is not removing. And the answer is the extra tiles, not the size of the new square.
+  tiny_steps:
+    example: 7 tiles
+    steps:
+      - "2 × 2 = 4 is too small; 3 × 3 = 9 holds all 7."
+      - "The smallest square is 9."
+      - "Add 9 − 7 = 2 tiles."
+    answer: '2'
+  check:
+    q: You have 30 tiles. What is the fewest you must add to make a perfect square?
+    options: ['6', '5', '36']
+    correct: 0
+    why: "5 × 5 = 25 is too small, 6 × 6 = 36 fits all 30. Add 36 − 30 = 6. Removing 5 would give 25, but the puzzle adds."
+picture_scenes:
+  - picture: A loose pile of colourful square tiles on a wooden table.
+    say: Here's a pile of tiles. Can they make a perfect square?
+  - picture: The tiles arranged into a square with a few left over beside it.
+    say: This square is too small, some are left over.
+  - picture: A bigger square of tiles with a few empty dotted spots being filled with new tiles.
+    say: The next square up fits them all. The empty spots are the tiles to add.

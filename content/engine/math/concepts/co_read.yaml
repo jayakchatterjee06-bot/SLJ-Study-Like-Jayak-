@@ -1,0 +1,70 @@
+id: co_read
+title: Reading coordinates
+widget: coord_grid
+kind: point
+brief: "A hidden object is marked on a grid map. Do NOT write any numbers or coordinates in the story: the child reads them from the grid."
+real_life: "Real life: every map app and GPS pin is just a pair of coordinates."
+templates:
+  - story: "The treasure map of {where} hides a {item}. Its spot is marked on the grid with a glowing dot."
+    question: "What are the coordinates of the {item}?"
+    label: "a treasure map"
+  - story: "A drone camera flying over {where} spots a {item}. It shows up as a glowing dot on the grid."
+    question: "What are the coordinates of the {item}?"
+    label: "a drone camera"
+  - story: "On the seating plan of {where}, someone left a {item} at the glowing dot."
+    question: "What are the coordinates of the {item}?"
+    label: "a seating plan"
+hints:
+  - "Start at the centre (0, 0). First go left or right to find x, then up or down to find y."
+  - "Look straight down (or up) to the x-axis for x, and across to the y-axis for y."
+  - "x is {x} and y is {y}, so it's ({x}, {y})."
+steps:
+  - "Across first: x = **{x}**"
+  - "Then up or down: y = **{y}**"
+  - "So the point is **({x}, {y})**"
+misconceptions:
+  swapped: "You swapped them! x (across) always comes first, then y (up or down)."
+  sign_x: "Check the x sign: left of the centre is negative, right is positive."
+  sign_y: "Check the y sign: below the centre is negative, above is positive."
+think:
+  analytical: "Find x first, then y. Two separate jobs."
+  logical: "If the point is left of the y-axis, then x is negative. If it's below the x-axis, then y is negative."
+  reflective: "Coordinates are an address: across first, then up or down."
+  creative: "Think of it like walking: along the corridor, then up the stairs!"
+textbook:
+  definition: 'A point on the **Cartesian plane** is written as an ordered pair $(x, y)$: $x$ says how far right or left of the origin, $y$ how far up or down.'
+  rule: The origin is $(0, 0)$. Right and up are positive; left and down are negative. Always write $x$ first.
+  remember: 'Quadrants: I $(+, +)$, II $(-, +)$, III $(-, -)$, IV $(+, -)$.'
+video_rules:
+  direction: ''
+  idea: A point is found by going across first (x), then up or down (y), starting from the origin where two perpendicular lines cross.
+  show: a top-down view of a map or floor with two straight perpendicular lines crossing at a centre point, and a marker reached by moving along one line first, then parallel to the other
+  avoid: diagonal shortcuts, curved or slanted lines
+  caption: '(x, y): across first, then up or down.'
+explain:
+  simple: Every point on a grid has an address (x, y). x tells you how far across it is from the origin (0, 0). y tells you how far up or down it is. Always read across first, then up.
+  analogy: Finding seat 5 in row 2 at a cinema is like reading coordinates. On a grid map, “go 5 across, 2 up” is written (5, 2).
+  picture_it: Put your finger on the origin. Slide it along the floor (x-axis) until you are under the point, then climb up to the point (y).
+  watch_out: 'Do not swap the order. x always comes first: walk before you take the lift (across, then up). (3, 5) and (5, 3) are different points.'
+  tiny_steps:
+    example: A point 3 squares right of the origin and 2 squares up
+    steps:
+    - Start at the origin (0, 0).
+    - 'Count across along the x-axis: 3 squares right, so x = 3.'
+    - 'Count up: 2 squares, so y = 2. Write x first, then y.'
+    answer: (3, 2)
+  check:
+    q: A point is 2 squares LEFT of the origin and 3 squares UP. What are its coordinates?
+    options:
+    - (3, −2)
+    - (−2, 3)
+    - (2, 3)
+    correct: 1
+    why: 'Left gives a negative x, so x = −2. Up gives a positive y, so y = 3. x comes first: (−2, 3).'
+picture_scenes:
+- picture: Top-down view of a park map with two straight perpendicular paths crossing at a fountain in the centre.
+  say: Two straight paths cross at the fountain. That's our starting point.
+- picture: 'Same top-down view: a child walking along the horizontal path away from the fountain, then stopping.'
+  say: First we go across, along the long path.
+- picture: 'Same top-down view: the child has turned and walked straight up to a picnic blanket, which glows softly.'
+  say: 'Then we go up. Across first, then up: that''s how we read a point.'

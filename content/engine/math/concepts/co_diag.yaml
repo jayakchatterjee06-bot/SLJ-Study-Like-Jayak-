@@ -1,0 +1,58 @@
+id: co_diag
+parent: co_mid
+title: The straight-line distance
+short: Slanted distance
+widget: coord_grid
+brief: "Distance between ({x1}, {y1}) and ({x2}, {y2}) along the straight (slanted) line. Across dx and up dy make a right triangle; the distance is √(dx² + dy²). Use all four numbers."
+real_life: "Real life: how far a drone flies straight across a map grid, or a diagonal road."
+plan:
+- Across = the difference of the x-numbers.
+- Up = the difference of the y-numbers.
+- Straight line = √(across² + up²).
+templates:
+- story: "A drone {place} flies in a straight line from ({x1}, {y1}) to ({x2}, {y2}) on a map grid."
+  question: How many units does it fly?
+  label: a drone flight
+- story: "On the map of {where}, a straight path goes from ({x1}, {y1}) to ({x2}, {y2})."
+  question: How long is the path, in units?
+  label: a straight path
+- story: "{people} throw a ball from ({x1}, {y1}) to ({x2}, {y2}) in a straight line."
+  question: How far does the ball travel, in units?
+  label: a throw
+hints:
+- 'Go across first: {dx}. Then up: {dy}.'
+- '{dx}² + {dy}² = {dx2} + {dy2} = {ss}.'
+- '√{ss} = {answer}.'
+steps:
+- 'Across **{dx}**, up **{dy}**'
+- '{dx}² + {dy}² = **{ss}**'
+- 'Distance: √{ss} = **{answer}**'
+misconceptions:
+  added: "{dx} + {dy} is the way round the corner. The straight line is a short cut: √({dx}² + {dy}²)."
+  no_root: "{ss} is the distance SQUARED. Take the square root: √{ss} = {answer}."
+  longer_side: "The slanted side is the longest side of the triangle, longer than {dx} or {dy}."
+think:
+  analytical: Make a right triangle from across and up.
+  logical: The straight line is the hypotenuse.
+  reflective: Why is the straight line shorter than going round?
+  creative: Look for a 3-4-5 triangle.
+explain:
+  simple: "Across and up make a right triangle. The straight line is its long side: √(across² + up²)."
+  analogy: "Cutting across a park instead of walking round the corner."
+  picture_it: "From (0, 0) to (3, 4): across 3, up 4, straight line √(9 + 16) = 5."
+  watch_out: "Don't forget the square root at the end."
+  tiny_steps:
+    example: (1, 1) to (4, 5)
+    steps:
+    - Across 3, up 4.
+    - 9 + 16 = 25.
+    - √25 = 5.
+    answer: '5'
+  check:
+    q: "What is the straight-line distance from (−2, 1) to (4, 9)?"
+    options:
+    - '10'
+    - '14'
+    - '100'
+    correct: 0
+    why: "Across 6, up 8: √(36 + 64) = √100 = 10."

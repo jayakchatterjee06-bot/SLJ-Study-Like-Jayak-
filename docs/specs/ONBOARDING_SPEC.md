@@ -14,7 +14,7 @@ the prerequisites and of where the learner stands in the chapter → a recommend
 plus a short set of problems chosen from the check → the existing app (Learn, Practice, Progress).**
 
 Everything is calm, tap-first, works on laptop, iPad and projector, and needs no AI. Whatever tutor
-provider is set (`TUTOR_PROVIDER` = mock, gemini or claude in `app/config.py`), and even if it is
+provider is set (`TUTOR_PROVIDER` = mock, claude, openai or groq in `app/config.py`), and even if it is
 down, none of this flow is affected.
 
 ## 1a. Where this plugs into the existing code (read before building)
@@ -370,7 +370,7 @@ Checks: `ruff check .`, `mypy app tests` (strict), `pytest -q`.
 - After the server sleeps or redeploys, logging in on the same device restores the account and its
   progress.
 - Two accounts on one device keep separate progress.
-- Nothing in the flow needs an AI provider; the tutor (mock, Gemini or Claude) still works as before
+- Nothing in the flow needs an AI provider; the tutor (mock, Claude, OpenAI or Groq) still works as before
   inside lessons and practice.
 - No PIN, token or chat note is ever logged or sent to the AI; the page says "Demo login".
 - All checks pass; the docs are updated (CLAUDE.md decision, HANDOFF.md, README "Run" pages list).

@@ -1,0 +1,77 @@
+id: sq_rect2sq
+title: "Puzzle: rectangle into a square"
+challenge: true
+widget: square_tiles
+brief: "A rectangle of tiles has 'r' rows with 'c' tiles in each row (r is smaller than c). It must become a perfect c by c square, keeping the rows of c. Ask how many more tiles are needed."
+real_life: "Real life: tilers and garden planners often have to finish a half-done floor into a neat square."
+plan:
+  - "A square has as many rows as tiles in a row."
+  - "Count the tiles the full square needs, and the tiles you already have."
+  - "The difference is what you must add."
+templates:
+  - story: "{people} laid a rectangle of tiles {place}: {r} rows, with {c} tiles in each row. They want to finish it as a perfect square, keeping the rows of {c}."
+    question: "How many more tiles do they need?"
+    label: "a half-tiled floor"
+    unit: "tiles"
+    unit_one: "tile"
+  - story: "Chairs {place} are set out in {r} rows of {c}. The organisers want a perfect square of chairs, with {c} chairs in every row."
+    question: "How many more chairs must they bring?"
+    label: "rows of chairs"
+    unit: "chairs"
+    unit_one: "chair"
+  - story: "A garden bed {place} has {r} rows of {c} plants. {people} want it to be a perfect square, still {c} plants in each row."
+    question: "How many more plants do they need?"
+    label: "a garden bed"
+    unit: "plants"
+    unit_one: "plant"
+hints:
+  - "A square has the same number of rows as tiles in each row. How many rows does it need?"
+  - "It needs {c} rows but has only {r}. That's {gap} more rows, each with {c} {unit}."
+  - "{gap} × {c} = {answer}. (Check: {big} − {have} = {answer}.)"
+steps:
+  - "A square needs {c} rows of {c}: {c} × {c} = **{big}** {unit}"
+  - "You already have {r} × {c} = **{have}** {unit}"
+  - "Extra: {big} − {have} = **{answer}** (that's {gap} more rows of {c})"
+misconceptions:
+  total: "That's the whole square. How many **extra** {unit} are needed on top of the {have} you have?"
+  rows_only: "That's how many **rows** are missing. How many {unit} are in those rows?"
+  short_side: "Nearly! Each new row must be as long as the others: {c} {unit}, not {r}."
+think:
+  analytical: "Two counts: the full square, then what's already there. Subtract."
+  logical: "If the square is {c} by {c}, then the gap is {c}² minus what you have."
+  reflective: "A rectangle becomes a square when rows = columns. What's missing?"
+  creative: "Picture ghost rows appearing until the shape is a perfect square."
+textbook:
+  definition: A **square** has the same number of rows and columns. A **rectangle** with $r$ rows of $c$ becomes a square when it has $c$ rows of $c$.
+  rule: "Tiles to add $= c^2 - r \\times c = (c - r) \\times c$."
+  remember: Each new row is as long as the others. Count the extra tiles, not the whole square.
+video_rules:
+  direction: ''
+  idea: A rectangle of tiles becomes a square when new full rows are added until rows equal columns.
+  show: a short wide rectangle of tiles, then faint outlined rows appearing on top one by one until it is a perfect square
+  avoid: tiles added on the sides, gaps between tiles, uneven rows
+  caption: "Rectangle to square: add rows until rows = columns."
+explain:
+  simple: A square needs as many rows as there are tiles in each row. Find how many tiles the full square has, take away the tiles already there, and you have the tiles to add.
+  analogy: Your class sits in 3 rows of 5 desks. To make a perfect square you need 5 rows of 5 = 25 desks. You have 15, so 10 more desks.
+  picture_it: Draw the rectangle, then draw dotted rows on top until rows equal columns. Count only the dotted tiles.
+  watch_out: Don't answer with the whole square. And each new row has as many tiles as the long side.
+  tiny_steps:
+    example: 2 rows of 3 → a 3 by 3 square
+    steps:
+      - "A 3 by 3 square needs 3 × 3 = 9 tiles."
+      - "You have 2 × 3 = 6 tiles."
+      - "Add 9 − 6 = 3 tiles: one more row of 3."
+    answer: '3'
+  check:
+    q: A rectangle has 4 rows of 6 tiles. How many tiles turn it into a 6 by 6 square?
+    options: ['12', '36', '2']
+    correct: 0
+    why: "6 × 6 = 36 and you have 4 × 6 = 24, so add 12 (2 more rows of 6). 36 is the whole square; 2 is only the number of rows."
+picture_scenes:
+  - picture: Top-down view of a short wide rectangle of terracotta floor tiles in a courtyard.
+    say: Here's a rectangle of tiles. It's wider than it is tall.
+  - picture: The same rectangle with faint chalk outlines of new rows drawn above it, making a square shape.
+    say: To make a square, we need more full rows on top.
+  - picture: The finished perfect square floor, new tiles in a lighter colour on top.
+    say: Rows now equal columns. The new tiles are the answer.

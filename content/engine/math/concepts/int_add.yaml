@@ -1,0 +1,85 @@
+id: int_add
+title: Adding to a negative number
+widget: number_line
+brief: "A temperature (or score, or level) starts below zero and goes UP by a positive amount. Use 'a' as the starting value (a negative number, write it like -5) and 'b' as the rise."
+real_life: "Real life: weather apps add warming to below-zero temperatures every morning in places like Leh."
+templates:
+  - story: "It's a freezing winter morning {place}, and the thermometer outside reads {a}°C. By noon it warms up by {b}°C."
+    question: "What is the temperature at noon?"
+    label: "a thermometer"
+    emoji: "🌡️"
+    item: "thermometer"
+    axis: ["colder (negative)", "warmer (positive)"]
+  - story: "{people} step into a lift {place} at floor {a}, deep underground. The lift goes up {b} floors."
+    question: "Which floor do they reach?"
+    label: "a lift ride"
+    emoji: "🛗"
+    item: "lift"
+    axis: ["below ground (negative)", "above ground (positive)"]
+  - story: "In a quiz game {place}, {people} start on {a} points after a bad round. Then they win {b} points."
+    question: "What is their score now?"
+    label: "a quiz game score"
+    emoji: "⭐"
+    item: "star"
+    axis: ["lower score (negative)", "higher score (positive)"]
+  - story: "A little robot {place} stands at {a} on a number track. It hops {b} steps forward."
+    question: "Where does it land?"
+    label: "a robot on a number track"
+    emoji: "🤖"
+    item: "robot"
+    axis: ["back (negative)", "forward (positive)"]
+hints:
+  - "Start at {a} on the number line and move {b} steps to the right (up)."
+  - "From {a}, it takes {to_zero} steps to reach 0. How many of the {b} steps are still left after that?"
+  - "{a} + {b} = {answer}."
+steps:
+  - "Start at **{a}**"
+  - "Move **{b}** steps up: {to_zero} steps gets you to 0"
+  - "{after_zero} more steps past 0: {a} + {b} = **{answer}**"
+misconceptions:
+  sign_flip: "Careful with the sign! You moved up past zero, so the answer is positive."
+  added_sizes: "You added the sizes, but the start was below zero. Moving up from {a} first takes you back to 0."
+  stopped_at_zero: "You stopped at zero! There are still more steps to go after 0."
+think:
+  analytical: "Split the move into two parts: up to 0, then past 0."
+  logical: "If we start below zero and go up, then the answer is bigger than {a}."
+  reflective: "Negative numbers are just numbers below zero, like temperatures in winter."
+  creative: "Picture a lift going up from the basement past the ground floor."
+textbook:
+  definition: '**Integers** are whole numbers, their negatives and zero: …, −3, −2, −1, 0, 1, 2, 3, … On the number line, numbers get bigger as you move right.'
+  rule: To add a positive number $b$ to a negative number $-a$, start at $-a$ and move $b$ steps to the right. If $b > a$ the answer is positive ($-a + b = b - a$); if $b < a$ it is still negative.
+  remember: Adding a positive number always moves you right (up), even when you start below zero.
+video_rules:
+  action: travelling steadily upwards, from below a clear zero level (like a basement or the freezing line), past it, to well above it
+  direction: up
+  idea: 'Adding a positive number to a negative number: you start below zero and move UP, through zero, to above zero.'
+  show: one smooth, steady upward movement that starts clearly below a zero level (ground floor, freezing line or sea level) and ends clearly above it
+  avoid: moving down, jumping, stopping at the zero level
+  caption: 'Adding a positive number moves you UP: from below zero, through 0, and above it.'
+explain:
+  simple: When you add a positive number to a negative number, you move right on the number line. First you climb up to zero. Whatever is left of the number after that takes you above zero.
+  analogy: You are in a lift at basement level B3 (−3). The lift goes up 5 floors. It passes the ground floor (0) and stops at floor 2.
+  picture_it: Draw a number line. Put a dot on the negative number, then draw jumps to the right, one for each unit you add.
+  watch_out: 'Do not use “two negatives make a positive” here. That rule is only for multiplying. In adding, the bigger side wins: −5 + 9 = 4, because 9 is more than 5.'
+  tiny_steps:
+    example: −3 + 5
+    steps:
+    - Start at −3 on the number line.
+    - Move 3 steps right to reach 0. You have used 3 of the 5 steps, so 2 are left.
+    - Move 2 more steps right from 0. You land on 2.
+    answer: '2'
+  check:
+    q: What is −4 + 7?
+    options:
+    - −11
+    - '3'
+    - −3
+    correct: 1
+    why: Take 4 steps right from −4 to reach 0, then 3 more steps, so you land on 3.
+picture_scenes:
+- picture: Early winter dawn in Leh, Ladakh. A tall glass thermometer on a snowy wooden fence; its red liquid sits well BELOW a bold black line that marks freezing point. Blue cold light.
+  say: It's a freezing morning in Leh. The temperature is below zero.
+- picture: Same fence and thermometer as the sun rises over the mountains; frost melting; the red liquid has risen to just touch the bold black freezing line. Warm orange light.
+  say: As the sun comes up, the temperature rises, step by step, right up to zero.
+- picture: Same fence and thermometer at a bright sunny noon; the red liquid is now well ABOVE the bold black freezing line. Golden light, blue sky.
+  say: And it keeps going, past zero and above it. Adding a positive number moves you up.

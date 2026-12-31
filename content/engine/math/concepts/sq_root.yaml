@@ -1,0 +1,78 @@
+id: sq_root
+title: Finding a square root
+widget: square_tiles
+brief: "Exactly 'N' tiles (a perfect square) are arranged into a square. Ask how many are along one side."
+real_life: "Real life: architects use square roots to find the side of a square room from its area."
+templates:
+  - story: "A square mosaic {place} uses exactly {N} tiles, with the same number along every side."
+    question: "How many tiles are along one side?"
+    label: "a tile mosaic"
+    unit: "tiles"
+    unit_one: "tile"
+  - story: "{people} plant exactly {N} trees {place} in a perfect square, with as many rows as columns."
+    question: "How many trees are in each row?"
+    label: "a square orchard"
+    unit: "trees"
+    unit_one: "tree"
+  - story: "{people} arrange exactly {N} chairs {place} in a perfect square."
+    question: "How many chairs are in each row?"
+    label: "rows of chairs"
+    unit: "chairs"
+    unit_one: "chair"
+  - story: "A square photo wall {place} holds exactly {N} photos, the same number along every side."
+    question: "How many photos are along one side?"
+    label: "a photo wall"
+    unit: "photos"
+    unit_one: "photo"
+hints:
+  - "Which number times itself makes {N}?"
+  - "Try some: {tries}."
+  - "{answer} × {answer} = {N}, so √{N} = {answer}."
+steps:
+  - "We need a number that times itself gives **{N}**"
+  - "Try: {tries}"
+  - "{answer} × {answer} = {N}, so the side is **{answer}**"
+misconceptions:
+  halved: "Halving isn't the same as the square root. Which number times **itself** makes {N}?"
+think:
+  analytical: "Test numbers one by one: what times itself gets close to {N}?"
+  logical: "If the side is s, then s × s = {N}. So find s."
+  reflective: "The square root undoes squaring: it takes you back to the side."
+  creative: "Imagine squishing the {unit} into the neatest square possible."
+textbook:
+  definition: The **square root** of $N$ is the number that multiplied by itself gives $N$. It is written $\sqrt{N}$.
+  rule: If $n^2 = N$, then $\sqrt{N} = n$. For example, $\sqrt{49} = 7$ because $7 \times 7 = 49$.
+  remember: Square root undoes squaring. It is not the same as dividing by 2.
+video_rules:
+  direction: ''
+  idea: The square root of a number is the side length of the perfect square made from that many tiles.
+  show: loose equal tiles arranging themselves into a perfect square, then the camera moving slowly along one side
+  avoid: rectangles, gaps between tiles, splitting the pile in half
+  caption: √N is the side of a perfect square made from N tiles.
+explain:
+  simple: '√N asks: if N tiles make a perfect square, how many tiles long is one side? You look for the number that, multiplied by itself, gives N.'
+  analogy: A mason has 25 square tiles for a square courtyard floor. The floor will be 5 tiles long and 5 tiles wide, because 5 × 5 = 25. So √25 = 5.
+  picture_it: Imagine arranging N tiles into a perfect square, then count the tiles along just one edge.
+  watch_out: 'Do not halve the number. √16 is 4, not 8. Always check your answer: side × side must give back N (4 × 4 = 16).'
+  tiny_steps:
+    example: √9
+    steps:
+    - Take 9 tiles and try to make a square.
+    - 'Try side 2: 2 × 2 = 4. That is too few.'
+    - 'Try side 3: 3 × 3 = 9. That is exactly right.'
+    answer: '3'
+  check:
+    q: What is √49?
+    options:
+    - '7'
+    - '24.5'
+    - '9'
+    correct: 0
+    why: 7 × 7 = 49, so a square of 49 tiles has 7 tiles on each side. Halving 49 gives 24.5, which is the mistake.
+picture_scenes:
+- picture: A neat pile of identical square tiles on a workshop table.
+  say: Here's a pile of tiles. Can they make a perfect square?
+- picture: The same tiles arranged into a perfect square on the table, seen from above.
+  say: They fit into a perfect square, with no gaps.
+- picture: Close-up along one edge of the perfect square of tiles, a finger pointing along the edge.
+  say: The tiles along one side tell us the square root.

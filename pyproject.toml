@@ -12,7 +12,6 @@ target-version = "py311"
 select = ["E", "F", "I", "B", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
-"app/features/tutor/gemini.py" = ["E501"]  # prompt text
 "app/features/tutor/prompts.py" = ["E501"]  # prompt text
 "app/features/tutor/claude.py" = ["E501"]  # prompt text
 "app/features/tutor/scope.py" = ["E501"]  # keyword tables
@@ -20,6 +19,8 @@ select = ["E", "F", "I", "B", "UP"]
 "app/features/tutor/visuals.py" = ["E501"]  # sentences read aloud to learners
 "tests/e2e/*" = ["E501"]  # embedded browser scripts
 "app/features/mastery/*" = ["E501"]  # messages written for learners
+"app/features/engine/*" = ["E501"]  # ported from Quest Companion: long sentences and tables
+"tests/engine/*" = ["E501"]  # long example sentences
 
 [tool.mypy]
 python_version = "3.11"

@@ -1,0 +1,77 @@
+id: sq_grow_to
+title: "Puzzle: grow to a bigger square"
+challenge: true
+widget: square_tiles
+brief: "There is an n by n square of tiles. It must grow into a bigger perfect square that has N tiles in all (its side is the square root of N). Mention 'n' and 'N'; never mention the new side length. Ask how many tiles must be added."
+real_life: "Real life: planners grow parks, solar panel blocks and game maps from one square size to another."
+plan:
+  - "Find the side of the big square: which number times itself gives the total?"
+  - "Count the tiles in the small square you already have."
+  - "Big square minus small square = tiles to add."
+templates:
+  - story: "{people} have a {n} by {n} square of tiles {place}. They want to grow it into a bigger perfect square whose side is √{N} tiles long."
+    question: "How many tiles must they add?"
+    label: "a growing tile square"
+    unit: "tiles"
+    unit_one: "tile"
+  - story: "A {n} by {n} square of solar panels sits on a roof {place}. It will grow into a perfect square of {N} panels."
+    question: "How many new panels are needed?"
+    label: "a solar panel square"
+    unit: "panels"
+    unit_one: "panel"
+  - story: "A game map {place} starts as a {n} by {n} square of blocks. The next level is a perfect square with {N} blocks in all."
+    question: "How many blocks must be added?"
+    label: "a game map"
+    unit: "blocks"
+    unit_one: "block"
+hints:
+  - "Two parts: how big is the new square, and how many {unit} do you already have?"
+  - "√{N} = {m}, so the new square is {m} by {m} = {N}. You have {n} × {n} = {small}."
+  - "{N} − {small} = {answer}."
+steps:
+  - "Side of the new square: √{N} = **{m}**, because {m} × {m} = {N}"
+  - "You already have {n} × {n} = **{small}** {unit}"
+  - "Extra: {N} − {small} = **{answer}** {unit}"
+misconceptions:
+  side_gap: "That's how much **longer** each side gets. Count the **{unit}** you must add."
+  squared_gap: "Tricky one! Squaring the gap isn't enough: the new {unit} wrap around two sides. Try big square − small square."
+  target_total: "That's the whole new square. How many are **extra**, after the {small} you already have?"
+think:
+  analytical: "Find the big square, find the small square, subtract."
+  logical: "If the new side is √{N}, then the new square holds {N}. The extra is {N} minus what's there."
+  reflective: "Square roots and squares undo each other. Use that!"
+  creative: "Picture the small square sitting in a corner of the big one. Count the empty space."
+textbook:
+  definition: The **square root** gives the side of a square from its number of tiles, and **squaring** gives the tiles from the side. Here you use both.
+  rule: "Tiles to add $= (\\text{new side})^2 - n^2$. If the new side is $\\sqrt{N}$, that is $N - n^2$."
+  remember: "Don't subtract the sides and square: $(m - n)^2$ is not the answer. Subtract the whole squares."
+video_rules:
+  direction: ''
+  idea: A small square of tiles sits in the corner of a bigger outlined square; the empty space is filled with new tiles.
+  show: a small blue square of tiles in the corner of a large dotted square outline, then orange tiles filling the L-shaped space
+  avoid: tiles outside the big outline, rectangles, gaps
+  caption: "New tiles = big square − small square."
+explain:
+  simple: First find how big the new square is (its side is the square root). Then count the tiles in the new square and the old one. The difference is what you add.
+  analogy: A 2 by 2 square of carrom boards must become a 4 by 4 square. 4 × 4 = 16 and 2 × 2 = 4, so you add 12 boards.
+  picture_it: Draw the small square in the corner of the big square. The new tiles fill the L-shaped space around it.
+  watch_out: Subtract the squares, not the sides. Going from 2 by 2 to 4 by 4 adds 12, not 2 and not 4.
+  tiny_steps:
+    example: A 2 by 2 square grows to side √16
+    steps:
+      - "√16 = 4, so the new square is 4 by 4."
+      - "4 × 4 = 16 tiles in the new square; 2 × 2 = 4 already there."
+      - "Add 16 − 4 = 12 tiles."
+    answer: '12'
+  check:
+    q: A 3 by 3 square grows into a square with side √49. How many tiles are added?
+    options: ['40', '4', '16']
+    correct: 0
+    why: "√49 = 7, so 7 × 7 = 49 tiles. You have 3 × 3 = 9. Add 49 − 9 = 40. 4 is only the side gap; 16 is (7 − 3)², which forgets the L-shape."
+picture_scenes:
+  - picture: A small square of blue tiles in the corner of a large square chalk outline on a playground.
+    say: Our small square sits in the corner of the big square we want.
+  - picture: Orange tiles beginning to fill the L-shaped space between the small square and the outline.
+    say: The new tiles fill the space around it.
+  - picture: The big square complete, small blue square in one corner, the rest orange.
+    say: New tiles = big square − small square.

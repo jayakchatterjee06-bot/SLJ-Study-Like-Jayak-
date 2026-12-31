@@ -1,0 +1,78 @@
+# More everyday situations for each kind of question: same maths, different ways to see it (money, the sea, screens,
+# sports, maps…). Added to each concept's own templates (content.concept merges them). Every one is checked by
+# tests/test_content_bank.py: it must contain the numbers the question needs, and the engine still works out the answer.
+int_add:
+  - story: "{people}'s pocket-money book shows {a} rupees: they owe their brother that much. Then they earn {b} rupees helping at home."
+    question: "What does the book show now?"
+    label: a pocket-money book
+  - story: "A diver {place} is at {a} metres (below the surface). She swims up {b} metres."
+    question: "At what depth is she now? (Below the surface is negative.)"
+    label: a diver
+  - story: "In a video game {place}, {people} are on level {a} of an underground mine. A magic lift carries them up {b} levels."
+    question: "Which level are they on now?"
+    label: a game level
+int_sub:
+  - story: "A diver {place} starts at {a} metres and dives down {b} more metres."
+    question: "At what depth is she now? (Below the surface is negative.)"
+    label: a diver
+  - story: "{people}'s pocket-money book shows {a} rupees. They spend {b} rupees on a cricket ball."
+    question: "What does the book show now? (Owing money is negative.)"
+    label: a pocket-money book
+  - story: "A freezer {place} is at {a}°C. Someone turns it colder by {b}°C."
+    question: "What temperature is the freezer now?"
+    label: a freezer
+int_mul:
+  - story: "A phone's battery {place} changes by {a}% every hour while a game runs, for {b} hours."
+    question: "What is the total change in the battery?"
+    label: a phone battery
+  - story: "A submarine {place} changes depth by {a} metres every minute, for {b} minutes."
+    question: "What is the total change in its depth?"
+    label: a submarine
+int_diff:
+  - story: "A seagull flies at {b} metres above the sea {place}, and a fish swims at {a} metres (below the surface)."
+    question: "How far apart are they, top to bottom?"
+    label: a seagull and a fish
+  - story: "{people}'s pocket-money book showed {a} rupees on Monday and {b} rupees on Friday."
+    question: "By how many rupees did it go up?"
+    label: a pocket-money book
+sq_area:
+  - story: "A square app icon on a phone is {n} pixels wide and {n} pixels tall."
+    question: "How many pixels make the whole icon?"
+    label: a pixel icon
+    unit: pixels
+    unit_one: pixel
+  - story: "{people} draw a square rangoli {place} with {n} rows of dots and {n} dots in every row."
+    question: "How many dots are in the rangoli?"
+    label: a rangoli
+    unit: dots
+    unit_one: dot
+  - story: "A square chocolate bar {place} is {n} pieces long and {n} pieces wide."
+    question: "How many pieces are in the bar?"
+    label: a chocolate bar
+    unit: pieces
+    unit_one: piece
+sq_root:
+  - story: "A square box of laddoos {place} holds exactly {N} laddoos, with the same number in every row and column."
+    question: "How many laddoos are in each row?"
+    label: a box of laddoos
+    unit: laddoos
+    unit_one: laddoo
+  - story: "A square solar panel {place} is made of exactly {N} small cells, the same number along every side."
+    question: "How many cells are along one side?"
+    label: a solar panel
+    unit: cells
+    unit_one: cell
+co_read:
+  - story: "In a video game, a {item} appears on the screen grid of {where}, at the glowing dot."
+    question: "What are the coordinates of the {item}?"
+    label: a game screen
+  - story: "On the bus map of {where}, a {item} is waiting at the glowing dot."
+    question: "What are the coordinates of the {item}?"
+    label: a bus map
+co_mid:
+  - story: "Two buses leave ({x1}, {y1}) and ({x2}, {y2}) on the map of {where} and meet exactly halfway."
+    question: "Where do they meet? Give the coordinates."
+    label: two buses
+  - story: "A bridge on the plan of {where} runs from ({x1}, {y1}) to ({x2}, {y2}). A lamp stands at its exact middle."
+    question: "Where is the lamp? Give the coordinates."
+    label: a bridge lamp

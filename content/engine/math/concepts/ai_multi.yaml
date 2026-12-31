@@ -1,0 +1,56 @@
+id: ai_multi
+title: "Puzzle: made for you"
+short: "made for you"
+challenge: true
+widget: steps_board
+brief: "A multi-step problem designed on request. Every step is worked out by the engine."
+real_life: "Real problems rarely take one step: you work something out, then use it for the next part."
+plan:
+  - "Read the story twice. What do you need to find first?"
+  - "Work out one step at a time, and write each result down."
+  - "Use your last result to answer the question. Does it make sense?"
+templates: []
+hints:
+  - "{h1}"
+  - "{h2}"
+  - "{h3}"
+steps:
+  - "{w1}"
+  - "{w2}"
+  - "{w3}"
+  - "{w_last}"
+misconceptions:
+  stopped_early: "That's the result of the step before the last one. One more step to go!"
+think:
+  analytical: "Break it into steps: what do you need first, and what does that let you find next?"
+  logical: "If you know the first result, the next step follows from it. Chain them."
+  reflective: "Picture the whole situation first, then plan the steps."
+  creative: "Tell the story to yourself in your own words, then do the maths one step at a time."
+textbook:
+  definition: "A **multi-step problem** needs two or more calculations, where each result feeds the next."
+  rule: "Plan the steps, do them in order, write every result down, and check the final answer makes sense."
+  remember: "Don't stop early: the answer to the first step is usually not the answer to the question."
+video_rules:
+  direction: ''
+  idea: A problem solved one step at a time, each result carried to the next.
+  show: step cards appearing one by one, each result passed along to the next card
+  avoid: numbers on screen that are not in the problem
+  caption: "One step at a time: each result feeds the next."
+explain:
+  simple: "Do it in steps. Find the first thing you need, then use it to find the next, until you reach what the question asks."
+  analogy: "Like a recipe: you can't ice the cake before you bake it. Each step needs the one before."
+  picture_it: "Write a box for each step. Put each result in its box, then carry it to the next box."
+  watch_out: "The first result is rarely the final answer. Read the question again before you stop."
+  tiny_steps:
+    example: "3 bags of 4 apples, then 2 more apples"
+    steps:
+      - "First: 3 × 4 = 12 apples in the bags."
+      - "Then: 12 + 2 = 14 apples."
+      - "Answer the question: 14 apples."
+    answer: "14"
+  check:
+    q: "In a two-step problem, when do you stop?"
+    options: ["When you have answered what the question asks", "After the first calculation", "When the numbers get big"]
+    correct: 0
+    why: "Each step builds on the last; stop only when you've answered the actual question."
+picture_scenes: []

@@ -26,7 +26,8 @@ PAGES = [
 def test_health_reports_ok_without_leaking_key() -> None:
     body = client.get("/health").json()
     assert body["status"] == "ok"
-    assert "gemini_api_key" not in body
+    assert "anthropic_api_key" not in body
+    assert not any("gemini" in key for key in body)
 
 
 @pytest.mark.parametrize("path", PAGES)

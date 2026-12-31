@@ -14,9 +14,15 @@ services:
         value: 3.11.9
       - key: APP_ENV
         value: production
-      # "mock" needs no key. Set to "gemini" in the dashboard once GEMINI_API_KEY is added.
+      # "mock" needs no key. Set to "claude", "openai" or "groq" in the dashboard once that
+      # provider's key is added.
       - key: TUTOR_PROVIDER
         value: mock
-      # Secret: entered in the Render dashboard, never stored in this file or in git.
-      - key: GEMINI_API_KEY
+      # Secrets: entered in the Render dashboard, never stored in this file or in git. Only the
+      # key of the provider in use is needed; leave the others empty.
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
         sync: false

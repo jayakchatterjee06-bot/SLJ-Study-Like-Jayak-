@@ -1,0 +1,57 @@
+id: int_tokens
+parent: int_add
+title: Plus and minus tokens
+short: Zero pairs
+widget: number_line
+brief: "r red tokens (each worth -1) and g green tokens (each worth +1). A red and a green together make zero. Ask what number they make. Use r and g."
+real_life: "Real life: money in and money out, goals for and against, or steps forward and back: they cancel in pairs."
+plan:
+- "Pair each red with a green: each pair is zero."
+- Count the tokens left over.
+- Left-over reds are negative, left-over greens are positive.
+templates:
+- story: "{people} play a token game {place}. On the table are {r} red tokens (each one takes one away) and {g} green tokens (each one adds one)."
+  question: What number do all the tokens make together?
+  label: a token game
+- story: "A football team {place} lets in {r} goals and scores {g} goals."
+  question: What is the goal difference?
+  label: a goal difference
+- story: "On a walk {place}, {people} take {g} steps forward and {r} steps back."
+  question: Where do they end up, compared with the start?
+  label: steps forward and back
+hints:
+- 'Pair up a red with a green. Each pair makes 0.'
+- '{pairs} pairs cancel out. How many tokens are left over, and which colour?'
+- '{left} {leftcol} tokens make {answer}.'
+steps:
+- 'Zero pairs: **{pairs}** (each red + green = 0)'
+- 'Left over: **{left} {leftcol}**'
+- 'Total: **{answer}**'
+misconceptions:
+  counted_all: "You counted every token. A red and a green cancel out, so pair them first."
+  sign_flip: "Check which colour is left over: {leftcol} tokens are {leftsign}."
+think:
+  analytical: Make the zero pairs first, then count what's left.
+  logical: Each pair adds nothing, so only the left-overs matter.
+  reflective: Why can you remove a red and a green without changing the total?
+  creative: Draw the tokens and cross out pairs.
+explain:
+  simple: "A red (−1) and a green (+1) together make 0. Remove all the pairs; the tokens left over give the answer."
+  analogy: "Like getting ₹1 and spending ₹1: you're back where you started."
+  picture_it: "7 reds and 4 greens: 4 pairs vanish, 3 reds are left, so the number is −3."
+  watch_out: "Don't add all the tokens: 7 + 4 = 11 is how many tokens there are, not what they're worth."
+  tiny_steps:
+    example: 5 red and 2 green
+    steps:
+    - 2 pairs cancel.
+    - 3 reds are left.
+    - 3 reds make −3.
+    answer: '−3'
+  check:
+    q: "6 green tokens (+1) and 9 red tokens (−1). What number do they make?"
+    options:
+    - '−3'
+    - '15'
+    - '3'
+    correct: 0
+    why: "6 pairs cancel and 3 reds are left over, so the number is −3."

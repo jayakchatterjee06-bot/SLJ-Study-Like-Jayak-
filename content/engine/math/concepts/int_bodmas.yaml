@@ -1,0 +1,57 @@
+id: int_bodmas
+parent: int_mul
+title: Order of operations with negatives
+short: Multiply first
+widget: number_line
+brief: "A start amount c, then b rounds that each change it by -a. Ask for the end amount: c + (-a) × b. Multiply first, then add. Use the numbers c, a and b."
+real_life: "Real life: a game score after several penalty rounds, or a bank balance after the same payment many times."
+plan:
+- Do the multiplying first.
+- The product of a negative and a positive is negative.
+- Then add it to the start.
+templates:
+- story: "{people} start a game {place} with {c} points. Then {b} penalty rounds each cost {a} points."
+  question: What is the score now?
+  label: a game with penalties
+- story: "A water tank {place} holds {c} litres. It loses {a} litres every hour for {b} hours."
+  question: How much water is left?
+  label: a leaking tank
+- story: "A savings jar {place} has ₹{c}. {people} take out ₹{a} each day for {b} days."
+  question: How much money is left?
+  label: a savings jar
+hints:
+- 'Multiply first: what is (−{a}) × {b}?'
+- '(−{a}) × {b} = −{ab}. Now work out {c} + (−{ab}).'
+- '{c} − {ab} = {answer}.'
+steps:
+- 'Multiply first: (−{a}) × {b} = **{nab}**'
+- 'Then add: {c} + ({nab})'
+- '{c} − {ab} = **{answer}**'
+misconceptions:
+  left_to_right: "You added first. Multiplying comes **before** adding: (−{a}) × {b} first, then add {c}."
+  sign_slip: "Check the sign: (−{a}) × {b} is negative, so the amount goes **down**."
+think:
+  analytical: Do the × part first, then the + part.
+  logical: Each round takes away the same amount, so the rounds multiply.
+  reflective: What would happen if you added first? Does that match the story?
+  creative: "Draw it on a number line: start at {c}, then {b} jumps of {a} to the left."
+explain:
+  simple: "Multiply before you add. A negative times a positive is negative, so the start goes down by that much."
+  analogy: "Like paying a bill: work out the whole bill (price × how many), THEN take it from your money."
+  picture_it: "Start at 20 on the number line, then make 4 jumps of 3 to the left: you land on 8."
+  watch_out: "Multiply first, and keep the minus sign."
+  tiny_steps:
+    example: 15 + (−2) × 4
+    steps:
+    - Multiply first, (−2) × 4 = −8.
+    - Then 15 + (−8).
+    - 15 − 8 = 7.
+    answer: '7'
+  check:
+    q: "What is 10 + (−3) × 2?"
+    options:
+    - '4'
+    - '14'
+    - '−14'
+    correct: 0
+    why: "Multiply first: (−3) × 2 = −6. Then 10 + (−6) = 4. (14 comes from adding first: (10 − 3) × 2.)"

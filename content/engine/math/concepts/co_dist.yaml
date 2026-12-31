@@ -1,0 +1,56 @@
+id: co_dist
+parent: co_mid
+title: Distance along a line
+short: Distance between points
+widget: coord_grid
+kind: number
+brief: Two points ({x1}, {y1}) and ({x2}, {y2}) on the same vertical or horizontal line, on opposite sides of an axis. Ask how far apart they are.
+plan:
+- Which coordinate stays the same?
+- Look at the one that changes.
+- Count the steps between them, across 0 if needed.
+templates:
+- story: Two friends stand at ({x1}, {y1}) and ({x2}, {y2}) on the map of {where}. Each square is one metre.
+  question: How many metres apart are they?
+  label: two friends on a map
+- story: A zip line {place} runs from ({x1}, {y1}) to ({x2}, {y2}). Each grid square is one metre.
+  question: How long is the zip line?
+  label: a zip line
+- story: Two lamps on the plan of {where} are at ({x1}, {y1}) and ({x2}, {y2}).
+  question: How many squares apart are they?
+  label: two lamps
+hints:
+- 'The {same} values are the same, so they are on one straight line. Look at the other numbers: {v1} and {v2}.'
+- From {v1} to 0 is {a1}, from 0 to {v2} is {a2}.
+- '{a1} + {a2} = {answer}.'
+steps:
+- 'Same {same}: they line up. Compare {v1} and {v2}'
+- '{v1} to 0: **{a1}**; 0 to {v2}: **{a2}**'
+- 'Distance: {a1} + {a2} = **{answer}**'
+misconceptions:
+  subtracted_sizes: They are on opposite sides of 0, so add the two distances to 0 instead of subtracting.
+think:
+  analytical: One number matches, count along the other.
+  logical: If they share an x, the distance is how far apart the y's are.
+  reflective: Crossing an axis means adding both sides.
+  creative: Walk from one point to the other and count the squares.
+explain:
+  simple: If two points share an x (or a y), they're on a straight grid line. Their distance is the gap between the other numbers, counting across 0.
+  analogy: 'Floors in a building: from basement -2 up to floor 3 is 2 + 3 = 5 floors.'
+  picture_it: Draw both points and count the squares between them.
+  watch_out: On opposite sides of 0, add the sizes; don't subtract them.
+  tiny_steps:
+    example: (1, -2) and (1, 3)
+    steps:
+    - 'Same x: they line up vertically.'
+    - -2 to 0 is 2; 0 to 3 is 3.
+    - Distance 2 + 3 = 5.
+    answer: '5'
+  check:
+    q: How far apart are (-4, 2) and (3, 2)?
+    options:
+    - '7'
+    - '1'
+    - '-1'
+    correct: 0
+    why: 'Same y. -4 to 0 is 4, 0 to 3 is 3: 7. 1 subtracts the sizes.'

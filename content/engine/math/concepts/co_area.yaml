@@ -1,0 +1,58 @@
+id: co_area
+parent: co_plot
+title: The area of a rectangle on a grid
+short: Area on a grid
+widget: grid
+brief: "A rectangle drawn on a coordinate grid with opposite corners (x1, y1) and (x2, y2). Ask for its area in squares. Use all four numbers."
+real_life: "Real life: map makers and game designers find the size of a rectangle from its corner points."
+plan:
+- Width = the difference of the x-coordinates.
+- Height = the difference of the y-coordinates.
+- Area = width × height.
+templates:
+- story: "On the map of {where}, a rectangular park has opposite corners at ({x1}, {y1}) and ({x2}, {y2})."
+  question: How many grid squares does the park cover?
+  label: a park on a map
+- story: "In a game set in {where}, a treasure zone is a rectangle from ({x1}, {y1}) to ({x2}, {y2})."
+  question: What is the area of the treasure zone, in squares?
+  label: a treasure zone
+- story: "A rectangular rug on the floor plan of {where} goes from ({x1}, {y1}) to ({x2}, {y2})."
+  question: How many squares of floor does it cover?
+  label: a rug on a floor plan
+hints:
+- 'How wide is it? Count from x = {x1} to x = {x2}.'
+- 'Width = {x2} − ({x1}) = {w}. Height = {y2} − ({y1}) = {h}.'
+- '{w} × {h} = {answer} squares.'
+steps:
+- 'Width: {x2} − ({x1}) = **{w}**'
+- 'Height: {y2} − ({y1}) = **{h}**'
+- 'Area: {w} × {h} = **{answer}**'
+misconceptions:
+  perimeter: "That's the distance all the way round (the perimeter). Area is width × height."
+  sign_slip: "Across an axis, count both sides: from {x1} to {x2} is {w} squares wide."
+  added: "You added the width and the height. Area means width × height."
+think:
+  analytical: Find the width and the height first.
+  logical: Subtracting coordinates gives lengths, even across zero.
+  reflective: Why do we subtract and not add the coordinates?
+  creative: Count the squares on the grid to check.
+explain:
+  simple: "The width is the gap between the x-coordinates, the height is the gap between the y-coordinates. Multiply them."
+  analogy: "Like measuring a room: how many steps across, how many steps along, then multiply."
+  picture_it: "From (−2, 1) to (3, 4): 5 squares across and 3 up, so 15 squares."
+  watch_out: "When a corner is negative, count across the axis: from −2 to 3 is 5, not 1."
+  tiny_steps:
+    example: (−1, 0) to (2, 2)
+    steps:
+    - Width, 2 − (−1) = 3.
+    - Height, 2 − 0 = 2.
+    - Area, 3 × 2 = 6 squares.
+    answer: '6'
+  check:
+    q: "A rectangle goes from (−3, −1) to (2, 1). What is its area?"
+    options:
+    - '10'
+    - '2'
+    - '14'
+    correct: 0
+    why: "Width 2 − (−3) = 5, height 1 − (−1) = 2, so the area is 5 × 2 = 10. (14 is the perimeter.)"

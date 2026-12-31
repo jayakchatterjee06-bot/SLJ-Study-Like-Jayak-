@@ -1,0 +1,57 @@
+id: int_negneg
+parent: int_mul
+title: Negative times negative
+short: Minus × minus
+widget: number_line
+brief: "Something changes by -a every hour; ask where it was b hours AGO (time −b): (−a) × (−b). The answer is positive. Use a and b."
+real_life: "Real life: a tank that drains every hour had MORE water a few hours ago; a diver going down was higher earlier."
+plan:
+- "Multiply the sizes: a × b."
+- Two negatives make a positive.
+- So (−a) × (−b) = +ab.
+templates:
+- story: "The water in a tank {place} changes by −{a} litres every hour. Think about the time −{b} hours from now (that's {people}'s past)."
+  question: How much more water was there then? Work out (−{a}) × (−{b}).
+  label: a draining tank
+- story: "A diver {place} changes depth by −{a} metres every minute. Think about the time −{b} minutes from now (the past)."
+  question: How many metres higher was she then? Work out (−{a}) × (−{b}).
+  label: a diver going down
+- story: "A phone battery {place} changes by −{a}% every hour. Think about the time −{b} hours from now (the past)."
+  question: How much higher was the battery then, in %? Work out (−{a}) × (−{b}).
+  label: a phone battery
+hints:
+- 'Multiply the sizes first: {a} × {b}.'
+- 'The size is {a} × {b}. Now the sign: what do two negatives make?'
+- 'Two negatives make a positive: (−{a}) × (−{b}) = {answer}.'
+steps:
+- 'Sizes: {a} × {b} = **{ab}**'
+- 'Signs: negative × negative = **positive**'
+- 'Answer: **{answer}**'
+misconceptions:
+  sign_flip: "Two negatives make a POSITIVE. Going back in time on something that falls takes you UP."
+  added: "Multiply, don't add: {a} × {b} = {ab}."
+think:
+  analytical: Do the sizes, then decide the sign.
+  logical: Going backwards in time undoes the falling.
+  reflective: Why must going back in time give a positive answer here?
+  creative: Look at the pattern 3 × (−4), 2 × (−4), 1 × (−4), 0 × (−4)…
+explain:
+  simple: "Multiply the sizes, then the sign: negative × negative is positive."
+  analogy: "Un-doing a loss is a gain: if you lose 4 each hour, 3 hours ago you had 12 MORE."
+  picture_it: "The table 2 × (−3) = −6, 1 × (−3) = −3, 0 × (−3) = 0 goes up by 3 each row, so (−1) × (−3) = 3."
+  watch_out: "(−4) × (−6) is +24, not −24."
+  tiny_steps:
+    example: (−3) × (−5)
+    steps:
+    - 3 × 5 = 15.
+    - Two negatives → positive.
+    - '= +15.'
+    answer: '15'
+  check:
+    q: "What is (−7) × (−2)?"
+    options:
+    - '14'
+    - '−14'
+    - '−9'
+    correct: 0
+    why: "7 × 2 = 14, and negative × negative is positive, so 14."

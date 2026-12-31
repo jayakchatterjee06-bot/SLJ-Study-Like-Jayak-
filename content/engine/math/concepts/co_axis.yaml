@@ -1,0 +1,59 @@
+id: co_axis
+parent: co_read
+title: Points on an axis
+short: On an axis
+widget: coord_grid
+kind: point
+brief: "A point on the {axis}-axis, {d} units {dir} of the origin. Ask for its coordinates. One coordinate is 0. Use d."
+real_life: "Real life: anything exactly on a main road of a map grid: one of its numbers is zero."
+plan:
+- On the x-axis, y is 0. On the y-axis, x is 0.
+- Left and down are negative.
+- Write (x, y).
+templates:
+- story: "On the map of {where}, the centre is the origin. A fountain is {d} units {dir} of the centre, right on the {axis}-axis."
+  question: What are the coordinates of the fountain?
+  label: a fountain on a map
+- story: "In a game set in {where}, a coin lies on the {axis}-axis, {d} squares {dir} of the start (0, 0)."
+  question: Give the coordinates of the coin.
+  label: a coin in a game
+- story: "{people} put a flag {d} steps {dir} of the origin, exactly on the {axis}-axis."
+  question: What are the flag's coordinates?
+  label: a flag on an axis
+hints:
+- 'It is ON the {axis}-axis, so {zero} = 0.'
+- 'It is {d} units {dir}. Is {dir} positive or negative?'
+- 'The point is ({x}, {y}).'
+steps:
+- 'On the {axis}-axis: **{zero} = 0**'
+- '{d} units {dir}: the other number'
+- 'Point: **({x}, {y})**'
+misconceptions:
+  swapped: "x comes first, then y. On the {axis}-axis the 0 goes in the {zero} place."
+  sign: "Left and down are negative; right and up are positive."
+  no_zero: "A point ON an axis has one coordinate equal to 0."
+think:
+  analytical: Which number is 0? Then which sign?
+  logical: On the x-axis you haven't moved up or down, so y = 0.
+  reflective: Why does a point on an axis always have a zero?
+  creative: "Walk it: start at 0 and move along the axis."
+explain:
+  simple: "A point on the x-axis has y = 0, like (−5, 0). A point on the y-axis has x = 0, like (0, 3)."
+  analogy: "Walking along the main road only: you never go up or down the side streets."
+  picture_it: "5 units left of the origin on the x-axis is (−5, 0)."
+  watch_out: "(0, −5) is on the y-axis, 5 units DOWN, not 5 units left."
+  tiny_steps:
+    example: 3 units up on the y-axis
+    steps:
+    - On the y-axis, x = 0.
+    - Up is positive, so y = 3.
+    - (0, 3).
+    answer: '(0, 3)'
+  check:
+    q: "A point is 4 units left of the origin on the x-axis. Where is it?"
+    options:
+    - '(−4, 0)'
+    - '(0, −4)'
+    - '(4, 0)'
+    correct: 0
+    why: "On the x-axis y = 0; left is negative, so x = −4: (−4, 0)."

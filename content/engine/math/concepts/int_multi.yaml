@@ -1,0 +1,80 @@
+id: int_multi
+title: "Puzzle: up, then down"
+challenge: true
+widget: number_line
+brief: "A value starts at 'a' (negative), goes UP by 'b', then DOWN by 'c'. Use all three numbers (write a like -5). Ask where it ends."
+real_life: "Real life: in Leh, Drass and Shimla the temperature climbs by day and drops at night, and weather apps track every change."
+plan:
+  - "Do the moves one at a time, in order."
+  - "Write down where you are after each move."
+  - "The last position is the answer. Check the sign!"
+templates:
+  - story: "It's {a}°C at dawn {place}. By afternoon it warms up by {b}°C, and at night it drops by {c}°C."
+    question: "What is the temperature at night?"
+    label: "a day of weather"
+    emoji: "🌡️"
+    item: "thermometer"
+    axis: ["colder (negative)", "warmer (positive)"]
+  - story: "{people} get into a lift at floor {a}, below the ground {place}. It goes up {b} floors, then down {c} floors."
+    question: "Which floor do they end on?"
+    label: "a lift ride"
+    emoji: "🛗"
+    item: "lift"
+    axis: ["below ground (negative)", "above ground (positive)"]
+  - story: "In a game {place}, {people} start on {a} points. They win {b} points, then lose {c} points."
+    question: "What is their score at the end?"
+    label: "a game score"
+    emoji: "⭐"
+    item: "star"
+    axis: ["lower score (negative)", "higher score (positive)"]
+hints:
+  - "Two moves: first go up {b}, then come down {c}. One at a time."
+  - "After going up: {a} + {b} = {mid}. Now go down {c} from {mid}."
+  - "{mid} − {c} = {answer}."
+steps:
+  - "Start at **{a}**"
+  - "Up {b}: {a} + {b} = **{mid}**"
+  - "Down {c}: {mid} − {c} = **{answer}**"
+misconceptions:
+  sign_flip: "Check the sign: are you above or below zero at the end?"
+  missed_drop: "That's where you are after going up. Don't forget the drop of {c}!"
+  added_drop: "The last move goes **down** {c}, so take it away."
+think:
+  analytical: "Two moves, one at a time: up first, then down."
+  logical: "If you know where you are after the first move, the second is just one more step."
+  reflective: "Up and down partly cancel out. Which one wins?"
+  creative: "Ride the lift in your head: up, ding, then down."
+textbook:
+  definition: Integers can change **step by step**. Going up adds a positive number; going down subtracts.
+  rule: "Start $+$ rise $-$ drop: $a + b - c$. Do it left to right."
+  remember: Keep track of the sign after every move, especially when you cross 0.
+video_rules:
+  direction: ''
+  idea: A marker on a number line starts below zero, jumps up, then jumps down.
+  show: a number line with a marker starting left of zero, an arc jumping right past zero, then an arc jumping back left
+  avoid: skipping a move, numbers on screen
+  caption: "Start, up, then down: one move at a time."
+explain:
+  simple: Do one move at a time. Start at the first number, add the rise, then take away the drop. Where you land is the answer.
+  analogy: You owe ₹3 (that's -3). You earn ₹5 (now ₹2), then spend ₹4 (now -2, you owe ₹2 again).
+  picture_it: Put your finger on the number line at the start, slide right for the rise, then left for the drop.
+  watch_out: Don't stop after the first move, and remember "down" means subtract.
+  tiny_steps:
+    example: -2, up 5, down 4
+    steps:
+      - "Start at -2."
+      - "Up 5: -2 + 5 = 3."
+      - "Down 4: 3 − 4 = -1."
+    answer: '-1'
+  check:
+    q: Start at -4, go up 6, then down 5. Where do you end?
+    options: ['-3', '2', '7']
+    correct: 0
+    why: "-4 + 6 = 2, then 2 − 5 = -3. 2 forgets the drop; 7 adds the drop instead of taking it away."
+picture_scenes:
+  - picture: A snowy mountain village at dawn with a big outdoor thermometer showing a low reading.
+    say: Dawn is freezing, below zero.
+  - picture: The same village in bright afternoon sun, the thermometer higher.
+    say: By afternoon it warms up.
+  - picture: The village at night under stars, the thermometer lower again.
+    say: At night it drops again. Track each change.

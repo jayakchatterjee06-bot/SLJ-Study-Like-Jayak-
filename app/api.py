@@ -10,6 +10,7 @@ from app.config import Settings, get_settings
 from app.features.curriculum.catalog import get_catalog
 from app.features.curriculum.models import AssessmentItem, Concept, Lesson
 from app.features.curriculum.selection import current_pack
+from app.features.engine.safety import mask_pii
 from app.features.interactive_models import long_division as ld
 from app.features.lesson_runtime import machine
 from app.features.mastery import placement
@@ -282,9 +283,7 @@ def _adapter(provider: str, key_present: bool, model: str) -> TutorPort:
 
 
 def get_adapter(settings: Annotated[Settings, Depends(get_settings)]) -> TutorPort:
-    if settings.tutor_provider == "claude":
-        return _adapter("claude", settings.claude_key_configured, settings.anthropic_model)
-    return _adapter(settings.tutor_provider, settings.gemini_key_configured, settings.gemini_model)
+    return _adapter(*settings.tutor_identity)
 
 
 def _learner_note(learner: LearnerIn | None) -> str:
@@ -361,12 +360,16 @@ def _tutor_context(request: TutorRequest) -> TutorContext:
 def tutor(
     request: TutorRequest, adapter: Annotated[TutorPort, Depends(get_adapter)]
 ) -> dict[str, Any]:
+    # Personal details are masked first, so nothing below ever sees them.
+    message, masked = mask_pii(request.message)
+    history = [t.model_copy(update={"text": mask_pii(t.text)[0]}) for t in request.history]
+    request = request.model_copy(update={"message": message, "history": history})
     concept = current_pack().concept
     item = concept.item(request.item_id) if request.item_id else None
     lesson_id = request.lesson_id or (item.group if item else None)
     served = _serve_action(request, concept, item, lesson_id, adapter)
     if served is not None:
-        return served
+        return {**served, "masked": masked}
     outcome = answer_question(
         request.message, _tutor_context(request), adapter, concept.notes, lesson_id
     )
@@ -379,6 +382,7 @@ def tutor(
         "visual": outcome.visual,
         "challenge": None,
         "example": None,
+        "masked": masked,
     }
 
 
@@ -441,24 +445,25 @@ def practice_approach(
         chosen = practice.approach_choice(item, request.approach_id)
         if chosen is None:
             raise HTTPException(404, "no such approach")
-        return {**chosen, "source": "authored", "degraded": False}
+        return {**chosen, "source": "authored", "degraded": False, "masked": False}
     if not request.text or not request.text.strip():
         raise HTTPException(422, "send an approach_id or some text")
+    text, masked = mask_pii(request.text)
     if item.flaw is not None:
         # A flawed question is never sent to the AI tutor before the reveal: the answer could
         # give the catch away. A typed thought is matched against the authored patterns.
-        if practice.notices_flaw(item, request.text):
+        if practice.notices_flaw(item, text):
             return {
                 "verdict": "sound", "source": "authored", "degraded": False, "best_method": "",
                 "response": "Sharp eye. You noticed something worth checking. Let's look at it.",
-                "spotted": True, "reveal": practice.reveal(item),
+                "spotted": True, "reveal": practice.reveal(item), "masked": masked,
             }  # fmt: skip
         return {
             "verdict": "unclear", "source": "none", "degraded": False, "best_method": "",
-            "response": practice.NEUTRAL_TYPED,
+            "response": practice.NEUTRAL_TYPED, "masked": masked,
         }  # fmt: skip
-    context = _tutor_context(TutorRequest(message=request.text, screen="practice", item_id=item.id))
-    outcome = evaluate_typed_approach(request.text, context, adapter)
+    context = _tutor_context(TutorRequest(message=text, screen="practice", item_id=item.id))
+    outcome = evaluate_typed_approach(text, context, adapter)
     best = item.thinking.best_method if item.thinking else ""
     return {
         "verdict": outcome.verdict,
@@ -466,6 +471,7 @@ def practice_approach(
         "best_method": best if outcome.evaluated else "",
         "source": "ai" if outcome.evaluated else "none",
         "degraded": outcome.degraded,
+        "masked": masked,
     }
 
 

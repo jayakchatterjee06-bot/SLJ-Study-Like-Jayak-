@@ -63,13 +63,16 @@ export async function mountTutor(root, { topic, getContext, onBack, onVisual, on
       // A picture belongs to the reply it came with: never leave an earlier one beside a new answer.
       visualSlot.replaceChildren();
       setMode(body.mode);
+      const privacy = body.masked
+        ? [h("p", { class: "small muted" }, "No need to share personal details here. I've left that part out.")]
+        : [];
       if (body.degraded) {
-        log.append(banner("info", "The tutor is resting.", body.reply));
+        log.append(banner("info", "The tutor is resting.", body.reply), ...privacy);
       } else {
         const back = body.scope === "refused" && onBack
           ? [h("button", { type: "button", class: "btn btn--quiet", onclick: onBack }, "Back to the question")]
           : [];
-        say("tutor", body.reply, ...back);
+        say("tutor", body.reply, ...privacy, ...back);
         if (body.example) {
           shownExamples.push(body.example.id);
           const card = renderExample(body.example, { onClose: () => card.remove() });

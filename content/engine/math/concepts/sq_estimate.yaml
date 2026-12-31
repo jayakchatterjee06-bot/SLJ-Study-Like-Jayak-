@@ -1,0 +1,57 @@
+id: sq_estimate
+parent: sq_root
+title: Estimating a square root
+short: Between two squares
+widget: number_line
+brief: "A number N that is not a perfect square. Ask between which two whole numbers its square root lies, and ask for the SMALLER one. Mention only 'N'."
+real_life: "Real life: a square room of N square metres: how long is each wall, roughly? Builders estimate like this."
+plan:
+- Find the perfect squares just below and just above N.
+- Their roots are the two whole numbers.
+- The smaller root is the answer.
+templates:
+- story: "A square room {place} has a floor area of {N} square metres."
+  question: "Its side is between two whole numbers of metres. What is the smaller one?"
+  label: a square room
+- story: "{people} have {N} tiles and want to know how big a square they could make."
+  question: "√{N} lies between two whole numbers. What is the smaller one?"
+  label: a pile of tiles
+- story: "A square poster {place} covers {N} square centimetres."
+  question: "Its side is between two whole numbers of centimetres. Which is the smaller one?"
+  label: a square poster
+hints:
+- 'Which perfect square is just below {N}? And just above?'
+- '{lo}² = {lo2} and {hi}² = {hi2}. {N} is between them.'
+- 'So √{N} is between {lo} and {hi}: the smaller one is {answer}.'
+steps:
+- 'Square just below: {lo}² = **{lo2}**'
+- 'Square just above: {hi}² = **{hi2}**'
+- '{lo2} < {N} < {hi2}, so √{N} is between {lo} and {hi}: the smaller one is **{answer}**'
+misconceptions:
+  the_bigger: "{hi} is the bigger one. √{N} is between {lo} and {hi}: which is **smaller**?"
+  halved: "That's {N} ÷ 2. A square root asks: what number times itself is close to {N}?"
+think:
+  analytical: Squeeze N between two perfect squares.
+  logical: If a < N < b and both are squares, the root is between their roots.
+  reflective: Is √{N} closer to {lo} or to {hi}? How can you tell?
+  creative: List the squares 1, 4, 9, 16… until you pass N.
+explain:
+  simple: "Find the perfect squares on each side of N. The square root of N is between their roots."
+  analogy: "Like guessing someone's age: older than 12, younger than 13."
+  picture_it: "On a number line, mark the squares 49 and 64; 50 sits just after 49, so √50 sits just after 7."
+  watch_out: "The question asks for the smaller whole number."
+  tiny_steps:
+    example: √30
+    steps:
+    - 5² = 25 is just below 30.
+    - 6² = 36 is just above 30.
+    - So √30 is between 5 and 6; the smaller one is 5.
+    answer: '5'
+  check:
+    q: "√90 lies between which two whole numbers?"
+    options:
+    - 9 and 10
+    - 8 and 9
+    - 45 and 46
+    correct: 0
+    why: "9² = 81 and 10² = 100, and 90 is between them, so √90 is between 9 and 10."

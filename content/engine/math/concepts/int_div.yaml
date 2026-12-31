@@ -1,0 +1,71 @@
+id: int_div
+parent: int_mul
+title: Dividing a negative
+short: Sharing a negative
+widget: number_line
+brief: A negative total {N} is shared equally into {b} parts (or happens over {b} equal steps). Ask for one part.
+plan:
+- Divide the sizes.
+- Negative ÷ positive is negative.
+- Check by multiplying back.
+templates:
+- story: Over {b} hours {place}, the temperature fell by a total of {N}°C, the same each hour.
+  question: What was the change each hour? (Use a negative number for a fall.)
+  label: a cooling evening
+  emoji: 🌡️
+  item: thermometer
+  axis:
+  - colder (negative)
+  - warmer (positive)
+- story: A notebook {place} shows a shared debt of {N} rupees. {people} split it equally between {b} friends.
+  question: What is each friend's share? (Use a negative number.)
+  label: sharing a debt
+  emoji: 🪙
+  item: coin
+  axis:
+  - owe (negative)
+  - have (positive)
+- story: A diver {place} goes from 0 down to {N} metres in {b} equal moves.
+  question: How far does each move go? (Use a negative number.)
+  label: a diver going down
+  emoji: 🤿
+  item: diver
+  axis:
+  - deeper (negative)
+  - higher (positive)
+hints:
+- 'Ignore the sign first: what is the size of {N} shared into {b}?'
+- Negative ÷ positive = negative.
+- '{N} ÷ {b} = {answer}. Check: {check}.'
+steps:
+- 'Share the size: {N} ÷ {b}'
+- Negative ÷ positive = **negative**
+- 'So {N} ÷ {b} = **{answer}** (check: {check})'
+misconceptions:
+  sign_flip: 'Right size, wrong sign: sharing a fall still gives a fall (negative).'
+  subtracted: 'That subtracts. Sharing means dividing: {N} ÷ {b}.'
+think:
+  analytical: Size first, sign second.
+  logical: If ? × {b} = {N}, then ? is the answer.
+  reflective: Division undoes multiplication.
+  creative: Picture {b} equal jumps that land on {N}.
+explain:
+  simple: 'Dividing a negative number by a positive one gives a negative answer: share the size, then put the minus back.'
+  analogy: 'If you owe ₹12 and split it with 3 friends, each owes ₹4: that''s -12 ÷ 3 = -4.'
+  picture_it: Draw equal jumps from 0 to the negative number and count how big each is.
+  watch_out: The answer to negative ÷ positive is always negative.
+  tiny_steps:
+    example: -12 ÷ 4
+    steps:
+    - 'Size: 12 ÷ 4 = 3.'
+    - Negative ÷ positive = negative.
+    - 'So -12 ÷ 4 = -3 (check: -3 × 4 = -12).'
+    answer: '-3'
+  check:
+    q: What is -15 ÷ 3?
+    options:
+    - '-5'
+    - '5'
+    - '-12'
+    correct: 0
+    why: '15 ÷ 3 = 5, and negative ÷ positive is negative: -5. -12 subtracts instead of dividing.'

@@ -1,4 +1,15 @@
-# SLJ (Study Like Jayak) — product reference for AI-powered visual learning (v2.4)
+# SLJ (Study Like Jayak) — product reference for AI-powered visual learning (v2.5)
+
+## Changes in v2.5 (30 Dec 2026): merge with Quest Companion
+Decided by Anish; the plan and progress are in `docs/MERGE_PLAN.md`.
+- The AI provider is Claude, OpenAI or Groq (one setting chooses), with a demo tutor for running with no key. Gemini is removed.
+- Features of Quest Companion are being added: problems made at run time, the learner's own world, reading a slip and a trap aimed at it, a parent note, pictures designed by the AI and checked by the engine, and later its proofs, idea lab, quiz formats, discovery games, voice, Class 7 integers and Class 9 coordinates.
+- Flawed questions may also be made at run time from verified templates (F08). Authored ones stay.
+- The tutor may show a picture the AI designed in the engine's drawing language, after the engine has checked every item and every sum. The checked picture library stays.
+- One concept may have several pictures; the learner can switch between them.
+- A named guide character is allowed, within the calm design. No XP, stars or sound effects.
+- The tutor will answer any school maths at the learner's level, not only the current topic, and still decline everything that is not maths (arrives in merge phase 1; until then the scope rules below hold).
+- Onboarding will be: discovery games first, then the welcome chat and the starting-point check (merge phase 11).
 
 ## Changes in v2 (1 Dec 2026)
 - Pilot narrowed to Classes 6–8.
@@ -18,8 +29,8 @@
 - **Country and board:** India, CBSE. Content follows the NCERT syllabus for Classes 6–8.
 - **Devices:** laptops, projector screens and tablets (iPad). Phones are not a target for MVP1.
 - **MVP1 (also "MVP" or "prototype"):** features F01–F04 (priority P0) for one concept, square numbers. It is a prototype with no sales model, no payments, no sign-in and no consent flow.
-- **AI tutor provider in MVP1:** the Google Gemini API on its free tier, using a Flash model, so that testing the prototype costs nothing and no billing is set up. The key comes from Google AI Studio, stays on the server and is never sent to the browser. The tutor sits behind one swappable interface, so the Claude API or the OpenAI API can replace Gemini later without changing the rest of the app.
-- **Limits of the free tier to design for:** (1) it has usage limits, so when the limit is hit the tutor shows a calm "the tutor is resting, try again in a moment" state and the rest of the lesson keeps working; (2) Google uses free-tier content to improve its products, so MVP1 is tested only by Anish and invited adults, with no real student data and no personal details typed in. Before real students use SLJ, move to a paid tier or another provider where messages are not used that way.
+- **AI provider (from 31 Dec 2026):** Claude (Anthropic API), OpenAI or Groq, chosen with one setting. The key stays on the server and is never sent to the browser. The tutor sits behind one swappable interface, with a demo adapter for running with no key. (MVP1 began on the free Gemini tier; that was removed.)
+- **Limits to design for:** when the provider is busy or a limit is hit, the tutor shows a calm "the tutor is resting, try again in a moment" state and the rest of the lesson keeps working. The prototype is still tested only by Anish and invited adults, with no real student data and no personal details typed in.
 - **Progress storage in MVP1:** saved on the device, in the browser's local storage. No accounts, no database and no personal data collected. Limits to accept: progress stays on that one device and browser, and is lost if browser data is cleared; the parent sees the dashboard on the same device. A database and sign-in replace this for the full pilot.
 - **Language:** English is assumed for MVP1 (not yet confirmed).
 - **MVP1 scope as built (1 Dec 2026):** the one chapter "Squares, cubes and exponents" for Class 8, as 11 lessons with 69 practice questions, F01 to F04 plus the optional thinking prompt of F06. Phase 2 (accounts, consent, database, hosting) is deferred for MVP1. The subject, grade and chapter pickers come at the end of MVP1.
@@ -132,7 +143,7 @@ This walkthrough shows every feature working together, so it covers more than MV
 
 ## Safety, privacy and measurement
 - The launch country is India, so the DPDP Rules 2025 apply: verifiable parental consent is required for every user under 18, which covers all pilot students. Build this before any real student data is collected, and have the consent flow legally checked. MVP1 has no sign-in and stores progress only on the device, so it does not need the consent flow yet.
-- Tutor messages are sent to the AI provider (Google Gemini's free tier in MVP1, which uses content to improve Google's products). Send no names or other identifiers with them, show a reminder not to type personal details, and do not put real students on the free tier.
+- Tutor messages are sent to the AI provider that is set (Claude, OpenAI or Groq). Send no names or other identifiers with them, mask personal details typed by the learner, and show a reminder not to type personal details.
 - Avoid unnecessary personal identifiers.
 - Tutor inputs/outputs need safety filters, topic-scope enforcement, scoped context, rate limits, clear AI disclosure and teacher-reviewed curriculum grounding.
 - Do not train models on children's private conversation data by default or expose it to unrelated users.
@@ -142,4 +153,4 @@ This walkthrough shows every feature working together, so it covers more than MV
 Phones; classes outside 6–8; subjects other than mathematics; a placement test; payments or any sales model; a dark theme; features F05–F10.
 
 ## Open product decisions
-None of these blocks MVP1. Languages other than English (MVP1 is assumed to be in English; confirm); database, sign-in and hosting for the full pilot; AI provider and budget for the full pilot (the free Gemini tier is for MVP1 testing only); parent or school sales model, including who creates accounts; whether voice is in scope; data retention policy; content authoring and review owner; whether to add a placement test; subjects beyond mathematics (after the pilot).
+None of these blocks MVP1. Languages other than English (MVP1 is assumed to be in English; confirm); database, sign-in and hosting for the full pilot; AI budget and which provider to use for the full pilot (Claude, OpenAI and Groq are all available); parent or school sales model, including who creates accounts; whether voice is in scope; data retention policy; content authoring and review owner; whether to add a placement test; subjects beyond mathematics (after the pilot).

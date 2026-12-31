@@ -1,0 +1,58 @@
+id: sq_border
+parent: sq_grow
+title: A path round a square
+short: Border tiles
+widget: square_tiles
+brief: "A square of n by n tiles gets a path one tile wide all round it. Ask how many path tiles. (n + 2)² − n² = 4n + 4. Use n."
+real_life: "Real life: tiles round a pool, a frame round a picture, or a fence round a square garden."
+plan:
+- The new big square is (n + 2) by (n + 2).
+- Take away the inside n by n.
+- Or count 4 sides of n, plus 4 corners.
+templates:
+- story: "A square garden {place} is {n} tiles by {n} tiles. {people} lay a path one tile wide all the way round it."
+  question: How many tiles does the path need?
+  label: a path round a garden
+- story: "A square pool {place} is {n} by {n} squares. A border one square wide goes all round."
+  question: How many border squares are there?
+  label: a border round a pool
+- story: "A square photo {place} is {n} by {n} centimetres. A frame one centimetre wide goes round it, made of small centimetre squares."
+  question: How many squares make the frame?
+  label: a frame round a photo
+hints:
+- 'The big square, with the path, is {m} by {m}.'
+- '{m}² = {big}, and the inside is {n}² = {small}.'
+- '{big} − {small} = {answer} path tiles.'
+steps:
+- 'Big square: {m} × {m} = **{big}**'
+- 'Inside: {n} × {n} = **{small}**'
+- 'Path: {big} − {small} = **{answer}**'
+misconceptions:
+  no_corners: "4 × {n} = {four_n} covers the four sides, but don't forget the 4 corner tiles."
+  big_square: "{big} is the whole thing, path and garden. Take away the inside {small}."
+  one_side: "That's one side of the big square. The path goes round all four sides."
+think:
+  analytical: Big square minus small square.
+  logical: Four sides of n, then the four corners.
+  reflective: Why does 4n alone miss some tiles?
+  creative: Draw a small one (3 by 3) and count.
+explain:
+  simple: "The path makes a bigger square, (n + 2) by (n + 2). Take away the inside n by n."
+  analogy: "Like a photo frame: the whole frame minus the picture."
+  picture_it: "Garden 3 by 3: big square 5 by 5 = 25, inside 9, path 16 = 4 × 3 + 4."
+  watch_out: "The corners: 4 sides of n tiles misses the 4 corner tiles."
+  tiny_steps:
+    example: a 4 by 4 garden
+    steps:
+    - Big square 6 by 6 = 36.
+    - Inside 4 by 4 = 16.
+    - 36 − 16 = 20.
+    answer: '20'
+  check:
+    q: "A 5 by 5 square gets a path one tile wide round it. How many path tiles?"
+    options:
+    - '24'
+    - '20'
+    - '49'
+    correct: 0
+    why: "The big square is 7 by 7 = 49; take away the inside 25: 24. (20 forgets the corners.)"

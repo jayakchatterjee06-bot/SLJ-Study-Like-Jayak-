@@ -1,0 +1,56 @@
+id: sq_units
+parent: sq_area
+title: The last digit of a square
+short: Last digit
+widget: square_tiles
+brief: Ask for the unit (last) digit of {n} squared, without working out the whole square. Mention only 'n'.
+plan:
+- Only the last digit of the number matters.
+- Square that last digit.
+- The last digit of THAT is the answer.
+templates:
+- story: '{people} play a speed game {place}: say the LAST digit of {n} × {n} before the timer runs out.'
+  question: Which digit do they say?
+  label: a speed game
+- story: 'A calculator {place} has a broken screen: it only shows the last digit. {people} type {n} × {n}.'
+  question: Which digit does the screen show?
+  label: a broken calculator
+- story: A secret code {place} is the last digit of {n}². {people} need it to open the box.
+  question: What is the code?
+  label: a secret code
+hints:
+- Only the last digit of {n} matters. What is it?
+- '{n} ends in {u}. What is {u} × {u}?'
+- '{u} × {u} = {uu}, so {n}² ends in {answer}.'
+steps:
+- '{n} ends in **{u}**: only that digit decides the last digit'
+- '{u} × {u} = **{uu}**'
+- So {n}² ends in **{answer}**
+misconceptions:
+  copied_digit: 'That''s the last digit of {n} itself. Square it first: what is {u} × {u}?'
+  doubled: That's {u} × 2. Squaring means {u} × {u}.
+think:
+  analytical: Ignore everything except the last digit.
+  logical: If two numbers end the same, their squares end the same.
+  reflective: Why can't the tens digit change the last digit?
+  creative: 'Make a little table: 1→1, 2→4, 3→9, 4→6…'
+explain:
+  simple: The last digit of a square depends only on the last digit of the number. Square that digit and look at its last digit.
+  analogy: 'Like a car''s odometer: only the last wheel decides what the last number shows.'
+  picture_it: Write 0-9 and next to each, the last digit of its square.
+  watch_out: Square the last digit, don't double it. And 7² = 49, so it ends in 9, not 7.
+  tiny_steps:
+    example: the last digit of 23²
+    steps:
+    - 23 ends in 3.
+    - 3 × 3 = 9.
+    - So 23² ends in 9 (23² = 529 ✓).
+    answer: '9'
+  check:
+    q: Which could NEVER be the last digit of a square?
+    options:
+    - '7'
+    - '9'
+    - '6'
+    correct: 0
+    why: Squares end in 0, 1, 4, 5, 6 or 9 only. 7 is impossible, so 7 is the one that can never appear.

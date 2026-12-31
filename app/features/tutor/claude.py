@@ -1,7 +1,7 @@
 """Claude adapter (Anthropic API). Server-side only: the key never reaches the browser.
 
-It answers the same three requests as the Gemini adapter (a reply with an optional picture, the
-scope check, the plan check) with the same prompts. Replies come back as schema-checked JSON
+It answers three requests (a reply with an optional picture, the scope check, the plan check)
+with the prompts in prompts.py. Replies come back as schema-checked JSON
 (structured outputs). Scope, arithmetic and answer-leak checks still run in code afterwards.
 """
 

@@ -1,0 +1,155 @@
+# Concept journeys: the IDEA before the problem, and more insight after it. Numbers are filled in by the engine
+# (app/journey.py); teachers can rewrite any of the words here. {s}, {s2}, {k}, {N}, {a}… are filled in.
+journeys:
+  sq_area:
+    title: "What does it mean to square a number?"
+    minutes: 3
+    go: "Now your problem ▶"
+    hooks:            # chosen from the child's world (cooking, cricket, space…); the guess is kept for the payoff
+      default:
+        emoji: "🍕"
+        side: 10
+        sides: [10, 20, 30]
+        text: "A square pizza **{s} cm** wide costs ₹200. Its big brother is **{s2} cm** wide, twice as wide."
+        ask: "How much MORE pizza is in the big one?"
+        payoff: "A {s} by {s} pizza is {a} little squares of pizza. A {s2} by {s2} pizza is {b}: exactly **4 times** as much, not 2 times. Twice as wide means twice as many rows **and** twice as many in each row. So if the big one costs less than ₹800, it's a bargain! 🍕"
+      cooking:
+        emoji: "🍫"
+        side: 4
+        sides: [4, 3, 5]
+        text: "A square chocolate slab is **{s} pieces** wide. The family pack is **{s2} pieces** wide, twice as wide."
+        ask: "How much MORE chocolate is in the family pack?"
+        payoff: "The small slab is {s} × {s} = {a} pieces. The family pack is {s2} × {s2} = {b} pieces: **4 times** as much, not 2 times. Twice as many rows **and** twice as many in each row. 🍫"
+      cricket:
+        emoji: "🏏"
+        side: 10
+        sides: [10, 20, 30]
+        text: "The groundsman lays fresh turf on a square practice patch **{s} m** wide. Next week the patch is **{s2} m** wide, twice as wide."
+        ask: "How much MORE turf does he need?"
+        payoff: "A {s} m by {s} m patch is {a} square metres. A {s2} m by {s2} m patch is {b}: **4 times** the turf, not 2 times. Twice as many rows of turf **and** twice as long. 🏏"
+      football:
+        emoji: "⚽"
+        side: 10
+        sides: [10, 20, 30]
+        text: "A square five-a-side pitch is **{s} m** wide. The academy builds one **{s2} m** wide, twice as wide."
+        ask: "How much MORE grass does the big pitch need?"
+        payoff: "{s} × {s} = {a} square metres, and {s2} × {s2} = {b}: **4 times** the grass, not 2 times. ⚽"
+      space:
+        emoji: "🛰️"
+        side: 1
+        sides: [1, 2, 3]
+        text: "A square solar panel **{s} m** wide powers a small satellite. Engineers build one **{s2} m** wide, twice as wide."
+        ask: "How much MORE sunlight can the big panel catch?"
+        payoff: "A {s2} m by {s2} m panel holds **4** of the {s} m by {s} m panels: twice as many rows **and** twice as many in each row. **4 times** the sunlight! 🛰️"
+      gaming:
+        emoji: "🎮"
+        side: 8
+        sides: [8, 10, 12]
+        text: "A square game map is **{s} blocks** wide. The new update makes it **{s2} blocks** wide, twice as wide."
+        ask: "How much MORE land is there to explore?"
+        payoff: "{s} × {s} = {a} blocks; {s2} × {s2} = {b} blocks: **4 times** as much land, not 2 times. 🎮"
+      art:
+        emoji: "🎨"
+        side: 30
+        sides: [30, 20, 40]
+        text: "A square canvas **{s} cm** wide needs one small tube of paint. Your next canvas is **{s2} cm** wide."
+        ask: "How many tubes will the big canvas need?"
+        payoff: "The big canvas holds **4** of the small ones (2 rows of 2), so about **4 tubes**, not 2. 🎨"
+      music:
+        emoji: "🎤"
+        side: 4
+        sides: [4, 3, 5]
+        text: "A square dance floor is **{s} m** wide. The concert floor is **{s2} m** wide, twice as wide."
+        ask: "How many times MORE dancers fit?"
+        payoff: "{s} × {s} = {a} square metres; {s2} × {s2} = {b}: **4 times** the space, so about 4 times the dancers. 🎤"
+      animals:
+        emoji: "🐄"
+        side: 10
+        sides: [10, 20, 30]
+        text: "A square field **{s} m** wide feeds 2 cows. The farmer buys a square field **{s2} m** wide, twice as wide."
+        ask: "How much MORE grass does the new field have?"
+        payoff: "{s} × {s} = {a} square metres; {s2} × {s2} = {b}: **4 times** the grass, enough for about 8 cows, not 4. 🐄"
+      movies:
+        emoji: "🎬"
+        side: 2
+        sides: [2, 3, 5]
+        text: "A square cinema screen is **{s} m** wide. The new IMAX-style screen is **{s2} m** wide, twice as wide."
+        ask: "How much MORE screen is there?"
+        payoff: "The big screen holds **4** of the small screens: 2 rows of 2. **4 times** the picture, not 2 times. 🎬"
+    build_intro: "Let's build squares from tiles, smallest first. Same number of tiles across and down."
+    build_notice: "Did you see it? You never had to count one by one: **rows × tiles in each row**. And because a square has the same number both ways, it's the number **times itself**."
+    name: "Multiplying a number **by itself** is called **squaring** it. We write a small 2: **n × n = n²** (say *n squared*). It's exactly the number of tiles in an n by n square: that's where the name comes from!"
+    analogy: "🍫 Think of a chocolate bar with the same number of pieces each way: count one row, then how many rows."
+    lens_intro: "Squaring shows up in lots of places, and each one shows a different side of it. Pick **2** (or more) to explore."
+    lenses:
+      - id: arrange
+        emoji: "🧍"
+        title: "Arranging people"
+        facet: "Rows = columns"
+        tile: "🧍"
+        text: "At the school assembly, everyone stands in a perfect square: **{k} rows**, **{k} students** in every row."
+        ask: "How many students are there?"
+        why: "{k} rows of {k}: {k} × {k} = **{a}**. Parades, chairs in a hall, trees in an orchard: whenever rows = columns, it's a square number."
+      - id: area
+        emoji: "🏠"
+        title: "Tiling a room"
+        facet: "Why area is in m²"
+        tile: "🟫"
+        text: "A square room is **{k} m** long and **{k} m** wide. Each floor tile is 1 m by 1 m."
+        ask: "How many tiles cover the floor?"
+        why: "{k} × {k} = **{a}** tiles. That's why area is measured in **square metres (m²)**: m² literally means *metres squared*. Tilers price floors this way."
+      - id: screens
+        emoji: "📱"
+        title: "Phone screens"
+        facet: "Squares grow fast"
+        tile: "🟪"
+        text: "A tiny app icon is a square of pixels, **{k} pixels** wide and **{k}** tall."
+        ask: "How many pixels make the icon?"
+        why: "{k} × {k} = **{a}** pixels. A 1080 by 1080 photo has 1,166,400 pixels! Squares grow fast: that's why bigger photos take so much more space."
+      - id: growing
+        emoji: "📐"
+        title: "Growing a square"
+        facet: "Double the side, 4 times the area"
+        text: "Take a **{s} by {s}** square. Now make one **twice as wide**: {s2} by {s2}."
+        ask: "How many of the small {s} by {s} squares fit inside the big one?"
+        why: "**{a}** of them: 2 rows of 2. Double the side → **4 times** the area. Triple it → 9 times. This is the surprise most people get wrong!"
+      - id: backwards
+        emoji: "🍬"
+        title: "Going backwards"
+        facet: "Leads to square roots"
+        text: "A sweet shop packs exactly **{N} laddoos** into a square box, the same number in every row and column."
+        ask: "How many laddoos are in each row?"
+        why: "**{a}**, because {a} × {a} = {N}. Going backwards from the square to the side is called the **square root**: √{N} = {a}. That's your next level!"
+  sq_units:
+    title: "The last digit of a square"
+    minutes: 1
+    go: "Now your problem ▶"
+    analogy: "When a car's meter ticks over, the **last wheel** only depends on the last wheel. Multiplying works the same way: the last digit of an answer only depends on the last digits you multiplied."
+    notice_why: "Yes! Each number ends in {u}, and {u} × {u} = {uu}, which ends in **{last}**. The tens and hundreds never touch the last digit."
+    name: "To find the **last digit of a square**, ignore everything except the last digit: square that, and keep its last digit. 98² ends in 4 because 8 × 8 = 64."
+  sq_perfect:
+    title: "What makes a perfect square?"
+    minutes: 1
+    go: "Now your problem ▶"
+    analogy: "An egg tray is only *perfect* when every row is full and no egg is left over. A **perfect square** is a number of tiles that fills a square exactly: no gaps, none spare."
+    no_why: "No. {lo} × {lo} = {lo2} leaves **{left}** spare, and {hi} × {hi} = {hi2} needs more than {n}. So {n} is **not** a perfect square."
+    name: "A **perfect square** is a number you get by squaring a whole number: 1, 4, 9 … To test a number, look for a whole number that times itself makes it exactly."
+# one line before EVERY later problem of that kind: a different way to picture the same idea each time
+lead_ins:
+  sq_area:
+    - "🍫 Like a chocolate bar with the same number of pieces each way: one row, times how many rows."
+    - "🪑 Like chairs in a hall set out in a square: rows and columns are the same number."
+    - "📱 Like a square icon made of pixels: count across, then multiply by the number of rows."
+    - "🧱 Like a square patio of tiles: the side tells you everything, side × side."
+  sq_units:
+    - "🚗 Like a car's meter: only the last wheel decides the last digit."
+    - "🕐 Like a clock that only shows the last digit: the tens can't reach it."
+    - "🔍 Zoom in on the last digit only: square it, keep its last digit."
+  sq_perfect:
+    - "🥚 Like an egg tray: a perfect square fills every row with none left over."
+    - "🪑 Can the chairs make a full square, no gaps and none spare? That's a perfect square."
+    - "📦 A perfect square packs into a square box exactly."
+used:
+  sq_area: "🌍 **Where squaring is used:** tilers and builders (area in m²), phone and TV screens (squares of pixels), game designers (maps grow in squares), and scientists (light and sound spread out as the square of the distance)."
+  sq_units: "🌍 **Where it's used:** quick checks! Accountants and coders use last-digit tricks to catch mistakes in big sums without redoing them."
+  sq_perfect: "🌍 **Where it's used:** packing and arranging (boxes, trays, seating plans), and in computing: screens and images are often perfect-square sizes."

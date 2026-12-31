@@ -1,0 +1,89 @@
+id: int_mul
+title: Multiplying a negative number
+widget: number_line
+real_life: "Real life: a temperature that drops by the same amount every hour, or losing the same points each round in a game."
+brief: "Something drops (or is lost) by the same amount 'a' (write it as a negative number like -3) every time, 'b' times in a row (b is a positive whole number). Ask for the total change. Use the numbers a and b."
+templates:
+  - story: "A cold front hits {where}. The temperature changes by {a}°C every hour, for {b} hours in a row."
+    question: "What is the total change in temperature?"
+    label: "a cold front"
+    emoji: "🌡️"
+    item: "thermometer"
+    axis: ["colder (negative)", "warmer (positive)"]
+  - story: "In a quiz {place}, every wrong answer changes the score by {a} points. {people} get {b} answers wrong."
+    question: "What is the total change in their score?"
+    label: "a quiz game score"
+    emoji: "⭐"
+    item: "star"
+    axis: ["lower score (negative)", "higher score (positive)"]
+  - story: "A water tank {place} is leaking. Its level changes by {a} cm every minute, for {b} minutes."
+    question: "What is the total change in the water level?"
+    label: "a water tank"
+    emoji: "💧"
+    item: "water drop"
+    axis: ["lower (negative)", "higher (positive)"]
+  - story: "A lift {place} moves {a} floors on every trip. It makes {b} trips in a row."
+    question: "What is the total change in floors?"
+    label: "a lift ride"
+    emoji: "🛗"
+    item: "lift"
+    axis: ["down (negative)", "up (positive)"]
+hints:
+  - "Multiplying is repeated adding. Add {a} to itself {b} times."
+  - "On the number line, start at 0 and jump {a} each time, {b} jumps in total."
+  - "{a} × {b} = {answer}. A negative times a positive is negative."
+steps:
+  - "Each time, the change is **{a}**"
+  - "It happens **{b}** times: {repeat}"
+  - "So {a} × {b} = **{answer}** (negative × positive = negative)"
+misconceptions:
+  sign_flip: "The size is right, but check the sign: each change is a drop, so the total change is negative."
+  added: "That adds {a} and {b}. But the drop happens {b} times, so multiply (or add {a} again and again)."
+think:
+  analytical: "Break it down: one step's change, then count how many times it happens."
+  logical: "If the same drop happens again and again, then the total change must be negative."
+  reflective: "Multiplying by a negative-change number means stepping left again and again."
+  creative: "Picture {b} identical jumps to the left on the number line, each one {a}."
+foundations:
+  title: "Multiplication as repeated jumps"
+diagnose:
+  sign_flip: "the sign rule for negatives"
+  added: "what multiplying means"
+textbook:
+  definition: 'Multiplying by a positive whole number is repeated addition: $(-3) \times 4 = (-3) + (-3) + (-3) + (-3)$.'
+  rule: negative × positive = negative · positive × positive = positive · negative × negative = positive.
+  remember: “Two negatives make a positive” is a rule for multiplying and dividing only, not for adding!
+video_rules:
+  action: dropping down in equal steps, again and again, to below a clear zero level
+  direction: down
+  idea: 'A negative number times a positive number: the same drop happens again and again, so you end further and further below zero.'
+  show: the same equal-sized drop repeated several times in a row, every step the same size, going down below a clear zero level
+  avoid: drops of different sizes, moving up, ending above the zero level
+  caption: 'Negative × positive: the same drop, again and again. The answer is negative.'
+explain:
+  simple: '(−3) × 4 means “a drop of 3, four times”. Each drop takes you further below zero. So you just add four equal drops: −3, −3, −3, −3.'
+  analogy: A ₹50 OTT subscription is auto-debited from your UPI account every month. After 3 months your balance has changed by (−50) × 3 = −₹150.
+  picture_it: Draw a number line starting at 0. Draw equal jumps to the LEFT, each one as long as the negative number. Count the jumps.
+  watch_out: A negative times a positive is always negative. Do not make it positive, and do not add the numbers (−3 + 4). (−3) × 4 = −12.
+  tiny_steps:
+    example: (−2) × 3
+    steps:
+    - (−2) means a drop of 2. × 3 means do it 3 times.
+    - 'Start at 0 and drop: 0 → −2 → −4 → −6.'
+    - Three drops of 2 make a drop of 6 in total.
+    answer: −6
+  check:
+    q: What is (−4) × 3?
+    options:
+    - '12'
+    - −12
+    - −7
+    correct: 1
+    why: Three drops of 4 are −4 − 4 − 4 = −12. Negative × positive gives a negative answer.
+picture_scenes:
+- picture: A mountain climber standing at the top of a long staircase of equal stone steps going down a cliff, beside a calm lake far below.
+  say: A climber starts at the top and goes down one equal step at a time.
+- picture: The same climber several equal steps lower, every step exactly the same height.
+  say: 'Each step down is the same size: the same drop, again and again.'
+- picture: The same climber at the bottom of the equal steps, now below the level of the lake's surface beside a dock.
+  say: Many equal drops add up to a big drop. Negative times positive is negative.

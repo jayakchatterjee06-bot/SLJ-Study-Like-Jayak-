@@ -1,4 +1,4 @@
-"""Prompt text and the lesson context block shared by every AI tutor adapter (Gemini, Claude)."""
+"""Prompt text and the lesson context block shared by every AI tutor adapter (Claude, OpenAI, Groq)."""
 
 from app.features.tutor.port import TutorContext
 

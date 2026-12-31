@@ -1,0 +1,58 @@
+id: co_reflect
+parent: co_plot
+title: Mirror in an axis
+short: Reflection
+widget: coord_grid
+kind: point
+brief: Reflect the point ({px}, {py}) in the {axis}-axis (like a mirror). Ask for the coordinates of the image.
+plan:
+- Which axis is the mirror?
+- The coordinate along the mirror stays the same.
+- The other coordinate changes sign.
+templates:
+- story: A kite at ({px}, {py}) on the map of {where} is reflected in a pond lying along the {axis}-axis.
+  question: Where is its reflection? Give the coordinates.
+  label: a kite in a pond
+- story: '{people} draw a butterfly wing point at ({px}, {py}). The other wing is its mirror image in the {axis}-axis.'
+  question: Where is the matching point? Give the coordinates.
+  label: a butterfly wing
+- story: A light at ({px}, {py}) on the plan of {where} shines in a mirror along the {axis}-axis.
+  question: Where does its image appear? Give the coordinates.
+  label: a mirror image
+hints:
+- The mirror is the {axis}-axis. Which coordinate stays the same?
+- '{keeps} stays the same; {flips} changes sign.'
+- The image is ({x}, {y}).
+steps:
+- 'Mirror: the **{axis}-axis**'
+- '{keeps} stays **{kept}**; {flips} changes sign'
+- 'Image: **({x}, {y})**'
+misconceptions:
+  wrong_axis: That's the mirror in the other axis. The mirror here is the {axis}-axis.
+  both: Only one coordinate changes sign in a single mirror.
+  unchanged: That's the point itself. A mirror flips it to the other side of the {axis}-axis.
+think:
+  analytical: Mirror = keep one, flip one.
+  logical: If the mirror is the x-axis, then y changes sign.
+  reflective: The image is the same distance from the mirror, on the other side.
+  creative: 'Fold the grid along the axis: where does the point land?'
+explain:
+  simple: Reflecting in the x-axis keeps x and flips the sign of y. Reflecting in the y-axis keeps y and flips the sign of x.
+  analogy: 'Like a lake reflecting a tree: the tree''s top appears the same distance BELOW the water line.'
+  picture_it: Fold the paper along the axis and see where the point lands.
+  watch_out: Only one coordinate changes. Check which axis is the mirror.
+  tiny_steps:
+    example: (2, 3) in the x-axis
+    steps:
+    - The mirror is the x-axis.
+    - x stays 2; y flips from 3 to -3.
+    - 'Image: (2, -3).'
+    answer: (2, -3)
+  check:
+    q: Reflect (-4, 1) in the y-axis.
+    options:
+    - (4, 1)
+    - (-4, -1)
+    - (4, -1)
+    correct: 0
+    why: 'In the y-axis, y stays 1 and x flips: (4, 1). (-4, -1) uses the wrong mirror.'

@@ -1,6 +1,10 @@
 # SLJ hand-off (written 2 Dec 2026)
 
 Read this first in a new session, then `CLAUDE.md`, `docs/PRODUCT_SPEC.md` and `docs/PLAN.md`.
+
+**Current work (from 30 Dec 2026): the merge with Quest Companion.** `docs/MERGE_PLAN.md` has the
+approved plan, Anish's decisions and what is done so far. Read it before anything below; where the
+two differ, the merge plan is newer.
 Anish (the owner) checks the maths himself and approves features before big builds. He wants plain,
 short answers and a clear report after each piece of work. He does not want anything pushed
 anywhere without asking: the repo has **no remote yet** (he will make a private GitHub repo later).
@@ -18,8 +22,9 @@ cd /Users/ce/Desktop/SLJ
 .venv/bin/pytest -q tests --ignore=tests/e2e            # fast unit tests, about 3 seconds
 ```
 Stack: Python 3.11, FastAPI + Jinja2, plain JavaScript modules with SVG (no build step), pydantic,
-pytest, Playwright with the installed Google Chrome (`channel="chrome"`), ruff, mypy. The Gemini key
-is in `.env` (`TUTOR_PROVIDER=gemini`, model `gemini-3.1-flash-lite`); never print or commit it.
+pytest, Playwright with the installed Google Chrome (`channel="chrome"`), ruff, mypy. The Claude key
+is in `.env` (`TUTOR_PROVIDER=claude`, model `claude-sonnet-5-5`); never print or commit it.
+`TUTOR_PROVIDER` can also be `openai` or `groq` (keys `OPENAI_API_KEY`, `GROQ_API_KEY`) or `mock`.
 Tests force the demo tutor (`tests/conftest.py`). `*.pdf` is git-ignored (textbooks stay local).
 
 ## What is built
@@ -42,7 +47,8 @@ Tests force the demo tutor (`tests/conftest.py`). `*.pdf` is git-ignored (textbo
 - **Progress page**: learning curve from mastery, short report, recall and reasoning lines, hidden
   catches seen.
 - **Tutor** (`app/features/tutor/`): topic-scoped (code checks before and after generation), demo
-  adapter and Gemini adapter behind one port; study notes are the source of truth; reply checks
+  adapter, Claude adapter, and one adapter for OpenAI and Groq behind one port (Gemini was
+  removed on 30 Dec 2026); study notes are the source of truth; reply checks
   (wrong arithmetic, leaked answers). Extras: a step-by-step **picture** beside each explanation
   (`visuals.py`, `web/static/js/tutor-visual.js`), **worked examples** on request (content
   `worked_examples`), a **harder question** on request (`actions.py`). Requests are routed in
@@ -91,7 +97,7 @@ written in short, plain sentences (no "factor", "perfect square", "units digit")
 - Ideas he has not chosen: placement check, parent/student summary page, revision mode, study notes
   page, voice, other languages.
 - Later: download/restore progress, GitHub repo, teacher review of content, iPad / projector /
-  screen-reader checks, live Gemini evaluation, the other 23 chapters (each needs both levels;
+  screen-reader checks, live Claude evaluation, the other 23 chapters (each needs both levels;
   write Grade 7 in the simple register from the start).
 
 ## Gotchas

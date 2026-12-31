@@ -198,13 +198,14 @@ def test_false_claims_are_caught(text: str) -> None:
     assert facts.wrong_claims(text)
 
 
-def test_gemini_adapter_without_a_key_reports_unavailable_instead_of_crashing() -> None:
+def test_a_host_still_set_to_gemini_gets_the_demo_tutor_instead_of_crashing() -> None:
     from app.config import Settings
-    from app.features.tutor.gemini import GeminiAdapter
+    from app.features.tutor.mock import MockAdapter
+    from app.features.tutor.service import build_adapter
 
-    adapter = GeminiAdapter(Settings(_env_file=None, gemini_api_key=None))
-    out = answer_question("give me a hint", make_ctx(), adapter)
-    assert out.degraded and out.mode == "ai"
+    settings = Settings(_env_file=None, tutor_provider="gemini")
+    assert settings.tutor_provider == "mock"
+    assert isinstance(build_adapter(settings), MockAdapter)
 
 
 # ---- the scope check no longer refuses genuine messages, and still stops off-topic ones ---------

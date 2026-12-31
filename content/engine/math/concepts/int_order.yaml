@@ -1,0 +1,71 @@
+id: int_order
+parent: int_add
+title: The lowest number
+short: Lowest number
+widget: number_line
+brief: Four values {n1}, {n2}, {n3}, {n4} (some negative). Ask which is the lowest (smallest).
+plan:
+- Put the numbers on the number line.
+- Left means smaller.
+- The one furthest left is the lowest.
+templates:
+- story: Four hill stations {place} recorded {n1}°C, {n2}°C, {n3}°C and {n4}°C last night.
+  question: Which was the coldest temperature?
+  label: four temperatures
+  emoji: 🌡️
+  item: thermometer
+  axis:
+  - colder (negative)
+  - warmer (positive)
+- story: In a quiz {place}, four teams ended on {n1}, {n2}, {n3} and {n4} points.
+  question: Which score was the lowest?
+  label: four scores
+  emoji: ⭐
+  item: star
+  axis:
+  - lower score (negative)
+  - higher score (positive)
+- story: Four lifts {place} are at floors {n1}, {n2}, {n3} and {n4}.
+  question: Which floor is the deepest?
+  label: four lifts
+  emoji: 🛗
+  item: lift
+  axis:
+  - below ground (negative)
+  - above ground (positive)
+hints:
+- Negative numbers are below 0, so they are smaller than any positive.
+- 'Among negatives, the bigger the size, the LOWER it is: -8 is below -2.'
+- 'In order: {order}. The lowest is {answer}.'
+steps:
+- 'Put them on the number line: left is smaller'
+- 'In order: **{order}**'
+- The lowest is **{answer}**
+misconceptions:
+  closest_to_zero: That's the negative closest to 0, so it's the highest of the negatives. Which one is furthest below 0?
+  biggest: That's the highest! Which one is furthest left on the number line?
+think:
+  analytical: Line them up from left to right.
+  logical: If a number is further below 0, it is smaller.
+  reflective: Why is -9 colder than -2?
+  creative: 'Picture the thermometer: which reading is lowest?'
+explain:
+  simple: On the number line, numbers get smaller as you go left. So among negatives, the one with the biggest size (like -9) is the smallest.
+  analogy: '-9°C is much colder than -2°C: you''d need a bigger jacket for -9.'
+  picture_it: Draw the number line and put a dot for each number.
+  watch_out: -8 is LESS than -2, even though 8 is more than 2.
+  tiny_steps:
+    example: lowest of -2, 3, -7, 0
+    steps:
+    - 'Negatives are left of 0: -2 and -7.'
+    - -7 is further left than -2.
+    - So -7 is the lowest.
+    answer: '-7'
+  check:
+    q: Which is the smallest?
+    options:
+    - '-6'
+    - '-1'
+    - '2'
+    correct: 0
+    why: -6 is furthest left on the number line. -1 is closer to 0, so it is bigger than -6.

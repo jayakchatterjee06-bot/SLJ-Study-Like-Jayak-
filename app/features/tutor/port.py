@@ -1,4 +1,4 @@
-"""Tutor port: the provider-neutral interface. Adapters (mock, Gemini, later Claude/OpenAI)
+"""Tutor port: the provider-neutral interface. Adapters (mock, Claude, OpenAI, Groq)
 implement it; nothing else in the app knows which provider is in use."""
 
 from dataclasses import dataclass, field
